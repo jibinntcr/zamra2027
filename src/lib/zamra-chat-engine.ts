@@ -27,7 +27,7 @@ const MALAYALAM_UNICODE_RE = /[\u0D00-\u0D7F]/;
 
 // Strict policy: zero mention of rent, rental, tariffs, rates, prices, or currency figures
 const FORBIDDEN_OUTPUT_RE =
-  /\b(rent|rental|rentals|renting|tariff|tariffs|price|prices|pricing|cost|costs|fee|fees|charge|charges|rupee|rupees|lakh|lakhs|crore|inr|rs\.?)\b|₹|വാടക|നിരക്ക്|നിരക്കുകൾ|തുക|ചെലവ്|വില|രൂപ/i;
+  /\b(rent|rental|rentals|renting|tariff|tariffs|price|prices|pricing|cost|costs|fee|fees|charge|charges|rupee|rupees|lakh|lakhs|crore|inr|rs\.?)\b|₹|(?:^|[\s.,?!:;/()\-])(വാടക|നിരക്ക്|നിരക്കുകൾ|തുക|ചെലവ്|വില|രൂപ)(?=$|[\s.,?!:;/()\-])/i;
 
 const PRICING_QUERY_RE =
   /\b(rent|rental|renting|tariff|tariffs|price|prices|pricing|cost|costs|rate|rates|fee|fees|charge|charges|package\s*cost|budget|how\s*much|quotation|quote|ethra\s*roopa|vadaka|ethraya|rate\s*ethra)\b|₹|വാടക|നിരക്ക്|തുക|ചെലവ്|വില|എത്രയാണ്|എത്രയാകും/i;
