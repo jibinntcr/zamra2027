@@ -1,0 +1,32 @@
+{
+  "name": "zamra-international",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Zamra International Convention & Exhibition Centre — Next.js + MongoDB Official Website",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "framer-motion": "^12.4.2",
+    "lucide-react": "^0.475.0",
+    "mongoose": "^8.9.5",
+    "next": "^15.5.31",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.16",
+    "@types/react": "19.0.8",
+    "@types/react-dom": "19.0.3",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3"
+  }
+}
