@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zamra International — Official Poster & Environmental System Templates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../zamra-tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #171513;
+      color: #FAF6EE;
+      font-family: var(--zamra-font-sans);
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
+      align-items: center;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(120deg, #ECCE6B 0%, #D4AF36 45%, #FFF0B8 70%, #C79F27 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .poster-frame {
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       POSTER 01 — FLAGSHIP LAUNCH CAMPAIGN (A2 PORTRAIT: 1000 x 1414)
+       Rendered at 2x DPR => 2000 x 2828 px print-grade output
+       ===================================================================== */
+    #poster-01 {
+      width: 1000px;
+      height: 1414px;
+      background: #0B0A09;
+      color: #FAF6EE;
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+    }
+    #poster-01 .inner-filigree {
+      flex: 1;
+      border: 1px solid rgba(212, 175, 54, 0.48);
+      padding: 44px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: radial-gradient(circle at 50% 12%, rgba(212, 175, 54, 0.11), transparent 55%);
+    }
+    #poster-01 .corner-ornament {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: #D4AF36;
+      border-style: solid;
+    }
+    #poster-01 .c-tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
+    #poster-01 .c-tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; }
+    #poster-01 .c-bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; }
+    #poster-01 .c-br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
+
+    /* =====================================================================
+       POSTER 02 — ROYAL WEDDINGS & SUITES EDITORIAL (A2: 1000 x 1414)
+       ===================================================================== */
+    #poster-02 {
+      width: 1000px;
+      height: 1414px;
+      background: #FAF6EE;
+      color: #191613;
+      padding: 48px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    #poster-02::before {
+      content: "";
+      position: absolute;
+      inset: 24px;
+      border: 1px solid #E3D9C6;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       POSTER 03 — MICE, CONFERENCES & TRADE EXPOS B2B (A2: 1000 x 1414)
+       ===================================================================== */
+    #poster-03 {
+      width: 1000px;
+      height: 1414px;
+      background: #11151A;
+      color: #FAF6EE;
+      padding: 52px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* =====================================================================
+       POSTER 04 — NH 544 / AIRPORT HIGHWAY BILLBOARD (2:1: 1400 x 700)
+       ===================================================================== */
+    #poster-04 {
+      width: 1400px;
+      height: 700px;
+      background: #0B0A09;
+      color: #FAF6EE;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* =====================================================================
+       POSTER 05 — SOCIAL STORY & DIGITAL FOYER TOTEM (9:16: 720 x 1280)
+       ===================================================================== */
+    #poster-05 {
+      width: 720px;
+      height: 1280px;
+      background: #12100E;
+      color: #FAF6EE;
+      padding: 72px 48px 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* =====================================================================
+       POSTER 06 — ARCHITECTURAL WAYFINDING MONOLITH (860 x 1360)
+       ===================================================================== */
+    #poster-06 {
+      width: 860px;
+      height: 1360px;
+      background: linear-gradient(180deg, #12100E 0%, #0B0A09 100%);
+      color: #FAF6EE;
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid rgba(212, 175, 54, 0.55);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       POSTER 01: FLAGSHIP BRAND CAMPAIGN POSTER (NOIR CELEBRATION EDITION)
+       ===================================================================== -->
+  <section id="poster-01" class="poster-frame">
+    <div class="inner-filigree">
+      <span class="corner-ornament c-tl"></span>
+      <span class="corner-ornament c-tr"></span>
+      <span class="corner-ornament c-bl"></span>
+      <span class="corner-ornament c-br"></span>
+
+      <!-- Top Header & Untouched Logo -->
+      <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px;">
+        <div style="font-size:11px; letter-spacing:0.26em; text-transform:uppercase; color:#ECCE6B; font-weight:700;">
+          NORTH KALAMASSERY, KOCHI &bull; KERALA
+        </div>
+        <img src="../assets/zamra-logo-primary.png" alt="Zamra International" style="height:86px; width:auto; object-fit:contain;" />
+        <div style="display:flex; align-items:center; gap:14px; font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(250,246,238,0.7);">
+          <span style="width:36px; height:1px; background:rgba(212,175,54,0.5);"></span>
+          <span>THE VENUE &bull; PRIVATE SUITES &bull; EVENT MANAGEMENT</span>
+          <span style="width:36px; height:1px; background:rgba(212,175,54,0.5);"></span>
+        </div>
+      </div>
+
+      <!-- Arch-Framed Flagship Stage Photograph -->
+      <div style="position:relative; height:560px; border-radius:260px 260px 20px 20px; overflow:hidden; border:1.5px solid rgba(212,175,54,0.55); margin:24px 0;">
+        <img src="../assets/photos/royal-gold-stage.webp" alt="Zamra Royal Stage" style="width:100%; height:100%; object-fit:cover; object-position:center;" />
+        <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,10,9,0.08) 0%, rgba(11,10,9,0.12) 65%, rgba(11,10,9,0.82) 100%);"></div>
+        <div style="position:absolute; bottom:20px; left:28px; right:28px; display:flex; justify-content:space-between; align-items:center; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#F5E6B3;">
+          <span>MAIN CONVENTION AUDITORIUM</span>
+          <span>100% PILLARLESS &bull; CENTRAL AC</span>
+        </div>
+      </div>
+
+      <!-- Monumental Editorial Headline -->
+      <div style="text-align:center; padding:4px 16px;">
+        <h1 style="font-family:var(--zamra-font-display); font-size:74px; font-weight:600; line-height:1.02; letter-spacing:-0.015em; color:#FAF6EE;">
+          Where every occasion<br />
+          <span class="gold-gradient-text" style="font-style:italic; font-weight:400;">finds its space.</span>
+        </h1>
+        <p style="margin:18px auto 0; max-width:650px; font-size:15px; line-height:1.65; color:rgba(250,246,238,0.78);">
+          Arrive beneath a warmly lit porte-coch&egrave;re into Kochi&rsquo;s landmark single-level precinct for grand weddings, national congresses, and B2B trade exhibitions.
+        </p>
+      </div>
+
+      <!-- Architectural Scale Metrics + Colophon -->
+      <div style="display:flex; flex-direction:column; gap:24px;">
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); border-top:1px solid rgba(212,175,54,0.3); border-bottom:1px solid rgba(212,175,54,0.3); padding:18px 0; text-align:center;">
+          <div style="border-right:1px solid rgba(212,175,54,0.2);">
+            <div style="font-family:var(--zamra-font-display); font-size:40px; font-weight:700; color:#D4AF36; line-height:1;">3,500</div>
+            <div style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(250,246,238,0.7); margin-top:6px;">SEATED / 5,250 FLOATING</div>
+          </div>
+          <div style="border-right:1px solid rgba(212,175,54,0.2);">
+            <div style="font-family:var(--zamra-font-display); font-size:40px; font-weight:700; color:#D4AF36; line-height:1;">~800</div>
+            <div style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(250,246,238,0.7); margin-top:6px;">SAME-LEVEL BANQUET</div>
+          </div>
+          <div>
+            <div style="font-family:var(--zamra-font-display); font-size:40px; font-weight:700; color:#D4AF36; line-height:1;">500+</div>
+            <div style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(250,246,238,0.7); margin-top:6px;">ON-SITE CAR PARKING</div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; letter-spacing:0.12em; text-transform:uppercase;">
+          <div style="color:rgba(250,246,238,0.72);">
+            GS BUSINESS PARK, NEAR GOVT. MEDICAL COLLEGE, HMT COLONY, KOCHI
+          </div>
+          <div style="background:#D4AF36; color:#0B0A09; font-weight:700; padding:10px 22px; border-radius:999px; letter-spacing:0.14em;">
+            BOOKINGS: +91 98471 44445
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       POSTER 02: ROYAL WEDDINGS & SUITES EDITORIAL (WARM IVORY EDITION)
+       ===================================================================== -->
+  <section id="poster-02" class="poster-frame">
+    <!-- Top Header Row -->
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #E3D9C6; padding-bottom:24px; position:relative; z-index:2;">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#8A6D14;">
+          <span style="width:28px; height:1.5px; background:#D4AF36; display:inline-block;"></span>
+          <span>WEDDINGS &bull; RECEPTIONS &bull; BRIDAL SUITES</span>
+        </div>
+        <div style="font-size:12px; color:#5D554A; margin-top:6px; letter-spacing:0.06em;">
+          Zamra Celebrations &amp; Turnkey Wedding Production &mdash; Kalamassery, Kochi
+        </div>
+      </div>
+      <div style="background:#0B0A09; padding:12px 22px; border-radius:14px; border:1px solid rgba(212,175,54,0.45);">
+        <img src="../assets/zamra-logo-primary.png" alt="Zamra International" style="height:48px; width:auto; display:block;" />
+      </div>
+    </div>
+
+    <!-- Editorial Title -->
+    <div style="padding:26px 0 18px; position:relative; z-index:2;">
+      <h2 style="font-family:var(--zamra-font-display); font-size:68px; font-weight:600; line-height:1.03; color:#191613; letter-spacing:-0.015em;">
+        Dressed in golden light,<br />
+        <span style="font-style:italic; font-weight:400; color:#8A6D14;">florals, and family warmth.</span>
+      </h2>
+    </div>
+
+    <!-- Asymmetric Editorial Diptych -->
+    <div style="display:grid; grid-template-columns:7fr 5fr; gap:24px; height:590px; position:relative; z-index:2;">
+      <div style="position:relative; border-radius:24px; overflow:hidden; border:1px solid #D4AF36;">
+        <img src="../assets/photos/chandelier-aisle-arch.webp" alt="Crystal Chandelier Aisle" style="width:100%; height:100%; object-fit:cover;" />
+        <div style="position:absolute; top:18px; left:18px; background:rgba(11,10,9,0.84); color:#ECCE6B; padding:8px 16px; border-radius:999px; font-size:10px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; border:1px solid rgba(212,175,54,0.45);">
+          UP TO 3,500 SEATED GUESTS
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div style="flex:1.15; position:relative; border-radius:24px; overflow:hidden; border:1px solid #E3D9C6;">
+          <img src="../assets/photos/wedding-confetti-moment.webp" alt="Confetti Vows" style="width:100%; height:100%; object-fit:cover;" />
+        </div>
+        <div style="flex:0.85; background:#F2EBDF; border:1px solid #D4AF36; border-radius:24px; padding:26px; display:flex; flex-direction:column; justify-content:center; gap:10px;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#8A6D14;">
+            THREE WAYS TO CELEBRATE
+          </div>
+          <div style="font-family:var(--zamra-font-display); font-size:28px; font-weight:600; line-height:1.15; color:#191613;">
+            Hire the Venue, Ask Zamra to Organise, or Both.
+          </div>
+          <p style="font-size:12.5px; line-height:1.55; color:#5D554A;">
+            Custom mandaps &amp; floral arches, twin LED walls, sadhya or live-pergola buffets, and 500+ car valet flow.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Hospitality Highlights -->
+    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; padding:26px 0; border-bottom:1px solid #E3D9C6; position:relative; z-index:2;">
+      <div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#8A6D14;">01 &bull; ZERO-STEP FEAST</div>
+        <div style="font-family:var(--zamra-font-display); font-size:24px; font-weight:600; margin-top:4px;">Same-Level 800-Seat Dining</div>
+        <p style="font-size:12.5px; color:#5D554A; margin-top:4px; line-height:1.5;">Elders and guests walk straight from ceremony applause to banquet hospitality with zero stairs.</p>
+      </div>
+      <div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#8A6D14;">02 &bull; PRIVATE SANCTUARY</div>
+        <div style="font-family:var(--zamra-font-display); font-size:24px; font-weight:600; margin-top:4px;">AC Bridal Suites &amp; Lockers</div>
+        <p style="font-size:12.5px; color:#5D554A; margin-top:4px; line-height:1.5;">Dressing lounges with secure ornament lockers steps from the main stage, plus The Mini Hall for pre-wedding nights.</p>
+      </div>
+      <div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#8A6D14;">03 &bull; EFFORTLESS ARRIVAL</div>
+        <div style="font-family:var(--zamra-font-display); font-size:24px; font-weight:600; margin-top:4px;">Covered Canopy &amp; 500+ Cars</div>
+        <p style="font-size:12.5px; color:#5D554A; margin-top:4px; line-height:1.5;">All-weather porte-coch&egrave;re drop-off and expansive paved campus parking in North Kalamassery.</p>
+      </div>
+    </div>
+
+    <!-- Bottom Colophon -->
+    <div style="display:flex; justify-content:space-between; align-items:center; padding-top:18px; position:relative; z-index:2;">
+      <div style="font-size:12px; color:#191613; font-weight:600; letter-spacing:0.06em;">
+        SCHEDULE A PRIVATE WALKTHROUGH &bull; GS BUSINESS PARK, NORTH KALAMASSERY, KOCHI
+      </div>
+      <div style="background:#0B0A09; color:#D4AF36; padding:12px 24px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:0.13em; text-transform:uppercase; white-space:nowrap; flex-shrink:0;">
+        WHATSAPP / CALL: +91 98471 44445
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       POSTER 03: CORPORATE, CONFERENCES & TRADE EXPOS (EXECUTIVE SLATE B2B)
+       ===================================================================== -->
+  <section id="poster-03" class="poster-frame">
+    <!-- Top Swiss Grid Bar -->
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid rgba(212,175,54,0.35); padding-bottom:26px;">
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#D4AF36;">
+          <span style="width:28px; height:1.5px; background:#D4AF36;"></span>
+          <span>MICE &bull; CONFERENCES &bull; B2B TRADE EXHIBITIONS</span>
+        </div>
+        <h2 style="font-family:var(--zamra-font-display); font-size:64px; font-weight:600; line-height:1.03; color:#FAF6EE; max-width:680px;">
+          Pillarless precision for<br />
+          <span style="color:#ECCE6B; font-style:italic; font-weight:400;">summits &amp; global trade.</span>
+        </h2>
+      </div>
+      <img src="../assets/zamra-logo-primary.png" alt="Zamra International" style="height:68px; width:auto;" />
+    </div>
+
+    <!-- Main Expo & Plenary Visual Grid -->
+    <div style="display:grid; grid-template-columns:12fr; gap:18px; my:20px;">
+      <div style="position:relative; height:430px; border-radius:20px; overflow:hidden; border:1px solid rgba(212,175,54,0.4);">
+        <img src="../assets/photos/trade-exhibition-panorama.webp" alt="B2B Trade Expo Floor" style="width:100%; height:100%; object-fit:cover;" />
+        <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(17,21,26,0.88) 0%, transparent 45%);"></div>
+        <div style="position:absolute; bottom:18px; left:24px; right:24px; display:flex; justify-content:space-between; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#FAF6EE; font-weight:600;">
+          <span>MULTI-AISLE COMMERCIAL EXHIBITION FLOOR</span>
+          <span style="color:#D4AF36;">CUSTOM TRUSS LIGHTING &bull; DEDICATED STALL POWER</span>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:6fr 6fr; gap:18px; height:250px;">
+        <div style="position:relative; border-radius:20px; overflow:hidden; border:1px solid rgba(212,175,54,0.25);">
+          <img src="../assets/photos/plenary-convention-assembly.webp" alt="Plenary Convention" style="width:100%; height:100%; object-fit:cover;" />
+          <div style="position:absolute; bottom:12px; left:16px; background:rgba(11,10,9,0.85); padding:6px 14px; border-radius:999px; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:#ECCE6B; font-weight:700;">
+            PLENARY ASSEMBLY UP TO 3,500
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.035); border:1px solid rgba(212,175,54,0.28); border-radius:20px; padding:26px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36;">
+            STRATEGIC INSTITUTIONAL CORRIDOR
+          </div>
+          <div style="font-family:var(--zamra-font-display); font-size:28px; font-weight:600; line-height:1.18;">
+            Adjacent to Govt. Medical College, minutes from CUSAT, NUALS, NH 544 &amp; Kalamassery Metro.
+          </div>
+          <div style="font-size:12.5px; color:rgba(250,246,238,0.72);">
+            Direct northern highway approach from Cochin International Airport (COK) for national delegates &amp; cargo load-in.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Column Technical Specification Matrix -->
+    <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;">
+      <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,54,0.22); border-radius:16px; padding:18px;">
+        <div style="font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(250,246,238,0.55);">PRECINCT SCALE</div>
+        <div style="font-family:var(--zamra-font-display); font-size:30px; font-weight:700; color:#D4AF36; margin-top:4px;">~26,000 sq.ft.*</div>
+        <div style="font-size:11.5px; color:rgba(250,246,238,0.72); margin-top:4px;">100% column-free sightlines</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,54,0.22); border-radius:16px; padding:18px;">
+        <div style="font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(250,246,238,0.55);">POWER &amp; HVAC</div>
+        <div style="font-family:var(--zamra-font-display); font-size:30px; font-weight:700; color:#D4AF36; margin-top:4px;">100% Backup</div>
+        <div style="font-size:11.5px; color:rgba(250,246,238,0.72); margin-top:4px;">Central chillers + heavy DG sets</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,54,0.22); border-radius:16px; padding:18px;">
+        <div style="font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(250,246,238,0.55);">BREAKOUTS &amp; VIP</div>
+        <div style="font-family:var(--zamra-font-display); font-size:30px; font-weight:700; color:#D4AF36; margin-top:4px;">Mini Hall + Suites</div>
+        <div style="font-size:11.5px; color:rgba(250,246,238,0.72); margin-top:4px;">Speaker green rooms &amp; secretariat</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,54,0.22); border-radius:16px; padding:18px;">
+        <div style="font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(250,246,238,0.55);">DELEGATE DINING</div>
+        <div style="font-family:var(--zamra-font-display); font-size:30px; font-weight:700; color:#D4AF36; margin-top:4px;">~800 / Sitting</div>
+        <div style="font-size:11.5px; color:rgba(250,246,238,0.72); margin-top:4px;">Rapid single-level lunch rotation</div>
+      </div>
+    </div>
+
+    <!-- Bottom RFP Bar -->
+    <div style="border-top:1px solid rgba(212,175,54,0.35); padding-top:22px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#D4AF36;">CORPORATE &amp; EXHIBITION RFP DESK</div>
+        <div style="font-size:13px; color:rgba(250,246,238,0.8); margin-top:3px;">info@zamrainternational.com &bull; Plot No. F, GS Business Park, North Kalamassery, Kochi 683503</div>
+      </div>
+      <div style="background:#D4AF36; color:#0B0A09; padding:13px 26px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;">
+        +91 98471 44445
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       POSTER 04: NH 544 / AIRPORT HIGHWAY BILLBOARD (2:1 OUTDOOR HOARDING)
+       ===================================================================== -->
+  <section id="poster-04" class="poster-frame">
+    <!-- Full-Bleed Right Twilight Arrival Photo -->
+    <img src="../assets/photos/twilight-porte-cochere.webp" alt="Zamra Porte-Cochere" style="position:absolute; top:0; right:0; width:62%; height:100%; object-fit:cover; object-position:center;" />
+    <div style="position:absolute; inset:0; background:linear-gradient(90deg, #0B0A09 0%, #0B0A09 42%, rgba(11,10,9,0.78) 58%, rgba(11,10,9,0.12) 100%);"></div>
+    <div style="position:absolute; inset:18px; border:1px solid rgba(212,175,54,0.45); pointer-events:none;"></div>
+
+    <!-- Main Content (3-Second Highway Legibility Rule) -->
+    <div style="position:relative; z-index:2; flex:1; padding:46px 58px 28px; display:flex; flex-direction:column; justify-content:space-between; max-width:830px;">
+      <div style="display:flex; align-items:center; gap:24px;">
+        <img src="../assets/zamra-logo-primary.png" alt="Zamra International" style="height:74px; width:auto;" />
+        <div style="height:44px; width:1px; background:rgba(212,175,54,0.4);"></div>
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#ECCE6B;">
+          CONVENTION &amp; EXHIBITION CENTRE<br />
+          <span style="color:rgba(250,246,238,0.7); font-weight:500;">NORTH KALAMASSERY, KOCHI</span>
+        </div>
+      </div>
+
+      <div>
+        <h2 style="font-family:var(--zamra-font-display); font-size:70px; font-weight:600; line-height:1.02; color:#FAF6EE;">
+          Where every occasion<br />
+          <span class="gold-gradient-text" style="font-style:italic; font-weight:400;">finds its space.</span>
+        </h2>
+        <div style="display:flex; gap:12px; margin-top:24px;">
+          <span style="padding:9px 18px; border-radius:999px; background:rgba(212,175,54,0.16); border:1px solid #D4AF36; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#F5E6B3;">
+            3,500 SEATED HALL
+          </span>
+          <span style="padding:9px 18px; border-radius:999px; background:rgba(212,175,54,0.16); border:1px solid #D4AF36; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#F5E6B3;">
+            SUITES &amp; EVENT MGMT
+          </span>
+          <span style="padding:9px 18px; border-radius:999px; background:rgba(212,175,54,0.16); border:1px solid #D4AF36; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#F5E6B3;">
+            500+ CAR PARKING
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Directional Ribbon -->
+    <div style="position:relative; z-index:2; background:#D4AF36; color:#0B0A09; padding:16px 58px; display:flex; justify-content:space-between; align-items:center; font-weight:700;">
+      <div style="font-size:14px; letter-spacing:0.14em; text-transform:uppercase;">
+        GS BUSINESS PARK &bull; NEAR GOVT. MEDICAL COLLEGE, NORTH KALAMASSERY
+      </div>
+      <div style="font-size:20px; letter-spacing:0.08em;">
+        BOOKINGS: +91 98471 44445
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       POSTER 05: SOCIAL STORY & DIGITAL FOYER TOTEM (9:16 VERTICAL)
+       ===================================================================== -->
+  <section id="poster-05" class="poster-frame">
+    <div style="position:absolute; inset:20px; border:1px solid rgba(212,175,54,0.38); border-radius:24px; pointer-events:none;"></div>
+
+    <!-- Top Brand Lockup -->
+    <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px;">
+      <img src="../assets/zamra-logo-primary.png" alt="Zamra International" style="height:62px; width:auto;" />
+      <span style="padding:6px 16px; border-radius:999px; background:rgba(212,175,54,0.15); border:1px solid rgba(212,175,54,0.45); font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#ECCE6B;">
+        KALAMASSERY, KOCHI &bull; TURNKEY VENUES
+      </span>
+    </div>
+
+    <!-- Stacked Visual Pair (Mini Hall + Draped Banquet) -->
+    <div style="display:flex; flex-direction:column; gap:14px; margin:16px 0;">
+      <div style="position:relative; height:295px; border-radius:20px; overflow:hidden; border:1px solid rgba(212,175,54,0.45);">
+        <img src="../assets/photos/draped-banquet-pavilion.webp" alt="Draped Banquet" style="width:100%; height:100%; object-fit:cover;" />
+        <div style="position:absolute; bottom:12px; left:14px; background:rgba(11,10,9,0.84); padding:5px 12px; border-radius:999px; font-size:10px; font-weight:700; letter-spacing:0.14em; color:#ECCE6B; text-transform:uppercase;">
+          GRAND HALLS &amp; 800-SEAT DINING
+        </div>
+      </div>
+      <div style="position:relative; height:245px; border-radius:20px; overflow:hidden; border:1px solid rgba(212,175,54,0.35);">
+        <img src="../assets/photos/mini-hall-boutique-stage.webp" alt="The Mini Hall" style="width:100%; height:100%; object-fit:cover;" />
+        <div style="position:absolute; bottom:12px; left:14px; background:rgba(11,10,9,0.84); padding:5px 12px; border-radius:999px; font-size:10px; font-weight:700; letter-spacing:0.14em; color:#ECCE6B; text-transform:uppercase;">
+          THE MINI HALL &amp; BRIDAL SUITES
+        </div>
+      </div>
+    </div>
+
+    <!-- Editorial Copy & 3 Engagement Modes -->
+    <div style="text-align:center; display:flex; flex-direction:column; gap:14px;">
+      <h2 style="font-family:var(--zamra-font-display); font-size:48px; font-weight:600; line-height:1.05;">
+        One landmark.<br />
+        <span class="gold-gradient-text" style="font-style:italic; font-weight:400;">Three ways to host.</span>
+      </h2>
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; text-align:center; padding-top:4px;">
+        <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(212,175,54,0.28); border-radius:12px; padding:12px 8px;">
+          <div style="color:#D4AF36; font-size:10px; font-weight:700; letter-spacing:0.14em;">01</div>
+          <div style="font-size:11px; font-weight:600; margin-top:3px;">Venue Hire Only</div>
+        </div>
+        <div style="background:rgba(212,175,54,0.14); border:1px solid #D4AF36; border-radius:12px; padding:12px 8px;">
+          <div style="color:#ECCE6B; font-size:10px; font-weight:700; letter-spacing:0.14em;">02</div>
+          <div style="font-size:11px; font-weight:700; margin-top:3px;">Venue + Event Mgmt</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(212,175,54,0.28); border-radius:12px; padding:12px 8px;">
+          <div style="color:#D4AF36; font-size:10px; font-weight:700; letter-spacing:0.14em;">03</div>
+          <div style="font-size:11px; font-weight:600; margin-top:3px;">Event Production</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story CTA -->
+    <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+      <div style="width:100%; text-align:center; background:#D4AF36; color:#0B0A09; padding:15px 24px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase;">
+        SCHEDULE A SITE VISIT &bull; +91 98471 44445
+      </div>
+      <div style="font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(250,246,238,0.6);">
+        @ZAMRAINTERNATIONAL &bull; NORTH KALAMASSERY
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       POSTER 06: ARCHITECTURAL CAMPUS WAYFINDING MONOLITH SIGNAGE
+       ===================================================================== -->
+  <section id="poster-06" class="poster-frame">
+    <!-- Brushed Brass Top Header -->
+    <div style="display:flex; flex-direction:column; gap:20px;">
+      <div style="border-bottom:1.5px solid #D4AF36; padding-bottom:26px; display:flex; justify-content:space-between; align-items:center;">
+        <img src="../assets/zamra-logo-primary.png" alt="Zamra International" style="height:76px; width:auto;" />
+        <div style="text-align:right;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.24em; text-transform:uppercase; color:#D4AF36;">PRECINCT DIRECTORY</div>
+          <div style="font-family:var(--zamra-font-display); font-size:28px; color:rgba(250,246,238,0.86); margin-top:2px;">Grand Porte-Coch&egrave;re</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 22px; border-radius:12px; background:rgba(212,175,54,0.1); border:1px solid rgba(212,175,54,0.35); font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#F5E6B3;">
+        <span>YOU ARE HERE: COVERED ARRIVAL CANOPY</span>
+        <span style="color:#D4AF36;">ALL MAIN HALLS: STEP-FREE GROUND LEVEL</span>
+      </div>
+    </div>
+
+    <!-- Wayfinding Directional Rows -->
+    <div style="display:flex; flex-direction:column; gap:18px; margin:20px 0;">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:24px 26px; background:rgba(212,175,54,0.08); border:1px solid rgba(212,175,54,0.45); border-radius:18px;">
+        <div>
+          <div style="font-size:10.5px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#D4AF36;">01 &bull; GROUND LEVEL &bull; CENTRAL CONCOURSE</div>
+          <div style="font-family:var(--zamra-font-display); font-size:38px; font-weight:600; color:#FAF6EE; margin-top:2px;">Main Convention Hall</div>
+          <div style="font-size:12.5px; color:rgba(250,246,238,0.68); margin-top:2px;">Auditorium &bull; Grand Stage &bull; VIP Front Lounge (Up to 3,500)</div>
+        </div>
+        <div style="width:64px; height:64px; border-radius:999px; background:#D4AF36; color:#0B0A09; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:700;">&uarr;</div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:24px 26px; background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,54,0.26); border-radius:18px;">
+        <div>
+          <div style="font-size:10.5px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#D4AF36;">02 &bull; GROUND LEVEL &bull; ZERO-STEP EAST WING</div>
+          <div style="font-family:var(--zamra-font-display); font-size:38px; font-weight:600; color:#FAF6EE; margin-top:2px;">Banquet &amp; Dining Hall</div>
+          <div style="font-size:12.5px; color:rgba(250,246,238,0.68); margin-top:2px;">Same-Level Dining Floor &bull; Live Buffet Pergolas (~800 / Sitting)</div>
+        </div>
+        <div style="width:64px; height:64px; border-radius:999px; border:1.5px solid #D4AF36; color:#D4AF36; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:700;">&rarr;</div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:24px 26px; background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,54,0.26); border-radius:18px;">
+        <div>
+          <div style="font-size:10.5px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#D4AF36;">03 &bull; TRADE PAVILION &bull; CARGO ACCESS</div>
+          <div style="font-family:var(--zamra-font-display); font-size:38px; font-weight:600; color:#FAF6EE; margin-top:2px;">Pillarless Exhibition Floor</div>
+          <div style="font-size:12.5px; color:rgba(250,246,238,0.68); margin-top:2px;">B2B &amp; Consumer Expo Grid &bull; Exhibitor Registration Desk</div>
+        </div>
+        <div style="width:64px; height:64px; border-radius:999px; border:1.5px solid #D4AF36; color:#D4AF36; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:700;">&nearr;</div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:24px 26px; background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,54,0.26); border-radius:18px;">
+        <div>
+          <div style="font-size:10.5px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#D4AF36;">04 &bull; PRIVATE HOSPITALITY WING</div>
+          <div style="font-family:var(--zamra-font-display); font-size:38px; font-weight:600; color:#FAF6EE; margin-top:2px;">The Mini Hall &amp; Bridal / VIP Suites</div>
+          <div style="font-size:12.5px; color:rgba(250,246,238,0.68); margin-top:2px;">Intimate Celebrations &bull; Dressing Suites &bull; Green Rooms</div>
+        </div>
+        <div style="width:64px; height:64px; border-radius:999px; border:1.5px solid #D4AF36; color:#D4AF36; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:700;">&larr;</div>
+      </div>
+    </div>
+
+    <!-- Monolith Fabrication Spec Footer -->
+    <div style="border-top:1px solid rgba(212,175,54,0.35); padding-top:22px; display:flex; justify-content:space-between; align-items:center; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:rgba(250,246,238,0.65);">
+      <span>CONCIERGE &amp; VALET DESK &bull; 500+ CAR FORECOURT</span>
+      <span style="color:#D4AF36; font-weight:700;">SPEC: MATTE OBSIDIAN ALUMINIUM + PVD BRASS INLAY</span>
+    </div>
+  </section>
+
+</body>
+</html>

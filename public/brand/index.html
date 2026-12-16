@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <base href="/brand/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zamra International — Brand Identity & Design System Guidelines (2027 Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./zamra-tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: #0B0A09; color: #191613; }
+    body {
+      font-family: var(--zamra-font-sans);
+      background: var(--zamra-ivory);
+      color: var(--zamra-ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Luxury Book Topbar */
+    .book-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(11, 10, 9, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212, 175, 54, 0.32);
+      padding: 12px 28px;
+    }
+    .book-nav-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .book-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .book-nav-links a {
+      color: rgba(250, 246, 238, 0.82);
+      text-decoration: none;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .book-nav-links a:hover {
+      color: var(--zamra-gold);
+      background: rgba(212, 175, 54, 0.1);
+    }
+    .btn-gold-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--zamra-gold);
+      color: var(--zamra-obsidian);
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+    .btn-gold-sm:hover { background: var(--zamra-gold-light); }
+
+    /* Layout Helpers */
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+    .chapter {
+      padding: 92px 0;
+      border-bottom: 1px solid var(--zamra-sand);
+      scroll-margin-top: 68px;
+    }
+    .chapter-dark {
+      background: var(--zamra-obsidian);
+      color: var(--zamra-ivory);
+      border-bottom: 1px solid rgba(212, 175, 54, 0.28);
+    }
+    .chapter-parchment { background: var(--zamra-parchment); }
+    .chapter-slate {
+      background: var(--zamra-slate);
+      color: var(--zamra-ivory);
+      border-bottom: 1px solid rgba(212, 175, 54, 0.28);
+    }
+
+    .chapter-header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+    @media (min-width: 900px) {
+      .chapter-header {
+        grid-template-columns: 7fr 5fr;
+        align-items: end;
+        gap: 40px;
+      }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--zamra-gold-deep);
+      margin-bottom: 10px;
+    }
+    .chapter-dark .eyebrow, .chapter-slate .eyebrow { color: var(--zamra-gold); }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1.5px;
+      background: var(--zamra-gold);
+      display: inline-block;
+    }
+    .display-title {
+      font-family: var(--zamra-font-display);
+      font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    .lead-copy {
+      font-size: 15px;
+      color: var(--zamra-muted);
+      line-height: 1.7;
+    }
+    .chapter-dark .lead-copy, .chapter-slate .lead-copy { color: rgba(250, 246, 238, 0.75); }
+
+    .gold-shimmer-text {
+      background: var(--zamra-gradient-gold-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Cover Spread */
+    .cover-spread {
+      min-height: 88vh;
+      background:
+        radial-gradient(circle at 75% 25%, rgba(212, 175, 54, 0.16), transparent 52%),
+        linear-gradient(180deg, #0B0A09 0%, #12100E 100%);
+      color: var(--zamra-ivory);
+      padding: 56px 28px;
+      display: flex;
+      align-items: stretch;
+      border-bottom: 2px solid var(--zamra-gold);
+    }
+    .cover-frame {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      border: 1px solid rgba(212, 175, 54, 0.45);
+      border-radius: 28px;
+      padding: clamp(28px, 5vw, 64px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+    .cover-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(11,10,9,0.95) 0%, rgba(11,10,9,0.78) 55%, rgba(11,10,9,0.45) 100%);
+      pointer-events: none;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 20px; }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--zamra-sand);
+      border-radius: 24px;
+      padding: 28px;
+    }
+    .card-dark {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(212, 175, 54, 0.28);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    /* Clearspace Blueprint Diagram */
+    .blueprint-box {
+      background:
+        linear-gradient(rgba(212,175,54,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,175,54,0.07) 1px, transparent 1px),
+        #0E0D0B;
+      background-size: 22px 22px;
+      border: 1px solid rgba(212, 175, 54, 0.4);
+      border-radius: 24px;
+      padding: 48px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .clearspace-outer {
+      border: 1.5px dashed #D4AF36;
+      padding: 34px;
+      position: relative;
+      background: rgba(212, 175, 54, 0.05);
+    }
+    .clearspace-inner {
+      border: 1px solid rgba(250, 246, 238, 0.35);
+      padding: 4px;
+      background: #0B0A09;
+    }
+    .x-badge {
+      position: absolute;
+      background: #D4AF36;
+      color: #0B0A09;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+    }
+
+    /* Do Not Misuse Cards */
+    .dont-card {
+      background: #141210;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .dont-stage {
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      background: #0B0A09;
+    }
+    .dont-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(220, 38, 38, 0.9);
+      color: #FFF;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Color Swatches */
+    .swatch-card {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid var(--zamra-sand);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .swatch-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(25, 22, 19, 0.1);
+    }
+    .swatch-chip {
+      height: 132px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .swatch-body {
+      padding: 18px 20px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--zamra-muted);
+      border-bottom: 1px dashed rgba(227, 217, 198, 0.7);
+      padding-bottom: 3px;
+    }
+    .spec-row strong { color: var(--zamra-ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+
+    /* Tables */
+    .spec-table-wrap {
+      overflow-x: auto;
+      border-radius: 20px;
+      border: 1px solid var(--zamra-sand);
+      background: #FFFFFF;
+    }
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    table.spec-table th {
+      background: var(--zamra-obsidian);
+      color: var(--zamra-gold);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 14px 18px;
+    }
+    table.spec-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--zamra-sand);
+      vertical-align: middle;
+    }
+    .badge-aaa {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #DCFCE7;
+      color: #14532D;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .badge-aa {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #78350F;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    /* Poster Showcase Cards */
+    .poster-showcase-card {
+      background: #171412;
+      border: 1px solid rgba(212, 175, 54, 0.32);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .poster-preview-well {
+      background: radial-gradient(circle at 50% 30%, #26211B, #0D0C0A);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 440px;
+    }
+    .poster-preview-well img {
+      max-width: 100%;
+      max-height: 520px;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+    .poster-preview-well img:hover { transform: scale(1.02); }
+
+    /* Copy Toast */
+    #copy-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      background: var(--zamra-obsidian);
+      color: var(--zamra-gold);
+      border: 1px solid var(--zamra-gold);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    #copy-toast.visible { opacity: 1; transform: translateY(0); }
+
+    /* Lightbox */
+    #poster-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(11, 10, 9, 0.95);
+      backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+    #poster-lightbox.open { display: flex; }
+    #poster-lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.8);
+    }
+
+    @media print {
+      .book-nav, #copy-toast, #poster-lightbox { display: none !important; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .cover-spread { min-height: auto; page-break-after: always; }
+      .chapter { padding: 48px 0; page-break-inside: avoid; }
+      .poster-showcase-card, .card, .card-dark, .swatch-card, .dont-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Interactive Brand Book Bar -->
+  <header class="book-nav">
+    <div class="book-nav-inner">
+      <a href="#top" style="display:inline-flex; align-items:center; gap:12px; text-decoration:none;">
+        <img src="./assets/zamra-logo-primary.png" alt="Zamra International" style="height:40px; width:auto;" />
+        <span style="font-size:11px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36; border-left:1px solid rgba(212,175,54,0.35); padding-left:12px;">
+          Brand Guidelines 2027
+        </span>
+      </a>
+      <nav class="book-nav-links" aria-label="Brand guide sections">
+        <a href="#strategy">01 Strategy</a>
+        <a href="#logo">02 Logo</a>
+        <a href="#color">03 Color</a>
+        <a href="#typography">04 Type</a>
+        <a href="#photography">05 Photo</a>
+        <a href="#posters">06 Posters (6)</a>
+        <a href="#collateral">07 Stationery</a>
+        <a href="#digital">08 Digital &amp; Voice</a>
+      </nav>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <a href="./Zamra-International-Brand-Guidelines-2027.pdf" class="btn-gold-sm" download>
+          Download Brand PDF
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       COVER SPREAD
+       ===================================================================== -->
+  <section id="top" class="cover-spread">
+    <div class="cover-frame">
+      <img src="./assets/photos/royal-gold-stage.webp" alt="" class="cover-bg-photo" />
+      <div class="cover-scrim"></div>
+
+      <div style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:20px;">
+        <img src="./assets/zamra-logo-primary.png" alt="Zamra International" style="height:84px; width:auto;" />
+        <div style="text-align:right; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(250,246,238,0.75);">
+          <div style="color:#D4AF36; font-weight:700;">INTERNATIONAL IDENTITY MANUAL &bull; EDITION 2.0</div>
+          <div style="margin-top:4px;">NORTH KALAMASSERY, KOCHI &bull; KERALA, INDIA</div>
+        </div>
+      </div>
+
+      <div style="position:relative; z-index:2; max-width:820px; padding:24px 0;">
+        <div class="eyebrow" style="color:#ECCE6B;">BRAND IDENTITY &amp; ARCHITECTURAL DESIGN SYSTEM</div>
+        <h1 style="font-family:var(--zamra-font-display); font-size:clamp(3rem, 6.2vw, 5.4rem); font-weight:600; line-height:1.02; letter-spacing:-0.02em; margin-top:8px;">
+          Where every occasion<br />
+          <span class="gold-shimmer-text" style="font-style:italic; font-weight:400;">finds its visual standard.</span>
+        </h1>
+        <p style="margin-top:22px; font-size:17px; color:rgba(250,246,238,0.82); max-width:670px; line-height:1.68;">
+          The definitive visual, verbal, environmental, and digital identity system for <strong>Zamra International Convention &amp; Exhibition Centre</strong>—governing logo geometry, colour science, editorial typography, retouched photography, print &amp; outdoor posters, campus wayfinding, and web UI.
+        </p>
+      </div>
+
+      <div style="position:relative; z-index:2; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:18px; border-top:1px solid rgba(212,175,54,0.32); padding-top:24px; font-size:12px;">
+        <div>
+          <div style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36; font-weight:700;">PRIMARY GOLD</div>
+          <div style="margin-top:3px; color:rgba(250,246,238,0.85);">#D4AF36 &bull; PMS 7751 C / Foil 871 C</div>
+        </div>
+        <div>
+          <div style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36; font-weight:700;">EDITORIAL TYPEFACES</div>
+          <div style="margin-top:3px; color:rgba(250,246,238,0.85);">Cormorant Garamond + Plus Jakarta Sans</div>
+        </div>
+        <div>
+          <div style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36; font-weight:700;">THREE BRAND PILLARS</div>
+          <div style="margin-top:3px; color:rgba(250,246,238,0.85);">The Venue &bull; Suites &bull; Event Management</div>
+        </div>
+        <div>
+          <div style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36; font-weight:700;">CAMPUS LOCATION</div>
+          <div style="margin-top:3px; color:rgba(250,246,238,0.85);">GS Business Park, North Kalamassery</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CHAPTER 01: BRAND STRATEGY, ARCHITECTURE & DUAL ATMOSPHERE
+       ===================================================================== -->
+  <section id="strategy" class="chapter">
+    <div class="container">
+      <div class="chapter-header">
+        <div>
+          <div class="eyebrow">01 &bull; Brand Essence &amp; Architecture</div>
+          <h2 class="display-title">Monumental scale delivered with personal warmth.</h2>
+        </div>
+        <p class="lead-copy">
+          Zamra International bridges high-jewelry Kerala wedding warmth and international convention precision—uniting halls for up to 3,500 seated guests, same-level 800-guest dining, private suites, and turnkey event management on one ground-level campus.
+        </p>
+      </div>
+
+      <!-- Three Pillars Architecture -->
+      <div class="grid-3" style="margin-bottom:36px;">
+        <div class="card" style="border-top:3px solid var(--zamra-gold);">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--zamra-gold-deep);">PILLAR 01 &bull; SPACE</div>
+          <h3 style="font-family:var(--zamra-font-display); font-size:30px; font-weight:600; margin:8px 0 10px;">The Venue Precinct</h3>
+          <p style="font-size:14px; color:var(--zamra-muted);">
+            Main Convention Hall (3,500 seated / 5,250 floating), Pillarless Exhibition Floor, Same-Level Banquet Dining (~800/sitting), and The Mini Hall—backed by 500+ car parking and 100% DG backup.
+          </p>
+        </div>
+        <div class="card" style="background:var(--zamra-obsidian); color:var(--zamra-ivory); border-color:var(--zamra-gold);">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--zamra-gold);">PILLAR 02 &bull; ORCHESTRATION</div>
+          <h3 style="font-family:var(--zamra-font-display); font-size:30px; font-weight:600; margin:8px 0 10px;">Zamra Event Management</h3>
+          <p style="font-size:14px; color:rgba(250,246,238,0.76);">
+            Three transparent client options: <strong>Venue Hire Only</strong>, <strong>Ask Zamra to Organise</strong>, or <strong>Turnkey Venue + Production</strong> (stages, florals, twin LED walls, dining &amp; expo booths).
+          </p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--zamra-gold);">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--zamra-gold-deep);">PILLAR 03 &bull; SANCTUARY</div>
+          <h3 style="font-family:var(--zamra-font-display); font-size:30px; font-weight:600; margin:8px 0 10px;">Suites &amp; Guest Stays</h3>
+          <p style="font-size:14px; color:var(--zamra-muted);">
+            Air-conditioned Bridal &amp; Groom Dressing Suites with built-in ornament lockers steps backstage, VIP Speaker Green Rooms, and Family Guest Accommodation via a dedicated Room Desk.
+          </p>
+        </div>
+      </div>
+
+      <!-- Dual-Atmosphere Principle -->
+      <div class="grid-2">
+        <div style="border-radius:24px; padding:34px; background:linear-gradient(135deg, #21170A 0%, #12100E 100%); color:#FAF6EE; border:1px solid rgba(212,175,54,0.45);">
+          <span style="font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#ECCE6B; background:rgba(212,175,54,0.16); padding:5px 12px; border-radius:999px; border:1px solid rgba(212,175,54,0.4);">
+            MODE A &bull; CELEBRATION ATMOSPHERE
+          </span>
+          <h3 style="font-family:var(--zamra-font-display); font-size:34px; font-weight:600; margin-top:16px;">
+            Weddings, Receptions &amp; Family Milestones
+          </h3>
+          <p style="font-size:14px; color:rgba(250,246,238,0.78); margin-top:8px;">
+            Uses Warm Ivory (<code>#FAF6EE</code>), Royal Parchment (<code>#F2EBDF</code>), Celebration Noir (<code>#12100E</code>), italic <em>Cormorant Garamond</em> flourishes, arch motifs, and warm 3500K chandelier photography.
+          </p>
+        </div>
+        <div style="border-radius:24px; padding:34px; background:#11151A; color:#FAF6EE; border:1px solid rgba(212,175,54,0.35);">
+          <span style="font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36; background:rgba(255,255,255,0.06); padding:5px 12px; border-radius:999px; border:1px solid rgba(212,175,54,0.35);">
+            MODE B &bull; COMPOSED EXECUTIVE MICE
+          </span>
+          <h3 style="font-family:var(--zamra-font-display); font-size:34px; font-weight:600; margin-top:16px;">
+            Conferences, Congresses &amp; B2B Trade Expos
+          </h3>
+          <p style="font-size:14px; color:rgba(250,246,238,0.78); margin-top:8px;">
+            Shifts to Executive Slate (<code>#11151A</code>), crisp 12-column Swiss specification matrices, tabular capacity data, and wide pillarless trade-show and plenary photography.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CHAPTER 02: LOGO ARCHITECTURE, CLEARSPACE & MISUSE
+       ===================================================================== -->
+  <section id="logo" class="chapter chapter-dark">
+    <div class="container">
+      <div class="chapter-header">
+        <div>
+          <div class="eyebrow">02 &bull; Logo Architecture &amp; Clearspace</div>
+          <h2 class="display-title">Sacred proportions. Untouched gold artwork.</h2>
+        </div>
+        <p class="lead-copy">
+          The Zamra International mark pairs the open circular hospitality ring and ascending golden wings with our geometric uppercase wordmark. Preserve the exact <strong>608 &times; 367 px (1.6567 : 1)</strong> proportion and <strong>#D4AF36</strong> gold across every medium.
+        </p>
+      </div>
+
+      <!-- Clearspace Construction Blueprints -->
+      <div class="grid-2" style="margin-bottom:44px;">
+        <div class="blueprint-box">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36; margin-bottom:24px;">
+            PRIMARY STACKED LOCKUP &bull; 1X EXCLUSION ZONE
+          </div>
+          <div class="clearspace-outer">
+            <span class="x-badge" style="top:8px; left:50%; transform:translateX(-50%);">1.0 X</span>
+            <span class="x-badge" style="bottom:8px; left:50%; transform:translateX(-50%);">1.0 X</span>
+            <span class="x-badge" style="left:6px; top:50%; transform:translateY(-50%);">1X</span>
+            <span class="x-badge" style="right:6px; top:50%; transform:translateY(-50%);">1X</span>
+            <div class="clearspace-inner">
+              <img src="./assets/zamra-logo-primary.png" alt="Zamra Primary Logo" style="width:250px; height:auto; display:block;" />
+            </div>
+          </div>
+          <p style="font-size:12.5px; color:rgba(250,246,238,0.72); text-align:center; max-width:440px; margin-top:22px;">
+            <strong>X</strong> = cap-height of <code>ZAMRA INTERNATIONAL</code> (12% of total logo height). Expand to <strong>2.0 X</strong> on A2 posters and outdoor billboards. Minimum width: <strong>110 px</strong> digital / <strong>28 mm</strong> print.
+          </p>
+        </div>
+
+        <div class="blueprint-box">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36; margin-bottom:24px;">
+            STANDALONE EMBLEM CREST &bull; 0.25D EXCLUSION ZONE
+          </div>
+          <div class="clearspace-outer" style="padding:28px;">
+            <span class="x-badge" style="top:6px; left:50%; transform:translateX(-50%);">0.25 D</span>
+            <span class="x-badge" style="bottom:6px; left:50%; transform:translateX(-50%);">0.25 D</span>
+            <div class="clearspace-inner" style="padding:10px;">
+              <img src="./assets/zamra-emblem-mark.png" alt="Zamra Emblem Crest" style="width:128px; height:128px; display:block;" />
+            </div>
+          </div>
+          <p style="font-size:12.5px; color:rgba(250,246,238,0.72); text-align:center; max-width:440px; margin-top:22px;">
+            Reserved strictly for favicons (<code>16&ndash;64 px</code>), wax seals, gold lapel pins, blind-debossed folders, and avatars where the brand name already appears alongside. Minimum width: <strong>24 px</strong> / <strong>8 mm</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Approved Background Surfaces -->
+      <h3 style="font-family:var(--zamra-font-display); font-size:28px; margin-bottom:16px; color:#FAF6EE;">Approved Surface Applications</h3>
+      <div class="grid-4" style="margin-bottom:48px;">
+        <div style="background:#0B0A09; border:1px solid rgba(212,175,54,0.45); border-radius:18px; padding:26px; text-align:center;">
+          <img src="./assets/zamra-logo-primary.png" alt="" style="height:64px; width:auto;" />
+          <div style="font-size:11px; font-weight:700; color:#D4AF36; letter-spacing:0.14em; text-transform:uppercase; margin-top:16px;">01 &bull; Obsidian #0B0A09</div>
+          <div style="font-size:11px; color:rgba(250,246,238,0.65); margin-top:3px;">Primary Surface (9.41:1 AAA)</div>
+        </div>
+        <div style="background:#11151A; border:1px solid rgba(212,175,54,0.35); border-radius:18px; padding:26px; text-align:center;">
+          <img src="./assets/zamra-logo-primary.png" alt="" style="height:64px; width:auto;" />
+          <div style="font-size:11px; font-weight:700; color:#D4AF36; letter-spacing:0.14em; text-transform:uppercase; margin-top:16px;">02 &bull; Exec Slate #11151A</div>
+          <div style="font-size:11px; color:rgba(250,246,238,0.65); margin-top:3px;">MICE &amp; Expo Collateral (AAA)</div>
+        </div>
+        <div style="background:#FAF6EE; border:1px solid #E3D9C6; border-radius:18px; padding:26px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+          <div style="background:#0B0A09; padding:10px 20px; border-radius:12px; border:1px solid rgba(212,175,54,0.5);">
+            <img src="./assets/zamra-logo-primary.png" alt="" style="height:46px; width:auto; display:block;" />
+          </div>
+          <div style="font-size:11px; font-weight:700; color:#191613; letter-spacing:0.14em; text-transform:uppercase; margin-top:14px;">03 &bull; Ivory + Noir Plaque</div>
+          <div style="font-size:11px; color:#5D554A; margin-top:3px;">Light Posters &amp; Print (or Gold Foil)</div>
+        </div>
+        <div style="position:relative; border:1px solid rgba(212,175,54,0.35); border-radius:18px; padding:26px; text-align:center; overflow:hidden;">
+          <img src="./assets/photos/twilight-porte-cochere.webp" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" />
+          <div style="position:absolute; inset:0; background:rgba(11,10,9,0.8);"></div>
+          <div style="position:relative; z-index:2;">
+            <img src="./assets/zamra-logo-primary.png" alt="" style="height:64px; width:auto;" />
+            <div style="font-size:11px; font-weight:700; color:#D4AF36; letter-spacing:0.14em; text-transform:uppercase; margin-top:16px;">04 &bull; 80%+ Dark Scrim</div>
+            <div style="font-size:11px; color:rgba(250,246,238,0.75); margin-top:3px;">Over Calm Photography</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 Visual Logo Misuse Cards -->
+      <h3 style="font-family:var(--zamra-font-display); font-size:28px; margin-bottom:16px; color:#FAF6EE;">Incorrect Logo Usage (Strict Prohibitions)</h3>
+      <div class="grid-4">
+        <div class="dont-card">
+          <div class="dont-stage">
+            <span class="dont-pill">&times; Do Not Stretch</span>
+            <img src="./assets/zamra-logo-primary.png" alt="" style="width:170px; height:58px;" />
+          </div>
+          <div style="padding:14px 16px; font-size:12px; color:rgba(250,246,238,0.75);">Never distort horizontal or vertical proportions (lock <code>1.6567:1</code>).</div>
+        </div>
+        <div class="dont-card">
+          <div class="dont-stage">
+            <span class="dont-pill">&times; Do Not Recolour</span>
+            <img src="./assets/zamra-logo-primary.png" alt="" style="height:64px; filter:hue-rotate(155deg) saturate(2.5);" />
+          </div>
+          <div style="padding:14px 16px; font-size:12px; color:rgba(250,246,238,0.75);">Never shift the extracted brand gold into cyan, green, red, or neon yellow.</div>
+        </div>
+        <div class="dont-card">
+          <div class="dont-stage" style="background:#FFFFFF;">
+            <span class="dont-pill">&times; Low Contrast</span>
+            <img src="./assets/zamra-logo-primary.png" alt="" style="height:64px; opacity:0.85;" />
+          </div>
+          <div style="padding:14px 16px; font-size:12px; color:rgba(250,246,238,0.75);">Never print flat <code>#D4AF36</code> digital ink bare on white without an obsidian plaque or metallic foil.</div>
+        </div>
+        <div class="dont-card">
+          <div class="dont-stage">
+            <span class="dont-pill">&times; No Pasted Boxes</span>
+            <div style="background:#FACC15; padding:4px 8px;">
+              <img src="./assets/zamra-logo-primary.png" alt="" style="height:54px; filter:brightness(0.15);" />
+            </div>
+          </div>
+          <div style="padding:14px 16px; font-size:12px; color:rgba(250,246,238,0.75);">Never stamp inside tight yellow boxes over event photos (watermark anti-pattern).</div>
+        </div>
+        <div class="dont-card">
+          <div class="dont-stage">
+            <span class="dont-pill">&times; No Effects</span>
+            <img src="./assets/zamra-logo-primary.png" alt="" style="height:64px; filter:drop-shadow(0 0 12px #FF0055) drop-shadow(4px 6px 2px #00FFFF);" />
+          </div>
+          <div style="padding:14px 16px; font-size:12px; color:rgba(250,246,238,0.75);">Never apply drop shadows, neon glows, bevels, or 3D extrusions.</div>
+        </div>
+        <div class="dont-card">
+          <div class="dont-stage">
+            <span class="dont-pill">&times; Do Not Rotate</span>
+            <img src="./assets/zamra-logo-primary.png" alt="" style="height:62px; transform:rotate(-18deg);" />
+          </div>
+          <div style="padding:14px 16px; font-size:12px; color:rgba(250,246,238,0.75);">Never tilt, skew, or set the emblem or wordmark at an angle.</div>
+        </div>
+        <div class="dont-card">
+          <div class="dont-stage" style="overflow:hidden;">
+            <img src="./assets/photos/wedding-confetti-moment.webp" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" />
+            <span class="dont-pill" style="z-index:2;">&times; Busy Background</span>
+            <img src="./assets/zamra-logo-primary.png" alt="" style="height:66px; position:relative; z-index:2;" />
+          </div>
+          <div style="padding:14px 16px; font-size:12px; color:rgba(250,246,238,0.75);">Never place directly over bright confetti, chandeliers, or faces without a dark scrim.</div>
+        </div>
+        <div class="dont-card">
+          <div class="dont-stage">
+            <span class="dont-pill">&times; Do Not Re-typeset</span>
+            <div style="text-align:center;">
+              <img src="./assets/zamra-emblem-mark.png" alt="" style="height:44px;" />
+              <div style="font-family:Arial, sans-serif; font-weight:900; font-size:13px; color:#D4AF36; letter-spacing:0;">Zamra Intl.</div>
+            </div>
+          </div>
+          <div style="padding:14px 16px; font-size:12px; color:rgba(250,246,238,0.75);">Never abbreviate or replace the official wordmark with system fonts.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CHAPTER 03: COLOR ARCHITECTURE & WCAG CONTRAST
+       ===================================================================== -->
+  <section id="color" class="chapter">
+    <div class="container">
+      <div class="chapter-header">
+        <div>
+          <div class="eyebrow">03 &bull; Color Architecture &amp; Print Specs</div>
+          <h2 class="display-title">Sampled from gold. Balanced in warm ivory &amp; obsidian.</h2>
+        </div>
+        <p class="lead-copy">
+          Click any colour card below to copy its HEX token. Every digital HEX/RGB value is paired with calibrated CMYK process builds and Pantone Solid / Metallic Foil equivalents for seamless offset printing, signage fabrication, and web rendering.
+        </p>
+      </div>
+
+      <!-- A. Brand Gold Spectrum -->
+      <h3 style="font-family:var(--zamra-font-display); font-size:28px; margin-bottom:14px;">A. Primary Brand Gold Spectrum</h3>
+      <div class="grid-4" style="margin-bottom:38px;">
+        <div class="swatch-card" data-hex="#D4AF36">
+          <div class="swatch-chip" style="background:#D4AF36; color:#0B0A09;">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase;">PRIMARY BRAND ACCENT</span>
+            <strong style="font-family:var(--zamra-font-display); font-size:26px;">Zamra Gold</strong>
+          </div>
+          <div class="swatch-body">
+            <div class="spec-row"><span>HEX</span><strong>#D4AF36</strong></div>
+            <div class="spec-row"><span>RGB</span><strong>212, 175, 54</strong></div>
+            <div class="spec-row"><span>CMYK</span><strong>17, 29, 89, 2</strong></div>
+            <div class="spec-row"><span>PANTONE</span><strong>7751 C / Foil 871 C</strong></div>
+            <p style="font-size:11.5px; color:var(--zamra-muted); margin-top:4px;">Extracted from Zamra logo. Primary CTA buttons (with #0B0A09 text), borders &amp; PVD brass.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-hex="#ECCE6B">
+          <div class="swatch-chip" style="background:#ECCE6B; color:#0B0A09;">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase;">HOVER &amp; SHIMMER</span>
+            <strong style="font-family:var(--zamra-font-display); font-size:26px;">Luminous Champagne</strong>
+          </div>
+          <div class="swatch-body">
+            <div class="spec-row"><span>HEX</span><strong>#ECCE6B</strong></div>
+            <div class="spec-row"><span>RGB</span><strong>236, 206, 107</strong></div>
+            <div class="spec-row"><span>CMYK</span><strong>7, 17, 68, 0</strong></div>
+            <div class="spec-row"><span>PANTONE</span><strong>PMS 7403 C</strong></div>
+            <p style="font-size:11.5px; color:var(--zamra-muted); margin-top:4px;">Hover illumination on gold CTAs and italic shimmer highlights on dark grounds.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-hex="#F5E6B3">
+          <div class="swatch-chip" style="background:#F5E6B3; color:#0B0A09;">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase;">FILIGREE HIGHLIGHT</span>
+            <strong style="font-family:var(--zamra-font-display); font-size:26px;">Pale Filigree</strong>
+          </div>
+          <div class="swatch-body">
+            <div class="spec-row"><span>HEX</span><strong>#F5E6B3</strong></div>
+            <div class="spec-row"><span>RGB</span><strong>245, 230, 179</strong></div>
+            <div class="spec-row"><span>CMYK</span><strong>4, 8, 35, 0</strong></div>
+            <div class="spec-row"><span>PANTONE</span><strong>PMS 7401 C</strong></div>
+            <p style="font-size:11.5px; color:var(--zamra-muted); margin-top:4px;">Marquee ribbon typography and soft champagne badge text over obsidian.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-hex="#8A6D14">
+          <div class="swatch-chip" style="background:#8A6D14; color:#FAF6EE;">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase;">LIGHT-MODE AA GOLD</span>
+            <strong style="font-family:var(--zamra-font-display); font-size:26px;">Deep Editorial Gold</strong>
+          </div>
+          <div class="swatch-body">
+            <div class="spec-row"><span>HEX</span><strong>#8A6D14</strong></div>
+            <div class="spec-row"><span>RGB</span><strong>138, 109, 20</strong></div>
+            <div class="spec-row"><span>CMYK</span><strong>33, 45, 98, 26</strong></div>
+            <div class="spec-row"><span>PANTONE</span><strong>PMS 7753 C</strong></div>
+            <p style="font-size:11.5px; color:var(--zamra-muted); margin-top:4px;">Mandatory accessible gold (4.55:1 AA) for small eyebrows &amp; links on Warm Ivory.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- B. Nocturnal & Executive Surfaces -->
+      <h3 style="font-family:var(--zamra-font-display); font-size:28px; margin-bottom:14px;">B. Nocturnal &amp; Executive MICE Surfaces</h3>
+      <div class="grid-4" style="margin-bottom:38px;">
+        <div class="swatch-card" data-hex="#0B0A09">
+          <div class="swatch-chip" style="background:#0B0A09; color:#FAF6EE;">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.16em; color:#D4AF36;">PRIMARY DARK GROUND</span>
+            <strong style="font-family:var(--zamra-font-display); font-size:26px;">Zamra Obsidian</strong>
+          </div>
+          <div class="swatch-body">
+            <div class="spec-row"><span>HEX</span><strong>#0B0A09</strong></div>
+            <div class="spec-row"><span>RGB</span><strong>11, 10, 9</strong></div>
+            <div class="spec-row"><span>CMYK</span><strong>72, 67, 65, 92</strong></div>
+            <div class="spec-row"><span>PANTONE</span><strong>PMS Black 6 C</strong></div>
+            <p style="font-size:11.5px; color:var(--zamra-muted); margin-top:4px;">Sticky header, hero vignette, footer, evening posters, and text on gold buttons.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-hex="#12100E">
+          <div class="swatch-chip" style="background:#12100E; color:#FAF6EE;">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.16em; color:#D4AF36;">ELEVATED NOIR</span>
+            <strong style="font-family:var(--zamra-font-display); font-size:26px;">Celebration Noir</strong>
+          </div>
+          <div class="swatch-body">
+            <div class="spec-row"><span>HEX</span><strong>#12100E</strong></div>
+            <div class="spec-row"><span>RGB</span><strong>18, 16, 14</strong></div>
+            <div class="spec-row"><span>CMYK</span><strong>70, 65, 64, 87</strong></div>
+            <div class="spec-row"><span>PANTONE</span><strong>PMS 419 C</strong></div>
+            <p style="font-size:11.5px; color:var(--zamra-muted); margin-top:4px;">Floating date concierge bar, dark feature cards, marquee band &amp; mobile drawer.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-hex="#252019">
+          <div class="swatch-chip" style="background:#252019; color:#FAF6EE;">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.16em; color:#D4AF36;">TIMBER UNDERTONE</span>
+            <strong style="font-family:var(--zamra-font-display); font-size:26px;">Aged Walnut</strong>
+          </div>
+          <div class="swatch-body">
+            <div class="spec-row"><span>HEX</span><strong>#252019</strong></div>
+            <div class="spec-row"><span>RGB</span><strong>37, 32, 25</strong></div>
+            <div class="spec-row"><span>CMYK</span><strong>64, 60, 66, 72</strong></div>
+            <div class="spec-row"><span>PANTONE</span><strong>PMS 440 C</strong></div>
+            <p style="font-size:11.5px; color:var(--zamra-muted); margin-top:4px;">Inspired by Zamra auditorium wall panelling; warms dark card gradients.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-hex="#11151A">
+          <div class="swatch-chip" style="background:#11151A; color:#FAF6EE;">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.16em; color:#D4AF36;">MICE &amp; EXPO EXCLUSIVE</span>
+            <strong style="font-family:var(--zamra-font-display); font-size:26px;">Executive Slate</strong>
+          </div>
+          <div class="swatch-body">
+            <div class="spec-row"><span>HEX</span><strong>#11151A</strong></div>
+            <div class="spec-row"><span>RGB</span><strong>17, 21, 26</strong></div>
+            <div class="spec-row"><span>CMYK</span><strong>78, 68, 56, 82</strong></div>
+            <div class="spec-row"><span>PANTONE</span><strong>PMS 433 C</strong></div>
+            <p style="font-size:11.5px; color:var(--zamra-muted); margin-top:4px;">Composed corporate ground for conferences, medical summits &amp; B2B trade expos.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- C. Daylight Celebration Surfaces -->
+      <h3 style="font-family:var(--zamra-font-display); font-size:28px; margin-bottom:14px;">C. Daylight Celebration Surfaces &amp; Editorial Ink</h3>
+      <div class="grid-4" style="margin-bottom:44px;">
+        <div class="swatch-card" data-hex="#FAF6EE">
+          <div class="swatch-chip" style="background:#FAF6EE; color:#191613; border-bottom:1px solid #E3D9C6;">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.16em; color:#8A6D14;">PRIMARY LIGHT CANVAS</span>
+            <strong style="font-family:var(--zamra-font-display); font-size:26px;">Warm Ivory</strong>
+          </div>
+          <div class="swatch-body">
+            <div class="spec-row"><span>HEX</span><strong>#FAF6EE</strong></div>
+            <div class="spec-row"><span>RGB</span><strong>250, 246, 238</strong></div>
+            <div class="spec-row"><span>CMYK</span><strong>2, 3, 7, 0</strong></div>
+            <div class="spec-row"><span>PAPER</span><strong>PMS 9184 U / Materica</strong></div>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-hex="#F2EBDF">
+          <div class="swatch-chip" style="background:#F2EBDF; color:#191613; border-bottom:1px solid #E3D9C6;">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.16em; color:#8A6D14;">SECONDARY CANVAS</span>
+            <strong style="font-family:var(--zamra-font-display); font-size:26px;">Royal Parchment</strong>
+          </div>
+          <div class="swatch-body">
+            <div class="spec-row"><span>HEX</span><strong>#F2EBDF</strong></div>
+            <div class="spec-row"><span>RGB</span><strong>242, 235, 223</strong></div>
+            <div class="spec-row"><span>CMYK</span><strong>5, 7, 13, 0</strong></div>
+            <div class="spec-row"><span>PANTONE</span><strong>PMS 7527 U</strong></div>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-hex="#191613">
+          <div class="swatch-chip" style="background:#191613; color:#FAF6EE;">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.16em; color:#ECCE6B;">PRIMARY EDITORIAL INK</span>
+            <strong style="font-family:var(--zamra-font-display); font-size:26px;">Deep Ink</strong>
+          </div>
+          <div class="swatch-body">
+            <div class="spec-row"><span>HEX</span><strong>#191613</strong></div>
+            <div class="spec-row"><span>RGB</span><strong>25, 22, 19</strong></div>
+            <div class="spec-row"><span>CMYK</span><strong>70, 65, 65, 83</strong></div>
+            <div class="spec-row"><span>PANTONE</span><strong>PMS Black 7 C</strong></div>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-hex="#156038">
+          <div class="swatch-chip" style="background:#156038; color:#FFFFFF;">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.16em; color:#BBF7D0;">CONCIERGE SEMANTIC</span>
+            <strong style="font-family:var(--zamra-font-display); font-size:26px;">WhatsApp Emerald</strong>
+          </div>
+          <div class="swatch-body">
+            <div class="spec-row"><span>HEX</span><strong>#156038</strong></div>
+            <div class="spec-row"><span>RGB</span><strong>21, 96, 56</strong></div>
+            <div class="spec-row"><span>CMYK</span><strong>86, 32, 82, 26</strong></div>
+            <div class="spec-row"><span>PANTONE</span><strong>PMS 349 C</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WCAG Contrast Verification Matrix -->
+      <h3 style="font-family:var(--zamra-font-display); font-size:28px; margin-bottom:14px;">Verified WCAG 2.2 Contrast Matrix</h3>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Live Pairing Specimen</th>
+              <th>Foreground Token</th>
+              <th>Background Token</th>
+              <th>Contrast Ratio</th>
+              <th>WCAG 2.2</th>
+              <th>Mandated Usage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span style="background:#0B0A09; color:#FAF6EE; padding:6px 14px; border-radius:8px; font-weight:600;">Where every occasion</span></td>
+              <td><code>#FAF6EE</code> Warm Ivory</td>
+              <td><code>#0B0A09</code> Obsidian</td>
+              <td><strong>18.35 : 1</strong></td>
+              <td><span class="badge-aaa">AAA</span></td>
+              <td>Hero headlines, dark-card copy, navigation &amp; footer</td>
+            </tr>
+            <tr>
+              <td><span style="background:#11151A; color:#FAF6EE; padding:6px 14px; border-radius:8px; font-weight:600;">Pillarless Expo Grid</span></td>
+              <td><code>#FAF6EE</code> Warm Ivory</td>
+              <td><code>#11151A</code> Exec Slate</td>
+              <td><strong>17.00 : 1</strong></td>
+              <td><span class="badge-aaa">AAA</span></td>
+              <td>Conferences, congresses &amp; B2B exhibition layouts</td>
+            </tr>
+            <tr>
+              <td><span style="background:#FAF6EE; color:#191613; border:1px solid #E3D9C6; padding:6px 14px; border-radius:8px; font-weight:600;">Main Convention Hall</span></td>
+              <td><code>#191613</code> Deep Ink</td>
+              <td><code>#FAF6EE</code> Warm Ivory</td>
+              <td><strong>16.72 : 1</strong></td>
+              <td><span class="badge-aaa">AAA</span></td>
+              <td>Daylight headlines, body copy &amp; capacity tables</td>
+            </tr>
+            <tr>
+              <td><span style="background:#D4AF36; color:#0B0A09; padding:6px 14px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:0.12em;">CHECK AVAILABILITY</span></td>
+              <td><code>#0B0A09</code> Obsidian</td>
+              <td><code>#D4AF36</code> Zamra Gold</td>
+              <td><strong>9.41 : 1</strong></td>
+              <td><span class="badge-aaa">AAA</span></td>
+              <td><strong>Primary CTA Buttons</strong> (Never place white text on gold)</td>
+            </tr>
+            <tr>
+              <td><span style="background:#0B0A09; color:#D4AF36; padding:6px 14px; border-radius:8px; font-size:11px; font-weight:700; letter-spacing:0.16em;">KALAMASSERY, KOCHI</span></td>
+              <td><code>#D4AF36</code> Zamra Gold</td>
+              <td><code>#0B0A09</code> Obsidian</td>
+              <td><strong>9.41 : 1</strong></td>
+              <td><span class="badge-aaa">AAA</span></td>
+              <td>Logo on dark grounds, dark-surface eyebrows &amp; counters</td>
+            </tr>
+            <tr>
+              <td><span style="background:#FAF6EE; color:#8A6D14; border:1px solid #E3D9C6; padding:6px 14px; border-radius:8px; font-size:11px; font-weight:700; letter-spacing:0.16em;">OUR SPACES</span></td>
+              <td><code>#8A6D14</code> Deep Gold</td>
+              <td><code>#FAF6EE</code> Warm Ivory</td>
+              <td><strong>4.55 : 1</strong></td>
+              <td><span class="badge-aa">AA</span></td>
+              <td>Light-surface uppercase eyebrows, kickers &amp; links</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CHAPTER 04: TYPOGRAPHY SYSTEM & HIERARCHY
+       ===================================================================== -->
+  <section id="typography" class="chapter chapter-parchment">
+    <div class="container">
+      <div class="chapter-header">
+        <div>
+          <div class="eyebrow">04 &bull; Typography System &amp; Hierarchy</div>
+          <h2 class="display-title">Classical ceremonial grace meets geometric clarity.</h2>
+        </div>
+        <p class="lead-copy">
+          <strong>Cormorant Garamond</strong> carries the emotional resonance of an engraved invitation, while <strong>Plus Jakarta Sans</strong> delivers crystal-clear wayfinding, capacity metrics, and UI ergonomics at every screen size.
+        </p>
+      </div>
+
+      <!-- Dual Font Specimen Cards -->
+      <div class="grid-2" style="margin-bottom:40px;">
+        <div class="card">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--zamra-gold-deep);">PRIMARY DISPLAY &amp; EDITORIAL SERIF</div>
+          <div style="font-family:var(--zamra-font-display); font-size:56px; font-weight:600; line-height:1.05; margin:10px 0 6px;">Cormorant Garamond</div>
+          <div style="font-family:var(--zamra-font-display); font-size:28px; font-style:italic; color:var(--zamra-gold-deep); margin-bottom:16px;">
+            &ldquo;Where every occasion finds its space.&rdquo;
+          </div>
+          <div style="font-family:var(--zamra-font-display); font-size:22px; letter-spacing:0.04em; color:var(--zamra-ink); border-top:1px solid var(--zamra-sand); padding-top:14px;">
+            ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />
+            abcdefghijklmnopqrstuvwxyz &bull; 0123456789
+          </div>
+          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px; font-size:12px; color:var(--zamra-muted);">
+            <span><strong>400 Italic</strong> Emphasis</span> &bull;
+            <span><strong>600 SemiBold</strong> Headlines</span> &bull;
+            <span><strong>700 Bold</strong> Metrics</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--zamra-gold-deep);">FUNCTIONAL UI, BODY &amp; WAYFINDING SANS</div>
+          <div style="font-family:var(--zamra-font-sans); font-size:44px; font-weight:700; line-height:1.15; margin:14px 0 10px; letter-spacing:-0.02em;">Plus Jakarta Sans</div>
+          <div style="font-size:15px; color:var(--zamra-muted); margin-bottom:18px;">
+            Engineered for effortless legibility across seating tables, booking forms, highway direction signs, and mobile touch bars.
+          </div>
+          <div style="font-family:var(--zamra-font-sans); font-size:17px; letter-spacing:0.04em; color:var(--zamra-ink); border-top:1px solid var(--zamra-sand); padding-top:14px;">
+            ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />
+            abcdefghijklmnopqrstuvwxyz &bull; 0123456789
+          </div>
+          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px; font-size:12px; color:var(--zamra-muted);">
+            <span><strong>400</strong> Body</span> &bull;
+            <span><strong>500</strong> Nav</span> &bull;
+            <span><strong>600</strong> Subheads</span> &bull;
+            <span><strong>700</strong> Tracked Eyebrows &amp; CTAs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Type Scale Waterfall -->
+      <div class="card" style="display:flex; flex-direction:column; gap:22px;">
+        <div style="font-size:11px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--zamra-gold-deep);">MASTER TYPE SCALE WATERFALL</div>
+
+        <div style="border-bottom:1px solid var(--zamra-sand); padding-bottom:18px; display:grid; grid-template-columns:200px 1fr; gap:20px; align-items:baseline;">
+          <div style="font-size:11px; color:var(--zamra-muted); font-family:monospace;">Display Hero<br />82px / 1.04 / -0.02em</div>
+          <div style="font-family:var(--zamra-font-display); font-size:clamp(2.4rem, 5vw, 4.4rem); font-weight:600; line-height:1.04;">Where every occasion <em style="font-weight:400; color:var(--zamra-gold-deep);">finds its space.</em></div>
+        </div>
+
+        <div style="border-bottom:1px solid var(--zamra-sand); padding-bottom:18px; display:grid; grid-template-columns:200px 1fr; gap:20px; align-items:baseline;">
+          <div style="font-size:11px; color:var(--zamra-muted); font-family:monospace;">Section H2<br />54px / 1.08 / -0.01em</div>
+          <div style="font-family:var(--zamra-font-display); font-size:clamp(2rem, 3.6vw, 3.1rem); font-weight:600; line-height:1.08;">Four adaptable spaces on one effortless level.</div>
+        </div>
+
+        <div style="border-bottom:1px solid var(--zamra-sand); padding-bottom:18px; display:grid; grid-template-columns:200px 1fr; gap:20px; align-items:baseline;">
+          <div style="font-size:11px; color:var(--zamra-muted); font-family:monospace;">Card H3<br />32px / 1.18 / 0em</div>
+          <div style="font-family:var(--zamra-font-display); font-size:28px; font-weight:600; line-height:1.18;">Same-Level Banquet &amp; Dining Hall (~800 / Sitting)</div>
+        </div>
+
+        <div style="border-bottom:1px solid var(--zamra-sand); padding-bottom:18px; display:grid; grid-template-columns:200px 1fr; gap:20px; align-items:baseline;">
+          <div style="font-size:11px; color:var(--zamra-muted); font-family:monospace;">Eyebrow Kicker<br />12px / +0.18em / Bold</div>
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--zamra-gold-deep);">01 &bull; NORTH KALAMASSERY, KOCHI &bull; GS BUSINESS PARK</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:200px 1fr; gap:20px; align-items:baseline;">
+          <div style="font-size:11px; color:var(--zamra-muted); font-family:monospace;">Body Standard<br />15px / 1.65 / Regular</div>
+          <div style="font-size:15px; color:var(--zamra-muted); max-width:680px;">Positioned on the exact same floor level as the main auditorium so elders, families, and VIP delegates never climb or descend stairs to dine.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CHAPTER 05: PHOTOGRAPHY, RETOUCHING & ART DIRECTION
+       ===================================================================== -->
+  <section id="photography" class="chapter">
+    <div class="container">
+      <div class="chapter-header">
+        <div>
+          <div class="eyebrow">05 &bull; Photography &amp; Retouching Direction</div>
+          <h2 class="display-title">Authentic Zamra events, finished to magazine standards.</h2>
+        </div>
+        <p class="lead-copy">
+          Never use generic stock photos. Every approved event or architectural image must pass our 5-point editorial retouching standard: zero third-party watermarks, zero edge clutter, warm 3500K champagne colour balance, retina de-artifacting, and portrait-aware focal framing.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="padding:16px;">
+          <img src="./assets/photos/royal-gold-stage.webp" alt="Royal Chandelier Stage" style="width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:14px;" />
+          <div style="padding:14px 8px 4px;">
+            <div style="font-size:10px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--zamra-gold-deep);">01 &bull; GRAND CEREMONIAL STAGES</div>
+            <h3 style="font-family:var(--zamra-font-display); font-size:23px; font-weight:600; margin-top:3px;">Warm 3500K Chandelier Glow</h3>
+            <p style="font-size:12.5px; color:var(--zamra-muted); margin-top:4px;">Preserve marble stage reflections, crystal detail, and twin Zamra LED branding screens without blown highlights.</p>
+          </div>
+        </div>
+
+        <div class="card" style="padding:16px;">
+          <img src="./assets/photos/twilight-porte-cochere.webp" alt="Twilight Porte-Cochere" style="width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:14px;" />
+          <div style="padding:14px 8px 4px;">
+            <div style="font-size:10px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--zamra-gold-deep);">02 &bull; BLUE-HOUR ARCHITECTURE</div>
+            <h3 style="font-family:var(--zamra-font-display); font-size:23px; font-weight:600; margin-top:3px;">Hospitality Threshold &amp; Canopy</h3>
+            <p style="font-size:12.5px; color:var(--zamra-muted); margin-top:4px;">Correct green fluorescent casts under the porte-coch&egrave;re into inviting champagne gold against deep cobalt twilight skies.</p>
+          </div>
+        </div>
+
+        <div class="card" style="padding:16px;">
+          <img src="./assets/photos/mini-hall-boutique-stage.webp" alt="The Mini Hall" style="width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:14px;" />
+          <div style="padding:14px 8px 4px;">
+            <div style="font-size:10px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--zamra-gold-deep);">03 &bull; ZERO WATERMARKS OR CLUTTER</div>
+            <h3 style="font-family:var(--zamra-font-display); font-size:23px; font-weight:600; margin-top:3px;">Editorial Inpainting Hygiene</h3>
+            <p style="font-size:12.5px; color:var(--zamra-muted); margin-top:4px;">All directory watermarks, chair stickers, trash bins, crates, and setup ladders are cleanly removed prior to publication.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CHAPTER 06: POSTER & LARGE-FORMAT CAMPAIGN SAMPLES (6 FULL SAMPLES)
+       ===================================================================== -->
+  <section id="posters" class="chapter chapter-dark">
+    <div class="container">
+      <div class="chapter-header">
+        <div>
+          <div class="eyebrow">06 &bull; Official Poster &amp; Campaign Samples</div>
+          <h2 class="display-title">Six production-ready posters across print, highway, social &amp; campus.</h2>
+        </div>
+        <p class="lead-copy">
+          Designed on the <strong>60&ndash;30&ndash;10 Luxury Poster Rule</strong> (60% calm architectural space &amp; photography, 30% stark hierarchical typography, 10% gold filigree &amp; crest). Click any poster to inspect full screen, or edit master layouts in <code>posters/poster-templates.html</code>.
+        </p>
+      </div>
+
+      <!-- Row 1: 3 A2 Portrait Posters -->
+      <div class="grid-3" style="margin-bottom:28px;">
+        <article class="poster-showcase-card">
+          <div class="poster-preview-well">
+            <img src="./posters/01-flagship-launch-a2.webp" data-full="./posters/01-flagship-launch-a2.png" alt="Poster 01 Flagship Launch A2" class="zoomable-poster" />
+          </div>
+          <div style="padding:22px 24px 26px; display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36;">SAMPLE 01 &bull; A2 PRINT (420 &times; 594 MM / 2000 &times; 2828 PX)</div>
+            <h3 style="font-family:var(--zamra-font-display); font-size:26px; font-weight:600;">Flagship Noir Launch Poster</h3>
+            <p style="font-size:12.5px; color:rgba(250,246,238,0.72);">Obsidian ground with double gold corner-ornament filigree, ceremonial arch window, monumental serif headline, and 3-column venue scale bar.</p>
+            <div style="padding-top:8px;">
+              <a href="./posters/01-flagship-launch-a2.png" download class="btn-gold-sm">Download Print PNG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="poster-showcase-card">
+          <div class="poster-preview-well">
+            <img src="./posters/02-royal-weddings-editorial-a2.webp" data-full="./posters/02-royal-weddings-editorial-a2.png" alt="Poster 02 Royal Weddings Editorial A2" class="zoomable-poster" />
+          </div>
+          <div style="padding:22px 24px 26px; display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36;">SAMPLE 02 &bull; A2 PRINT (420 &times; 594 MM / 2000 &times; 2828 PX)</div>
+            <h3 style="font-family:var(--zamra-font-display); font-size:26px; font-weight:600;">Weddings, Suites &amp; Production Poster</h3>
+            <p style="font-size:12.5px; color:rgba(250,246,238,0.72);">Daylight Warm Ivory fine-paper grid demonstrating the Obsidian logo cartouche, Deep Gold <code>#8A6D14</code> kickers, and 3 booking engagement options.</p>
+            <div style="padding-top:8px;">
+              <a href="./posters/02-royal-weddings-editorial-a2.png" download class="btn-gold-sm">Download Print PNG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="poster-showcase-card">
+          <div class="poster-preview-well">
+            <img src="./posters/03-mice-trade-expo-b2b-a2.webp" data-full="./posters/03-mice-trade-expo-b2b-a2.png" alt="Poster 03 MICE & Trade Expo B2B A2" class="zoomable-poster" />
+          </div>
+          <div style="padding:22px 24px 26px; display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36;">SAMPLE 03 &bull; A2 PRINT (420 &times; 594 MM / 2000 &times; 2828 PX)</div>
+            <h3 style="font-family:var(--zamra-font-display); font-size:26px; font-weight:600;">MICE, Summits &amp; B2B Trade Expo Poster</h3>
+            <p style="font-size:12.5px; color:rgba(250,246,238,0.72);">Composed Executive Slate (<code>#11151A</code>) Swiss architectural grid highlighting pillarless stall geometry, plenary capacity, and Kalamassery transit hubs.</p>
+            <div style="padding-top:8px;">
+              <a href="./posters/03-mice-trade-expo-b2b-a2.png" download class="btn-gold-sm">Download Print PNG</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Full-Width Highway Hoarding Sample 04 -->
+      <article class="poster-showcase-card" style="margin-bottom:28px;">
+        <div class="poster-preview-well" style="min-height:360px;">
+          <img src="./posters/04-highway-billboard-nh544.webp" data-full="./posters/04-highway-billboard-nh544.png" alt="Poster 04 NH 544 Highway Billboard" class="zoomable-poster" style="max-height:460px; width:100%; object-fit:contain;" />
+        </div>
+        <div style="padding:22px 28px 26px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+          <div style="max-width:780px;">
+            <div style="font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36;">SAMPLE 04 &bull; 2:1 HIGHWAY BILLBOARD / AIRPORT CORRIDOR HOARDING (40 &times; 20 FT / 2800 &times; 1400 PX)</div>
+            <h3 style="font-family:var(--zamra-font-display); font-size:28px; font-weight:600; margin-top:4px;">NH 544 &amp; Cochin International Airport Approach Hoarding</h3>
+            <p style="font-size:13px; color:rgba(250,246,238,0.72); margin-top:4px;">Engineered for 3-second vehicular legibility: twilight porte-coch&egrave;re visual anchor on right, monumental 6-word tagline on left, and full-width gold directional footer ribbon.</p>
+          </div>
+          <a href="./posters/04-highway-billboard-nh544.png" download class="btn-gold-sm">Download Hoarding PNG</a>
+        </div>
+      </article>
+
+      <!-- Row 3: Social Story 05 + Campus Wayfinding Monolith 06 -->
+      <div class="grid-2">
+        <article class="poster-showcase-card">
+          <div class="poster-preview-well">
+            <img src="./posters/05-social-story-vertical-totem.webp" data-full="./posters/05-social-story-vertical-totem.png" alt="Poster 05 Social Story & Digital Lobby Totem" class="zoomable-poster" />
+          </div>
+          <div style="padding:22px 24px 26px; display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36;">SAMPLE 05 &bull; 9:16 INSTAGRAM STORY &amp; LOBBY DOOH TOTEM (1440 &times; 2560 PX)</div>
+            <h3 style="font-family:var(--zamra-font-display); font-size:26px; font-weight:600;">Vertical Story &amp; Digital Totem Template</h3>
+            <p style="font-size:12.5px; color:rgba(250,246,238,0.72);">Respects mobile UI top/bottom safe margins while showcasing both the Grand Banquet Pavilion and The Mini Hall alongside the 3 hosting options.</p>
+            <div style="padding-top:8px;">
+              <a href="./posters/05-social-story-vertical-totem.png" download class="btn-gold-sm">Download 9:16 PNG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="poster-showcase-card">
+          <div class="poster-preview-well">
+            <img src="./posters/06-campus-wayfinding-monolith.webp" data-full="./posters/06-campus-wayfinding-monolith.png" alt="Poster 06 Campus Wayfinding Monolith" class="zoomable-poster" />
+          </div>
+          <div style="padding:22px 24px 26px; display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36;">SAMPLE 06 &bull; ENVIRONMENTAL SIGNAGE MONOLITH (1720 &times; 2720 PX)</div>
+            <h3 style="font-family:var(--zamra-font-display); font-size:26px; font-weight:600;">Porte-Coch&egrave;re Architectural Wayfinding Totem</h3>
+            <p style="font-size:12.5px; color:rgba(250,246,238,0.72);">Matte obsidian coated aluminium + brushed PVD brass inlay specification guiding guests effortlessly to all 4 halls and private suites on ground level.</p>
+            <div style="padding-top:8px;">
+              <a href="./posters/06-campus-wayfinding-monolith.png" download class="btn-gold-sm">Download Signage PNG</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CHAPTER 07: STATIONERY, VIP HOSPITALITY & LANYARD COLLATERAL
+       ===================================================================== -->
+  <section id="collateral" class="chapter chapter-parchment">
+    <div class="container">
+      <div class="chapter-header">
+        <div>
+          <div class="eyebrow">07 &bull; Stationery &amp; Hospitality Collateral</div>
+          <h2 class="display-title">Tactile gold-foil craft at every physical touchpoint.</h2>
+        </div>
+        <p class="lead-copy">
+          Physical stationery is duplexed on 600gsm Obsidian and Warm Ivory cotton stock (Fedrigoni Materica / Mohawk Superfine) with Kurz Luxor 385 satin gold hot-foil stamping.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <!-- Executive Business Card Front & Back -->
+        <div class="card" style="display:flex; flex-direction:column; gap:16px; justify-content:space-between;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--zamra-gold-deep);">01 &bull; DUPLEXED BUSINESS CARD (90 &times; 55 MM)</div>
+          <!-- Front -->
+          <div style="aspect-ratio:90/55; background:#0B0A09; border-radius:14px; border:1px solid #D4AF36; display:flex; align-items:center; justify-content:center; padding:20px; box-shadow:0 14px 30px rgba(11,10,9,0.22);">
+            <img src="./assets/zamra-logo-primary.png" alt="" style="height:56px; width:auto;" />
+          </div>
+          <!-- Back -->
+          <div style="aspect-ratio:90/55; background:#FAF6EE; border-radius:14px; border:1px solid #D4AF36; padding:18px 20px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="font-family:var(--zamra-font-display); font-size:21px; font-weight:600; color:#191613; line-height:1.1;">Director of Events &amp; Venues</div>
+              <div style="font-size:9.5px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#8A6D14; margin-top:3px;">ZAMRA INTERNATIONAL &bull; KOCHI</div>
+            </div>
+            <div style="font-size:10.5px; color:#5D554A; line-height:1.45; border-top:1px solid #E3D9C6; padding-top:8px;">
+              Plot No. F, GS Business Park, North Kalamassery, Kochi 683503<br />
+              <strong style="color:#191613;">+91 98471 44445</strong> &bull; info@zamrainternational.com
+            </div>
+          </div>
+        </div>
+
+        <!-- VIP Bridal / Speaker Suite Welcome Card -->
+        <div class="card" style="display:flex; flex-direction:column; gap:16px; justify-content:space-between;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--zamra-gold-deep);">02 &bull; BRIDAL &amp; VIP SUITE WELCOME CARD (A6)</div>
+          <div style="flex:1; background:#FAF6EE; border:1px solid #D4AF36; border-radius:16px; padding:26px; display:flex; flex-direction:column; justify-content:space-between; position:relative;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #E3D9C6; padding-bottom:14px;">
+              <span style="font-size:9.5px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#8A6D14;">PRIVATE SUITE SANCTUARY</span>
+              <div style="background:#0B0A09; padding:5px 8px; border-radius:6px;">
+                <img src="./assets/zamra-emblem-mark.png" alt="" style="height:20px; width:20px; display:block;" />
+              </div>
+            </div>
+            <div style="margin:18px 0;">
+              <div style="font-family:var(--zamra-font-display); font-size:28px; font-weight:600; line-height:1.12; color:#191613;">
+                Welcome to your quiet moment before the applause.
+              </div>
+              <p style="font-size:12px; color:#5D554A; margin-top:10px; line-height:1.6;">
+                Your climate-controlled suite includes private stage-wing access and a built-in safe locker. Our floor concierge is one call away for attire steaming, refreshments, or entry cues.
+              </p>
+            </div>
+            <div style="font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#191613; background:#F2EBDF; padding:10px 14px; border-radius:10px;">
+              CONCIERGE DESK: +91 98471 44445
+            </div>
+          </div>
+        </div>
+
+        <!-- Exhibitor / Organiser Lanyard Access Pass -->
+        <div class="card" style="display:flex; flex-direction:column; gap:16px; justify-content:space-between;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--zamra-gold-deep);">03 &bull; ORGANISER &amp; EXHIBITOR PASS (100 &times; 140 MM)</div>
+          <div style="flex:1; background:#11151A; color:#FAF6EE; border:1.5px solid #D4AF36; border-radius:18px; padding:22px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div style="width:52px; height:8px; border-radius:999px; background:#0B0A09; border:1px solid rgba(212,175,54,0.5); margin:0 auto 10px;"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <img src="./assets/zamra-logo-primary.png" alt="" style="height:40px; width:auto;" />
+              <span style="font-size:9.5px; font-weight:700; letter-spacing:0.14em; color:#D4AF36; border:1px solid rgba(212,175,54,0.45); padding:4px 9px; border-radius:999px;">ALL-ACCESS</span>
+            </div>
+            <div style="margin:20px 0;">
+              <div style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(250,246,238,0.6);">DELEGATE / PRODUCER</div>
+              <div style="font-family:var(--zamra-font-display); font-size:30px; font-weight:600; margin-top:2px;">Lead Event Producer</div>
+              <div style="font-size:12px; color:#ECCE6B; margin-top:2px;">Main Auditorium &bull; VIP Green Rooms &bull; Expo Floor</div>
+            </div>
+            <div style="background:#D4AF36; color:#0B0A09; text-align:center; padding:10px; border-radius:10px; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase;">
+              EXHIBITION &amp; STAGE CREW
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CHAPTER 08: DIGITAL UI, VERBAL IDENTITY & DESIGN TOKENS
+       ===================================================================== -->
+  <section id="digital" class="chapter chapter-slate">
+    <div class="container">
+      <div class="chapter-header">
+        <div>
+          <div class="eyebrow">08 &bull; Digital UI, Verbal Tone &amp; Design Tokens</div>
+          <h2 class="display-title">One cohesive design language from code to conversation.</h2>
+        </div>
+        <p class="lead-copy">
+          Every button, mobile touch bar (`>= 44px` hit target), tone-of-voice shift, and W3C design token inside <code>/brand</code> mirrors the live Next.js + MongoDB production platform at <strong>zamra2027.vercel.app</strong>.
+        </p>
+      </div>
+
+      <!-- Interactive UI Button & Component Specimens -->
+      <div class="card-dark" style="margin-bottom:32px;">
+        <div style="font-size:11px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36; margin-bottom:18px;">APPROVED UI ACTION HIERARCHY (MIN 44PX TOUCH HEIGHT)</div>
+        <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
+          <button type="button" style="min-height:46px; padding:0 28px; border-radius:999px; background:#D4AF36; color:#0B0A09; border:none; font-size:12px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; box-shadow:0 12px 32px -8px rgba(212,175,54,0.4); cursor:pointer;">
+            &#10022; Check Availability (Primary)
+          </button>
+          <button type="button" style="min-height:46px; padding:0 28px; border-radius:999px; background:rgba(11,10,9,0.75); color:#FAF6EE; border:1px solid rgba(212,175,54,0.55); font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer;">
+            Explore the Venue &rarr; (Secondary)
+          </button>
+          <button type="button" style="min-height:46px; padding:0 26px; border-radius:999px; background:#156038; color:#FFFFFF; border:1px solid rgba(16,185,129,0.3); font-size:12px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer;">
+            WhatsApp Concierge (Direct)
+          </button>
+        </div>
+      </div>
+
+      <!-- Verbal Identity Matrix + Package Download Files -->
+      <div class="grid-2">
+        <div class="card-dark">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36; margin-bottom:12px;">VERBAL TONE MODULATION</div>
+          <div style="display:flex; flex-direction:column; gap:14px; font-size:13.5px;">
+            <div style="border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:12px;">
+              <strong style="color:#ECCE6B; display:block;">For Weddings &amp; Celebrations:</strong>
+              <span style="color:rgba(250,246,238,0.8);">&ldquo;Elders move step-free from ceremonial vows to an 800-guest feast under one air-conditioned roof.&rdquo;</span>
+            </div>
+            <div style="border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:12px;">
+              <strong style="color:#ECCE6B; display:block;">For Conferences &amp; Trade Expos:</strong>
+              <span style="color:rgba(250,246,238,0.8);">&ldquo;100% column-free sightlines, dedicated booth power redundancy, and direct NH 544 &amp; COK Airport approach.&rdquo;</span>
+            </div>
+            <div>
+              <strong style="color:#ECCE6B; display:block;">Claims Governance Rule:</strong>
+              <span style="color:rgba(250,246,238,0.8);">Publish only verified capacities, contacts (<code>+91 98471 44445</code>), and confirmed profiles (<code>@zamrainternational</code>). Flag pending figures transparently.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-dark" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+          <div>
+            <div style="font-size:11px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#D4AF36; margin-bottom:12px;">BRAND PACKAGE FILES IN /BRAND</div>
+            <ul style="list-style:none; display:flex; flex-direction:column; gap:10px; font-size:13px;">
+              <li><a href="./Zamra-International-Brand-Guidelines-2027.pdf" style="color:#FAF6EE; text-decoration:underline;"><strong>Zamra-International-Brand-Guidelines-2027.pdf</strong></a> &mdash; Multi-page print-ready PDF book</li>
+              <li><a href="./ZAMRA_BRAND_GUIDE.md" style="color:#FAF6EE; text-decoration:underline;"><strong>ZAMRA_BRAND_GUIDE.md</strong></a> &mdash; 12-chapter Markdown manual</li>
+              <li><a href="./design-tokens.json" style="color:#FAF6EE; text-decoration:underline;"><strong>design-tokens.json</strong></a> &mdash; W3C JSON tokens (HEX, CMYK, PMS, Type)</li>
+              <li><a href="./zamra-tokens.css" style="color:#FAF6EE; text-decoration:underline;"><strong>zamra-tokens.css</strong></a> &mdash; Production CSS variables</li>
+              <li><a href="./posters/poster-templates.html" style="color:#FAF6EE; text-decoration:underline;"><strong>posters/poster-templates.html</strong></a> &mdash; Editable master source for all 6 posters</li>
+            </ul>
+          </div>
+          <div style="font-size:11px; color:rgba(250,246,238,0.55); border-top:1px solid rgba(255,255,255,0.1); padding-top:12px;">
+            &copy; 2027 Zamra International Convention &amp; Exhibition Centre &bull; Kalamassery, Kochi
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Toast & Poster Lightbox -->
+  <div id="copy-toast" role="status" aria-live="polite">Copied!</div>
+  <div id="poster-lightbox" role="dialog" aria-label="Full screen poster preview">
+    <img id="lightbox-img" src="" alt="Full screen poster" />
+  </div>
+
+  <script>
+    // Click any swatch card to copy HEX code
+    const toast = document.getElementById("copy-toast");
+    let toastTimer = null;
+    document.querySelectorAll(".swatch-card[data-hex]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const hex = card.getAttribute("data-hex");
+        if (navigator.clipboard && hex) {
+          navigator.clipboard.writeText(hex).catch(() => {});
+        }
+        toast.textContent = "Copied Brand Token " + hex;
+        toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("visible"), 2200);
+      });
+    });
+
+    // Click any poster sample to inspect high-res full screen
+    const lb = document.getElementById("poster-lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    document.querySelectorAll(".zoomable-poster").forEach((img) => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.getAttribute("data-full") || img.src;
+        lb.classList.add("open");
+      });
+    });
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lb.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

@@ -102,6 +102,11 @@ export function Footer() {
                     Contact &amp; Visits
                   </Link>
                 </li>
+                <li>
+                  <a href="/brand" className="text-zamra-gold/90 hover:text-zamra-gold transition-colors">
+                    Brand Guidelines
+                  </a>
+                </li>
               </ul>
             </div>
 

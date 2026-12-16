@@ -1,0 +1,52 @@
+/**
+ * Zamra International Convention & Exhibition Centre
+ * Official Brand Design Tokens — CSS Custom Properties (2027 Edition)
+ */
+
+:root {
+  /* 1. Brand Gold Spectrum (Sampled directly from untouched Zamra Logo) */
+  --zamra-gold: #D4AF36;
+  --zamra-gold-rgb: 212, 175, 54;
+  --zamra-gold-light: #ECCE6B;
+  --zamra-gold-pale: #F5E6B3;
+  --zamra-gold-deep: #8A6D14; /* Mandatory AA-compliant gold on ivory/white */
+
+  /* 2. Nocturnal & Executive MICE Grounds */
+  --zamra-obsidian: #0B0A09;
+  --zamra-noir: #12100E;
+  --zamra-charcoal: #1A1714;
+  --zamra-walnut: #252019;
+  --zamra-slate: #11151A; /* Reserved for Corporate, Congress & Trade Expo Mode */
+
+  /* 3. Daylight Celebration Grounds & Ink */
+  --zamra-ivory: #FAF6EE;
+  --zamra-parchment: #F2EBDF;
+  --zamra-sand: #E3D9C6;
+  --zamra-ink: #191613;
+  --zamra-muted: #5D554A;
+
+  /* 4. Semantic Hospitality Accents */
+  --zamra-whatsapp: #156038;
+  --zamra-whatsapp-hover: #1B7746;
+
+  /* 5. Signature Gradients & Elevation */
+  --zamra-gradient-gold-text: linear-gradient(120deg, #ECCE6B 0%, #D4AF36 45%, #FFF0B8 70%, #C79F27 100%);
+  --zamra-gradient-gold-foil: linear-gradient(110deg, #B89222 0%, #D4AF36 35%, #F3DC8A 50%, #D4AF36 65%, #9E7B18 100%);
+  --zamra-gradient-hero-scrim: linear-gradient(90deg, rgba(11, 10, 9, 0.92) 0%, rgba(11, 10, 9, 0.68) 48%, rgba(11, 10, 9, 0.18) 100%);
+  --zamra-shadow-gold: 0 12px 40px -8px rgba(212, 175, 54, 0.32);
+  --zamra-shadow-luxe: 0 24px 60px -15px rgba(11, 10, 9, 0.45);
+
+  /* 6. Typography Stacks */
+  --zamra-font-display: "Cormorant Garamond", Georgia, serif;
+  --zamra-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --zamra-font-malayalam: "Noto Serif Malayalam", "Manjari", serif;
+
+  /* 7. Geometry, Radii & Motion */
+  --zamra-container-max: 1280px;
+  --zamra-radius-major: 24px;
+  --zamra-radius-card: 16px;
+  --zamra-radius-control: 12px;
+  --zamra-radius-pill: 9999px;
+  --zamra-touch-min: 44px;
+  --zamra-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -3,4 +3,5 @@ node_modules
 .git
 .data
 Zamra Public
+/brand
 .env*.local

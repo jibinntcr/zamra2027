@@ -6,6 +6,11 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"]
   },
+  async rewrites() {
+    return [
+      { source: "/brand", destination: "/brand/index.html" }
+    ];
+  },
   async redirects() {
     return [
       { source: "/index.html", destination: "/", permanent: true },
