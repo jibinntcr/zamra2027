@@ -200,10 +200,10 @@ export function Footer() {
           <Phone className="w-4 h-4" />
         </a>
         <Link
-          href="/contact?service=site-visit#enquiry-form"
+          href="/contact#enquiry-form"
           className="col-span-5 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 rounded-full bg-zamra-gold text-[#121212] text-xs font-semibold"
         >
-          <span>Private Tour</span>
+          <span>Enquire Now</span>
           <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
         </Link>
         <a

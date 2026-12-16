@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, Moon, Phone, Sun, X } from "lucide-react";
-import { SocialIconLinks } from "@/components/SocialIcons";
+import { SocialIconLinks, WhatsAppIcon } from "@/components/SocialIcons";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 const NAV_LINKS = [
@@ -114,7 +114,7 @@ export function Navbar() {
             })}
           </ul>
 
-          {/* Right: Light/Dark Toggle + Prominent "Book Private Tour" Pill CTA */}
+          {/* Right: Light/Dark Toggle + Prominent "Enquire Now" Pill CTA */}
           <div className="hidden lg:flex items-center gap-2.5">
             <button
               type="button"
@@ -127,10 +127,10 @@ export function Navbar() {
             </button>
 
             <Link
-              href="/contact?service=site-visit#enquiry-form"
+              href="/contact#enquiry-form"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-[13px] font-semibold shadow-gold transition-all hover:-translate-y-0.5"
             >
-              <span>Book Private Tour</span>
+              <span>Enquire Now</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
@@ -147,10 +147,10 @@ export function Navbar() {
             </button>
 
             <Link
-              href="/contact?service=site-visit#enquiry-form"
+              href="/contact#enquiry-form"
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full bg-zamra-gold text-[#121212] text-xs font-semibold"
             >
-              <span>Book Private Tour</span>
+              <span>Enquire Now</span>
             </Link>
 
             <button
@@ -218,20 +218,23 @@ export function Navbar() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-white/10">
                 <Link
-                  href="/contact?service=site-visit#enquiry-form"
+                  href="/contact#enquiry-form"
                   onClick={() => setMobileOpen(false)}
                   className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full bg-zamra-gold text-[#121212] text-sm font-semibold"
                 >
-                  <span>Book Private Tour</span>
+                  <span>Enquire Now</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
-                <Link
-                  href="/contact#enquiry-form"
+                <a
+                  href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full border border-white/20 text-white text-sm font-medium"
+                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full bg-[#156038] text-white text-sm font-semibold"
                 >
-                  <span>Check Availability</span>
-                </Link>
+                  <WhatsAppIcon className="w-4 h-4" />
+                  <span>WhatsApp Us</span>
+                </a>
               </div>
 
               <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-white/60">
