@@ -1,52 +1,67 @@
 /**
  * Zamra International Convention & Exhibition Centre
- * Official Brand Design Tokens — CSS Custom Properties (2027 Edition)
+ * Official Brand & Hospitality Design System Tokens — CSS Custom Properties (2027 International Edition)
+ * Aligned 1:1 with DESIGN.md and production platform (https://zamra2027.vercel.app)
  */
 
 :root {
-  /* 1. Brand Gold Spectrum (Sampled directly from untouched Zamra Logo) */
-  --zamra-gold: #D4AF36;
-  --zamra-gold-rgb: 212, 175, 54;
-  --zamra-gold-light: #ECCE6B;
-  --zamra-gold-pale: #F5E6B3;
-  --zamra-gold-deep: #8A6D14; /* Mandatory AA-compliant gold on ivory/white */
+  /* 1. Sunlit Hospitality Surfaces & Ink (Default Light Theme) */
+  --zamra-bg: #F9F7F4;              /* Warm Off-White Primary Canvas */
+  --zamra-surface: #FFFFFF;         /* Crisp Porcelain Modular Card Surface */
+  --zamra-subtle: #F3F0EB;          /* Soft Warm Linen Alternating Surface */
+  --zamra-border: #E6E1D8;          /* 1px Warm Stone Hairline Divider */
+  --zamra-text: #1A1A1A;            /* Primary Hospitality Charcoal Ink */
+  --zamra-muted: #5C5C5C;           /* Muted Slate Secondary Copy */
 
-  /* 2. Nocturnal & Executive MICE Grounds */
-  --zamra-obsidian: #0B0A09;
-  --zamra-noir: #12100E;
-  --zamra-charcoal: #1A1714;
-  --zamra-walnut: #252019;
-  --zamra-slate: #11151A; /* Reserved for Corporate, Congress & Trade Expo Mode */
+  /* 2. Brand Gold Spectrum */
+  --zamra-gold: #C9A227;            /* Primary Brand Gold Accent (Buttons, Rings, Filigree) */
+  --zamra-gold-rgb: 201, 162, 39;
+  --zamra-gold-hover: #B8961F;      /* Tactile Hover Gold */
+  --zamra-gold-logo: #D4AF36;       /* Untouched Master Emblem Artwork Gold */
+  --zamra-gold-light: #E5C558;      /* Luminous Champagne Accent on Dark Surfaces */
+  --zamra-gold-pale: #F4E29E;       /* Soft Candlelit Highlight */
+  --zamra-gold-deep: #8A6D12;       /* Mandatory WCAG AA Accessible Gold on #F9F7F4 / #FFFFFF */
 
-  /* 3. Daylight Celebration Grounds & Ink */
-  --zamra-ivory: #FAF6EE;
-  --zamra-parchment: #F2EBDF;
-  --zamra-sand: #E3D9C6;
-  --zamra-ink: #191613;
-  --zamra-muted: #5D554A;
+  /* 3. Evening Dark Mode & Architectural Anchors */
+  --zamra-dark-bg: #121212;         /* Evening Dark Mode Canvas & Floating Glass Base */
+  --zamra-dark-surface: #1B1B1A;    /* Elevated Dark Card Surface */
+  --zamra-dark-subtle: #161615;     /* Secondary Dark Surface */
+  --zamra-dark-border: #2D2B28;     /* Dark Hairline Border */
+  --zamra-slate-mice: #14171C;      /* Composed Executive MICE & Expo Ground */
 
-  /* 4. Semantic Hospitality Accents */
-  --zamra-whatsapp: #156038;
-  --zamra-whatsapp-hover: #1B7746;
+  /* 4. Semantic Direct Channels */
+  --zamra-whatsapp: #1E8E4B;        /* Signature WhatsApp Green Icon & CTA */
+  --zamra-whatsapp-deep: #156038;   /* Deep Emerald Bar CTA */
 
-  /* 5. Signature Gradients & Elevation */
-  --zamra-gradient-gold-text: linear-gradient(120deg, #ECCE6B 0%, #D4AF36 45%, #FFF0B8 70%, #C79F27 100%);
-  --zamra-gradient-gold-foil: linear-gradient(110deg, #B89222 0%, #D4AF36 35%, #F3DC8A 50%, #D4AF36 65%, #9E7B18 100%);
-  --zamra-gradient-hero-scrim: linear-gradient(90deg, rgba(11, 10, 9, 0.92) 0%, rgba(11, 10, 9, 0.68) 48%, rgba(11, 10, 9, 0.18) 100%);
-  --zamra-shadow-gold: 0 12px 40px -8px rgba(212, 175, 54, 0.32);
-  --zamra-shadow-luxe: 0 24px 60px -15px rgba(11, 10, 9, 0.45);
+  /* 5. Gradients & Soft Hospitality Elevation */
+  --zamra-gradient-gold-text: linear-gradient(120deg, #E5C558 0%, #C9A227 48%, #F4E29E 76%, #B8860B 100%);
+  --zamra-gradient-cta-sheen: linear-gradient(135deg, #E4C34A 0%, #C9A227 52%, #DFBD43 100%);
+  --zamra-shadow-card: 0 2px 14px rgba(26, 26, 26, 0.045), 0 10px 32px rgba(26, 26, 26, 0.035);
+  --zamra-shadow-card-hover: 0 12px 38px rgba(26, 26, 26, 0.09);
+  --zamra-shadow-glass: 0 12px 40px rgba(0, 0, 0, 0.14);
+  --zamra-shadow-gold: 0 8px 26px rgba(201, 162, 39, 0.3);
 
   /* 6. Typography Stacks */
-  --zamra-font-display: "Cormorant Garamond", Georgia, serif;
-  --zamra-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --zamra-font-display: "Playfair Display", Georgia, serif;
+  --zamra-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --zamra-font-malayalam: "Noto Serif Malayalam", "Manjari", serif;
 
-  /* 7. Geometry, Radii & Motion */
+  /* 7. Geometry, Radii, Spacing & Motion */
   --zamra-container-max: 1280px;
-  --zamra-radius-major: 24px;
   --zamra-radius-card: 16px;
   --zamra-radius-control: 12px;
-  --zamra-radius-pill: 9999px;
+  --zamra-radius-pill: 999px;
+  --zamra-spacing-section: 96px;
   --zamra-touch-min: 44px;
-  --zamra-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --zamra-ease-hospitality: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark {
+  --zamra-bg: #121212;
+  --zamra-surface: #1B1B1A;
+  --zamra-subtle: #161615;
+  --zamra-border: #2D2B28;
+  --zamra-text: #F5F3EF;
+  --zamra-muted: #A6A199;
+  --zamra-gold-deep: #DFBD4B;
 }

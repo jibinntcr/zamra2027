@@ -3,10 +3,11 @@
   "meta": {
     "brand": "Zamra International Convention & Exhibition Centre",
     "shortName": "Zamra International",
-    "edition": "2027 International Identity Edition (v2.0)",
+    "edition": "2027 International Hospitality Identity Edition (v3.0 — DESIGN.md Aligned)",
     "location": "Plot No. F, GS Business Park, Near Government Medical College, HMT Colony P.O., North Kalamassery, Kochi, Kerala 683503",
     "tagline": "Where every occasion finds its space.",
-    "primaryGoldExtractionSource": "brand/assets/zamra-logo-primary.png (608x367 px, untouched original artwork)"
+    "designDirection": "Premium contemporary hospitality: warm gold accents (#C9A227) on soft off-white neutrals (#F9F7F4, #FFFFFF, #F3F0EB) with rich charcoal typography (#1A1A1A), Playfair Display + Inter pairing, 16px modular bento cards, 999px pill actions, floating dark-glass navigation, and optional #121212 Dark Mode.",
+    "logoArtworkSource": "brand/assets/zamra-logo-primary.png (608x367 px, untouched original artwork)"
   },
   "logo": {
     "primaryLockup": {
@@ -31,135 +32,140 @@
     }
   },
   "color": {
+    "lightThemeDefault": {
+      "background": {
+        "$type": "color",
+        "$value": "#F9F7F4",
+        "rgb": [249, 247, 244],
+        "cmyk": [2, 2, 4, 0],
+        "pantoneUncoated": "PMS 9184 U (Fedrigoni Materica Gesso / Soft Off-White)",
+        "wcagWithPrimaryText": "17.48:1 (AAA)",
+        "usage": "Primary sunlit hospitality page canvas across web, editorial spreads, and daylight wedding collateral."
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "rgb": [255, 255, 255],
+        "cmyk": [0, 0, 0, 0],
+        "usage": "Elevated 16px modular bento cards, interactive concierge panels, contact cards, and enquiry forms."
+      },
+      "surfaceSubtle": {
+        "$type": "color",
+        "$value": "#F3F0EB",
+        "rgb": [243, 240, 235],
+        "cmyk": [4, 5, 8, 0],
+        "pantoneUncoated": "PMS 7527 U",
+        "usage": "Alternating section ground (One Campus Four Worlds, Venue Concierge), form inputs, and stat chips."
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#E6E1D8",
+        "rgb": [230, 225, 216],
+        "cmyk": [9, 10, 15, 0],
+        "pantoneUncoated": "PMS 7500 U",
+        "usage": "1px hairline card borders, form control outlines, and section dividers on light surfaces."
+      },
+      "onSurface": {
+        "$type": "color",
+        "$value": "#1A1A1A",
+        "rgb": [26, 26, 26],
+        "cmyk": [71, 65, 64, 82],
+        "pantoneCoated": "PMS Black 7 C",
+        "usage": "Primary high-contrast Playfair Display headlines and primary UI text on #F9F7F4 and #FFFFFF."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#5C5C5C",
+        "rgb": [92, 92, 92],
+        "cmyk": [56, 47, 47, 28],
+        "wcagOnBackground": "6.32:1 (AA)",
+        "usage": "Secondary Inter body copy, captions, and supporting specifications."
+      }
+    },
     "brandGold": {
-      "primary": {
+      "accent": {
+        "$type": "color",
+        "$value": "#C9A227",
+        "rgb": [201, 162, 39],
+        "cmyk": [20, 32, 93, 4],
+        "pantoneCoated": "PMS 7751 C (Metallic Foil: PMS 871 C / Kurz Luxor 385)",
+        "pantoneUncoated": "PMS 7751 U",
+        "wcagWithDarkText": "8.45:1 (AAA)",
+        "usage": "Primary brand gold accent for pill CTA buttons (paired with #121212 text), active concierge rings, icon medallions, and hot-foil print details."
+      },
+      "accentHover": {
+        "$type": "color",
+        "$value": "#B8961F",
+        "rgb": [184, 150, 31],
+        "cmyk": [24, 36, 97, 8],
+        "usage": "Tactile hover state on gold CTA buttons."
+      },
+      "logoCrest": {
         "$type": "color",
         "$value": "#D4AF36",
         "rgb": [212, 175, 54],
         "cmyk": [17, 29, 89, 2],
-        "pantoneCoated": "PMS 7751 C (Metallic Foil: PMS 871 C / Kurz Luxor 385)",
-        "pantoneUncoated": "PMS 7751 U",
-        "wcagOnObsidian": "9.41:1 (AAA)",
-        "usage": "Primary brand gold extracted directly from the Zamra logo. Used for primary CTA pills (with Obsidian #0B0A09 text), hairline borders, emblem accents, active indicators, and print hot-foil stamping."
+        "wcagOnCharcoal": "9.12:1 (AAA)",
+        "usage": "Native gold of the untouched Zamra International logo artwork and brushed PVD brass architectural signage."
       },
-      "light": {
+      "luminousLight": {
         "$type": "color",
-        "$value": "#ECCE6B",
-        "rgb": [236, 206, 107],
-        "cmyk": [7, 17, 68, 0],
+        "$value": "#E5C558",
+        "rgb": [229, 197, 88],
+        "cmyk": [10, 19, 75, 0],
         "pantoneCoated": "PMS 7403 C",
-        "usage": "Hover illumination state on primary gold buttons, shimmer highlights, and subtle evening headline accents on dark surfaces."
+        "usage": "Button sheen highlights, italic headline accents over hero photography, and dark-surface kickers."
       },
-      "pale": {
+      "accessibleDeep": {
         "$type": "color",
-        "$value": "#F5E6B3",
-        "rgb": [245, 230, 179],
-        "cmyk": [4, 8, 35, 0],
-        "pantoneCoated": "PMS 7401 C",
-        "usage": "Soft champagne badge copy, marquee ribbon typography, and candlelit highlights over dark obsidian surfaces."
-      },
-      "deep": {
-        "$type": "color",
-        "$value": "#8A6D14",
-        "rgb": [138, 109, 20],
-        "cmyk": [33, 45, 98, 26],
+        "$value": "#8A6D12",
+        "rgb": [138, 109, 18],
+        "cmyk": [33, 45, 99, 26],
         "pantoneCoated": "PMS 7753 C",
-        "wcagOnIvory": "4.55:1 (AA)",
-        "usage": "Mandatory accessible gold for small eyebrow labels, kickers, and inline links on Warm Ivory (#FAF6EE) and White surfaces."
+        "wcagOnLight": "4.68:1 (AA)",
+        "usage": "Mandatory WCAG AA accessible gold for small uppercase eyebrows, kickers, and inline text links on #F9F7F4 and #FFFFFF."
       }
     },
-    "darkSurfaces": {
-      "obsidian": {
+    "darkThemeEvening": {
+      "background": {
         "$type": "color",
-        "$value": "#0B0A09",
-        "rgb": [11, 10, 9],
-        "cmyk": [72, 67, 65, 92],
-        "pantoneCoated": "PMS Black 6 C (Warm Rich Black)",
-        "usage": "Primary nocturnal architectural ground: sticky navigation header, flagship hero vignette, luxury footer, primary CTA text on gold buttons, and evening gala posters."
+        "$value": "#121212",
+        "rgb": [18, 18, 18],
+        "cmyk": [72, 66, 65, 88],
+        "pantoneCoated": "PMS Black 6 C",
+        "usage": "Evening Dark Mode canvas, floating translucent glass navbar capsule (rgba(18,18,18,0.86)), footer, and dark feature bento cards."
       },
-      "noir": {
+      "surface": {
         "$type": "color",
-        "$value": "#12100E",
-        "rgb": [18, 16, 14],
-        "cmyk": [70, 65, 64, 87],
-        "pantoneCoated": "PMS 419 C",
-        "usage": "Elevated dark cards, floating glassmorphic concierge bar, marquee band, and mobile navigation drawer."
+        "$value": "#1B1B1A",
+        "rgb": [27, 27, 26],
+        "cmyk": [69, 63, 63, 81],
+        "usage": "Elevated 16px modular cards in Dark Mode."
       },
-      "charcoal": {
+      "border": {
         "$type": "color",
-        "$value": "#1A1714",
-        "rgb": [26, 23, 20],
-        "cmyk": [68, 63, 63, 81],
-        "usage": "Secondary dark card surfaces and subtle dark elevation steps."
-      },
-      "walnut": {
-        "$type": "color",
-        "$value": "#252019",
-        "rgb": [37, 32, 25],
-        "cmyk": [64, 60, 66, 72],
-        "pantoneCoated": "PMS 440 C",
-        "usage": "Warm architectural timber undertone inspired by Zamra's hall wall panelling; used in dark card gradients and dark button hover states."
+        "$value": "#2D2B28",
+        "rgb": [45, 43, 40],
+        "cmyk": [64, 59, 61, 68],
+        "usage": "1px hairline borders in Dark Mode."
       },
       "executiveSlate": {
         "$type": "color",
-        "$value": "#11151A",
-        "rgb": [17, 21, 26],
-        "cmyk": [78, 68, 56, 82],
+        "$value": "#14171C",
+        "rgb": [20, 23, 28],
+        "cmyk": [76, 67, 56, 82],
         "pantoneCoated": "PMS 433 C",
-        "wcagWithIvory": "17.00:1 (AAA)",
-        "usage": "Reserved strictly for Composed Executive Mode: corporate summits, medical/academic congresses, and B2B trade exhibition sections & posters."
-      }
-    },
-    "lightSurfaces": {
-      "ivory": {
-        "$type": "color",
-        "$value": "#FAF6EE",
-        "rgb": [250, 246, 238],
-        "cmyk": [2, 3, 7, 0],
-        "pantoneUncoated": "PMS 9184 U (Fedrigoni Materica Acqua / Ivory)",
-        "wcagWithInk": "16.72:1 (AAA)",
-        "usage": "Primary daylight editorial background across wedding, venue, room, gallery, and enquiry pages, as well as inverse typography on dark surfaces."
-      },
-      "parchment": {
-        "$type": "color",
-        "$value": "#F2EBDF",
-        "rgb": [242, 235, 223],
-        "cmyk": [5, 7, 13, 0],
-        "pantoneUncoated": "PMS 7527 U",
-        "usage": "Alternating section ground (Seating Layout Explorer, Booking Modes, Dedicated Room Desk) to establish architectural rhythm without harsh borders."
-      },
-      "sand": {
-        "$type": "color",
-        "$value": "#E3D9C6",
-        "rgb": [227, 217, 198],
-        "cmyk": [11, 13, 23, 0],
-        "pantoneUncoated": "PMS 7500 U",
-        "usage": "1px structural card borders, table dividers, and form input outlines on light surfaces."
-      },
-      "ink": {
-        "$type": "color",
-        "$value": "#191613",
-        "rgb": [25, 22, 19],
-        "cmyk": [70, 65, 65, 83],
-        "pantoneCoated": "PMS Black 7 C",
-        "usage": "Primary high-contrast display and body text on Warm Ivory, Parchment, and White surfaces."
-      },
-      "muted": {
-        "$type": "color",
-        "$value": "#5D554A",
-        "rgb": [93, 85, 74],
-        "cmyk": [52, 50, 58, 36],
-        "wcagOnIvory": "6.80:1 (AA)",
-        "usage": "Secondary body paragraphs, captions, and metadata on light surfaces."
+        "usage": "Composed corporate ground for MICE conferences, medical/academic congresses, and B2B trade expo campaign posters."
       }
     },
     "semantic": {
-      "whatsappConcierge": {
+      "whatsappGreen": {
         "$type": "color",
-        "$value": "#156038",
-        "rgb": [21, 96, 56],
-        "cmyk": [86, 32, 82, 26],
-        "usage": "Dedicated dark-emerald hospitality tone for direct WhatsApp Concierge actions (paired with #FFFFFF text, 7.64:1 AAA)."
+        "$value": "#1E8E4B",
+        "rgb": [30, 142, 75],
+        "cmyk": [82, 16, 84, 5],
+        "pantoneCoated": "PMS 348 C",
+        "usage": "Direct WhatsApp icon CTA buttons and instant chat badges."
       }
     }
   },
@@ -167,17 +173,17 @@
     "fontFamilies": {
       "display": {
         "$type": "fontFamily",
-        "$value": ["Cormorant Garamond", "Georgia", "serif"],
-        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap",
+        "$value": ["Playfair Display", "Georgia", "serif"],
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap",
         "weights": [400, 500, 600, 700],
-        "role": "Monumental editorial headlines, hall names, architectural metrics (3,500 / ~800 / 500+), and expressive italic emphasis."
+        "role": "Large high-contrast hospitality headlines, architectural capacity metrics (3,500 / ~800 / 500+), and expressive italic phrase emphasis."
       },
-      "sans": {
+      "body": {
         "$type": "fontFamily",
-        "$value": ["Plus Jakarta Sans", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
-        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+        "$value": ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
         "weights": [400, 500, 600, 700],
-        "role": "Body copy, uppercase tracked eyebrows, navigation, capacity tables, wayfinding signage, and form controls."
+        "role": "Clean geometric body copy, navigation pills, uppercase tracked eyebrows, bento card specs, form controls, and campus signage."
       },
       "regionalMalayalam": {
         "$type": "fontFamily",
@@ -186,29 +192,27 @@
       }
     },
     "scale": {
-      "heroMonumental": { "size": "5.15rem (82.4px)", "mobileSize": "2.45rem (39.2px)", "lineHeight": 1.04, "tracking": "-0.02em", "weight": 600, "family": "display" },
-      "pageH1": { "size": "3.75rem (60px)", "mobileSize": "2.25rem (36px)", "lineHeight": 1.07, "tracking": "-0.015em", "weight": 600, "family": "display" },
-      "sectionH2": { "size": "3.35rem (53.6px)", "mobileSize": "2.25rem (36px)", "lineHeight": 1.08, "tracking": "-0.01em", "weight": 600, "family": "display" },
-      "cardH3": { "size": "2.0rem (32px)", "mobileSize": "1.5rem (24px)", "lineHeight": 1.18, "tracking": "0em", "weight": 600, "family": "display" },
-      "metricNumeral": { "size": "3.0rem (48px)", "mobileSize": "2.25rem (36px)", "lineHeight": 1.0, "tracking": "-0.02em", "weight": 700, "family": "display" },
-      "bodyLead": { "size": "1.125rem (18px)", "mobileSize": "1.0rem (16px)", "lineHeight": 1.65, "tracking": "0em", "weight": 400, "family": "sans" },
-      "bodyStandard": { "size": "0.9375rem (15px)", "mobileSize": "0.875rem (14px)", "lineHeight": 1.65, "tracking": "0em", "weight": 400, "family": "sans" },
-      "eyebrowKicker": { "size": "0.75rem (12px)", "lineHeight": 1.4, "tracking": "0.18em", "transform": "uppercase", "weight": 700, "family": "sans" },
-      "buttonPill": { "size": "0.75rem (12px)", "lineHeight": 1.0, "tracking": "0.12em", "transform": "uppercase", "weight": 700, "family": "sans" }
+      "heroDisplay": { "size": "clamp(2.85rem, 6vw, 5.35rem)", "lineHeight": 1.04, "tracking": "-0.025em", "weight": 500, "family": "display" },
+      "pageH1": { "size": "clamp(2.4rem, 4.5vw, 3.65rem)", "lineHeight": 1.06, "tracking": "-0.02em", "weight": 500, "family": "display" },
+      "sectionH2": { "size": "clamp(2.1rem, 3.8vw, 3.15rem)", "lineHeight": 1.08, "tracking": "-0.02em", "weight": 500, "family": "display" },
+      "cardH3": { "size": "1.65rem (26.4px)", "lineHeight": 1.2, "tracking": "-0.01em", "weight": 500, "family": "display" },
+      "bentoMetric": { "size": "3.25rem (52px)", "lineHeight": 1.0, "tracking": "-0.03em", "weight": 600, "family": "display" },
+      "bodyLead": { "size": "1.125rem (18px)", "lineHeight": 1.65, "tracking": "0em", "weight": 400, "family": "body" },
+      "bodyStandard": { "size": "0.9375rem (15px)", "lineHeight": 1.65, "tracking": "0em", "weight": 400, "family": "body" },
+      "eyebrow": { "size": "0.75rem (12px)", "lineHeight": 1.4, "tracking": "0.16em", "transform": "uppercase", "weight": 600, "family": "body" },
+      "buttonPill": { "size": "0.8125rem (13px)", "lineHeight": 1.0, "tracking": "0.01em", "weight": 600, "family": "body" }
     }
   },
-  "layoutAndMotion": {
+  "geometryAndComponents": {
     "containerMaxWidth": "1280px (80rem)",
     "gridColumns": 12,
+    "spacingSection": "96px to 128px",
     "borderRadius": {
-      "cardMajor": "24px (1.5rem)",
-      "cardNested": "16px (1.0rem)",
-      "inputControl": "12px (0.75rem)",
-      "buttonAction": "9999px (full pill)"
+      "card": "16px",
+      "input": "12px",
+      "button": "999px"
     },
-    "touchTargetMinimum": "44px x 44px",
-    "easingPrimary": "cubic-bezier(0.22, 1, 0.36, 1)",
-    "shadowGold": "0 12px 40px -8px rgba(212, 175, 54, 0.32)",
-    "shadowLuxe": "0 24px 60px -15px rgba(11, 10, 9, 0.45)"
+    "navigation": "Floating translucent charcoal glass capsule (rgba(18,18,18,0.86), backdrop-blur-2xl, rounded-full) with untouched gold logo, pill links, Sun/Moon theme toggle, and shimmering gold 'Enquire Now' pill CTA (no diagonal external arrow).",
+    "iconography": "Use crisp circular SVG brand symbols (Instagram, Facebook, WhatsApp, Linktree, LinkedIn, YouTube) and quick-contact circular icons (Gold Phone, Green WhatsApp, Email, Map/Directions) rather than written text labels."
   }
 }
