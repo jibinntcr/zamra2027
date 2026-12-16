@@ -16,6 +16,17 @@ export type OccasionType =
   | "exhibition"
   | "room-stay";
 
+export type EnquiryStatusType =
+  | "new"
+  | "contacted"
+  | "site-visit-scheduled"
+  | "confirmed";
+
+export type EnquirySourceType =
+  | "contact-form"
+  | "chat-engine"
+  | "venue-concierge";
+
 export interface IEnquiryInput {
   reference: string;
   requestedService: RequestedServiceType;
@@ -27,7 +38,15 @@ export interface IEnquiryInput {
   phone: string;
   email?: string;
   notes?: string;
-  status?: "new" | "contacted" | "site-visit-scheduled" | "confirmed";
+  status?: EnquiryStatusType;
+  source?: EnquirySourceType;
+  language?: "en" | "ml";
+}
+
+export interface IEnquiryRecord extends IEnquiryInput {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface IEnquiryDocument extends IEnquiryInput, Document {
@@ -115,6 +134,16 @@ const EnquirySchema = new Schema<IEnquiryDocument>(
       type: String,
       default: "new",
       enum: ["new", "contacted", "site-visit-scheduled", "confirmed"]
+    },
+    source: {
+      type: String,
+      default: "contact-form",
+      enum: ["contact-form", "chat-engine", "venue-concierge"]
+    },
+    language: {
+      type: String,
+      default: "en",
+      enum: ["en", "ml"]
     }
   },
   {

@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { connectToDatabase } from "@/lib/mongodb";
+import { getBackendStorageInfo } from "@/lib/backend-store";
 
 export async function GET() {
-  const db = await connectToDatabase();
+  const storage = await getBackendStorageInfo();
   return NextResponse.json({
     ok: true,
-    service: "Zamra International Next.js + MongoDB API",
-    db
+    service: "Zamra International Backend & Editorial API",
+    storage
   });
 }

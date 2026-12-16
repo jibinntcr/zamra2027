@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { href: "/rooms", label: "Rooms & Suites" },
   { href: "/events", label: "Events" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" }
 ];
 

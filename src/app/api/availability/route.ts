@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { connectToDatabase } from "@/lib/mongodb";
-import { EnquiryModel } from "@/models/Enquiry";
-import { countPreviewEnquiriesByDate } from "@/lib/preview-store";
+import { countStoredEnquiriesByDate } from "@/lib/backend-store";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -15,18 +13,10 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  const db = await connectToDatabase();
-  let activeEnquiries = 0;
-
-  if (db.connected) {
-    const query: Record<string, unknown> = { eventDate: date };
-    if (space && space !== "advise") {
-      query.preferredSpace = { $in: [space, "full-precinct", "advise"] };
-    }
-    activeEnquiries = await EnquiryModel.countDocuments(query);
-  } else {
-    activeEnquiries = await countPreviewEnquiriesByDate(date, space);
-  }
+  const { count: activeEnquiries, backend } = await countStoredEnquiriesByDate(
+    date,
+    space
+  );
 
   const availabilityStatus =
     activeEnquiries === 0
@@ -37,16 +27,16 @@ export async function GET(req: NextRequest) {
 
   const message =
     availabilityStatus === "open"
-      ? "Preferred date is currently open for booking enquiries & site visits."
+      ? "Preferred date is currently open for booking enquiries & venue tours."
       : availabilityStatus === "high_interest"
-      ? `${activeEnquiries} active enquiry logged for this date — submit now to hold priority with our Kalamassery desk.`
-      : "High demand on this date — our team can check slot/hall partitioning for you.";
+      ? `${activeEnquiries} active enquiry logged for this date — submit now to hold priority with our North Kalamassery desk.`
+      : "High demand on this date — our team can check slot and hall options for you.";
 
   return NextResponse.json({
     ok: true,
     date,
     space,
-    storageMode: db.mode,
+    storageMode: backend,
     activeEnquiries,
     availabilityStatus,
     message

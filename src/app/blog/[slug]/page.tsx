@@ -1,0 +1,267 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  Clock,
+  PenSquare
+} from "lucide-react";
+import { ArticleBodyRenderer } from "@/components/blog/ArticleBodyRenderer";
+import { isServerAdminAuthenticated } from "@/lib/admin-auth";
+import { getBlogPostBySlug, listBlogPosts } from "@/lib/backend-store";
+import { ZAMRA_BRAND } from "@/data/zamra-data";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(context: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await context.params;
+  const post = await getBlogPostBySlug(slug, { includeDrafts: false });
+  if (!post) {
+    return { title: "Article Not Found" };
+  }
+  return {
+    title: post.seoTitle || post.title,
+    description: post.seoDescription || post.excerpt,
+    openGraph: {
+      title: post.seoTitle || post.title,
+      description: post.seoDescription || post.excerpt,
+      type: "article",
+      publishedTime: post.publishedAt,
+      images: post.coverImage ? [{ url: post.coverImage }] : undefined
+    }
+  };
+}
+
+function formatFullDate(iso: string): string {
+  try {
+    return new Date(iso).toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+  } catch {
+    return "";
+  }
+}
+
+export default async function BlogArticlePage(context: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await context.params;
+  const isAdmin = await isServerAdminAuthenticated();
+  const post = await getBlogPostBySlug(slug, { includeDrafts: isAdmin });
+
+  if (!post) {
+    notFound();
+  }
+
+  const { posts: allPublished } = await listBlogPosts({ includeDrafts: false });
+  const related = allPublished
+    .filter((item) => item.slug !== post.slug)
+    .slice(0, 3);
+
+  return (
+    <>
+      {/* Obsidian Top Article Header */}
+      <section className="relative bg-[#121212] text-white pt-32 sm:pt-36 pb-16 sm:pb-20 border-b border-white/10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-2 text-xs text-white/60"
+            >
+              <Link href="/" className="hover:text-white transition-colors">
+                Home
+              </Link>
+              <span>/</span>
+              <Link href="/blog" className="hover:text-white transition-colors">
+                Blog
+              </Link>
+              <span>/</span>
+              <span className="text-zamra-gold-light">{post.category}</span>
+            </nav>
+
+            {isAdmin ? (
+              <Link
+                href={`/admin?edit=${encodeURIComponent(post.id)}`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-zamra-gold/45 text-xs font-semibold text-zamra-gold-light transition-colors"
+              >
+                <PenSquare className="w-3.5 h-3.5" />
+                <span>Edit in Studio</span>
+              </Link>
+            ) : null}
+          </div>
+
+          {!post.published ? (
+            <div className="inline-flex items-center px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-xs font-semibold text-amber-300">
+              Draft Preview (Visible Only to Signed-In Studio Editors)
+            </div>
+          ) : null}
+
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-medium leading-[1.08] tracking-[-0.02em]">
+            {post.title}
+          </h1>
+
+          {post.subtitle ? (
+            <p className="text-base sm:text-xl text-white/75 leading-relaxed max-w-3xl">
+              {post.subtitle}
+            </p>
+          ) : null}
+
+          <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-white/70">
+            <div>
+              <span className="font-semibold text-white">{post.authorName}</span>
+              <span className="text-white/50"> &bull; {post.authorRole}</span>
+            </div>
+            <div className="flex items-center gap-4">
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar className="w-4 h-4 text-zamra-gold-light" />
+                <span>{formatFullDate(post.publishedAt)}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="w-4 h-4 text-zamra-gold-light" />
+                <span>{post.readTimeMinutes} min read</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Editorial Reading Body */}
+      <article className="py-14 sm:py-20 bg-zamra-bg transition-colors">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-12">
+          {/* Hero Cover Photograph */}
+          <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#121212] border border-zamra-border shadow-card">
+            <Image
+              src={post.coverImage}
+              alt={post.coverAlt || post.title}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 896px"
+              className="object-cover"
+            />
+          </div>
+
+          {/* Formatted Article Content */}
+          <div className="max-w-3xl mx-auto">
+            <ArticleBodyRenderer content={post.content} />
+
+            {/* Tags & Back Link */}
+            <div className="mt-12 pt-8 border-t border-zamra-border flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-2">
+                {post.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3.5 py-1.5 rounded-full bg-zamra-surface border border-zamra-border text-xs font-medium text-zamra-muted"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-zamra-gold-deep hover:underline"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back to All Articles</span>
+              </Link>
+            </div>
+
+            {/* End-of-Article Hospitality Invitation Card */}
+            <div className="mt-12 rounded-2xl bg-[#121212] text-white p-7 sm:p-10 space-y-5 shadow-card-hover">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
+                {ZAMRA_BRAND.shortName} &bull; North Kalamassery
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl font-medium leading-snug">
+                Explore our halls, rooms, and event services in person.
+              </h2>
+              <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+                Check available dates for your wedding, conference, or
+                exhibition—or ask our team about stage decoration, event
+                management, and on-site bridal suites.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <Link
+                  href="/contact#enquiry-form"
+                  className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
+                >
+                  <span>Enquire About Availability</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/venue"
+                  className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full border border-white/20 hover:border-zamra-gold text-white text-sm font-medium transition-colors"
+                >
+                  <span>Explore Venue &amp; Halls</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      {/* Related Editorial Stories */}
+      {related.length > 0 ? (
+        <section className="py-20 bg-zamra-subtle border-t border-zamra-border transition-colors">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
+                  Continue Reading
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl font-medium text-zamra-text mt-1">
+                  More from the Zamra Blog
+                </h2>
+              </div>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-zamra-gold-deep hover:underline"
+              >
+                <span>All Articles</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {related.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/blog/${item.slug}`}
+                  className="group rounded-2xl overflow-hidden bg-zamra-surface border border-zamra-border shadow-card hover:shadow-card-hover transition-all flex flex-col"
+                >
+                  <div className="relative aspect-[16/10] bg-[#121212] overflow-hidden">
+                    <Image
+                      src={item.coverImage}
+                      alt={item.coverAlt || item.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-6 space-y-2.5">
+                    <span className="text-xs font-semibold text-zamra-gold-deep">
+                      {item.category}
+                    </span>
+                    <h3 className="font-display text-xl font-medium text-zamra-text group-hover:text-zamra-gold-deep transition-colors leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-zamra-muted line-clamp-2 leading-relaxed">
+                      {item.excerpt}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+    </>
+  );
+}

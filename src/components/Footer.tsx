@@ -81,6 +81,11 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/blog" className="hover:text-white transition-colors">
+                    Blog &amp; Guides
+                  </Link>
+                </li>
+                <li>
                   <Link href="/contact" className="hover:text-white transition-colors">
                     Contact &amp; Directions
                   </Link>
@@ -89,6 +94,11 @@ export function Footer() {
                   <a href="/brand" className="text-zamra-gold-light/90 hover:text-zamra-gold-light transition-colors">
                     Brand Guidelines
                   </a>
+                </li>
+                <li>
+                  <Link href="/admin" className="text-white/55 hover:text-zamra-gold-light transition-colors">
+                    Editorial Studio
+                  </Link>
                 </li>
               </ul>
             </div>

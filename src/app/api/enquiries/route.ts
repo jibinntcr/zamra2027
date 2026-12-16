@@ -1,11 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
-import { connectToDatabase } from "@/lib/mongodb";
+import { metric } from "@vercel/functions";
 import {
-  EnquiryModel,
+  type EnquirySourceType,
+  type EnquiryStatusType,
   type OccasionType,
   type RequestedServiceType
 } from "@/models/Enquiry";
-import { savePreviewEnquiry } from "@/lib/preview-store";
+import {
+  createEnquiryRecord,
+  deleteEnquiryRecord,
+  listEnquiryRecords,
+  updateEnquiryStatusRecord
+} from "@/lib/backend-store";
+import { isRequestAdminAuthenticated } from "@/lib/admin-auth";
 
 const VALID_SERVICES = new Set<RequestedServiceType>([
   "venue-and-events",
@@ -24,19 +31,140 @@ const VALID_OCCASIONS = new Set<OccasionType>([
   "room-stay"
 ]);
 
+const VALID_STATUSES = new Set<EnquiryStatusType>([
+  "new",
+  "contacted",
+  "site-visit-scheduled",
+  "confirmed"
+]);
+
+const VALID_SOURCES = new Set<EnquirySourceType>([
+  "contact-form",
+  "chat-engine",
+  "venue-concierge"
+]);
+
+export async function GET(req: NextRequest) {
+  if (!isRequestAdminAuthenticated(req)) {
+    return NextResponse.json(
+      { ok: false, error: "Unauthorized. Please sign in to Zamra Studio." },
+      { status: 401 }
+    );
+  }
+
+  try {
+    const { items, backend } = await listEnquiryRecords();
+    return NextResponse.json({
+      ok: true,
+      storageMode: backend,
+      enquiries: items
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Failed to fetch enquiries.";
+    return NextResponse.json({ ok: false, error: message }, { status: 500 });
+  }
+}
+
+export async function PATCH(req: NextRequest) {
+  if (!isRequestAdminAuthenticated(req)) {
+    return NextResponse.json(
+      { ok: false, error: "Unauthorized." },
+      { status: 401 }
+    );
+  }
+
+  try {
+    const body = await req.json();
+    const id = String(body.id || body.reference || "").trim();
+    const status = String(body.status || "").trim() as EnquiryStatusType;
+
+    if (!id || !VALID_STATUSES.has(status)) {
+      return NextResponse.json(
+        { ok: false, error: "Valid enquiry ID and status are required." },
+        { status: 400 }
+      );
+    }
+
+    const updated = await updateEnquiryStatusRecord(id, status);
+    if (!updated) {
+      return NextResponse.json(
+        { ok: false, error: "Enquiry not found." },
+        { status: 404 }
+      );
+    }
+
+    metric("enquiries.status_updated", 1, { status });
+    return NextResponse.json({ ok: true, enquiry: updated });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Failed to update enquiry.";
+    return NextResponse.json({ ok: false, error: message }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: NextRequest) {
+  if (!isRequestAdminAuthenticated(req)) {
+    return NextResponse.json(
+      { ok: false, error: "Unauthorized." },
+      { status: 401 }
+    );
+  }
+
+  try {
+    const id =
+      req.nextUrl.searchParams.get("id")?.trim() ||
+      (await req.json().catch(() => ({}))).id;
+    if (!id) {
+      return NextResponse.json(
+        { ok: false, error: "Enquiry ID is required." },
+        { status: 400 }
+      );
+    }
+    const deleted = await deleteEnquiryRecord(String(id));
+    if (!deleted) {
+      return NextResponse.json(
+        { ok: false, error: "Enquiry not found." },
+        { status: 404 }
+      );
+    }
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Failed to delete enquiry.";
+    return NextResponse.json({ ok: false, error: message }, { status: 500 });
+  }
+}
+
 export async function POST(req: NextRequest) {
+  const startedAt = performance.now();
+
   try {
     const body = await req.json();
 
-    const rawService = String(body.requestedService ?? "").trim() as RequestedServiceType;
-    const requestedService: RequestedServiceType = VALID_SERVICES.has(rawService)
+    const rawService = String(
+      body.requestedService ?? ""
+    ).trim() as RequestedServiceType;
+    const requestedService: RequestedServiceType = VALID_SERVICES.has(
+      rawService
+    )
       ? rawService
       : "venue-and-events";
+
     const rawOccasion = String(body.occasion ?? "").trim() as OccasionType;
     const occasion: OccasionType = VALID_OCCASIONS.has(rawOccasion)
       ? rawOccasion
       : "";
-    const preferredSpace = String(body.preferredSpace ?? "advise").trim() || "advise";
+
+    const rawSource = String(body.source ?? "").trim() as EnquirySourceType;
+    const source: EnquirySourceType = VALID_SOURCES.has(rawSource)
+      ? rawSource
+      : "contact-form";
+
+    const language: "en" | "ml" = body.language === "ml" ? "ml" : "en";
+
+    const preferredSpace =
+      String(body.preferredSpace ?? "advise").trim() || "advise";
     const eventDate = String(body.eventDate ?? "").trim();
     const rawGuests = Number(body.guestCount);
     const guestCount =
@@ -69,6 +197,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (Object.keys(fieldErrors).length > 0) {
+      metric("enquiries.submitted", 1, { outcome: "validation_error", source });
       return NextResponse.json(
         {
           ok: false,
@@ -83,7 +212,7 @@ export async function POST(req: NextRequest) {
     const rand = Math.floor(1000 + Math.random() * 9000);
     const reference = `ZMR-${dateStamp}-${rand}`;
 
-    const enquiryInput = {
+    const { record, backend } = await createEnquiryRecord({
       reference,
       requestedService,
       occasion,
@@ -94,66 +223,32 @@ export async function POST(req: NextRequest) {
       phone,
       email,
       notes,
+      source,
+      language,
       status:
-        requestedService === "site-visit"
-          ? ("site-visit-scheduled" as const)
-          : ("new" as const)
-    };
+        requestedService === "site-visit" ? "site-visit-scheduled" : "new"
+    });
 
-    const db = await connectToDatabase();
+    metric("enquiries.submitted", 1, {
+      outcome: "success",
+      source,
+      backend
+    });
 
-    if (db.connected) {
-      const created = await EnquiryModel.create(enquiryInput);
-      return NextResponse.json(
-        {
-          ok: true,
-          storageMode: "mongodb",
-          dbMessage: db.statusMessage,
-          enquiry: {
-            id: String(created._id),
-            reference: created.reference,
-            requestedService: created.requestedService,
-            occasion: created.occasion,
-            preferredSpace: created.preferredSpace,
-            eventDate: created.eventDate,
-            guestCount: created.guestCount,
-            fullName: created.fullName,
-            phone: created.phone,
-            email: created.email,
-            notes: created.notes,
-            createdAt: created.createdAt
-          }
-        },
-        { status: 201 }
-      );
-    }
-
-    const previewSaved = await savePreviewEnquiry(enquiryInput);
     return NextResponse.json(
       {
         ok: true,
-        storageMode: "preview_fallback",
-        dbMessage: db.statusMessage,
-        enquiry: {
-          id: previewSaved._id,
-          reference: previewSaved.reference,
-          requestedService: previewSaved.requestedService,
-          occasion: previewSaved.occasion,
-          preferredSpace: previewSaved.preferredSpace,
-          eventDate: previewSaved.eventDate,
-          guestCount: previewSaved.guestCount,
-          fullName: previewSaved.fullName,
-          phone: previewSaved.phone,
-          email: previewSaved.email,
-          notes: previewSaved.notes,
-          createdAt: previewSaved.createdAt
-        }
+        storageMode: backend,
+        enquiry: record
       },
       { status: 201 }
     );
   } catch (error) {
+    metric("enquiries.submitted", 1, { outcome: "error" });
     const message =
       error instanceof Error ? error.message : "Failed to submit enquiry.";
     return NextResponse.json({ ok: false, error: message }, { status: 500 });
+  } finally {
+    metric("enquiries.duration_ms", performance.now() - startedAt);
   }
 }
