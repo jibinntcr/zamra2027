@@ -7,7 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 const LAYOUTS = [
   {
     key: "theatre",
-    tab: "01 / Theatre & Plenary",
+    tab: "Theatre & Plenary",
     hall: "Main Convention Hall",
     title: "Grand Plenary & Wedding Ceremony Layout",
     capacity: "Up to 3,500 Seated / 5,250 Floating",
@@ -16,7 +16,7 @@ const LAYOUTS = [
   },
   {
     key: "banquet",
-    tab: "02 / Banquet Reception",
+    tab: "Banquet Reception",
     hall: "Main Hall & Integrated Dining Zone",
     title: "Round-Table Gala & Wedding Feast Configuration",
     capacity: "~800 Dining Guests / Sitting + Ceremony Seating",
@@ -25,7 +25,7 @@ const LAYOUTS = [
   },
   {
     key: "exhibition",
-    tab: "03 / Exhibition Stalls",
+    tab: "Exhibition Stalls",
     hall: "Pillarless Exhibition Floor",
     title: "Multi-Aisle Commercial Trade Expo Grid",
     capacity: "Modular B2B Pavilions (~26,000 sq. ft. Precinct*)",
@@ -34,7 +34,7 @@ const LAYOUTS = [
   },
   {
     key: "intimate",
-    tab: "04 / Mini Hall & Seminar",
+    tab: "Mini Hall & Seminar",
     hall: "The Mini Hall",
     title: "Boutique Celebrations, Boardrooms & Breakout Tracks",
     capacity: "Intimate & Mid-Scale (Client Confirming Exact Cap*)",
@@ -48,9 +48,9 @@ export function LayoutExplorer() {
   const current = LAYOUTS.find((l) => l.key === selected) ?? LAYOUTS[0];
 
   return (
-    <div className="rounded-[6px] bg-white border border-zamra-sand overflow-hidden">
+    <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-6 sm:p-9 shadow-card space-y-6">
       <div
-        className="grid grid-cols-2 lg:grid-cols-4 border-b border-zamra-sand"
+        className="flex flex-wrap gap-2"
         role="tablist"
         aria-label="Seating and floor layouts"
       >
@@ -63,10 +63,10 @@ export function LayoutExplorer() {
               role="tab"
               aria-selected={active}
               onClick={() => setSelected(item.key)}
-              className={`text-left px-5 py-4 text-xs font-bold uppercase tracking-[0.13em] transition-colors border-b-2 ${
+              className={`min-h-[40px] px-5 py-2 rounded-full text-xs sm:text-[13px] font-semibold transition-all ${
                 active
-                  ? "bg-zamra-obsidian text-zamra-gold border-zamra-gold"
-                  : "bg-zamra-ivory/60 text-zamra-ink border-transparent hover:bg-zamra-ivory"
+                  ? "bg-[#121212] text-zamra-gold-light shadow-sm"
+                  : "bg-zamra-subtle text-zamra-text border border-zamra-border hover:border-zamra-gold"
               }`}
             >
               {item.tab}
@@ -75,12 +75,12 @@ export function LayoutExplorer() {
         })}
       </div>
 
-      <div className="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
         <div className="lg:col-span-8 space-y-2.5">
-          <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-zamra-gold-deep">
+          <div className="text-xs font-semibold uppercase tracking-[0.14em] text-zamra-gold-deep">
             {current.hall}
           </div>
-          <h3 className="font-display text-3xl font-medium text-zamra-ink">
+          <h3 className="font-display text-3xl font-medium text-zamra-text">
             {current.title}
           </h3>
           <p className="text-sm sm:text-[15px] text-zamra-muted leading-relaxed">
@@ -89,18 +89,18 @@ export function LayoutExplorer() {
         </div>
 
         <div className="lg:col-span-4">
-          <div className="rounded-[4px] bg-zamra-ivory border border-zamra-sand p-5 space-y-3">
-            <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-zamra-muted">
+          <div className="rounded-2xl bg-zamra-subtle border border-zamra-border p-5 space-y-3">
+            <div className="text-xs font-medium text-zamra-muted">
               Indicative Capacity
             </div>
-            <div className="font-display text-2xl sm:text-3xl font-semibold text-zamra-ink">
+            <div className="font-display text-2xl sm:text-3xl font-semibold text-zamra-text">
               {current.capacity}
             </div>
             <Link
-              href="/contact?service=venue-and-events#enquiry-form"
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.15em] text-zamra-gold-deep hover:text-zamra-ink"
+              href="/contact?service=site-visit#enquiry-form"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-zamra-gold-deep hover:underline"
             >
-              <span>Request Custom Floorplan</span>
+              <span>Book Private Tour</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>

@@ -20,48 +20,47 @@ export function PageHero({
   actions
 }: PageHeroProps) {
   return (
-    <section className="relative bg-zamra-obsidian text-zamra-ivory py-16 sm:py-24 border-b border-white/10">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div className="lg:col-span-7 space-y-6">
+    <section className="relative bg-[#121212] text-white pt-32 sm:pt-36 pb-16 sm:pb-24 border-b border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="lg:col-span-7 space-y-5">
           <nav
             aria-label="Breadcrumb"
-            className="text-[11px] uppercase tracking-[0.18em] text-zamra-ivory/45"
+            className="text-xs text-white/55"
           >
-            <ol className="flex items-center gap-2.5">
+            <ol className="flex items-center gap-2">
               <li>
-                <Link href="/" className="hover:text-zamra-gold transition-colors">
+                <Link href="/" className="hover:text-zamra-gold-light transition-colors">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li className="text-zamra-gold font-semibold" aria-current="page">
+              <li className="text-zamra-gold-light font-medium" aria-current="page">
                 {breadcrumb}
               </li>
             </ol>
           </nav>
 
-          <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-zamra-gold">
-            <span className="w-7 h-px bg-zamra-gold" />
-            <span>{eyebrow}</span>
-          </div>
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
+            {eyebrow}
+          </span>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-medium leading-[1.04] tracking-[-0.015em] text-zamra-ivory">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.65rem] font-medium leading-[1.06] tracking-[-0.02em] text-white">
             {title}
           </h1>
 
-          <p className="text-base sm:text-lg text-zamra-ivory/75 max-w-xl leading-relaxed">
+          <p className="text-base sm:text-lg text-white/75 max-w-xl leading-relaxed">
             {subtitle}
           </p>
 
           {actions ? (
-            <div className="pt-2 flex flex-wrap items-center gap-3.5">
+            <div className="pt-2 flex flex-wrap items-center gap-3">
               {actions}
             </div>
           ) : null}
         </div>
 
         <div className="lg:col-span-5">
-          <div className="relative aspect-[16/11] rounded-[6px] overflow-hidden border border-white/15 bg-zamra-noir">
+          <div className="relative aspect-[16/11] rounded-2xl overflow-hidden border border-white/15 bg-[#181817] shadow-glass">
             <Image
               src={image}
               alt={breadcrumb}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Camera, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Camera, Check, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ROOMS_SEED, ZAMRA_BRAND } from "@/data/zamra-data";
 
@@ -14,7 +14,7 @@ export default function RoomsPage() {
   return (
     <>
       <PageHero
-        breadcrumb="Suites & Stays"
+        breadcrumb="Suites"
         eyebrow="Sanctuary Inside the Campus"
         title="Private suites & guest rooms steps from the main stage."
         subtitle="Give brides, grooms, elder family members, keynote speakers, and multi-day exhibition organisers a calm, climate-controlled space to rest, prepare, and secure valuables on-site."
@@ -22,84 +22,78 @@ export default function RoomsPage() {
         actions={
           <>
             <Link
-              href="/contact?service=rooms&occasion=room-stay&space=rooms#enquiry-form"
-              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] bg-zamra-gold hover:bg-zamra-gold-light text-zamra-obsidian text-xs font-bold uppercase tracking-[0.15em] transition-colors"
+              href="/contact?service=site-visit&space=rooms#enquiry-form"
+              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
             >
-              <span>Make a Separate Room Enquiry</span>
+              <span>Book Private Tour</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
-            <a
-              href="https://wa.me/919847144445?text=Hello%20Zamra%20International%2C%20I%20would%20like%20to%20enquire%20about%20rooms%20and%20bridal%2Fguest%20suites."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] border border-white/25 hover:border-zamra-gold text-zamra-ivory text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
+            <Link
+              href="/contact?service=rooms&occasion=room-stay&space=rooms#enquiry-form"
+              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full border border-white/25 hover:border-zamra-gold text-white text-sm font-medium transition-colors"
             >
-              <MessageCircle className="w-4 h-4 text-zamra-gold" />
-              <span>WhatsApp Room Desk</span>
-            </a>
+              <span>Separate Room Enquiry</span>
+            </Link>
           </>
         }
       />
 
-      {/* Room Categories */}
       <section
-        className="py-24 sm:py-32 bg-zamra-ivory"
+        className="py-24 sm:py-32 bg-zamra-bg transition-colors"
         aria-labelledby="rooms-grid-heading"
       >
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 space-y-14">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-zamra-sand">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-14">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-3">
-              <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-zamra-gold-deep">
-                <span className="w-7 h-px bg-zamra-gold-deep" />
-                <span>On-Site Suites &amp; Hospitality Rooms</span>
-              </div>
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
+                On-Site Suites &amp; Hospitality Rooms
+              </span>
               <h2
                 id="rooms-grid-heading"
-                className="font-display text-4xl sm:text-5xl font-medium text-zamra-ink"
+                className="font-display text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-zamra-text"
               >
-                Privacy and composure for the people at the heart of your occasion.
+                Privacy and comfort for the people at the heart of your occasion.
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-zamra-muted max-w-md">
               We publish strictly authentic, approved Zamra photography. Suite
-              interior frames below are flagged for final approved interior
+              interior slots below are flagged for final approved interior
               uploads prior to launch.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {ROOMS_SEED.map((room, idx) => (
               <article
                 key={room.slug}
-                className="rounded-[6px] bg-white border border-zamra-sand flex flex-col justify-between overflow-hidden"
+                className="rounded-2xl bg-zamra-surface border border-zamra-border shadow-card flex flex-col justify-between overflow-hidden"
               >
-                {/* Clean Architectural Asset Flag Well */}
-                <div className="bg-zamra-obsidian text-zamra-ivory p-7 min-h-[210px] flex flex-col justify-between border-b border-white/10">
-                  <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em]">
-                    <span className="text-zamra-gold font-bold inline-flex items-center gap-1.5">
-                      <Camera className="w-3.5 h-3.5" />
-                      <span>Approved Photo Needed</span>
-                    </span>
-                    <span className="font-mono text-zamra-ivory/40">
-                      0{idx + 1}
-                    </span>
-                  </div>
-                  <div className="space-y-1.5 pt-6">
-                    <h3 className="font-display text-2xl font-medium">
-                      {room.photoNeededTitle}
-                    </h3>
-                    <p className="text-xs text-zamra-ivory/65 leading-relaxed">
-                      {room.photoNeededSpec}
-                    </p>
+                <div className="p-4 pb-0">
+                  <div className="rounded-xl bg-[#161615] text-white p-6 min-h-[195px] flex flex-col justify-between border border-white/10">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zamra-gold/15 text-zamra-gold-light font-medium">
+                        <Camera className="w-3.5 h-3.5" />
+                        <span>Approved Photo Needed</span>
+                      </span>
+                      <span className="font-mono text-white/40">0{idx + 1}</span>
+                    </div>
+                    <div className="space-y-1 pt-5">
+                      <h3 className="font-display text-xl font-medium">
+                        {room.photoNeededTitle}
+                      </h3>
+                      <p className="text-xs text-white/65 leading-relaxed">
+                        {room.photoNeededSpec}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
                 <div className="p-7 flex-1 flex flex-col justify-between space-y-6">
-                  <div className="space-y-3">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-zamra-gold-deep">
+                  <div className="space-y-2.5">
+                    <span className="text-xs font-semibold uppercase tracking-[0.14em] text-zamra-gold-deep">
                       {room.eyebrow}
                     </span>
-                    <h3 className="font-display text-2xl sm:text-3xl font-medium text-zamra-ink">
+                    <h3 className="font-display text-2xl sm:text-3xl font-medium text-zamra-text">
                       {room.name}
                     </h3>
                     <p className="text-sm text-zamra-muted leading-relaxed">
@@ -107,11 +101,13 @@ export default function RoomsPage() {
                     </p>
                   </div>
 
-                  <div className="space-y-6 pt-4 border-t border-zamra-sand">
-                    <ul className="space-y-2 text-xs sm:text-sm text-zamra-ink">
+                  <div className="space-y-6 pt-4 border-t border-zamra-border">
+                    <ul className="space-y-2 text-xs sm:text-sm text-zamra-text">
                       {room.amenities.map((am) => (
-                        <li key={am} className="flex items-center gap-2.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-zamra-gold-deep shrink-0" />
+                        <li key={am} className="flex items-center gap-2">
+                          <span className="w-5 h-5 rounded-full bg-zamra-gold/15 text-zamra-gold-deep inline-flex items-center justify-center shrink-0">
+                            <Check className="w-3 h-3" />
+                          </span>
                           <span>{am}</span>
                         </li>
                       ))}
@@ -119,10 +115,10 @@ export default function RoomsPage() {
 
                     <Link
                       href={`/contact?service=rooms&occasion=${room.defaultOccasion}&space=rooms#enquiry-form`}
-                      className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 rounded-[4px] bg-zamra-obsidian hover:bg-zamra-walnut text-zamra-ivory text-xs font-bold uppercase tracking-[0.15em] transition-colors"
+                      className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 rounded-full bg-[#121212] hover:bg-[#242321] text-white text-xs sm:text-[13px] font-semibold transition-colors"
                     >
                       <span>Inquire About Suites</span>
-                      <ArrowUpRight className="w-4 h-4 text-zamra-gold" />
+                      <ArrowUpRight className="w-4 h-4 text-zamra-gold-light" />
                     </Link>
                   </div>
                 </div>
@@ -132,15 +128,13 @@ export default function RoomsPage() {
         </div>
       </section>
 
-      {/* Dedicated Room Booking Desk */}
-      <section className="py-24 bg-zamra-parchment border-t border-zamra-sand">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <section className="py-24 bg-zamra-subtle border-t border-zamra-border transition-colors">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-5">
-            <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-zamra-gold-deep">
-              <span className="w-7 h-px bg-zamra-gold-deep" />
-              <span>Dedicated Room Booking Desk</span>
-            </div>
-            <h2 className="font-display text-4xl font-medium text-zamra-ink">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
+              Dedicated Room Booking Desk
+            </span>
+            <h2 className="font-display text-4xl font-medium tracking-[-0.02em] text-zamra-text">
               Enquiring exclusively about rooms—or adding suites to your event?
             </h2>
             <p className="text-sm sm:text-base text-zamra-muted leading-relaxed">
@@ -150,8 +144,8 @@ export default function RoomsPage() {
               stays in North Kalamassery.
             </p>
 
-            <div className="border-l-2 border-zamra-gold pl-4 py-1 text-xs sm:text-sm text-zamra-muted">
-              <strong className="text-zamra-ink block mb-0.5">
+            <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-5 text-xs sm:text-sm text-zamra-muted shadow-card">
+              <strong className="text-zamra-text block mb-1">
                 Client Pre-Launch Confirmation Item
               </strong>
               Exact room count, complimentary suite allocation bundled with Main
@@ -163,14 +157,23 @@ export default function RoomsPage() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/contact?service=rooms&occasion=room-stay&space=rooms#enquiry-form"
-                className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] bg-zamra-gold hover:bg-zamra-gold-light text-zamra-obsidian text-xs font-bold uppercase tracking-[0.15em]"
+                className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
               >
-                <span>Open Room Enquiry Form</span>
+                <span>Open Room Enquiry</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
               <a
+                href="https://wa.me/919847144445?text=Hello%20Zamra%20International%2C%20I%20would%20like%20to%20enquire%20about%20rooms%20and%20bridal%2Fguest%20suites."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-[#156038] hover:bg-[#1B7746] text-white text-sm font-semibold transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp Room Desk</span>
+              </a>
+              <a
                 href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
-                className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-[4px] border border-zamra-ink text-zamra-ink hover:bg-zamra-obsidian hover:text-zamra-ivory text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
+                className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full border border-zamra-border hover:border-zamra-gold text-zamra-text text-sm font-medium transition-colors"
               >
                 <Phone className="w-4 h-4" />
                 <span>{ZAMRA_BRAND.contact.phonePrimary}</span>
@@ -179,11 +182,11 @@ export default function RoomsPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-[6px] bg-zamra-obsidian text-zamra-ivory p-8 border border-white/10 space-y-5">
-              <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-zamra-gold">
+            <div className="rounded-2xl bg-[#141413] text-white p-8 border border-white/10 shadow-card space-y-5">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
                 The On-Campus Advantage
-              </div>
-              <ul className="space-y-4 text-sm text-zamra-ivory/75">
+              </span>
+              <ul className="space-y-4 text-sm text-white/75">
                 <li className="border-b border-white/10 pb-4">
                   <strong className="text-white block mb-1">
                     Zero Weather or Traffic Anxiety

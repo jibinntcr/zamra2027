@@ -6,11 +6,11 @@ import { ZAMRA_BRAND } from "@/data/zamra-data";
 export function Footer() {
   return (
     <>
-      <footer className="bg-zamra-obsidian text-zamra-ivory/75 border-t border-white/10 pb-24 md:pb-0">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 pt-20 pb-14">
-          {/* Top Monumental Brand & Direct Enquiry Row */}
+      <footer className="bg-[#121212] text-white/75 border-t border-white/10 pb-24 md:pb-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-20 pb-14">
+          {/* Top Brand & Tour Invitation */}
           <div className="pb-14 mb-14 border-b border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <div className="space-y-5 max-w-xl">
+            <div className="space-y-4 max-w-xl">
               <Link href="/" className="inline-block">
                 <Image
                   src="/img/logo.png"
@@ -21,116 +21,115 @@ export function Footer() {
                   className="h-14 w-auto object-contain"
                 />
               </Link>
-              <p className="font-display text-2xl sm:text-3xl text-zamra-ivory font-normal leading-snug">
+              <p className="font-display text-2xl sm:text-3xl text-white font-medium leading-snug">
                 Where every occasion{" "}
-                <span className="italic text-zamra-gold">finds its space</span>{" "}
-                in North Kalamassery, Kochi.
+                <span className="italic text-zamra-gold-light">
+                  finds its space
+                </span>{" "}
+                in Kalamassery, Kochi.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href="/contact#enquiry-form"
-                className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-[4px] bg-zamra-gold hover:bg-zamra-gold-light text-zamra-obsidian text-xs font-bold uppercase tracking-[0.15em] transition-colors"
+                href="/contact?service=site-visit#enquiry-form"
+                className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
               >
-                <span>Check Availability</span>
+                <span>Book Private Tour</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/contact?service=site-visit#enquiry-form"
-                className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-[4px] border border-white/20 hover:border-zamra-gold text-zamra-ivory text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
+                href="/contact#enquiry-form"
+                className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full border border-white/20 hover:border-zamra-gold text-white text-sm font-medium transition-colors"
               >
-                <span>Schedule a Site Visit</span>
+                <span>Send Enquiry</span>
               </Link>
             </div>
           </div>
 
-          {/* 4-Column Architectural Index */}
+          {/* 4-Column Hospitality Directory */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 text-sm">
-            {/* Navigation */}
             <div className="lg:col-span-3 space-y-4">
-              <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-zamra-gold">
-                01 / Index
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
+                Explore
               </div>
-              <ul className="space-y-2.5 text-zamra-ivory/75">
+              <ul className="space-y-2.5 text-white/75">
                 <li>
-                  <Link href="/" className="hover:text-zamra-ivory transition-colors">
+                  <Link href="/" className="hover:text-white transition-colors">
                     Home
                   </Link>
                 </li>
                 <li>
-                  <Link href="/venue" className="hover:text-zamra-ivory transition-colors">
-                    The Venue &amp; Capacities
+                  <Link href="/venue" className="hover:text-white transition-colors">
+                    Venue &amp; Capacities
                   </Link>
                 </li>
                 <li>
-                  <Link href="/events" className="hover:text-zamra-ivory transition-colors">
-                    Events &amp; Production
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/rooms" className="hover:text-zamra-ivory transition-colors">
+                  <Link href="/rooms" className="hover:text-white transition-colors">
                     Bridal &amp; Guest Suites
                   </Link>
                 </li>
                 <li>
-                  <Link href="/gallery" className="hover:text-zamra-ivory transition-colors">
+                  <Link href="/events" className="hover:text-white transition-colors">
+                    Events &amp; Production
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/gallery" className="hover:text-white transition-colors">
                     Occasion Gallery
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="hover:text-zamra-ivory transition-colors">
+                  <Link href="/contact" className="hover:text-white transition-colors">
                     Contact &amp; Directions
                   </Link>
                 </li>
                 <li>
-                  <a href="/brand" className="text-zamra-gold/85 hover:text-zamra-gold transition-colors">
+                  <a href="/brand" className="text-zamra-gold-light/90 hover:text-zamra-gold-light transition-colors">
                     Brand Guidelines
                   </a>
                 </li>
               </ul>
             </div>
 
-            {/* Spaces */}
             <div className="lg:col-span-3 space-y-4">
-              <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-zamra-gold">
-                02 / Spaces
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
+                Venue Spaces
               </div>
-              <ul className="space-y-2.5 text-zamra-ivory/75">
+              <ul className="space-y-2.5 text-white/75">
                 <li>
-                  <Link href="/venue#main-hall" className="hover:text-zamra-ivory transition-colors">
+                  <Link href="/venue#main-hall" className="hover:text-white transition-colors">
                     Main Convention Hall (3,500)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/venue#exhibition-hall" className="hover:text-zamra-ivory transition-colors">
-                    Pillarless Exhibition Floor
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/venue#dining-hall" className="hover:text-zamra-ivory transition-colors">
+                  <Link href="/venue#dining-hall" className="hover:text-white transition-colors">
                     Same-Level Banquet (~800)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/venue#mini-hall" className="hover:text-zamra-ivory transition-colors">
+                  <Link href="/venue#exhibition-hall" className="hover:text-white transition-colors">
+                    Pillarless Exhibition Floor
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/venue#mini-hall" className="hover:text-white transition-colors">
                     The Mini Hall
                   </Link>
                 </li>
                 <li>
-                  <Link href="/events#engagement-modes" className="hover:text-zamra-ivory transition-colors">
+                  <Link href="/events#engagement-modes" className="hover:text-white transition-colors">
                     Turnkey Event Management
                   </Link>
                 </li>
               </ul>
             </div>
 
-            {/* Campus Address */}
             <div className="lg:col-span-3 space-y-4">
-              <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-zamra-gold">
-                03 / Campus
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
+                Kalamassery Campus
               </div>
-              <address className="not-italic text-zamra-ivory/75 leading-relaxed">
+              <address className="not-italic text-white/75 leading-relaxed">
                 {ZAMRA_BRAND.location.line1}
                 <br />
                 {ZAMRA_BRAND.location.line2}
@@ -141,63 +140,60 @@ export function Footer() {
                 href={ZAMRA_BRAND.location.mapsDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-zamra-gold hover:text-zamra-gold-light"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-zamra-gold-light hover:underline"
               >
-                <span>Google Maps Directions</span>
+                <span>Open in Google Maps</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
 
-            {/* Bookings Desk & Confirmed Profiles */}
             <div className="lg:col-span-3 space-y-4">
-              <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-zamra-gold">
-                04 / Desk &amp; Social
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
+                Direct Concierge
               </div>
               <div className="space-y-1.5">
                 <a
                   href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
-                  className="block font-display text-2xl text-zamra-ivory hover:text-zamra-gold transition-colors"
+                  className="block font-display text-2xl text-white hover:text-zamra-gold-light transition-colors"
                 >
                   {ZAMRA_BRAND.contact.phonePrimary}
                 </a>
                 <a
                   href={`tel:${ZAMRA_BRAND.contact.phoneSecondaryTel}`}
-                  className="block text-xs text-zamra-ivory/50 hover:text-zamra-ivory transition-colors"
+                  className="block text-xs text-white/50 hover:text-white transition-colors"
                 >
                   {ZAMRA_BRAND.contact.phoneSecondary} (secondary desk)
                 </a>
                 <a
                   href={`mailto:${ZAMRA_BRAND.contact.email}`}
-                  className="block text-xs text-zamra-ivory/75 hover:text-zamra-gold transition-colors pt-1"
+                  className="block text-xs text-white/75 hover:text-zamra-gold-light transition-colors pt-1"
                 >
                   {ZAMRA_BRAND.contact.email}
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2 text-xs uppercase tracking-[0.14em] font-semibold text-zamra-ivory/65">
+              <div className="flex flex-wrap items-center gap-2.5 pt-2">
                 <a
                   href={ZAMRA_BRAND.socials.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-zamra-gold transition-colors"
+                  className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-zamra-gold hover:text-[#121212] text-xs font-medium text-white/85 transition-colors"
                 >
                   Instagram
                 </a>
-                <span className="text-white/20">/</span>
                 <a
                   href={ZAMRA_BRAND.socials.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-zamra-gold transition-colors"
+                  className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-zamra-gold hover:text-[#121212] text-xs font-medium text-white/85 transition-colors"
                 >
                   Facebook
                 </a>
-                <span className="text-white/20">/</span>
                 <a
                   href={ZAMRA_BRAND.socials.linktree}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-zamra-gold transition-colors"
+                  className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-zamra-gold hover:text-[#121212] text-xs font-medium text-white/85 transition-colors"
                 >
                   Linktree
                 </a>
@@ -205,37 +201,38 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-16 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zamra-ivory/45">
+          <div className="mt-16 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/45">
             <p>&copy; {new Date().getFullYear()} {ZAMRA_BRAND.name}.</p>
             <p>Kalamassery, Kochi &bull; Venue &bull; Suites &bull; Event Management</p>
           </div>
         </div>
       </footer>
 
-      {/* Mobile Sticky Bottom Concierge Bar (Modern Architectural Bar, 44px Touch Targets) */}
+      {/* Mobile Sticky Glass Concierge Bar */}
       <div
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0A0A09]/95 backdrop-blur-2xl border-t border-white/15 px-3 pt-2.5 pb-safe-mobile grid grid-cols-12 gap-2"
+        style={{ backgroundColor: "rgba(18, 18, 18, 0.92)" }}
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-2xl border-t border-white/15 px-3 pt-2.5 pb-safe-mobile grid grid-cols-12 gap-2"
         aria-label="Mobile quick actions"
       >
         <a
           href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
           aria-label="Call Zamra Bookings Desk"
-          className="col-span-2 min-h-[44px] inline-flex items-center justify-center rounded-[4px] border border-white/15 bg-white/[0.04] text-zamra-gold"
+          className="col-span-2 min-h-[44px] inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-zamra-gold-light"
         >
           <Phone className="w-4 h-4" />
         </a>
         <Link
-          href="/contact#enquiry-form"
-          className="col-span-5 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 rounded-[4px] bg-zamra-gold text-zamra-obsidian text-[11px] font-bold uppercase tracking-[0.13em]"
+          href="/contact?service=site-visit#enquiry-form"
+          className="col-span-5 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 rounded-full bg-zamra-gold text-[#121212] text-xs font-semibold"
         >
-          <span>Inquire</span>
+          <span>Private Tour</span>
           <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
         </Link>
         <a
           href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="col-span-5 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 rounded-[4px] bg-[#156038] text-white text-[11px] font-bold uppercase tracking-[0.13em]"
+          className="col-span-5 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 rounded-full bg-[#156038] text-white text-xs font-semibold"
         >
           <MessageCircle className="w-3.5 h-3.5 shrink-0" />
           <span>WhatsApp</span>

@@ -4,26 +4,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 
 const WORLDS = [
   {
     key: "weddings",
-    index: "01",
     tabLabel: "Weddings & Receptions",
-    eyebrow: "Warm Celebration Atmosphere",
+    moodBadge: "Warm Celebration Atmosphere",
     title: "Dressed in golden light, florals, and family warmth.",
     description:
-      "Three thousand well-wishers arrive beneath a rain-sheltered canopy, step into a cool auditorium where twin LED walls frame your stage—and walk straight onto the 800-seat dining floor without climbing a single stair.",
+      "Three thousand well-wishers arrive under a rain-sheltered canopy, step into a cool auditorium where twin LED walls frame your floral stage—and move straight onto the 800-seat banquet floor without climbing a single stair.",
     stats: [
-      { label: "Auditorium", value: "Up to 3,500" },
+      { label: "Ceremony Seating", value: "Up to 3,500" },
       { label: "Same-Level Feast", value: "~800 / Sitting" },
       { label: "Bridal Sanctuary", value: "AC + Lockers" }
     ],
     highlights: [
       "Nikah, Vivaham, Betrothals & Grand Evening Receptions",
-      "Soaring coffered ceiling for floral chandeliers & indoor crane shots",
-      "Sadhya rows or live timber-pergola buffet counters on the same floor"
+      "High coffered ceiling for suspended florals & indoor crane shots",
+      "Traditional sadhya rows or artisanal timber-pergola live buffets"
     ],
     primaryImg: "/img/celebrations/royal-gold-stage.webp",
     primaryAlt: "Royal chandelier wedding stage and illuminated golden steps at Zamra",
@@ -31,27 +30,25 @@ const WORLDS = [
     secondaryAlt: "Wedding couple celebrating beneath confetti shower and floral chandelier",
     tertiaryImg: "/img/celebrations/draped-banquet-pavilion.webp",
     tertiaryAlt: "Chandelier-draped reception banquet pavilion and live buffet hospitality at Zamra",
-    enquiryHref: "/contact?service=venue-and-events&occasion=wedding#enquiry-form",
-    enquiryLabel: "Plan a Wedding",
+    tourHref: "/contact?service=site-visit&occasion=wedding#enquiry-form",
     galleryHref: "/gallery?occasion=weddings"
   },
   {
     key: "intimate",
-    index: "02",
-    tabLabel: "Pre-Wedding & Milestones",
-    eyebrow: "Boutique Intimacy • The Mini Hall",
-    title: "Intimate scale with the full poise of a five-star campus.",
+    tabLabel: "Pre-Wedding & Mini Hall",
+    moodBadge: "Boutique Intimacy",
+    title: "Intimate celebrations with five-star campus poise.",
     description:
-      "Not every occasion calls for 3,000 seats. Our wave-baffled Mini Hall and tailored banquet partitions host engagements, haldi and mehendi nights, family anniversaries, and musical evenings with effortless 500+ car parking.",
+      "Our wave-baffled Mini Hall and tailored banquet partitions host engagements, haldi and mehendi evenings, milestone birthdays, and family dinners with private dressing access and 500+ car parking.",
     stats: [
-      { label: "Dedicated Space", value: "The Mini Hall" },
-      { label: "Acoustics & HVAC", value: "100% Central" },
-      { label: "Production", value: "Boutique Stage" }
+      { label: "Boutique Venue", value: "The Mini Hall" },
+      { label: "Climate & Sound", value: "Wave Baffles" },
+      { label: "Event Styling", value: "Custom Stage" }
     ],
     highlights: [
-      "Custom pastel floral arches, lounge seating & candlelit dining",
-      "Private dressing & green room access for immediate family",
-      "Book the hall alone or ask Zamra’s planners to style every detail"
+      "Pastel floral arches, lounge seating & warm candlelit dining",
+      "On-site AC dressing suites for immediate family elders & hosts",
+      "Hire the space alone or ask Zamra’s planners to style every detail"
     ],
     primaryImg: "/img/celebrations/mini-hall-boutique-stage.webp",
     primaryAlt: "Boutique floral arch stage inside The Mini Hall at Zamra International",
@@ -59,18 +56,16 @@ const WORLDS = [
     secondaryAlt: "Crystal Chiavari gala dining beneath radial draped chandelier canopy",
     tertiaryImg: "/img/celebrations/blossom-welcome-promenade.webp",
     tertiaryAlt: "Blossom-lined welcome mocktail bar at Zamra International",
-    enquiryHref: "/contact?service=venue-and-events&occasion=celebration&space=mini-hall#enquiry-form",
-    enquiryLabel: "Plan a Milestone",
+    tourHref: "/contact?service=site-visit&occasion=celebration&space=mini-hall#enquiry-form",
     galleryHref: "/gallery?occasion=weddings"
   },
   {
     key: "conferences",
-    index: "03",
     tabLabel: "Conferences & Summits",
-    eyebrow: "Composed Executive Precision",
+    moodBadge: "Composed Executive Precision",
     title: "Protocol-ready command for congresses and convocations.",
     description:
-      "Positioned in North Kalamassery beside Government Medical College and minutes from CUSAT and NUALS, Zamra delivers unobstructed sightlines, front-row VIP leather lounges, and rapid single-level delegate dining.",
+      "Adjacent to Government Medical College and minutes from CUSAT and NUALS in North Kalamassery, Zamra delivers unobstructed sightlines, camel-leather VIP front lounges, and rapid single-level delegate dining.",
     stats: [
       { label: "Plenary Theatre", value: "Up to 3,500" },
       { label: "Front Protocol", value: "VIP Lounges" },
@@ -87,22 +82,20 @@ const WORLDS = [
     secondaryAlt: "Keynote speaker at the main podium addressing delegates",
     tertiaryImg: "/img/webp/gallery-04.webp",
     tertiaryAlt: "Camel leather VIP lounge seating in the front row",
-    enquiryHref: "/contact?service=venue-and-events&occasion=conference#enquiry-form",
-    enquiryLabel: "Request Summit RFP",
+    tourHref: "/contact?service=site-visit&occasion=conference#enquiry-form",
     galleryHref: "/gallery?occasion=conferences"
   },
   {
     key: "exhibitions",
-    index: "04",
     tabLabel: "Exhibitions & Trade Fairs",
-    eyebrow: "Pillarless Commercial Arena",
-    title: "An unbroken marble canvas engineered for high-footfall trade.",
+    moodBadge: "Pillarless Commercial Arena",
+    title: "An unbroken marble canvas built for high-footfall trade.",
     description:
-      "The column-free floor reconfigures into multi-aisle B2B and consumer expos supporting custom retail pavilions, overhead track spotlighting, ground-level cargo load-in, and heavy-duty generator backup.",
+      "The column-free floor reconfigures rapidly into multi-aisle B2B and consumer expos supporting custom retail pavilions, overhead track spotlighting, ground-level cargo load-in, and heavy-duty generator backup.",
     stats: [
-      { label: "Floor Geometry", value: "Pillarless" },
+      { label: "Floor Geometry", value: "100% Pillarless" },
       { label: "Visitor Parking", value: "500+ Cars" },
-      { label: "Power & Chiller", value: "100% Backup" }
+      { label: "Power & HVAC", value: "Full Backup" }
     ],
     highlights: [
       "Proven host for apparel, textile, medical, lifestyle & tech expos",
@@ -115,8 +108,7 @@ const WORLDS = [
     secondaryAlt: "Custom LED-lit timber retail booth at Zamra exhibition hall",
     tertiaryImg: "/img/webp/gallery-14.webp",
     tertiaryAlt: "Spotlighted commercial display aisles at Zamra expo",
-    enquiryHref: "/contact?service=venue-and-events&occasion=exhibition&space=exhibition-hall#enquiry-form",
-    enquiryLabel: "Inquire Expo Floor",
+    tourHref: "/contact?service=site-visit&occasion=exhibition&space=exhibition-hall#enquiry-form",
     galleryHref: "/gallery?occasion=exhibitions"
   }
 ] as const;
@@ -124,86 +116,67 @@ const WORLDS = [
 export function OccasionTransformer() {
   const [activeKey, setActiveKey] = useState<string>("weddings");
   const current = WORLDS.find((w) => w.key === activeKey) ?? WORLDS[0];
-  const isExecutive = current.key === "conferences" || current.key === "exhibitions";
 
   return (
     <section
-      className={`relative py-24 sm:py-32 transition-colors duration-700 ${
-        isExecutive ? "bg-zamra-slate" : "bg-zamra-obsidian"
-      } text-zamra-ivory`}
+      className="py-24 sm:py-32 bg-zamra-subtle border-y border-zamra-border transition-colors"
       aria-labelledby="transformer-heading"
     >
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-8">
-        {/* Editorial Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+        {/* Header + Soft Pill Switcher */}
+        <div className="space-y-6 mb-10">
           <div className="space-y-3 max-w-2xl">
-            <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-zamra-gold">
-              <span className="w-7 h-px bg-zamra-gold" />
-              <span>One Campus, Four Worlds</span>
-            </div>
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
+              One Campus, Four Worlds
+            </span>
             <h2
               id="transformer-heading"
-              className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.05] tracking-[-0.015em]"
+              className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
             >
-              See how Zamra transforms around{" "}
-              <span className="italic text-zamra-gold">your occasion.</span>
+              See how the same landmark shifts mood for every occasion.
             </h2>
           </div>
-          <p className="text-sm text-zamra-ivory/60 max-w-sm">
-            Select your event format below to inspect real photography, spatial
-            capacities, and production capabilities.
-          </p>
-        </div>
 
-        {/* Clean Architectural Hairline Tab Bar */}
-        <div
-          className="grid grid-cols-2 lg:grid-cols-4 border-b border-white/10 mb-14"
-          role="tablist"
-          aria-label="Select occasion type"
-        >
-          {WORLDS.map((world) => {
-            const active = world.key === activeKey;
-            return (
-              <button
-                key={world.key}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveKey(world.key)}
-                className={`relative text-left py-5 px-3 sm:px-5 transition-colors focus:outline-none border-b-2 ${
-                  active
-                    ? "border-zamra-gold text-zamra-ivory bg-white/[0.03]"
-                    : "border-transparent text-zamra-ivory/45 hover:text-zamra-ivory/80"
-                }`}
-              >
-                <span
-                  className={`block text-[10px] font-mono tracking-widest mb-1 ${
-                    active ? "text-zamra-gold" : "text-zamra-ivory/35"
+          <div
+            className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-zamra-surface border border-zamra-border shadow-card"
+            role="tablist"
+            aria-label="Select event format"
+          >
+            {WORLDS.map((world) => {
+              const active = world.key === activeKey;
+              return (
+                <button
+                  key={world.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveKey(world.key)}
+                  className={`min-h-[40px] px-4 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] font-semibold transition-all ${
+                    active
+                      ? "bg-[#121212] text-zamra-gold-light shadow-sm"
+                      : "text-zamra-muted hover:text-zamra-text"
                   }`}
                 >
-                  {world.index}
-                </span>
-                <span className="block text-xs sm:text-[13px] font-semibold uppercase tracking-[0.12em]">
                   {world.tabLabel}
-                </span>
-              </button>
-            );
-          })}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Asymmetric Editorial Lookbook Spread */}
+        {/* Photography + Modular Cards Grid */}
         <AnimatePresence mode="wait">
           <motion.div
             key={current.key}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
           >
-            {/* Left 7 Cols: Crisp Gallery Frames */}
-            <div className="lg:col-span-7 grid grid-cols-12 gap-3">
-              <div className="col-span-12 relative aspect-[16/10] rounded-[6px] overflow-hidden bg-zamra-noir border border-white/10">
+            {/* Left 7 Cols: Bento Photography Collage */}
+            <div className="lg:col-span-7 grid grid-cols-12 gap-4">
+              <div className="col-span-12 relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#121212] shadow-card">
                 <Image
                   src={current.primaryImg}
                   alt={current.primaryAlt}
@@ -212,8 +185,11 @@ export function OccasionTransformer() {
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover"
                 />
+                <div className="absolute top-4 left-4 px-4 py-1.5 rounded-full bg-[#121212]/75 backdrop-blur-md border border-white/15 text-xs font-medium text-zamra-gold-light">
+                  {current.moodBadge}
+                </div>
               </div>
-              <div className="col-span-6 relative aspect-[3/2] rounded-[6px] overflow-hidden bg-zamra-noir border border-white/10">
+              <div className="col-span-6 relative aspect-[3/2] rounded-2xl overflow-hidden bg-[#121212] shadow-card">
                 <Image
                   src={current.secondaryImg}
                   alt={current.secondaryAlt}
@@ -228,7 +204,7 @@ export function OccasionTransformer() {
                   }
                 />
               </div>
-              <div className="col-span-6 relative aspect-[3/2] rounded-[6px] overflow-hidden bg-zamra-noir border border-white/10">
+              <div className="col-span-6 relative aspect-[3/2] rounded-2xl overflow-hidden bg-[#121212] shadow-card">
                 <Image
                   src={current.tertiaryImg}
                   alt={current.tertiaryAlt}
@@ -240,55 +216,56 @@ export function OccasionTransformer() {
               </div>
             </div>
 
-            {/* Right 5 Cols: Editorial Story & Architectural Spec Table */}
-            <div className="lg:col-span-5 space-y-7 lg:pt-2">
-              <div className="space-y-3">
-                <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zamra-gold">
-                  {current.eyebrow}
-                </div>
-                <h3 className="font-display text-3xl sm:text-4xl font-medium text-zamra-ivory leading-[1.12]">
+            {/* Right 5 Cols: Elevated Modular Info Card */}
+            <div className="lg:col-span-5 rounded-2xl bg-zamra-surface border border-zamra-border p-7 sm:p-9 shadow-card flex flex-col justify-between space-y-6">
+              <div className="space-y-5">
+                <h3 className="font-display text-3xl sm:text-4xl font-medium text-zamra-text leading-[1.14] tracking-[-0.015em]">
                   {current.title}
                 </h3>
-                <p className="text-zamra-ivory/70 text-sm sm:text-[15px] leading-relaxed">
+                <p className="text-zamra-muted text-sm sm:text-[15px] leading-relaxed">
                   {current.description}
                 </p>
+
+                {/* 3 Modular Stat Tiles */}
+                <div className="grid grid-cols-3 gap-2.5">
+                  {current.stats.map((st) => (
+                    <div
+                      key={st.label}
+                      className="rounded-xl bg-zamra-subtle border border-zamra-border p-3"
+                    >
+                      <div className="text-[11px] text-zamra-muted font-medium">
+                        {st.label}
+                      </div>
+                      <div className="font-display text-lg sm:text-xl font-semibold text-zamra-text mt-0.5">
+                        {st.value}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <ul className="space-y-2.5 text-sm text-zamra-text pt-1">
+                  {current.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span className="w-5 h-5 rounded-full bg-zamra-gold/15 text-zamra-gold-deep inline-flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="w-3 h-3" />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              {/* Hairline Architectural Specs */}
-              <div className="grid grid-cols-3 divide-x divide-white/10 border-y border-white/10 py-5">
-                {current.stats.map((st, i) => (
-                  <div key={st.label} className={i === 0 ? "pr-3" : "px-3.5"}>
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zamra-ivory/45">
-                      {st.label}
-                    </div>
-                    <div className="font-display text-xl sm:text-2xl font-semibold text-zamra-gold mt-1">
-                      {st.value}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Clean Editorial List */}
-              <ul className="space-y-3 text-sm text-zamra-ivory/80">
-                {current.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-zamra-gold shrink-0 mt-2" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-zamra-border">
                 <Link
-                  href={current.enquiryHref}
-                  className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] bg-zamra-gold hover:bg-zamra-gold-light text-zamra-obsidian text-xs font-bold uppercase tracking-[0.15em] transition-colors"
+                  href={current.tourHref}
+                  className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-[13px] font-semibold shadow-gold transition-all"
                 >
-                  <span>{current.enquiryLabel}</span>
+                  <span>Book Private Tour</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href={current.galleryHref}
-                  className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-[4px] border border-white/20 hover:border-zamra-gold text-zamra-ivory text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-full border border-zamra-border hover:border-zamra-gold text-zamra-text text-[13px] font-medium transition-colors"
                 >
                   <span>View Gallery</span>
                   <ArrowRight className="w-4 h-4" />
