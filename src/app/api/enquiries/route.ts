@@ -18,7 +18,6 @@ const VALID_SERVICES = new Set<RequestedServiceType>([
   "venue-and-events",
   "venue-only",
   "event-management",
-  "rooms",
   "site-visit"
 ]);
 
@@ -27,8 +26,7 @@ const VALID_OCCASIONS = new Set<OccasionType>([
   "celebration",
   "corporate",
   "conference",
-  "exhibition",
-  "room-stay"
+  "exhibition"
 ]);
 
 const VALID_STATUSES = new Set<EnquiryStatusType>([

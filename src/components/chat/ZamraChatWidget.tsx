@@ -28,17 +28,17 @@ interface UIMessageItem {
 
 const INITIAL_SUGGESTIONS: Record<ChatLanguage, string[]> = {
   en: [
-    "What are Zamra’s 4 core services?",
+    "What services does Zamra offer?",
     "Halls & guest capacities",
     "Event decoration & event management",
-    "Bridal suites & on-site guest rooms",
+    "Dressing & VIP green rooms",
     "Location, parking & venue tour"
   ],
   ml: [
     "സാംറയിലെ പ്രധാന സേവനങ്ങൾ എന്തൊക്കെയാണ്?",
     "ഹാളുകളുടെ കപ്പാസിറ്റിയും സൗകര്യങ്ങളും",
     "ഇവന്റ് ഡെക്കറേഷനും മാനേജ്‌മെന്റും",
-    "ബ്രൈഡൽ സ്യൂട്ടുകളും ഗസ്റ്റ് റൂമുകളും",
+    "ഡ്രസ്സിംഗ് & ഗ്രീൻ റൂം സൗകര്യങ്ങൾ",
     "പാർക്കിംഗും ലൊക്കേഷനും"
   ]
 };
@@ -48,7 +48,7 @@ const WELCOME_MESSAGE: Record<ChatLanguage, UIMessageItem> = {
     id: "welcome-en",
     role: "assistant",
     content:
-      "Welcome to **Zamra International** in North Kalamassery, Kochi. Ask me anything in **English** or **മലയാളം** about our pillarless halls, **Event Decoration**, **Event Management**, or **Bridal Suites & Guest Rooms**.",
+      "Welcome to **Zamra International Convention & Exhibition Centre** in North Kalamassery, Kochi. Ask me anything in **English** or **മലയാളം** about our pillarless halls, step-free dining, **Event Decoration**, or **Event Management**.",
     actions: [
       { label: "Share Date & Contact", action: "open-enquiry" },
       { label: "മലയാളത്തിൽ ചാറ്റ് ചെയ്യാം", action: "switch-ml" }
@@ -58,7 +58,7 @@ const WELCOME_MESSAGE: Record<ChatLanguage, UIMessageItem> = {
     id: "welcome-ml",
     role: "assistant",
     content:
-      "കൊച്ചി നോർത്ത് കളമശ്ശേരിയിലെ **സാംറ ഇന്റർനാഷണലിലേക്ക്** സ്വാഗതം! ഞങ്ങളുടെ ഹാളുകൾ, **ഇവന്റ് ഡെക്കറേഷൻ**, **ഇവന്റ് മാനേജ്‌മെന്റ്**, **ബ്രൈഡൽ സ്യൂട്ടുകൾ & ഗസ്റ്റ് റൂമുകൾ** എന്നിവയെക്കുറിച്ച് മലയാളത്തിലോ ഇംഗ്ലീഷിലോ ചോദിക്കാം.",
+      "കൊച്ചി നോർത്ത് കളമശ്ശേരിയിലെ **സാംറ ഇന്റർനാഷണൽ കൺവെൻഷൻ & എക്സിബിഷൻ സെന്ററിലേക്ക്** സ്വാഗതം! ഞങ്ങളുടെ ഹാളുകൾ, ഡൈനിംഗ് സൗകര്യങ്ങൾ, **ഇവന്റ് ഡെക്കറേഷൻ**, **ഇവന്റ് മാനേജ്‌മെന്റ്** എന്നിവയെക്കുറിച്ച് മലയാളത്തിലോ ഇംഗ്ലീഷിലോ ചോദിക്കാം.",
     actions: [
       { label: "തീയതിയും വിവരങ്ങളും നൽകുക", action: "open-enquiry" },
       { label: "Switch to English", action: "switch-en" }
@@ -164,8 +164,8 @@ export function ZamraChatWidget() {
           role: "assistant",
           content:
             nextLang === "ml"
-              ? "ഭാഷ **മലയാളത്തിലേക്ക്** മാറ്റിയിരിക്കുന്നു. സാംറയുടെ ഹാളുകൾ, ഇവന്റ് ഡെക്കറേഷൻ, ഇവന്റ് മാനേജ്‌മെന്റ്, റൂമുകൾ എന്നിവയെക്കുറിച്ച് ചോദിക്കാം."
-              : "Switched to **English**. Ask me about Zamra’s halls, Event Decoration, Event Management, or Bridal Suites & Guest Rooms."
+              ? "ഭാഷ **മലയാളത്തിലേക്ക്** മാറ്റിയിരിക്കുന്നു. സാംറയുടെ ഹാളുകൾ, ഇവന്റ് ഡെക്കറേഷൻ, ഇവന്റ് മാനേജ്‌മെന്റ് എന്നിവയെക്കുറിച്ച് ചോദിക്കാം."
+              : "Switched to **English**. Ask me about Zamra’s convention & exhibition halls, Event Decoration, or Event Management."
         }
       ];
     });
@@ -582,8 +582,8 @@ export function ZamraChatWidget() {
                         <option value="exhibition">
                           {language === "ml" ? "എക്സിബിഷൻ" : "Exhibition"}
                         </option>
-                        <option value="room-stay">
-                          {language === "ml" ? "റൂം / സ്യൂട്ട്" : "Rooms & Suites"}
+                        <option value="corporate">
+                          {language === "ml" ? "കോർപ്പറേറ്റ് ഇവന്റ്" : "Corporate Event"}
                         </option>
                       </select>
                       <input

@@ -25,9 +25,9 @@
    - Weddings, receptions, and private celebrations carry warm ivory-and-gold editorial warmth; conferences and exhibitions shift into a composed, structured architectural presentation.
 3. **Authentic Enhanced Photography Only + Explicit Asset Flags:**
    - Edited, de-watermarked, clutter-cleaned, and upscaled all 11 `Zamra Public` photos (`royal-gold-stage.webp`, `chandelier-aisle-arch.webp`, `twilight-porte-cochere.webp`, `couple-celebration-entry.webp`, `wedding-confetti-moment.webp`, `blossom-welcome-promenade.webp`, `draped-banquet-pavilion.webp`, `chandelier-gala-banquet.webp`, `golden-lattice-chandeliers.webp`, `mini-hall-boutique-stage.webp`, `floral-arch-stage.webp`).
-   - Added explicit **"Approved Photo Needed"** flags on `/rooms` where approved Bridal Suite, Guest Room, and VIP Green Room interior photos are still queued before launch.
-4. **Dedicated Rooms Experience & Separate Room Enquiry:**
-   - Following Adlux and LBICC benchmarks, gave **Rooms & Suites** its own dedicated Next.js route (`/rooms`) covering on-site Bridal & Groom Suites, Guest Accommodation, and VIP/Organiser Green Rooms, complete with a direct Room Enquiry path (`/contact?service=rooms&occasion=room-stay&space=rooms#enquiry-form`).
+   - Added explicit **"Approved Interior Photo Queued"** flags on `/rooms` where approved Bridal Dressing Room and VIP Green Room interior photos are queued before launch.
+4. **Dedicated Event-Day Dressing & Green Rooms Clarification:**
+   - Clarified across the site, chat concierge, and `/rooms` that Zamra International is a dedicated Convention & Exhibition Centre providing stage-side air-conditioned Bridal/Groom Dressing Rooms (with lockers) and VIP Speaker/Performer Green Rooms strictly for event-day preparation—with zero hotel or overnight guest rooms.
 5. **Next.js 15 + MongoDB Architecture & Honest Enquiry Confirmation Flow:**
    - Centralised venue data, contacts, halls, rooms, and gallery items in `src/data/zamra-data.ts`, paired with Mongoose schemas (`src/models/Enquiry.ts`, `Hall.ts`, `GalleryItem.ts`) and Next.js App Router API routes (`/api/enquiries`, `/api/availability`, `/api/halls`, `/api/gallery`, `/api/health`).
    - Validated enquiry submissions store directly in MongoDB when `MONGODB_URI` is configured (with graceful preview fallback and transparent status banner when unset) and render confirmation only after HTTP `201` persistence.
@@ -38,11 +38,11 @@
 
 ### Facts to Confirm Before Publishing Final Numbers
 - **Exact Hall Dimensions & Capacities:** Public listings report ~26,000 sq. ft. total convention space, Main Hall capacity up to **3,500 seated / 5,250 floating**, Dining Hall **~800 guests per sitting**, and Parking for **~500 cars & 250 two-wheelers**. Client to confirm exact per-hall sq. ft., ceiling clearance, power load (kVA) for exhibition booths, and exact **Mini Hall** seating capacity.
-- **Rooms Inventory & Booking Policy:** Public listings confirm on-site AC/non-AC bridal & guest rooms with dressing and locker facilities. Client to confirm exact number of overnight guest rooms/suites, room categories, check-in/check-out terms, and whether rooms can be booked standalone or exclusively alongside events.
+- **Backstage Dressing & Green Rooms:** Public convention listings confirm stage-side air-conditioned dressing/changing rooms (typically 2 main AC rooms with locker storage) for brides, grooms, speakers, and performers during events (no hotel or overnight guest rooms).
 - **Secondary Phone Number:** `+91 98471 44445` is verified across public directories and WhatsApp. Confirm whether `+91 98471 33335` (from previous project footer) remains active.
 - **Primary Domain & DNS:** Confirm whether `zamrainternational.com` or `zamrainternational.co.in` will be the canonical production domain (both currently offline/parked) and update canonical/OG URLs accordingly.
 - **Enquiry Database Destination:** Set `MONGODB_URI` (e.g., MongoDB Atlas connection string) in Vercel Project Environment Variables / `.env.local` for persistent production bookings storage.
 
 ### Approved Photography Needed Before Launch
-1. **Rooms & Suites (3–4 photos):** Interior shots of the Bridal & Groom Suite, VIP/Organiser Green Room, and Guest Accommodation beds/ensuite.
+1. **Backstage Dressing & Green Rooms (2 photos):** Interior shots of the Bridal & Groom Dressing Room and VIP Speaker Green Room.
 2. **Daytime Exterior & Parking (1–2 photos):** Wide daytime architectural exterior and full 500+ vehicle parking forecourt view.

@@ -4,7 +4,6 @@ export type RequestedServiceType =
   | "venue-and-events"
   | "venue-only"
   | "event-management"
-  | "rooms"
   | "site-visit";
 
 export type OccasionType =
@@ -13,8 +12,7 @@ export type OccasionType =
   | "celebration"
   | "corporate"
   | "conference"
-  | "exhibition"
-  | "room-stay";
+  | "exhibition";
 
 export type EnquiryStatusType =
   | "new"
@@ -70,7 +68,6 @@ const EnquirySchema = new Schema<IEnquiryDocument>(
         "venue-and-events",
         "venue-only",
         "event-management",
-        "rooms",
         "site-visit"
       ]
     },
@@ -83,8 +80,7 @@ const EnquirySchema = new Schema<IEnquiryDocument>(
         "celebration",
         "corporate",
         "conference",
-        "exhibition",
-        "room-stay"
+        "exhibition"
       ]
     },
     preferredSpace: {

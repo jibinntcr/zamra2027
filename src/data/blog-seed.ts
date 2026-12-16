@@ -26,11 +26,11 @@ export const BLOG_POSTS_SEED: IBlogPostInput[] = [
     seoTitle:
       "Planning a Grand Kerala Wedding in Kochi | Zamra International Kalamassery",
     seoDescription:
-      "Discover how Zamra International's pillarless 3,500-seat hall, step-free 800-seat dining floor, bridal suites, and stage decoration simplify large weddings in Kochi.",
+      "Discover how Zamra International's pillarless 3,500-seat hall, step-free 800-seat dining floor, stage-side bridal dressing rooms, and stage decoration simplify large weddings in Kochi.",
     publishedAt: "2026-11-28T09:00:00.000Z",
     content: `When families begin planning a wedding in Kochi, the conversation naturally starts with guest lists and stage aesthetics. Yet on the day of the celebration, what guests remember most is how effortlessly the occasion moved—from stepping out of the car under cover during a sudden Kerala rain shower to watching the ceremony clearly and walking straight into the feast.
 
-At **Zamra International Convention & Exhibition Centre** in North Kalamassery, every hall and hospitality space was planned around that guest journey.
+At **Zamra International Convention & Exhibition Centre** in North Kalamassery, every hall and backstage facility was planned around that guest journey.
 
 ## Clear Sightlines Across a Pillarless Main Hall
 
@@ -49,17 +49,17 @@ In many multi-storey convention venues, moving thousands of guests between the a
 - **Separate service access** so catering teams operate smoothly behind the scenes
 - **500+ on-site car parking spaces** within GS Business Park near Government Medical College
 
-## In-House Event Decoration, Event Management & Bridal Suites
+## In-House Event Decoration, Event Management & Stage-Side Dressing Rooms
 
 Families hosting at Zamra can tailor how they work with our North Kalamassery team:
 
 - **Event Decoration:** Our team styles the main stage, backdrops, floral arches, and hall ambience around your chosen theme and colour palette.
 - **Event Management:** From pre-event planning schedules to on-the-day guest flow and cue coordination, our coordinators help keep the celebration calm and punctual.
-- **Venue Booking Flexibility:** Prefer working with your own family planner? You can book the venue spaces independently or pair them with Zamra’s decoration and event management services.
-- **Bridal & Groom Dressing Suites:** Air-conditioned private suites close to the stage include built-in lockers for jewellery and valuables, alongside on-site guest rooms for close relatives.
+- **Venue Booking Flexibility:** Prefer working with your own family planner? You can book the convention spaces independently or pair them with Zamra’s decoration and event management services.
+- **Stage-Side Bridal & Groom Dressing Rooms:** Private air-conditioned dressing rooms close to the main stage include built-in lockers for safely storing wedding jewellery and valuables during the event.
 
 :::callout
-Planning an upcoming wedding or family reception in Kochi? Schedule a private walkthrough of the Main Convention Hall, Mini Hall, and Bridal Suites with our North Kalamassery desk.
+Planning an upcoming wedding or family reception in Kochi? Schedule a private walkthrough of the Main Convention Hall, Same-Level Dining Hall, and The Mini Hall with our North Kalamassery desk.
 :::`
   },
   {
@@ -121,7 +121,7 @@ Every host has different preferences. You may book **Venue Hire** on its own and
     subtitle:
       "Why institutional organisers and trade bodies choose North Kalamassery for high-attendance plenaries and commercial expos.",
     excerpt:
-      "From unobstructed auditorium plenaries to ground-level exhibition loading, backup power, and VIP green rooms near Government Medical College.",
+      "From unobstructed auditorium plenaries to ground-level exhibition loading, backup power, and VIP speaker green rooms near Government Medical College.",
     category: "Conferences & Exhibitions",
     coverImage: "/img/webp/gallery-16.webp",
     coverAlt:
@@ -142,7 +142,7 @@ Every host has different preferences. You may book **Venue Hire** on its own and
     seoDescription:
       "Pillarless exhibition hall, 3,500-seat convention auditorium, VIP green rooms, and 500+ car parking in North Kalamassery, Kochi.",
     publishedAt: "2026-11-06T08:30:00.000Z",
-    content: `Positioned at **GS Business Park in North Kalamassery**—minutes from major arterial highway corridors, institutional campuses, and Government Medical College—Zamra International serves as an accessible anchor for medical congresses, academic convocations, corporate town halls, and multi-day B2B trade shows.
+    content: `Positioned at **GS Business Park in North Kalamassery**—minutes from major arterial highway corridors, institutional campuses, CUSAT, NUALS, and Government Medical College—Zamra International serves as an accessible anchor for medical congresses, academic convocations, corporate town halls, and multi-day B2B trade shows.
 
 ## Pillarless Exhibition Floor Built for Multi-Stall Layouts
 
@@ -155,12 +155,12 @@ Exhibition organisers require uninterrupted floor grids where corner booths, cen
 
 ![Full-capacity conference plenary inside Zamra International](/img/webp/gallery-08.webp)
 
-## Protocol-Ready Plenary & VIP Green Rooms
+## Protocol-Ready Plenary & VIP Speaker Green Rooms
 
 For leadership summits and institutional conventions, the auditorium transitions cleanly into theatre rows fronted by plush VIP lounge seating.
 
 - **Front-row dignitary seating** with clear podium and twin LED screen visibility
-- **VIP & Organiser Green Rooms** positioned near the stage for speaker briefings, protocol hospitality, and quiet preparation
+- **VIP Speaker & Organiser Green Rooms** positioned near the stage for speaker briefings, protocol hospitality, and quiet preparation during the conference
 - **Same-level delegate dining** seating around 800 delegates per sitting so lunch breaks stay strictly on schedule
 
 :::callout
@@ -168,52 +168,48 @@ Organising a trade fair, convocation, or medical symposium in Kerala? Contact ou
 :::`
   },
   {
-    slug: "on-site-bridal-suites-and-guest-rooms-campus-guide",
-    title: "Inside Zamra’s On-Site Bridal Suites, Guest Rooms & Green Rooms",
+    slug: "campus-facilities-parking-accessibility-and-green-rooms-guide",
+    title: "Campus Infrastructure Guide: 500+ Car Parking, Step-Free Access & Green Rooms",
     subtitle:
-      "How dedicated campus accommodation keeps wedding families, out-of-town elders, and visiting speakers rested right beside the halls.",
+      "How GS Business Park parking, wheelchair-friendly single-level circulation, backup power, and stage-side dressing rooms keep large events effortless.",
     excerpt:
-      "A practical guide to the three distinct room categories on campus—private dressing suites with lockers, guest rooms, and stage-side VIP green rooms.",
+      "An organiser’s checklist of Zamra International’s convention infrastructure—from covered guest arrival and 500+ car parking to backstage AC dressing and green rooms.",
     category: "Architecture & Planning",
     coverImage: "/img/celebrations/twilight-porte-cochere.webp",
     coverAlt:
       "Twilight view of Zamra International covered arrival canopy in North Kalamassery",
     tags: [
-      "Bridal Suites",
-      "Guest Rooms",
-      "VIP Green Rooms",
-      "Guest Comfort"
+      "Campus Facilities",
+      "500+ Car Parking",
+      "Step-Free Access",
+      "Green Rooms"
     ],
-    authorName: "Zamra Hospitality Desk",
-    authorRole: "Rooms & Guest Experience",
+    authorName: "Zamra Operations Desk",
+    authorRole: "Venue & Facility Operations • North Kalamassery",
     readTimeMinutes: 4,
     featured: false,
     published: true,
     seoTitle:
-      "Bridal Suites & On-Site Guest Rooms | Zamra International Kochi",
+      "Convention Facilities, Parking & Green Rooms | Zamra International Kochi",
     seoDescription:
-      "Learn how Zamra International's stage-side bridal suites, on-site AC and non-AC guest rooms, and VIP green rooms support events in Kochi.",
+      "Explore Zamra International's 500+ car parking, wheelchair-accessible single-level halls, generator power backup, and stage-side bridal dressing and VIP green rooms.",
     publishedAt: "2026-10-24T11:00:00.000Z",
-    content: `City traffic between hotels and event venues often adds unnecessary pressure to wedding mornings and full-day conferences. Having calm, private rooms directly inside the convention campus changes the pace of the entire day.
+    content: `Behind every smooth 3,000-guest wedding or multi-day commercial exhibition is practical convention infrastructure—parking turnarounds, rain-sheltered arrival, uninterrupted electrical power, and calm backstage preparation spaces.
 
-At Zamra International, on-site rooms are organised around three distinct purposes:
+Here is how **Zamra International Convention & Exhibition Centre** supports high-attendance occasions at GS Business Park in North Kalamassery:
 
-## 1. Bridal & Groom Dressing Suites
+## 1. Covered Arrival & 500+ On-Site Parking
 
-Located close to the main stage with step-free indoor access, these private air-conditioned suites give the bride, groom, stylists, and immediate family a serene base between ceremonies.
+Navigating city-centre venues often leaves guests circling narrow streets for parking. Zamra’s campus provides paved on-site parking for **500+ cars and 250 two-wheelers**, supported by coach bus turning bays, valet parking assistance, and a wide covered porte-cochère entrance.
 
-- Private air-conditioned dressing and lounge space
-- **Built-in lockers** for safely storing wedding jewellery and valuables
-- Attached restroom and direct indoor route to the stage
+## 2. Wheelchair-Friendly, Step-Free Single-Level Design
 
-## 2. On-Site Guest Rooms (AC & Non-AC Options)
+From the covered drop-off threshold into the Main Convention Hall and straight across to the **800-seat Dining Hall**, the primary guest journey sits on one continuous ground level—making movement effortless for senior citizens, wheelchair users, and families.
 
-For family elders who wish to rest between ceremonies—or out-of-town relatives arriving early in North Kalamassery—Zamra offers both air-conditioned and non-AC guest rooms within the campus, supported by 24/7 generator backup and dedicated campus parking.
+## 3. Stage-Side Bridal Dressing & VIP Green Rooms
 
-## 3. VIP & Organiser Green Rooms
+As a dedicated convention and exhibition centre, Zamra focuses 100% on event-day spaces rather than hotel accommodation. Directly beside the main stage, hosts have access to **air-conditioned dressing and green rooms** equipped with attached restrooms, mirrors, and **built-in lockers** for safely storing bridal jewellery, speaker laptops, or stage valuables during the function.
 
-During conferences, cultural evenings, and exhibitions, keynote speakers, visiting dignitaries, and event directors have quiet air-conditioned green rooms adjacent to the stage for briefings and preparation.
-
-> "Keeping dressing suites, guest rooms, halls, and dining within one North Kalamassery campus removes transit delays when moments matter most."`
+> "Great convention architecture removes friction—giving thousands of guests effortless parking and step-free comfort while giving hosts calm, air-conditioned backstage control."`
   }
 ];

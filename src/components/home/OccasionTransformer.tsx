@@ -17,7 +17,7 @@ const WORLDS = [
     stats: [
       { label: "Seated Capacity", value: "Up to 3,500" },
       { label: "Dining / Sitting", value: "~800 Guests" },
-      { label: "Bridal Suites", value: "AC + Lockers" }
+      { label: "Dressing Rooms", value: "AC + Lockers" }
     ],
     highlights: [
       "Suitable for weddings, receptions, and large family gatherings",
@@ -39,7 +39,7 @@ const WORLDS = [
     moodBadge: "Smaller Family Events",
     title: "Comfortable spaces for engagements and family celebrations.",
     description:
-      "The Mini Hall hosts engagements, pre-wedding events, birthdays, and family dinners with air conditioning, on-site suite access, and parking for 500+ cars.",
+      "The Mini Hall hosts engagements, pre-wedding events, birthdays, and compact seminars (~150–250 guests*) with central air conditioning, dressing room access, and parking for 500+ cars.",
     stats: [
       { label: "Space", value: "The Mini Hall" },
       { label: "Comfort", value: "Central AC" },
@@ -47,7 +47,7 @@ const WORLDS = [
     ],
     highlights: [
       "Ideal for engagements, pre-wedding evenings, and family milestones",
-      "On-site air-conditioned suites for family members and hosts",
+      "Stage-side air-conditioned dressing and green rooms for event prep",
       "Hire the space alone, or ask Zamra about decoration and coordination"
     ],
     primaryImg: "/img/celebrations/mini-hall-boutique-stage.webp",

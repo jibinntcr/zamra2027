@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | Zamra International Kochi"
   },
   description:
-    "Where every occasion finds its space. Host weddings, conferences, exhibitions, and celebrations at Zamra International in North Kalamassery, Kochi—offering venue hire, event decoration, event management, and on-site bridal suites and guest rooms.",
+    "Where every occasion finds its space. Host weddings, conferences, exhibitions, and celebrations at Zamra International Convention & Exhibition Centre in North Kalamassery, Kochi—offering pillarless air-conditioned halls, step-free dining, event decoration, and event management.",
   keywords: [
     "Zamra International",
     "convention centre Kalamassery",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     "wedding venue Kochi",
     "event decoration Kochi",
     "event management Kochi",
-    "bridal suites and guest rooms Kalamassery"
+    "convention hall North Kalamassery"
   ],
   openGraph: {
     type: "website",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title:
       "Zamra International Convention & Exhibition Centre | Kalamassery, Kochi",
     description:
-      "Pillarless halls, on-site bridal suites and guest rooms, event decoration, and event management in North Kalamassery, Kochi.",
+      "Pillarless convention and exhibition halls, step-free 800-seat dining floor, event decoration, and event management in North Kalamassery, Kochi.",
     images: [
       {
         url: "/img/og-share.jpg",
@@ -71,7 +71,7 @@ export default function RootLayout({
     "@type": "EventVenue",
     name: ZAMRA_BRAND.name,
     description:
-      "Convention and exhibition venue in North Kalamassery, Kochi offering venue hire, event decoration, event management, and on-site bridal suites and guest rooms.",
+      "Convention and exhibition centre in North Kalamassery, Kochi offering pillarless air-conditioned halls, step-free dining, event decoration, and event management.",
     telephone: ZAMRA_BRAND.contact.phonePrimary,
     email: ZAMRA_BRAND.contact.email,
     maximumAttendeeCapacity: 5250,

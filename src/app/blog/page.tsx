@@ -72,8 +72,8 @@ export default async function BlogPage() {
                   Plan your occasion with our team.
                 </h2>
                 <p className="text-sm sm:text-base text-white/75 max-w-xl leading-relaxed">
-                  Check date availability for our halls and on-site suites, or
-                  speak with our team about event decoration and event
+                  Check date availability for our convention and exhibition
+                  halls, or speak with our team about stage decoration and event
                   management.
                 </p>
               </div>

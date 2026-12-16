@@ -3,10 +3,10 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  BedDouble,
   Building2,
   Car,
   MessageCircle,
+  ShieldCheck,
   Sparkles,
   Utensils
 } from "lucide-react";
@@ -27,8 +27,8 @@ const CHOREOGRAPHY_STEPS = [
   {
     step: "02",
     stage: "Welcome",
-    title: "Welcome Foyer & Private Suites",
-    text: "While families and speakers get ready in air-conditioned suites with lockers, guests gather comfortably in the welcome area.",
+    title: "Welcome Foyer & Stage Green Rooms",
+    text: "While the bride and groom or keynote speakers prepare in air-conditioned dressing and green rooms with lockers, guests gather in the welcome foyer.",
     image: "/img/celebrations/blossom-welcome-promenade.webp",
     alt: "Covered welcome area at Zamra International"
   },
@@ -242,15 +242,15 @@ export default function HomePage() {
                 </div>
 
                 <div className="font-display text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-white">
-                  4 Services{" "}
+                  3 Services{" "}
                   <span className="text-xl sm:text-2xl font-normal italic text-zamra-gold-light">
                     in one place
                   </span>
                 </div>
                 <p className="text-sm sm:text-[15px] text-white/75 max-w-xl leading-relaxed">
-                  Hire our halls and on-site rooms on their own, or ask Zamra’s
-                  team to help with event decoration, planning, and on-the-day
-                  coordination.
+                  Hire our air-conditioned convention and exhibition halls on
+                  their own, or ask Zamra’s team to help with stage decoration,
+                  event planning, and on-the-day coordination.
                 </p>
               </div>
 
@@ -346,15 +346,15 @@ export default function HomePage() {
                   id="zamra-difference-heading"
                   className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
                 >
-                  Venue, rooms, décor and coordination—
+                  Halls, dining, décor and coordination—
                   <span className="italic text-zamra-gold-deep">
                     all at one campus.
                   </span>
                 </h2>
                 <p className="text-sm sm:text-base text-zamra-muted leading-relaxed">
-                  Keep your ceremony, dining, accommodation, and event support
-                  together in North Kalamassery without moving guests across
-                  town.
+                  Keep your ceremony, conference or exhibition, step-free
+                  dining, and event support together in North Kalamassery
+                  without moving guests across town.
                 </p>
               </div>
 
@@ -368,18 +368,18 @@ export default function HomePage() {
                     cta: "Explore Venue"
                   },
                   {
-                    icon: BedDouble,
-                    title: "On-Site Bridal Suites & Guest Rooms",
-                    desc: "Air-conditioned bridal and groom dressing suites with lockers near the stage, plus guest rooms and VIP green rooms.",
-                    href: "/rooms",
-                    cta: "View Rooms & Suites"
-                  },
-                  {
                     icon: Sparkles,
                     title: "Event Decoration & Event Management",
                     desc: "Hire the venue on its own, or ask Zamra’s team for stage decoration, event planning, and on-the-day coordination.",
                     href: "/events",
                     cta: "Event Services"
+                  },
+                  {
+                    icon: ShieldCheck,
+                    title: "Bridal Dressing & VIP Green Rooms",
+                    desc: "Event-day air-conditioned dressing rooms with lockers near the main stage, plus backstage green rooms for speakers and performers.",
+                    href: "/rooms",
+                    cta: "View Green Rooms"
                   }
                 ].map((pillar) => (
                   <Link
@@ -571,7 +571,7 @@ export default function HomePage() {
                 </h2>
                 <p className="text-sm sm:text-base text-white/75 max-w-xl leading-relaxed">
                   Walk through the Main Convention Hall, the step-free dining
-                  area, The Mini Hall, and our on-site rooms and suites at GS
+                  area, Pillarless Exhibition Hall, and The Mini Hall at GS
                   Business Park.
                 </p>
               </div>

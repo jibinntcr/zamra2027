@@ -11,7 +11,6 @@ import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 const NAV_LINKS = [
   { href: "/venue", label: "Venue" },
-  { href: "/rooms", label: "Rooms & Suites" },
   { href: "/events", label: "Events" },
   { href: "/gallery", label: "Gallery" },
   { href: "/blog", label: "Blog" },

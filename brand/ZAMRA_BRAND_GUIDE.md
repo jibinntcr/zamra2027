@@ -38,7 +38,7 @@ Every touchpoint—from our floating glass web navigation and simplified 5-field
 | :--- | :--- | :--- |
 | **Pillar 01** | **The Venue Precinct** | Four adaptable air-conditioned spaces on one effortless ground level: *Main Convention Hall* (3,500 seated / 5,250 floating\*), *Pillarless Exhibition Floor*, *Same-Level Banquet & Dining Hall* (~800 per sitting), and *The Mini Hall*, backed by 500+ vehicle parking and 100% power backup. |
 | **Pillar 02** | **Zamra Event Management** | Three clear engagement modes: **Venue Hire Only** (bring your own planners), **Ask Zamra to Organise** (in-house creative & technical production), or **Turnkey Venue + Event Management** under one desk. |
-| **Pillar 03** | **Suites & Guest Stays** | Air-conditioned *Bridal & Groom Dressing Suites* with built-in ornament lockers steps backstage, *VIP Speaker & Organiser Green Rooms*, and *Family & Event Guest Accommodation*. |
+| **Pillar 03** | **Backstage Dressing & Green Rooms** | Event-day air-conditioned *Bridal & Groom Dressing Rooms* with built-in ornament lockers steps backstage and *VIP Speaker & Organiser Green Rooms* (convention facility only; no hotel or overnight guest rooms). |
 
 ### 1.3 Adaptive Hospitality Modes
 - **Sunlit Hospitality Mode (Default — `#F9F7F4` / `#FFFFFF` / `#F3F0EB`):** Warm, spacious, photography-forward daylight canvas used across the website and bridal/editorial print.

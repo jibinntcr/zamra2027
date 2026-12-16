@@ -10,8 +10,7 @@ const OCCASION_OPTIONS: { value: string; label: string }[] = [
   { value: "celebration", label: "Private Celebration / Engagement" },
   { value: "corporate", label: "Corporate Event" },
   { value: "conference", label: "Conference / Convention" },
-  { value: "exhibition", label: "Exhibition / Trade Fair" },
-  { value: "room-stay", label: "Rooms & Bridal Suites" }
+  { value: "exhibition", label: "Exhibition / Trade Fair" }
 ];
 
 const OCCASION_MAP: Record<string, string> = Object.fromEntries(
@@ -246,8 +245,8 @@ export function EnquiryFormClient({
           Enquire About Availability
         </h2>
         <p className="text-sm text-zamra-muted">
-          Ask about venue dates, event decoration, event management, rooms and
-          suites, or a venue tour.
+          Ask about hall dates, event decoration, event management, or book a
+          venue tour.
         </p>
       </div>
 
@@ -378,7 +377,7 @@ export function EnquiryFormClient({
           <textarea
             id="notes"
             rows={3}
-            placeholder="Let us know if you are enquiring about venue hire, event decoration, event management, rooms, or a venue tour..."
+            placeholder="Let us know if you are enquiring about hall hire, event decoration, event management, or a venue tour..."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             className="w-full rounded-xl bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text placeholder:text-zamra-muted/65 focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"

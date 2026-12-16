@@ -180,12 +180,12 @@ export default async function BlogArticlePage(context: {
                 {ZAMRA_BRAND.shortName} &bull; North Kalamassery
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-medium leading-snug">
-                Explore our halls, rooms, and event services in person.
+                Explore our halls and event services in person.
               </h2>
               <p className="text-sm sm:text-base text-white/75 leading-relaxed">
                 Check available dates for your wedding, conference, or
                 exhibition—or ask our team about stage decoration, event
-                management, and on-site bridal suites.
+                management, and a guided campus walkthrough.
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link

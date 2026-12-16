@@ -79,7 +79,7 @@ const EMPTY_DRAFT: BlogDraftForm = {
   slug: "",
   subtitle: "",
   excerpt: "",
-  content: `Write your opening paragraph here, introducing the occasion, hall setup, or planning insight at **Zamra International** in North Kalamassery, Kochi.\n\n## Key Highlights\n\n- Pillarless Main Convention Hall accommodating up to 3,500 seated guests\n- Same-level step-free Dining Hall seating about 800 guests per sitting\n- In-house Event Decoration, Event Management, and Bridal Suites\n\n> "Where every occasion finds its space in North Kalamassery, Kochi."`,
+  content: `Write your opening paragraph here, introducing the occasion, hall setup, or planning insight at **Zamra International** in North Kalamassery, Kochi.\n\n## Key Highlights\n\n- Pillarless Main Convention Hall accommodating up to 3,500 seated guests\n- Same-level step-free Dining Hall seating about 800 guests per sitting\n- In-house Event Decoration, Event Management, and 500+ car parking\n\n> "Where every occasion finds its space in North Kalamassery, Kochi."`,
   coverImage: "/img/celebrations/royal-gold-stage.webp",
   coverAlt: "Zamra International Convention & Exhibition Centre",
   category: "Weddings & Celebrations",

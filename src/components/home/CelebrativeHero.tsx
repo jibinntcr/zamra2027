@@ -69,7 +69,7 @@ export function CelebrativeHero() {
               <span>North Kalamassery, Kochi</span>
               <span className="hidden sm:inline text-zamra-gold-light">&bull;</span>
               <span className="text-white/75">
-                Venue &bull; Rooms &bull; Décor &bull; Event Management
+                Convention Halls &bull; Exhibitions &bull; Décor &bull; Event Management
               </span>
             </motion.div>
 
@@ -92,10 +92,10 @@ export function CelebrativeHero() {
               transition={{ duration: 0.7, delay: 0.14 }}
               className="text-base sm:text-lg text-white/80 max-w-xl leading-relaxed"
             >
-              Host your wedding, conference or celebration at Zamra
+              Host your wedding, conference, exhibition or celebration at Zamra
               International in North Kalamassery, Kochi. Explore our pillarless
-              halls and on-site rooms, and ask our team about event décor,
-              planning and coordination.
+              air-conditioned halls and step-free dining floor, and ask our team
+              about event décor, planning and coordination.
             </motion.p>
 
             {/* Primary & Secondary Pill CTAs */}

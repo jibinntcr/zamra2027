@@ -51,15 +51,15 @@ export function getDefaultSuggestions(lang: ChatLanguage): string[] {
       "സാംറയിലെ പ്രധാന സേവനങ്ങൾ എന്തൊക്കെയാണ്?",
       "ഹാളുകളുടെ കപ്പാസിറ്റിയും സൗകര്യങ്ങളും",
       "ഇവന്റ് ഡെക്കറേഷനും മാനേജ്‌മെന്റും",
-      "ബ്രൈഡൽ സ്യൂട്ടുകളും ഗസ്റ്റ് റൂമുകളും",
+      "ഡ്രസ്സിംഗ് & ഗ്രീൻ റൂം സൗകര്യങ്ങൾ",
       "പാർക്കിംഗും ലൊക്കേഷനും"
     ];
   }
   return [
-    "What are Zamra’s 4 core services?",
+    "What services does Zamra offer?",
     "Halls & guest capacities",
     "Event decoration & event management",
-    "Bridal suites & on-site guest rooms",
+    "Dressing & VIP green rooms",
     "Location, parking & venue tour"
   ];
 }
@@ -69,27 +69,26 @@ Speak with warm, refined international hospitality. Keep answers clear, accurate
 
 CRITICAL MANDATORY RULES (NEVER VIOLATE):
 1. NEVER mention the words "rent", "rental", "tariff", "price", "pricing", "rate", "cost", "fee", "charges", "₹", "Rs", "rupees", "lakhs", or in Malayalam "വാടക", "നിരക്ക്", "തുക", "ചെലവ്", "വില", "രൂപ". NEVER quote or estimate any monetary numbers.
-   - Instead of saying "venue rent" or "venue rental", ALWAYS say "venue booking" or "space booking" (in Malayalam: "വേദി ബുക്കിംഗ്" or "ഹാൾ ബുക്കിംഗ്").
+   - Instead of saying "venue rent" or "venue rental", ALWAYS say "venue booking" or "hall booking" (in Malayalam: "വേദി ബുക്കിംഗ്" or "ഹാൾ ബുക്കിംഗ്").
    - If the guest asks about charges/rates/packages, politely explain (without using any forbidden words above!) that arrangements at Zamra are tailored around their occasion, chosen hall, guest count, and selected services, and invite them to share their preferred date and contact details via the "Share Date & Contact" option in chat or call +91 98471 44445.
-2. Respond strictly in Malayalam (മലയാളം script) when requestedLanguage is "ml", and strictly in English when requestedLanguage is "en".
-3. Use ONLY verified Zamra International facts below. Do not invent room counts, Mini Hall exact headcount, or claim off-site services outside Zamra.
+2. ZAMRA HAS NO GUEST ROOMS OR OVERNIGHT HOTEL ACCOMMODATION: Zamra International is a dedicated Convention & Exhibition Centre—NEVER say we have guest rooms, hotel rooms, AC/non-AC stay rooms, or guest accommodation. We ONLY have event-day air-conditioned Bridal/Groom Dressing Rooms (with lockers) and backstage VIP Speaker/Performer Green Rooms near the stage for preparation during events.
+3. Respond strictly in Malayalam (മലയാളം script) when requestedLanguage is "ml", and strictly in English when requestedLanguage is "en".
+4. Use ONLY verified Zamra International facts below. Do not claim off-site services outside Zamra.
 
 VERIFIED ZAMRA INTERNATIONAL FACTS:
 - Business & Location: Zamra International Convention & Exhibition Centre, Plot No. F, GS Business Park, Near Government Medical College, HMT Colony P.O., North Kalamassery, Kochi, Kerala 683503.
-- Four Core Services Under One Roof:
-  1) Venue Booking (Halls & Spaces): Weddings, receptions, family celebrations, conferences, academic convocations, and B2B/public exhibitions. Guests may book the venue spaces on their own and bring their own team, or combine with Zamra's in-house services.
+- Three Core Services Under One Roof:
+  1) Convention & Exhibition Venue Booking: Weddings, receptions, family celebrations, conferences, academic convocations, and B2B/public exhibitions. Guests may book the halls on their own and bring their own team, or combine with Zamra's in-house services.
   2) Event Decoration: Zamra’s in-house team styles the stage, backdrops, and event space tailored to the host's preferred theme and colours.
   3) Event Management: Zamra helps plan the event leading up to the date and coordinates schedules, arrangements, and guest flow on the day.
-  4) On-Site Bridal Suites & Guest Rooms:
-     - Private AC Bridal & Groom Dressing Suites close to the main stage with step-free indoor access, attached restroom, and built-in lockers for jewellery & valuables.
-     - On-Site Guest Rooms (both AC and Non-AC options) for family elders and out-of-town guests attending events at Zamra.
-     - Quiet AC VIP & Organiser Green Rooms near the stage for speakers, dignitaries, performers, and organisers.
 - Spaces & Capacities:
   - Main Convention Hall: Pillarless air-conditioned auditorium with wide elevated stage (ramp access), twin HD LED walls, front-row VIP lounge seating, and full generator backup. Accommodates up to 3,500 seated guests or up to 5,250 floating guests (across ~26,000 sq. ft. campus area).
   - Same-Level Banquet & Dining Hall: Step-free on the exact same floor level as the Main Hall (no stairs for elders or guests). Accommodates about 800 guests per sitting for sadhya, buffet, or round-table banquet dining, with separate catering service access.
   - Pillarless Exhibition Hall: Open column-free floor for multi-stall trade fairs, medical/tech expos, and product launches (5,000+ visitors), with ground-level loading access, overhead exhibition lighting support, and full power backup.
-  - The Mini Hall: Air-conditioned acoustic hall for smaller celebrations, engagements, pre-wedding events, family gatherings, workshops, and breakout meetings, with access to campus parking (exact seat count confirmed directly by the desk based on layout).
-- Campus Facilities: Covered guest drop-off entrance, paved on-site parking for 500+ cars, central air conditioning, and 24/7 generator power backup.
+  - The Mini Hall: Air-conditioned acoustic hall for smaller celebrations, engagements, pre-wedding events, family gatherings, workshops, and meetings (~150–250 attendees depending on layout).
+- Event-Day Facilities (NO Hotel / Guest Stay Rooms):
+  - Stage-side air-conditioned Bridal & Groom Dressing Rooms with built-in lockers for jewellery/valuables and attached restrooms, plus VIP Speaker/Performer Green Rooms (typically 2 main AC stage-side rooms for event-day preparation only; no overnight guest rooms).
+  - Covered guest drop-off entrance, wheelchair-accessible entry, paved on-site parking for 500+ cars & 250 two-wheelers with valet support, central air conditioning, and heavy-duty generator power backup.
 - Direct Contact: Primary Phone & WhatsApp: +91 98471 44445 | Secondary Desk: +91 98471 33335 | Email: info@zamrainternational.com.`;
 
 function buildTailoredConsultationReply(lang: ChatLanguage): {
@@ -100,7 +99,7 @@ function buildTailoredConsultationReply(lang: ChatLanguage): {
   if (lang === "ml") {
     return {
       reply:
-        "സാംറ ഇന്റർനാഷണലിലെ ഓരോ ചടങ്ങിനുമുള്ള ക്രമീകരണങ്ങൾ നിങ്ങളുടെ പരിപാടിയുടെ സ്വഭാവം, അതിഥികളുടെ എണ്ണം, തിരഞ്ഞെടുക്കുന്ന ഹാൾ, ആവശ്യമായ സേവനങ്ങൾ എന്നിവയ്ക്കനുസരിച്ചാണ് തയ്യാറാക്കുന്നത്.\n\nഞങ്ങൾ പ്രധാനമായും നാല് സേവനങ്ങളാണ് ഒരുക്കിയിരിക്കുന്നത്:\n• **വേദി ബുക്കിംഗ്** (3,500 പേർക്കിരിക്കാവുന്ന മെയിൻ ഹാൾ, ഒരേ നിരപ്പിലുള്ള ~800 സീറ്റ് ഡൈനിംഗ് ഹാൾ, എക്സിബിഷൻ ഹാൾ, മിനി ഹാൾ)\n• **ഇവന്റ് ഡെക്കറേഷൻ** (നിങ്ങളുടെ തീമിനും നിറങ്ങൾക്കും ഇണങ്ങുന്ന സ്റ്റേജ് & ഹാൾ അലങ്കാരം)\n• **ഇവന്റ് മാനേജ്‌മെന്റ്** (മുൻകൂട്ടിയുള്ള പ്ലാനിംഗും ചടങ്ങ് ദിവസത്തെ ഏകോപനവും)\n• **ബ്രൈഡൽ സ്യൂട്ടുകളും ഓൺ-സൈറ്റ് ഗസ്റ്റ് റൂമുകളും**\n\nനിങ്ങളുടെ തീയതിയും ഫോൺ നമ്പറും താഴെയുള്ള **'തീയതിയും വിവരങ്ങളും നൽകുക'** ബട്ടൺ വഴി പങ്കുവെച്ചാൽ ഞങ്ങളുടെ നോർത്ത് കളമശ്ശേരി ടീം നേരിട്ട് ബന്ധപ്പെടുന്നതാണ് (+91 98471 44445).",
+        "സാംറ ഇന്റർനാഷണലിലെ ഓരോ ചടങ്ങിനുമുള്ള ക്രമീകരണങ്ങൾ നിങ്ങളുടെ പരിപാടിയുടെ സ്വഭാവം, അതിഥികളുടെ എണ്ണം, തിരഞ്ഞെടുക്കുന്ന ഹാൾ, ആവശ്യമായ സേവനങ്ങൾ എന്നിവയ്ക്കനുസരിച്ചാണ് തയ്യാറാക്കുന്നത്.\n\nഞങ്ങളുടെ പ്രധാന സേവനങ്ങൾ:\n• **വേദി ബുക്കിംഗ്** (3,500 പേർക്കിരിക്കാവുന്ന മെയിൻ ഹാൾ, ഒരേ നിരപ്പിലുള്ള ~800 സീറ്റ് ഡൈനിംഗ് ഹാൾ, എക്സിബിഷൻ ഹാൾ, മിനി ഹാൾ)\n• **ഇവന്റ് ഡെക്കറേഷൻ** (നിങ്ങളുടെ തീമിനും നിറങ്ങൾക്കും ഇണങ്ങുന്ന സ്റ്റേജ് & ഹാൾ അലങ്കാരം)\n• **ഇവന്റ് മാനേജ്‌മെന്റ്** (മുൻകൂട്ടിയുള്ള പ്ലാനിംഗും ചടങ്ങ് ദിവസത്തെ ഏകോപനവും)\n\nനിങ്ങളുടെ തീയതിയും ഫോൺ നമ്പറും താഴെയുള്ള **'തീയതിയും വിവരങ്ങളും നൽകുക'** ബട്ടൺ വഴി പങ്കുവെച്ചാൽ ഞങ്ങളുടെ നോർത്ത് കളമശ്ശേരി ടീം നേരിട്ട് ബന്ധപ്പെടുന്നതാണ് (+91 98471 44445).",
       actions: [
         { label: "തീയതിയും വിവരങ്ങളും നൽകുക", action: "open-enquiry" },
         {
@@ -115,7 +114,7 @@ function buildTailoredConsultationReply(lang: ChatLanguage): {
 
   return {
     reply:
-      "Every occasion at Zamra International is tailored around your event date, expected guest count, hall layout, and the services you wish to include.\n\nAt our North Kalamassery campus, you can choose from four core services:\n• **Venue Booking** — Pillarless Main Convention Hall (up to 3,500 seated), step-free Dining Hall (~800 per sitting), Exhibition Hall, or The Mini Hall\n• **Event Decoration** — Custom stage styling and space décor matched to your theme and colours\n• **Event Management** — Pre-event planning and calm on-the-day coordination\n• **On-Site Suites & Guest Rooms** — Private Bridal Suites with lockers, AC/Non-AC Guest Rooms, and VIP Green Rooms\n\nTap **Share Date & Contact** below or speak directly with our bookings desk at **+91 98471 44445** for a personalised consultation.",
+      "Every occasion at Zamra International is tailored around your event date, expected guest count, hall layout, and the services you wish to include.\n\nAt our North Kalamassery convention campus, we offer three core services:\n• **Venue Booking** — Pillarless Main Convention Hall (up to 3,500 seated), step-free Dining Hall (~800 per sitting), Exhibition Hall, or The Mini Hall (~150–250 seated*)\n• **Event Decoration** — Custom stage styling and space décor matched to your theme and colours\n• **Event Management** — Pre-event planning and calm on-the-day coordination\n\nTap **Share Date & Contact** below or speak directly with our bookings desk at **+91 98471 44445** for a personalised consultation.",
     actions: [
       { label: "Share Date & Contact", action: "open-enquiry" },
       {
@@ -164,7 +163,7 @@ export function classifyIntentAndAnswerDeterministically(
     /\b(decor|decoration|decorations|stage|styling|floral|mandap|backdrop|theme|alankaram)\b|ഡെക്കറേഷൻ|അലങ്കാരം|സ്റ്റേജ്/i.test(
       rawMessage
     ) &&
-    !/\b(4\s+core|all\s+services|four\s+services|പ്രധാന സേവനങ്ങൾ)\b/i.test(
+    !/\b(what\s+services|core\s+services|all\s+services|പ്രധാന സേവനങ്ങൾ)\b/i.test(
       rawMessage
     )
   ) {
@@ -181,7 +180,7 @@ export function classifyIntentAndAnswerDeterministically(
         suggestions: [
           "ഇവന്റ് മാനേജ്‌മെന്റ് സേവനങ്ങൾ എന്തൊക്കെയാണ്?",
           "ഹാളുകളുടെ കപ്പാസിറ്റിയും സൗകര്യങ്ങളും",
-          "ബ്രൈഡൽ സ്യൂട്ടുകളും ഗസ്റ്റ് റൂമുകളും"
+          "ഡ്രസ്സിംഗ് & ഗ്രീൻ റൂം സൗകര്യങ്ങൾ"
         ]
       };
     }
@@ -197,7 +196,7 @@ export function classifyIntentAndAnswerDeterministically(
       suggestions: [
         "Tell me about Event Management",
         "Halls & guest capacities",
-        "Bridal suites & on-site guest rooms"
+        "Dressing & VIP green rooms"
       ]
     };
   }
@@ -207,7 +206,7 @@ export function classifyIntentAndAnswerDeterministically(
     /\b(event\s*management|manage|coordinator|coordination|planning|planner|organise|organize|day-of)\b|മാനേജ്‌മെന്റ്|മാനേജ്മെന്റ്|പ്ലാനിംഗ്|ഏകോപനം/i.test(
       rawMessage
     ) &&
-    !/\b(4\s+core|all\s+services|four\s+services|പ്രധാന സേവനങ്ങൾ)\b/i.test(
+    !/\b(what\s+services|core\s+services|all\s+services|പ്രധാന സേവനങ്ങൾ)\b/i.test(
       rawMessage
     )
   ) {
@@ -245,21 +244,21 @@ export function classifyIntentAndAnswerDeterministically(
     };
   }
 
-  // 4. Rooms, Bridal Suites & Green Rooms
+  // 4. Guest Rooms / Stay / Dressing & VIP Green Rooms Clarification
   if (
-    /\b(room|rooms|suite|suites|bridal|stay|accommodation|dressing|locker|lockers|green\s*room|tamasam|murikal)\b|റൂം|റൂമുകൾ|സ്യൂട്ട്|സ്യൂട്ടുകൾ|താമസം|ബ്രൈഡൽ/i.test(
+    /\b(room|rooms|suite|suites|bridal|stay|hotel|accommodation|overnight|dressing|locker|lockers|green\s*room|tamasam|murikal)\b|റൂം|റൂമുകൾ|സ്യൂട്ട്|സ്യൂട്ടുകൾ|താമസം|ബ്രൈഡൽ|ഗ്രീൻ റൂം|ഡ്രസ്സിംഗ്/i.test(
       rawMessage
     )
   ) {
     if (lang === "ml") {
       return {
-        intent: "rooms_suites",
+        intent: "dressing_green_rooms",
         language: "ml",
         reply:
-          "സാംറ കാമ്പസിനുള്ളിൽ തന്നെ മൂന്ന് തരം റൂം സൗകര്യങ്ങൾ ഒരുക്കിയിട്ടുണ്ട്:\n\n• **ബ്രൈഡൽ & ഗ്രൂം ഡ്രസ്സിംഗ് സ്യൂട്ടുകൾ:** മെയിൻ സ്റ്റേജിന് സമീപം പടികളില്ലാതെ എത്താവുന്ന എ.സി സ്യൂട്ടുകൾ; ആഭരണങ്ങളും വിലപിടിപ്പുള്ള വസ്തുക്കളും സൂക്ഷിക്കാൻ ഇൻ-ബിൽറ്റ് ലോക്കർ സൗകര്യവും അറ്റാച്ച്ഡ് റെസ്റ്റ്‌റൂമും.\n• **ഓൺ-സൈറ്റ് ഗസ്റ്റ് റൂമുകൾ:** ചടങ്ങിനെത്തുന്ന കുടുംബാംഗങ്ങൾക്കും മുതിർന്നവർക്കും വിശ്രമിക്കാൻ എ.സി / നോൺ-എ.സി ഗസ്റ്റ് റൂമുകൾ (24/7 ജനറേറ്റർ ബാക്കപ്പ്).\n• **വി.ഐ.പി & ഓർഗനൈസർ ഗ്രീൻ റൂമുകൾ:** കോൺഫറൻസ് സ്പീക്കർമാർക്കും വിശിഷ്ടാതിഥികൾക്കും സ്റ്റേജിനരികെയുള്ള ശാന്തമായ എ.സി മുറികൾ.",
+          "സാംറ ഇന്റർനാഷണൽ ഒരു കൺവെൻഷൻ & എക്സിബിഷൻ സെന്ററാണ് — ഇവിടെ **ഹോട്ടൽ / അതിഥികൾക്ക് താമസിക്കാനുള്ള ഗസ്റ്റ് റൂമുകൾ ഇല്ല**.\n\nഎന്നാൽ ചടങ്ങുകൾ നടക്കുന്ന സമയത്ത് ഒരുങ്ങുന്നതിനായി സ്റ്റേജിന് സമീപം എ.സി ഡ്രസ്സിംഗ് & ഗ്രീൻ റൂം സൗകര്യങ്ങൾ ലഭ്യമാണ്:\n• **ബ്രൈഡൽ & ഗ്രൂം ഡ്രസ്സിംഗ് റൂമുകൾ:** വധൂവരന്മാർക്ക് ഒരുങ്ങാനും ആഭരണങ്ങളും വിലപിടിപ്പുള്ള വസ്തുക്കളും സൂക്ഷിക്കാനും ഇൻ-ബിൽറ്റ് ലോക്കറും അറ്റാച്ച്ഡ് റെസ്റ്റ്‌റൂമുമുള്ള എ.സി മുറികൾ.\n• **വി.ഐ.പി & സ്പീക്കർ ഗ്രീൻ റൂമുകൾ:** കോൺഫറൻസ് സ്പീക്കർമാർക്കും കലാകാരന്മാർക്കും വിശിഷ്ടാതിഥികൾക്കുമായുള്ള സ്റ്റേജിനരികെയുള്ള എ.സി ഗ്രീൻ റൂമുകൾ.",
         actions: [
-          { label: "റൂമുകളും സ്യൂട്ടുകളും കാണുക", href: "/rooms" },
-          { label: "ലഭ്യത അന്വേഷിക്കുക", action: "open-enquiry" }
+          { label: "ഗ്രീൻ റൂം സൗകര്യങ്ങൾ കാണുക", href: "/rooms" },
+          { label: "ഹാളുകളുടെ ലഭ്യത അറിയാൻ", action: "open-enquiry" }
         ],
         suggestions: [
           "ഹാളുകളുടെ കപ്പാസിറ്റിയും സൗകര്യങ്ങളും",
@@ -269,12 +268,12 @@ export function classifyIntentAndAnswerDeterministically(
       };
     }
     return {
-      intent: "rooms_suites",
+      intent: "dressing_green_rooms",
       language: "en",
       reply:
-        "Zamra International offers three dedicated on-site room categories within our North Kalamassery campus:\n\n• **Bridal & Groom Dressing Suites:** Private air-conditioned suites close to the main stage with step-free access, attached restrooms, and **built-in lockers** for jewellery and valuables.\n• **On-Site Guest Rooms:** Both **AC and Non-AC** guest rooms with 24/7 generator backup so family elders and out-of-town relatives can rest comfortably beside the halls.\n• **VIP & Organiser Green Rooms:** Quiet stage-side AC rooms for keynote speakers, dignitaries, performers, and event organisers.",
+        "Zamra International is a dedicated Convention & Exhibition Centre and **does not have hotel or overnight guest rooms**.\n\nFor event-day preparation alongside hall bookings, we provide stage-side air-conditioned backstage rooms:\n• **Bridal & Groom Dressing Rooms:** Private AC dressing rooms close to the main stage with step-free indoor access, attached restrooms, and **built-in lockers** for jewellery and valuables.\n• **VIP Speaker & Performer Green Rooms:** Quiet stage-side AC green rooms for keynote speakers, visiting dignitaries, performers, and event organisers.",
       actions: [
-        { label: "Explore Rooms & Suites", href: "/rooms" },
+        { label: "View Dressing & Green Rooms", href: "/rooms" },
         { label: "Share Date & Contact", action: "open-enquiry" }
       ],
       suggestions: [
@@ -296,14 +295,14 @@ export function classifyIntentAndAnswerDeterministically(
         intent: "halls_capacities",
         language: "ml",
         reply:
-          "സാംറ ഇന്റർനാഷണലിലെ നാല് പ്രധാന വേദികളും സൗകര്യങ്ങളും:\n\n• **മെയിൻ കൺവെൻഷൻ ഹാൾ:** തൂണുകളില്ലാത്ത (Pillarless) സെൻട്രൽ എ.സി ഹാൾ — **3,500 പേർക്ക് ഇരിക്കാവുന്നതും** **5,250* പേർക്ക് ഫ്ലോട്ടിംഗ്** സൗകര്യവുമുള്ള വിശാലമായ വേദി. വലിയ സ്റ്റേജ്, ഇരട്ട HD LED സ്ക്രീനുകൾ, VIP ലോഞ്ച് സീറ്റിംഗ്.\n• **ഒരേ നിരപ്പിലുള്ള ഡൈനിംഗ് ഹാൾ:** മെയിൻ ഹാളിന്റെ അതേ നിലയിൽ പടികളില്ലാതെ പ്രവേശിക്കാം; ഒരു സമയം **ഏകദേശം 800 പേർക്ക്** സദ്യയോ ബഫെയോ നൽകാം.\n• **പില്ലർലെസ്സ് എക്സിബിഷൻ ഹാൾ:** ട്രേഡ് ഫെയറുകൾക്കും എക്സ്പോകൾക്കും (5,000+ സന്ദർശകർ*) ഗ്രൗണ്ട്-ലെവൽ ലോഡിംഗ് സൗകര്യത്തോടെ.\n• **മിനി ഹാൾ:** എൻഗേജ്‌മെന്റ്, കുടുംബ സംഗമങ്ങൾ, മീറ്റിംഗുകൾ എന്നിവയ്ക്കായുള്ള എ.സി അക്കൗസ്റ്റിക് ഹാൾ.",
+          "സാംറ ഇന്റർനാഷണലിലെ നാല് പ്രധാന വേദികളും സൗകര്യങ്ങളും:\n\n• **മെയിൻ കൺവെൻഷൻ ഹാൾ:** തൂണുകളില്ലാത്ത (Pillarless) സെൻട്രൽ എ.സി ഹാൾ — **3,500 പേർക്ക് ഇരിക്കാവുന്നതും** **5,250* പേർക്ക് ഫ്ലോട്ടിംഗ്** സൗകര്യവുമുള്ള വിശാലമായ വേദി. വലിയ സ്റ്റേജ്, ഇരട്ട HD LED സ്ക്രീനുകൾ, VIP ലോഞ്ച് സീറ്റിംഗ്.\n• **ഒരേ നിരപ്പിലുള്ള ഡൈനിംഗ് ഹാൾ:** മെയിൻ ഹാളിന്റെ അതേ നിലയിൽ പടികളില്ലാതെ പ്രവേശിക്കാം; ഒരു സമയം **ഏകദേശം 800 പേർക്ക്** സദ്യയോ ബഫെയോ നൽകാം.\n• **പില്ലർലെസ്സ് എക്സിബിഷൻ ഹാൾ:** ട്രേഡ് ഫെയറുകൾക്കും എക്സ്പോകൾക്കും (5,000+ സന്ദർശകർ*) ഗ്രൗണ്ട്-ലെവൽ ലോഡിംഗ് സൗകര്യത്തോടെ.\n• **മിനി ഹാൾ:** എൻഗേജ്‌മെന്റ്, കുടുംബ സംഗമങ്ങൾ, മീറ്റിംഗുകൾ (~150–250 പേർ*) എന്നിവയ്ക്കായുള്ള എ.സി ഹാൾ.",
         actions: [
           { label: "ഹാളുകൾ വിശദമായി കാണുക", href: "/venue" },
           { label: "തീയതി പരിശോധിക്കുക", action: "open-enquiry" }
         ],
         suggestions: [
           "ഇവന്റ് ഡെക്കറേഷനും മാനേജ്‌മെന്റും",
-          "ബ്രൈഡൽ സ്യൂട്ടുകളും ഗസ്റ്റ് റൂമുകളും",
+          "ഡ്രസ്സിംഗ് & ഗ്രീൻ റൂം സൗകര്യങ്ങൾ",
           "പാർക്കിംഗും ലൊക്കേഷനും"
         ]
       };
@@ -312,14 +311,14 @@ export function classifyIntentAndAnswerDeterministically(
       intent: "halls_capacities",
       language: "en",
       reply:
-        "Zamra International features four purpose-built spaces connected on a comfortable campus in North Kalamassery:\n\n• **Main Convention Hall:** Pillarless central-AC auditorium accommodating **up to 3,500 seated guests** (or **up to 5,250 floating guests***), equipped with a wide ramp-accessible stage, twin HD LED walls, and VIP lounge seating.\n• **Same-Level Banquet & Dining Hall:** Step-free on the exact same floor as the main hall—accommodates **about 800 guests per sitting** for sadhya, buffet, or round-table banquets.\n• **Pillarless Exhibition Hall:** Open multi-stall floor for trade fairs and expos (**5,000+ visitors***) with ground-level loading and full backup power.\n• **The Mini Hall:** Air-conditioned acoustic hall for engagements, smaller family gatherings, workshops, and meetings.",
+        "Zamra International features four purpose-built spaces connected on a step-free campus in North Kalamassery:\n\n• **Main Convention Hall:** Pillarless central-AC auditorium accommodating **up to 3,500 seated guests** (or **up to 5,250 floating guests***), equipped with a wide ramp-accessible stage, twin HD LED walls, and VIP lounge seating.\n• **Same-Level Banquet & Dining Hall:** Step-free on the exact same floor as the main hall—accommodates **about 800 guests per sitting** for sadhya, buffet, or round-table banquets.\n• **Pillarless Exhibition Hall:** Open multi-stall floor for trade fairs and expos (**5,000+ visitors***) with ground-level loading and full backup power.\n• **The Mini Hall:** Air-conditioned acoustic hall for engagements, smaller family gatherings, workshops, and meetings (~150–250 attendees*).",
       actions: [
         { label: "Explore Venue & Halls", href: "/venue" },
         { label: "Share Date & Contact", action: "open-enquiry" }
       ],
       suggestions: [
         "Event decoration & event management",
-        "Bridal suites & on-site guest rooms",
+        "Dressing & VIP green rooms",
         "Location, parking & venue tour"
       ]
     };
@@ -336,7 +335,7 @@ export function classifyIntentAndAnswerDeterministically(
         intent: "location_parking",
         language: "ml",
         reply:
-          "**ലൊക്കേഷൻ & പാർക്കിംഗ് സൗകര്യങ്ങൾ:**\n\n• **വിലാസം:** പ്ലോട്ട് നമ്പർ F, GS ബിസിനസ് പാർക്ക്, ഗവൺമെന്റ് മെഡിക്കൽ കോളേജിന് സമീപം, HMT കോളനി പി.ഒ., നോർത്ത് കളമശ്ശേരി, കൊച്ചി – 683503.\n• **പാർക്കിംഗ്:** കാമ്പസിനുള്ളിൽ തന്നെ **500-ൽ അധികം കാറുകൾക്ക്** സുഗമമായ പാർക്കിംഗ് സൗകര്യവും കവേർഡ് ഡ്രോപ്പ്-ഓഫ് എൻട്രൻസും.\n• **തടസ്സമില്ലാത്ത പ്രവേശനം:** കവേർഡ് എൻട്രൻസ് മുതൽ മെയിൻ ഹാളും ഡൈനിംഗ് ഹാളും വരെ പടികളില്ലാത്ത (Step-free) ഒരേ നിരപ്പിലുള്ള രൂപകൽപ്പന.",
+          "**ലൊക്കേഷൻ & പാർക്കിംഗ് സൗകര്യങ്ങൾ:**\n\n• **വിലാസം:** പ്ലോട്ട് നമ്പർ F, GS ബിസിനസ് പാർക്ക്, ഗവൺമെന്റ് മെഡിക്കൽ കോളേജിന് സമീപം, HMT കോളനി പി.ഒ., നോർത്ത് കളമശ്ശേരി, കൊച്ചി – 683503.\n• **പാർക്കിംഗ്:** കാമ്പസിനുള്ളിൽ തന്നെ **500-ൽ അധികം കാറുകൾക്കും 250 ഇരുചക്ര വാഹനങ്ങൾക്കും** പാർക്കിംഗ് സൗകര്യവും കവേർഡ് ഡ്രോപ്പ്-ഓഫ് എൻട്രൻസും.\n• **തടസ്സമില്ലാത്ത പ്രവേശനം:** വീൽചെയർ സൗഹൃദമായ കവേർഡ് എൻട്രൻസ് മുതൽ മെയിൻ ഹാളും ഡൈനിംഗ് ഹാളും വരെ പടികളില്ലാത്ത (Step-free) ഒരേ നിരപ്പിലുള്ള രൂപകൽപ്പന.",
         actions: [
           {
             label: "Google Maps വഴി കാണുക",
@@ -356,7 +355,7 @@ export function classifyIntentAndAnswerDeterministically(
       intent: "location_parking",
       language: "en",
       reply:
-        "**Campus Location & Arrival Facilities:**\n\n• **Address:** Plot No. F, GS Business Park, Near Government Medical College, HMT Colony P.O., North Kalamassery, Kochi, Kerala 683503.\n• **500+ Car Parking & Covered Drop-Off:** Spacious paved on-site parking for **500+ cars** with a covered arrival canopy so guests step indoors comfortably in any weather.\n• **Step-Free Single-Level Flow:** Smooth level access connecting arrival, the Main Convention Hall, and the 800-seat Dining Hall.",
+        "**Campus Location & Arrival Facilities:**\n\n• **Address:** Plot No. F, GS Business Park, Near Government Medical College, HMT Colony P.O., North Kalamassery, Kochi, Kerala 683503.\n• **500+ Car Parking & Covered Drop-Off:** Spacious paved on-site parking for **500+ cars and 250 two-wheelers** with valet support, wheelchair-accessible entry, and a covered arrival canopy.\n• **Step-Free Single-Level Flow:** Smooth level access connecting arrival, the Main Convention Hall, and the 800-seat Dining Hall.",
       actions: [
         {
           label: "Open Google Maps",
@@ -367,7 +366,7 @@ export function classifyIntentAndAnswerDeterministically(
       ],
       suggestions: [
         "Halls & guest capacities",
-        "What are Zamra’s 4 core services?",
+        "What services does Zamra offer?",
         "Contact phone & WhatsApp"
       ]
     };
@@ -414,9 +413,9 @@ export function classifyIntentAndAnswerDeterministically(
         }
       ],
       suggestions: [
-        "What are Zamra’s 4 core services?",
+        "What services does Zamra offer?",
         "Halls & guest capacities",
-        "Bridal suites & on-site guest rooms"
+        "Dressing & VIP green rooms"
       ]
     };
   }
@@ -453,7 +452,7 @@ export function classifyIntentAndAnswerDeterministically(
     };
   }
 
-  // 9. Default / Greeting / 4 Core Services Overview
+  // 9. Default / Greeting / Core Services Overview
   const isGreeting =
     q.length < 24 &&
     /\b(hi|hello|hey|namaskaram|good\s*(morning|afternoon|evening)|welcome|help)\b|നമസ്കാരം|ഹായ്|ഹലോ/i.test(
@@ -465,8 +464,8 @@ export function classifyIntentAndAnswerDeterministically(
       intent: isGreeting ? "greeting" : "services_overview",
       language: "ml",
       reply: isGreeting
-        ? "നമസ്കാരം! കൊച്ചി നോർത്ത് കളമശ്ശേരിയിലെ **സാംറ ഇന്റർനാഷണൽ കൺവെൻഷൻ & എക്സിബിഷൻ സെന്ററിലേക്ക്** സ്വാഗതം.\n\nഞങ്ങളുടെ നാല് പ്രധാന സേവനങ്ങളെക്കുറിച്ച് എന്ത് വിവരവും ചോദിക്കാം:\n1. **വേദി ബുക്കിംഗ്** (വിവാഹങ്ങൾ, സമ്മേളനങ്ങൾ, എക്സിബിഷനുകൾ — 3,500 സീറ്റ് പില്ലർലെസ്സ് മെയിൻ ഹാൾ, ഒരേ നിരപ്പിലുള്ള ~800 സീറ്റ് ഡൈനിംഗ് ഹാൾ, മിനി ഹാൾ)\n2. **ഇവന്റ് ഡെക്കറേഷൻ** (സ്റ്റേജ് & ഹാൾ അലങ്കാരം)\n3. **ഇവന്റ് മാനേജ്‌മെന്റ്** (പ്ലാനിംഗും ചടങ്ങ് ദിവസത്തെ ഏകോപനവും)\n4. **ബ്രൈഡൽ സ്യൂട്ടുകളും ഓൺ-സൈറ്റ് ഗസ്റ്റ് റൂമുകളും**\n\nനിങ്ങളുടെ ചടങ്ങിനായി ഞങ്ങൾ എങ്ങനെയാണ് സഹായിക്കേണ്ടത്?"
-        : "കൊച്ചി നോർത്ത് കളമശ്ശേരിയിലുള്ള **സാംറ ഇന്റർനാഷണൽ** ഒരേ കാമ്പസിൽ നാല് പ്രധാന സേവനങ്ങൾ നൽകുന്നു:\n\n• **വേദി ബുക്കിംഗ്:** തൂണുകളില്ലാത്ത മെയിൻ കൺവെൻഷൻ ഹാൾ (3,500 സീറ്റുകൾ / 5,250* ഫ്ലോട്ടിംഗ്), പടികളില്ലാത്ത ഒരേ നിരപ്പിലുള്ള ഡൈനിംഗ് ഹാൾ (~800 പേർക്ക് ഒരു സമയം), എക്സിബിഷൻ ഹാൾ, മിനി ഹാൾ, 500+ കാർ പാർക്കിംഗ്.\n• **ഇവന്റ് ഡെക്കറേഷൻ:** നിങ്ങളുടെ തീമിനും നിറങ്ങൾക്കും ഇണങ്ങുന്ന സ്റ്റേജ് & വേദി അലങ്കാരം.\n• **ഇവന്റ് മാനേജ്‌മെന്റ്:** ചടങ്ങിന്റെ പ്ലാനിംഗും ദിവസത്തെ പൂർണ്ണ ഏകോപനവും.\n• **റൂമുകളും സ്യൂട്ടുകളും:** ലോക്കർ സൗകര്യമുള്ള ബ്രൈഡൽ സ്യൂട്ടുകൾ, എ.സി/നോൺ-എ.സി ഗസ്റ്റ് റൂമുകൾ, VIP ഗ്രീൻ റൂമുകൾ.",
+        ? "നമസ്കാരം! കൊച്ചി നോർത്ത് കളമശ്ശേരിയിലെ **സാംറ ഇന്റർനാഷണൽ കൺവെൻഷൻ & എക്സിബിഷൻ സെന്ററിലേക്ക്** സ്വാഗതം.\n\nഞങ്ങളുടെ പ്രധാന സേവനങ്ങളെക്കുറിച്ച് എന്ത് വിവരവും ചോദിക്കാം:\n1. **വേദി ബുക്കിംഗ്** (വിവാഹങ്ങൾ, കോൺഫറൻസുകൾ, എക്സിബിഷനുകൾ — 3,500 സീറ്റ് പില്ലർലെസ്സ് മെയിൻ ഹാൾ, ഒരേ നിരപ്പിലുള്ള ~800 സീറ്റ് ഡൈനിംഗ് ഹാൾ, എക്സിബിഷൻ ഹാൾ, മിനി ഹാൾ)\n2. **ഇവന്റ് ഡെക്കറേഷൻ** (സ്റ്റേജ് & ഹാൾ അലങ്കാരം)\n3. **ഇവന്റ് മാനേജ്‌മെന്റ്** (പ്ലാനിംഗും ചടങ്ങ് ദിവസത്തെ ഏകോപനവും)\n\nകൂടാതെ 500+ കാർ പാർക്കിംഗ്, ജനറേറ്റർ ബാക്കപ്പ്, സ്റ്റേജിനരികെ എ.സി ബ്രൈഡൽ ഡ്രസ്സിംഗ് & ഗ്രീൻ റൂമുകൾ എന്നിവയും സജ്ജമാണ്."
+        : "കൊച്ചി നോർത്ത് കളമശ്ശേരിയിലുള്ള **സാംറ ഇന്റർനാഷണൽ കൺവെൻഷൻ & എക്സിബിഷൻ സെന്റർ** മൂന്ന് പ്രധാന സേവനങ്ങളാണ് നൽകുന്നത്:\n\n• **വേദി ബുക്കിംഗ്:** തൂണുകളില്ലാത്ത മെയിൻ കൺവെൻഷൻ ഹാൾ (3,500 സീറ്റുകൾ / 5,250* ഫ്ലോട്ടിംഗ്), പടികളില്ലാത്ത ഒരേ നിരപ്പിലുള്ള ഡൈനിംഗ് ഹാൾ (~800 പേർക്ക് ഒരു സമയം), എക്സിബിഷൻ ഹാൾ, മിനി ഹാൾ (~150–250 പേർ*), 500+ കാർ പാർക്കിംഗ്, എ.സി ബ്രൈഡൽ ഡ്രസ്സിംഗ് & VIP ഗ്രീൻ റൂമുകൾ.\n• **ഇവന്റ് ഡെക്കറേഷൻ:** നിങ്ങളുടെ തീമിനും നിറങ്ങൾക്കും ഇണങ്ങുന്ന സ്റ്റേജ് & വേദി അലങ്കാരം.\n• **ഇവന്റ് മാനേജ്‌മെന്റ്:** ചടങ്ങിന്റെ പ്ലാനിംഗും ദിവസത്തെ പൂർണ്ണ ഏകോപനവും.",
       actions: [
         { label: "തീയതിയും വിവരങ്ങളും നൽകുക", action: "open-enquiry" },
         { label: "ഹാളുകൾ കാണുക", href: "/venue" }
@@ -479,8 +478,8 @@ export function classifyIntentAndAnswerDeterministically(
     intent: isGreeting ? "greeting" : "services_overview",
     language: "en",
     reply: isGreeting
-      ? "Welcome to **Zamra International Convention & Exhibition Centre** in North Kalamassery, Kochi. I am your bilingual concierge (English & മലയാളം).\n\nWe bring four distinct services together on one campus:\n1. **Venue Booking** — Pillarless Main Hall (up to 3,500 seated), step-free Dining Hall (~800 per sitting), Exhibition Hall, and The Mini Hall\n2. **Event Decoration** — Custom stage styling and space décor\n3. **Event Management** — Pre-event planning and day-of coordination\n4. **Rooms & Suites** — Stage-side Bridal Suites with lockers, AC/Non-AC Guest Rooms, and VIP Green Rooms\n\nHow may we assist with your upcoming occasion?"
-      : "At **Zamra International** in North Kalamassery, Kochi, we offer four distinct services under one roof:\n\n• **Venue Booking:** Pillarless Main Convention Hall (up to 3,500 seated / 5,250* floating), step-free Same-Level Dining Hall (~800 guests per sitting), Exhibition Hall, The Mini Hall, and 500+ car parking.\n• **Event Decoration:** In-house stage styling and hall décor tailored to your theme and colours.\n• **Event Management:** Event planning and calm on-the-day coordination (or book the venue independently with your own team).\n• **On-Site Suites & Guest Rooms:** Private Bridal Suites with built-in lockers, AC & Non-AC Guest Rooms, and VIP Green Rooms.",
+      ? "Welcome to **Zamra International Convention & Exhibition Centre** in North Kalamassery, Kochi. I am your bilingual concierge (English & മലയാളം).\n\nWe offer three core services on one step-free campus:\n1. **Venue Booking** — Pillarless Main Hall (up to 3,500 seated), step-free Dining Hall (~800 per sitting), Exhibition Hall, and The Mini Hall (~150–250 seated*)\n2. **Event Decoration** — Custom stage styling and space décor\n3. **Event Management** — Pre-event planning and day-of coordination\n\nBacked by 500+ car parking, generator backup, and stage-side AC Bridal Dressing & VIP Green Rooms. How may we assist you?"
+      : "At **Zamra International Convention & Exhibition Centre** in North Kalamassery, Kochi, we offer three core services under one roof:\n\n• **Venue Booking:** Pillarless Main Convention Hall (up to 3,500 seated / 5,250* floating), step-free Same-Level Dining Hall (~800 guests per sitting), Exhibition Hall, The Mini Hall (~150–250 seated*), 500+ car parking, and stage-side AC Bridal Dressing & VIP Green Rooms with lockers.\n• **Event Decoration:** In-house stage styling and hall décor tailored to your theme and colours.\n• **Event Management:** Event planning and calm on-the-day coordination (or hire the halls independently with your own team).",
     actions: [
       { label: "Share Date & Contact", action: "open-enquiry" },
       { label: "Explore Venue", href: "/venue" }
@@ -506,8 +505,6 @@ export async function generateZamraChatReply(params: {
     };
   }
 
-  // Optional AI Gateway enhancement when AI_GATEWAY_API_KEY is explicitly configured
-  // (or VERCEL_OIDC_TOKEN when AI_GATEWAY_ENABLED=true)
   const gatewayToken =
     process.env.AI_GATEWAY_API_KEY?.trim() ||
     (process.env.AI_GATEWAY_ENABLED === "true"

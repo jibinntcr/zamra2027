@@ -66,13 +66,13 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/rooms" className="hover:text-white transition-colors">
-                    Rooms &amp; Suites
+                  <Link href="/events" className="hover:text-white transition-colors">
+                    Events, Décor &amp; Management
                   </Link>
                 </li>
                 <li>
-                  <Link href="/events" className="hover:text-white transition-colors">
-                    Events, Décor &amp; Management
+                  <Link href="/rooms" className="hover:text-white transition-colors">
+                    Dressing &amp; Green Rooms
                   </Link>
                 </li>
                 <li>
@@ -191,7 +191,7 @@ export function Footer() {
 
           <div className="mt-16 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/45">
             <p>&copy; {new Date().getFullYear()} {ZAMRA_BRAND.name}.</p>
-            <p>North Kalamassery, Kochi &bull; Venue &bull; Rooms &bull; Décor &bull; Event Management</p>
+            <p>North Kalamassery, Kochi &bull; Convention Halls &bull; Exhibitions &bull; Décor &bull; Event Management</p>
           </div>
         </div>
       </footer>

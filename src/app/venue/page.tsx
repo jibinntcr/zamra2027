@@ -235,8 +235,8 @@ export default function VenuePage() {
                 </tr>
                 <tr>
                   <td className="py-4 px-5 font-semibold">The Mini Hall</td>
-                  <td className="py-4 px-5 italic text-zamra-muted">To confirm*</td>
-                  <td className="py-4 px-5 italic text-zamra-muted">To confirm*</td>
+                  <td className="py-4 px-5">~150–250*</td>
+                  <td className="py-4 px-5 italic text-zamra-muted">Compact*</td>
                   <td className="py-4 px-5">Meetings &amp; Smaller Celebrations</td>
                   <td className="py-4 px-5">Central AC + Generator Backup</td>
                 </tr>

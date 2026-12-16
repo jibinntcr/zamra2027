@@ -212,8 +212,8 @@ export const HALLS_SEED: HallSpec[] = [
     description:
       "Designed for smaller family events and business sessions, with central air conditioning, acoustic ceiling panels, generator backup, and access to the main 500+ car parking area.",
     image: "/img/celebrations/mini-hall-boutique-stage.webp",
-    seatedCapacity: "To Confirm*",
-    floatingCapacity: "Flexible*",
+    seatedCapacity: "~150–250*",
+    floatingCapacity: "Compact*",
     footprintLabel: "Use",
     footprintOrDining: "Standalone / Breakout",
     highlights: [
@@ -224,7 +224,7 @@ export const HALLS_SEED: HallSpec[] = [
     ],
     idealFor: ["Engagements & Pre-Wedding", "Family Gatherings", "Workshops & Meetings"],
     assetFlag:
-      "Confirmation Note: Exact seated and floating capacity figures for The Mini Hall are pending final confirmation from Zamra."
+      "Confirmation Note: Public venue directories list ~150–250 attendees for The Mini Hall; exact seated count per layout is confirmed directly by the bookings desk."
   }
 ];
 
@@ -278,54 +278,37 @@ export const ENGAGEMENT_MODES = [
 
 export const ROOMS_SEED: RoomCategory[] = [
   {
-    slug: "bridal-suites",
-    eyebrow: "For Brides, Grooms & Close Family",
-    name: "Bridal & Groom Dressing Suites",
+    slug: "bridal-dressing-rooms",
+    eyebrow: "Event-Day Preparation • Weddings & Receptions",
+    name: "Bridal & Groom Dressing Rooms",
     description:
-      "Private air-conditioned suites close to the main stage where the bride, groom, and immediate family can get ready, rest between ceremonies, and store jewellery or valuables in built-in lockers.",
+      "Private air-conditioned changing and dressing rooms close to the main stage where the bride, groom, and stylists can prepare during the event and store jewellery or valuables in built-in lockers.",
     amenities: [
-      "Air-Conditioned Private Dressing Rooms",
+      "Air-Conditioned Event-Day Dressing Rooms",
       "Built-In Lockers for Jewellery & Valuables",
-      "Step-Free Access Near the Main Stage",
-      "Attached Restroom & Seating Area"
+      "Step-Free Stage-Side Indoor Access",
+      "Attached Restroom & Dressing Mirrors"
     ],
-    photoNeededTitle: "Bridal & Groom Suite Interior",
+    photoNeededTitle: "Bridal & Groom Dressing Room Interior",
     photoNeededSpec:
-      "Approved interior photo needed before launch: dressing mirror, seating, and room finish (1600×1067 px).",
+      "Approved interior photo queued before launch: dressing mirror, locker wardrobe, seating, and attached restroom (1600×1067 px).",
     defaultOccasion: "wedding"
   },
   {
-    slug: "guest-rooms",
-    eyebrow: "For Family & Out-of-Town Guests",
-    name: "On-Site Guest Rooms",
-    description:
-      "On-site air-conditioned and non-AC guest rooms so family elders, relatives, and out-of-town guests attending an event at Zamra can rest comfortably within the campus.",
-    amenities: [
-      "AC & Non-AC Room Options",
-      "24/7 Generator Power Backup",
-      "On-Site Guest Parking",
-      "Easy Indoor Access to Halls & Dining"
-    ],
-    photoNeededTitle: "Guest Accommodation Room",
-    photoNeededSpec:
-      "Approved interior photo needed before launch: bed setup, storage, and attached bathroom (1600×1067 px).",
-    defaultOccasion: "room-stay"
-  },
-  {
     slug: "vip-green-rooms",
-    eyebrow: "For Speakers, Performers & Organisers",
-    name: "VIP & Organiser Green Rooms",
+    eyebrow: "Event-Day Backstage • Conferences, Cultural & Expos",
+    name: "VIP Speaker & Performer Green Rooms",
     description:
-      "Quiet air-conditioned rooms near the stage for keynote speakers, visiting guests, performers, and conference or exhibition organisers.",
+      "Quiet stage-side air-conditioned green rooms reserved during events for keynote speakers, visiting dignitaries, cultural performers, and conference or exhibition organisers.",
     amenities: [
-      "Convenient Stage-Side Access",
-      "Seating for Briefings & Preparation",
-      "Lockable Storage Space",
-      "Air-Conditioned Quiet Setting"
+      "Direct Backstage & Podium Access",
+      "Seating for Speaker Briefings & Prep",
+      "Lockable Storage Wardrobe",
+      "Air-Conditioned with Full Generator Backup"
     ],
     photoNeededTitle: "VIP Green Room Interior",
     photoNeededSpec:
-      "Approved interior photo needed before launch: seating layout and backstage room view (1600×1067 px).",
+      "Approved interior photo queued before launch: lounge seating and backstage room finish (1600×1067 px).",
     defaultOccasion: "conference"
   }
 ];

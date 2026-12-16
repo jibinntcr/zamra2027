@@ -1,6 +1,6 @@
 # Zamra International Convention & Exhibition Centre — Next.js + MongoDB
 
-Modernized, international-grade Next.js App Router + MongoDB website for **Zamra International Convention & Exhibition Centre** in North Kalamassery, Kochi, Kerala—uniting **the venue, bridal & guest rooms, and turnkey event management**.
+Modernized, international-grade Next.js App Router website for **Zamra International Convention & Exhibition Centre** in North Kalamassery, Kochi, Kerala—uniting **pillarless convention & exhibition halls, step-free dining, event decoration, and event management**.
 
 ## Tech Stack
 - **Framework:** Next.js 15 (App Router, Server & Client Components, TypeScript, `next/image`, `next/font`)
@@ -11,7 +11,7 @@ Modernized, international-grade Next.js App Router + MongoDB website for **Zamra
 - `/` — Flagship Celebrative Landing Page (Multi-scene live atmosphere hero + chandelier gold bokeh canvas, live MongoDB Date & Celebration Concierge dock, marquee, asymmetric 3-pillar bento, interactive Occasion Mood Transformer, 4-step Guest Journey, and interactive Guest-Count Space Configurator)
 - `/venue` — The Venue (Main Convention Hall, Pillarless Exhibition Hall, Same-Level Banquet Dining Zone, The Mini Hall, interactive seating explorer, capacity table, Kalamassery parking & transit grid)
 - `/events` — Events & Turnkey Management (3 Engagement Models: Venue Only, Venue + Event Management, Ask Zamra to Organise; warm celebration section + composed corporate/MICE section)
-- `/rooms` — Rooms & Suites (Bridal & Groom Suites, Family Guest Rooms, VIP Green Rooms, approved-photo launch badges, and dedicated Room Enquiry flow)
+- `/rooms` — Event-Day Bridal Dressing & VIP Green Rooms (stage-side AC dressing rooms with lockers and backstage speaker green rooms; no hotel or guest rooms)
 - `/gallery` — Occasion Gallery (Filterable authentic Zamra photography with accessible keyboard/touch Lightbox)
 - `/contact` — Contact & Enquiries (Verified phone & WhatsApp concierge, Google Maps directions, Site Visit quick trigger, live date availability check, and MongoDB-backed enquiry form)
 

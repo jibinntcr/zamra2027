@@ -10,8 +10,7 @@ const OCCASIONS = [
   { id: "wedding", label: "Wedding & Reception", tag: "Celebration" },
   { id: "celebration", label: "Engagement / Family Event", tag: "Pre-Wedding & Family" },
   { id: "conference", label: "Conference / Convention", tag: "Corporate & Academic" },
-  { id: "exhibition", label: "Exhibition / Trade Fair", tag: "B2B & Public Expo" },
-  { id: "room-stay", label: "Rooms & Bridal Suites", tag: "On-Site Stay" }
+  { id: "exhibition", label: "Exhibition / Trade Fair", tag: "B2B & Public Expo" }
 ] as const;
 
 const SCALES = [
@@ -40,7 +39,7 @@ const MODES = [
   {
     id: "site-visit",
     label: "Book a Venue Tour",
-    note: "Visit North Kalamassery to view the halls, dining area, and rooms in person."
+    note: "Visit North Kalamassery to view the halls, dining area, and exhibition floor in person."
   }
 ] as const;
 
@@ -55,16 +54,7 @@ export function SpaceFinderConcierge() {
   const activeMode = MODES.find((m) => m.id === modeId) ?? MODES[0];
 
   const blueprint =
-    occasion === "room-stay"
-      ? {
-          spaceParam: "rooms",
-          image: "/img/celebrations/twilight-porte-cochere.webp",
-          recommendedSpace: "On-Site Bridal Suites & Guest Rooms",
-          spatialFlow:
-            "Air-conditioned bridal and groom dressing suites with built-in lockers near the stage, plus on-site guest rooms and VIP green rooms.",
-          parkingAndSupport: "On-site guest parking and 24/7 generator power backup."
-        }
-      : occasion === "exhibition"
+    occasion === "exhibition"
       ? {
           spaceParam: "exhibition-hall",
           image: "/img/webp/gallery-16.webp",
@@ -78,11 +68,11 @@ export function SpaceFinderConcierge() {
       ? {
           spaceParam: "mini-hall",
           image: "/img/celebrations/mini-hall-boutique-stage.webp",
-          recommendedSpace: "The Mini Hall + On-Site Suites",
+          recommendedSpace: "The Mini Hall",
           spatialFlow:
-            "Air-conditioned hall suited to smaller celebrations and meetings (exact capacity being confirmed*), with optional stage decoration.",
+            "Air-conditioned hall suited to smaller celebrations, engagements, and meetings (~150–250 attendees*), with optional stage decoration.",
           parkingAndSupport:
-            "On-site parking for 500+ cars and covered drop-off at the entrance."
+            "On-site parking for 500+ cars, generator power backup, and covered drop-off."
         }
       : activeScale.id === "monumental"
       ? {
@@ -92,7 +82,7 @@ export function SpaceFinderConcierge() {
           spatialFlow:
             "Up to 3,500 seated guests (or up to 5,250 floating guests*), with step-free dining accommodating about 800 guests per sitting on the same floor.",
           parkingAndSupport:
-            "Bridal and VIP suites, twin LED screens, coach access, and 500+ car parking."
+            "AC bridal dressing & VIP green rooms with lockers, twin LED screens, and 500+ car parking."
         }
       : {
           spaceParam: "main-hall",
@@ -101,10 +91,10 @@ export function SpaceFinderConcierge() {
           spatialFlow:
             "Pillarless seating up to 3,500 with twin LED screens, connected step-free to our dining area (about 800 guests per sitting).",
           parkingAndSupport:
-            "Access to air-conditioned bridal or VIP suites with lockers and 500+ car parking."
+            "Event-day AC bridal dressing & VIP green rooms with lockers, plus 500+ car parking."
         };
 
-  const serviceParam = occasion === "room-stay" ? "rooms" : modeId;
+  const serviceParam = modeId;
   const tourHref = `/contact?service=site-visit&occasion=${encodeURIComponent(
     occasion
   )}&space=${encodeURIComponent(blueprint.spaceParam)}&guests=${
@@ -156,7 +146,7 @@ export function SpaceFinderConcierge() {
                   Choose Your Occasion
                 </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {OCCASIONS.map((item) => {
                   const active = item.id === occasion;
                   return (
@@ -312,7 +302,7 @@ export function SpaceFinderConcierge() {
                   </div>
                   <div>
                     <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/45 mb-0.5">
-                      Rooms, Power &amp; Parking
+                      Facilities, Green Rooms &amp; Parking
                     </span>
                     {blueprint.parkingAndSupport}
                   </div>

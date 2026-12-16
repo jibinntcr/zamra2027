@@ -315,8 +315,8 @@ export default function EventsPage() {
                 </h2>
                 <p className="text-sm sm:text-base text-white/75 max-w-xl leading-relaxed">
                   Ask our North Kalamassery team about hall availability, event
-                  decoration, event management, or on-site rooms—or book a venue
-                  tour at GS Business Park.
+                  decoration, or event management—or book a venue tour at GS
+                  Business Park.
                 </p>
               </div>
 
