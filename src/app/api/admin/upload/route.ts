@@ -62,8 +62,7 @@ export async function POST(req: NextRequest) {
     const buffer = Buffer.from(await file.arrayBuffer());
 
     const hasBlob = Boolean(
-      (process.env.BLOB_STORE_ID && process.env.VERCEL_OIDC_TOKEN) ||
-        process.env.BLOB_READ_WRITE_TOKEN
+      process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN
     );
 
     if (hasBlob) {
