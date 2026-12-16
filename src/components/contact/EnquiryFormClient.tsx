@@ -1,168 +1,74 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  AlertCircle,
-  CheckCircle2,
-  Database,
-  Footprints,
-  Loader2,
-  MessageCircle,
-  Send
-} from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { WhatsAppIcon } from "@/components/SocialIcons";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
-const SERVICE_LABELS: Record<string, string> = {
-  "venue-and-events": "Venue + Full Event Management by Zamra",
-  "venue-only": "Venue Hire Only (Own Planners / Vendors)",
-  "event-management": "Ask Zamra to Organise My Event",
-  rooms: "Rooms & Bridal / Guest Suites Enquiry",
-  "site-visit": "Book a Private Campus Tour"
-};
+const OCCASION_OPTIONS: { value: string; label: string }[] = [
+  { value: "wedding", label: "Wedding & Reception" },
+  { value: "celebration", label: "Private Celebration / Engagement" },
+  { value: "corporate", label: "Corporate Event / Gala" },
+  { value: "conference", label: "Conference / Convention" },
+  { value: "exhibition", label: "Exhibition / Trade Fair" },
+  { value: "room-stay", label: "Bridal & Guest Suites" }
+];
 
-const OCCASION_LABELS: Record<string, string> = {
-  wedding: "Wedding / Wedding Reception",
-  celebration: "Private Celebration / Engagement / Milestone",
-  corporate: "Corporate Event / Gala / Product Launch",
-  conference: "Conference / Medical or Academic Convention",
-  exhibition: "Exhibition / Trade Fair / Consumer Expo",
-  "room-stay": "Room Accommodation / Bridal Suite Stay"
-};
-
-const SPACE_LABELS: Record<string, string> = {
-  advise: "Not sure yet — recommend best fit",
-  "main-hall": "Main Convention Hall + Dining Zone",
-  "exhibition-hall": "Pillarless Exhibition Hall Floor",
-  "mini-hall": "The Mini Hall (Intimate Gatherings / Seminars)",
-  rooms: "Bridal Suites & Guest Rooms",
-  "full-precinct": "Full Precinct Exclusive Hire"
-};
+const OCCASION_MAP: Record<string, string> = Object.fromEntries(
+  OCCASION_OPTIONS.map((o) => [o.value, o.label])
+);
 
 interface SavedConfirmation {
   reference: string;
-  requestedService: string;
   occasion: string;
-  preferredSpace: string;
   eventDate: string;
-  guestCount: number;
   fullName: string;
   phone: string;
-  email?: string;
   notes?: string;
-  storageMode: "mongodb" | "preview_fallback";
 }
 
 export function EnquiryFormClient({
-  dbConnected,
-  dbStatusMessage,
   initialService = "",
   initialOccasion = "",
   initialSpace = "advise",
   initialDate = "",
   initialGuests = ""
 }: {
-  dbConnected: boolean;
-  dbStatusMessage: string;
   initialService?: string;
   initialOccasion?: string;
   initialSpace?: string;
   initialDate?: string;
   initialGuests?: string;
 }) {
-  const [requestedService, setRequestedService] = useState(
-    SERVICE_LABELS[initialService] ? initialService : ""
-  );
-  const [occasion, setOccasion] = useState(
-    OCCASION_LABELS[initialOccasion] ? initialOccasion : ""
-  );
-  const [preferredSpace, setPreferredSpace] = useState(
-    SPACE_LABELS[initialSpace] ? initialSpace : "advise"
-  );
-  const [eventDate, setEventDate] = useState(initialDate);
-  const [minDate, setMinDate] = useState("");
-  const [guestCount, setGuestCount] = useState(initialGuests);
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
+  const [occasion, setOccasion] = useState(
+    OCCASION_MAP[initialOccasion] ? initialOccasion : ""
+  );
+  const [eventDate, setEventDate] = useState(initialDate);
   const [notes, setNotes] = useState("");
+  const [minDate, setMinDate] = useState("");
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [globalError, setGlobalError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [dateHint, setDateHint] = useState<string | null>(null);
   const [confirmed, setConfirmed] = useState<SavedConfirmation | null>(null);
 
-  // Sync client-local minimum date to avoid UTC/local SSR hydration mismatch
   useEffect(() => {
     setMinDate(new Date().toISOString().split("T")[0]);
   }, []);
 
-  // Sync if user clicks external "Schedule a Site Visit" button via custom event
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<string>).detail;
-      if (detail && SERVICE_LABELS[detail]) {
-        setRequestedService(detail);
-        setErrors((prev) => ({ ...prev, requestedService: "" }));
-        if (detail === "site-visit" && !occasion) {
-          setOccasion("wedding");
-        }
-      }
-    };
-    window.addEventListener("zamra:select-service", handler);
-    return () => window.removeEventListener("zamra:select-service", handler);
-  }, [occasion]);
-
-  // Live MongoDB date check when date changes
-  useEffect(() => {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(eventDate)) {
-      setDateHint(null);
-      return;
-    }
-    let cancelled = false;
-    fetch(
-      `/api/availability?date=${encodeURIComponent(
-        eventDate
-      )}&space=${encodeURIComponent(preferredSpace)}`
-    )
-      .then((r) => r.json())
-      .then((data) => {
-        if (!cancelled && data.ok) {
-          setDateHint(data.message);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [eventDate, preferredSpace]);
-
   function validateClient(): boolean {
     const nextErrors: Record<string, string> = {};
-    if (!requestedService) {
-      nextErrors.requestedService = "Please select the service you need.";
-    }
-    if (!occasion) {
-      nextErrors.occasion = "Please choose your occasion or stay type.";
-    }
-    if (!eventDate) {
-      nextErrors.eventDate = "Please select your preferred event or visit date.";
-    }
-    const g = Number(guestCount);
-    if (!guestCount.trim() || Number.isNaN(g) || g < 1) {
-      nextErrors.guestCount =
-        "Please enter expected guests (or rooms needed, minimum 1).";
-    }
+
     if (fullName.trim().length < 2) {
       nextErrors.fullName = "Please enter your full name.";
     }
+
     const digits = phone.replace(/\D/g, "");
     if (digits.length < 10 || digits.length > 15) {
       nextErrors.phone =
         "Please enter a valid 10 to 15 digit phone or WhatsApp number.";
-    }
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      nextErrors.email = "Please enter a valid email address.";
     }
 
     setErrors(nextErrors);
@@ -181,14 +87,13 @@ export function EnquiryFormClient({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          requestedService,
-          occasion,
-          preferredSpace,
-          eventDate,
-          guestCount: Number(guestCount),
+          requestedService: initialService || "venue-and-events",
+          preferredSpace: initialSpace || "advise",
+          guestCount: initialGuests ? Number(initialGuests) : 0,
           fullName: fullName.trim(),
           phone: phone.trim(),
-          email: email.trim(),
+          occasion,
+          eventDate,
           notes: notes.trim()
         })
       });
@@ -199,20 +104,21 @@ export function EnquiryFormClient({
         if (data.fieldErrors) {
           setErrors(data.fieldErrors);
         }
-        setGlobalError(data.error || "Could not complete enquiry submission.");
+        setGlobalError(data.error || "Could not submit your enquiry.");
         return;
       }
 
-      // Show confirmation ONLY after successful HTTP 201 submission
       setConfirmed({
-        ...data.enquiry,
-        storageMode: data.storageMode
+        reference: data.enquiry.reference,
+        fullName: data.enquiry.fullName,
+        phone: data.enquiry.phone,
+        occasion: data.enquiry.occasion || "",
+        eventDate: data.enquiry.eventDate || "",
+        notes: data.enquiry.notes || ""
       });
-    } catch (err) {
+    } catch {
       setGlobalError(
-        err instanceof Error
-          ? err.message
-          : "Network error submitting enquiry. Please message us on WhatsApp."
+        "Unable to submit right now. Please reach us directly by phone or WhatsApp."
       );
     } finally {
       setSubmitting(false);
@@ -221,14 +127,14 @@ export function EnquiryFormClient({
 
   if (confirmed) {
     const waText = [
-      `Hello Zamra International, I submitted an enquiry (${confirmed.reference}):`,
-      `• Service: ${SERVICE_LABELS[confirmed.requestedService] || confirmed.requestedService}`,
-      `• Occasion: ${OCCASION_LABELS[confirmed.occasion] || confirmed.occasion}`,
-      `• Space: ${SPACE_LABELS[confirmed.preferredSpace] || confirmed.preferredSpace}`,
-      `• Date: ${confirmed.eventDate}`,
-      `• Guests / Rooms: ${confirmed.guestCount}`,
-      `• Name: ${confirmed.fullName} (${confirmed.phone})`,
-      confirmed.notes ? `• Notes: ${confirmed.notes}` : ""
+      `Hello Zamra International, I sent an enquiry (${confirmed.reference}):`,
+      `• Name: ${confirmed.fullName}`,
+      `• Phone: ${confirmed.phone}`,
+      confirmed.occasion
+        ? `• Occasion: ${OCCASION_MAP[confirmed.occasion] || confirmed.occasion}`
+        : "",
+      confirmed.eventDate ? `• Preferred Date: ${confirmed.eventDate}` : "",
+      confirmed.notes ? `• Message: ${confirmed.notes}` : ""
     ]
       .filter(Boolean)
       .join("\n");
@@ -242,69 +148,67 @@ export function EnquiryFormClient({
         id="enquiry-confirmation-card"
         role="region"
         aria-live="polite"
-        className="rounded-2xl bg-zamra-surface border-2 border-zamra-gold p-7 sm:p-10 shadow-card-hover space-y-6"
+        className="rounded-2xl bg-zamra-surface border border-zamra-gold p-7 sm:p-9 shadow-card space-y-6"
       >
-        <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-700 flex items-center justify-center">
-          <CheckCircle2 className="w-7 h-7" />
+        <div className="w-12 h-12 rounded-full bg-[#1E8E4B]/15 text-[#1E8E4B] flex items-center justify-center">
+          <CheckCircle2 className="w-6 h-6" />
         </div>
 
         <div className="space-y-2">
-          <span className="text-xs font-bold uppercase tracking-[0.16em] text-zamra-gold-deep">
-            Enquiry Confirmed &bull; Ref {confirmed.reference}
+          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
+            Enquiry Received &bull; Ref {confirmed.reference}
           </span>
-          <h3 className="font-display text-3xl sm:text-4xl font-semibold text-zamra-ink">
-            Thank you, {confirmed.fullName}. Your Zamra enquiry is logged.
+          <h3 className="font-display text-2xl sm:text-3xl font-medium text-zamra-text">
+            Thank you, {confirmed.fullName}.
           </h3>
           <p className="text-sm text-zamra-muted leading-relaxed">
-            {confirmed.storageMode === "mongodb"
-              ? `Saved directly to Zamra’s MongoDB bookings database under reference ${confirmed.reference}. Our Kalamassery team will reach out shortly.`
-              : `Saved in local preview database under reference ${confirmed.reference} (awaiting production MONGODB_URI in .env.local). You can also dispatch these exact details directly to our Kalamassery desk on WhatsApp below.`}
+            Our Kalamassery bookings team has received your details and will get
+            in touch shortly. You can also connect immediately on WhatsApp
+            below.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl bg-zamra-subtle border border-zamra-border p-5 text-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 rounded-xl bg-zamra-subtle border border-zamra-border p-4 text-sm">
           <div>
-            <span className="text-xs uppercase tracking-wider text-zamra-muted block">
-              Requested Service
-            </span>
-            <strong className="text-zamra-ink">
-              {SERVICE_LABELS[confirmed.requestedService]}
+            <span className="text-xs text-zamra-muted block">Full Name</span>
+            <strong className="text-zamra-text font-medium">
+              {confirmed.fullName}
             </strong>
           </div>
           <div>
-            <span className="text-xs uppercase tracking-wider text-zamra-muted block">
-              Occasion
+            <span className="text-xs text-zamra-muted block">
+              Phone / WhatsApp
             </span>
-            <strong className="text-zamra-ink">
-              {OCCASION_LABELS[confirmed.occasion]}
+            <strong className="text-zamra-text font-medium">
+              {confirmed.phone}
             </strong>
           </div>
-          <div>
-            <span className="text-xs uppercase tracking-wider text-zamra-muted block">
-              Preferred Date
-            </span>
-            <strong className="text-zamra-ink">{confirmed.eventDate}</strong>
-          </div>
-          <div>
-            <span className="text-xs uppercase tracking-wider text-zamra-muted block">
-              Expected Guests / Rooms
-            </span>
-            <strong className="text-zamra-ink">{confirmed.guestCount}</strong>
-          </div>
-          <div>
-            <span className="text-xs uppercase tracking-wider text-zamra-muted block">
-              Preferred Space
-            </span>
-            <strong className="text-zamra-ink">
-              {SPACE_LABELS[confirmed.preferredSpace]}
-            </strong>
-          </div>
-          <div>
-            <span className="text-xs uppercase tracking-wider text-zamra-muted block">
-              Contact
-            </span>
-            <strong className="text-zamra-ink">{confirmed.phone}</strong>
-          </div>
+          {confirmed.occasion ? (
+            <div>
+              <span className="text-xs text-zamra-muted block">
+                Occasion Type
+              </span>
+              <strong className="text-zamra-text font-medium">
+                {OCCASION_MAP[confirmed.occasion] || confirmed.occasion}
+              </strong>
+            </div>
+          ) : null}
+          {confirmed.eventDate ? (
+            <div>
+              <span className="text-xs text-zamra-muted block">
+                Preferred Date
+              </span>
+              <strong className="text-zamra-text font-medium">
+                {confirmed.eventDate}
+              </strong>
+            </div>
+          ) : null}
+          {confirmed.notes ? (
+            <div className="sm:col-span-2">
+              <span className="text-xs text-zamra-muted block">Message</span>
+              <p className="text-zamra-text">{confirmed.notes}</p>
+            </div>
+          ) : null}
         </div>
 
         <div className="flex flex-wrap gap-3 pt-1">
@@ -312,10 +216,10 @@ export function EnquiryFormClient({
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-[#156038] hover:bg-[#1B7746] text-white text-xs sm:text-sm font-semibold transition-colors"
+            className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white text-sm font-semibold transition-colors"
           >
-            <MessageCircle className="w-4 h-4" />
-            <span>Send This Enquiry via WhatsApp Now</span>
+            <WhatsAppIcon className="w-4 h-4" />
+            <span>Continue on WhatsApp</span>
           </a>
           <button
             type="button"
@@ -323,9 +227,9 @@ export function EnquiryFormClient({
               setConfirmed(null);
               setNotes("");
             }}
-            className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full border border-zamra-border text-zamra-text hover:border-zamra-gold text-xs sm:text-sm font-medium transition-colors"
+            className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full border border-zamra-border text-zamra-text hover:border-zamra-gold text-sm font-medium transition-colors"
           >
-            <span>Submit Another Enquiry</span>
+            <span>Send Another Enquiry</span>
           </button>
         </div>
       </div>
@@ -333,54 +237,23 @@ export function EnquiryFormClient({
   }
 
   return (
-    <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-6 sm:p-10 shadow-card space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-zamra-border">
-        <div className="space-y-1">
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-            Private Tours, Event Planning &amp; Suites
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-medium text-zamra-text">
-            Book a Tour or Request Dates
-          </h2>
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            setRequestedService("site-visit");
-            if (!occasion) setOccasion("wedding");
-            setErrors((prev) => ({ ...prev, requestedService: "" }));
-          }}
-          className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full bg-zamra-subtle hover:border-zamra-gold border border-zamra-border text-xs font-semibold text-zamra-text transition-colors"
-        >
-          <Footprints className="w-3.5 h-3.5 text-zamra-gold-deep" />
-          <span>Pre-fill Private Tour</span>
-        </button>
-      </div>
-
-      {/* Transparent MongoDB Destination Status Banner */}
-      <div
-        role="status"
-        className={`rounded-xl p-4 flex items-start gap-3 text-xs leading-relaxed border ${
-          dbConnected
-            ? "bg-emerald-50 border-emerald-300 text-emerald-900"
-            : "bg-amber-50 border-zamra-gold/55 text-amber-950"
-        }`}
-      >
-        <Database className="w-4 h-4 shrink-0 mt-0.5 text-zamra-gold-deep" />
-        <div>
-          <strong>
-            {dbConnected
-              ? "MongoDB Destination Connected:"
-              : "Preview Database Configuration Status:"}
-          </strong>{" "}
-          {dbStatusMessage}
-        </div>
+    <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-6 sm:p-9 shadow-card space-y-6">
+      <div className="space-y-1.5 pb-4 border-b border-zamra-border">
+        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
+          Quick Enquiry
+        </span>
+        <h2 className="font-display text-3xl sm:text-[2.15rem] font-medium text-zamra-text">
+          Send us a message
+        </h2>
+        <p className="text-sm text-zamra-muted">
+          Share your preferred date or occasion and our team will call you back.
+        </p>
       </div>
 
       {globalError ? (
         <div
           role="alert"
-          className="rounded-xl bg-red-50 border border-red-300 p-4 flex items-start gap-2.5 text-xs text-red-800 font-medium"
+          className="rounded-xl bg-red-50 border border-red-300 p-3.5 flex items-start gap-2.5 text-xs text-red-800 font-medium"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{globalError}</span>
@@ -389,172 +262,27 @@ export function EnquiryFormClient({
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {/* 1. Requested Service */}
-          <div>
-            <label
-              htmlFor="requestedService"
-              className="block text-xs font-bold uppercase tracking-wider text-zamra-ink mb-1.5"
-            >
-              Requested Service <span className="text-red-600">*</span>
-            </label>
-            <select
-              id="requestedService"
-              value={requestedService}
-              aria-invalid={Boolean(errors.requestedService)}
-              onChange={(e) => {
-                setRequestedService(e.target.value);
-                setErrors((p) => ({ ...p, requestedService: "" }));
-              }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-3.5 py-3 text-base sm:text-sm text-zamra-text focus:bg-zamra-surface focus:border-zamra-gold"
-            >
-              <option value="">Select service needed...</option>
-              {Object.entries(SERVICE_LABELS).map(([val, label]) => (
-                <option key={val} value={val}>
-                  {label}
-                </option>
-              ))}
-            </select>
-            {errors.requestedService ? (
-              <p role="alert" className="text-xs text-red-600 mt-1 font-medium">
-                {errors.requestedService}
-              </p>
-            ) : null}
-          </div>
-
-          {/* 2. Occasion */}
-          <div>
-            <label
-              htmlFor="occasion"
-              className="block text-xs font-bold uppercase tracking-wider text-zamra-ink mb-1.5"
-            >
-              Occasion / Stay Type <span className="text-red-600">*</span>
-            </label>
-            <select
-              id="occasion"
-              value={occasion}
-              aria-invalid={Boolean(errors.occasion)}
-              onChange={(e) => {
-                setOccasion(e.target.value);
-                setErrors((p) => ({ ...p, occasion: "" }));
-              }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-3.5 py-3 text-base sm:text-sm text-zamra-text focus:bg-zamra-surface focus:border-zamra-gold"
-            >
-              <option value="">Select occasion...</option>
-              {Object.entries(OCCASION_LABELS).map(([val, label]) => (
-                <option key={val} value={val}>
-                  {label}
-                </option>
-              ))}
-            </select>
-            {errors.occasion ? (
-              <p role="alert" className="text-xs text-red-600 mt-1 font-medium">
-                {errors.occasion}
-              </p>
-            ) : null}
-          </div>
-
-          {/* 3. Preferred Space */}
-          <div>
-            <label
-              htmlFor="preferredSpace"
-              className="block text-xs font-bold uppercase tracking-wider text-zamra-ink mb-1.5"
-            >
-              Preferred Hall or Space
-            </label>
-            <select
-              id="preferredSpace"
-              value={preferredSpace}
-              onChange={(e) => setPreferredSpace(e.target.value)}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-3.5 py-3 text-base sm:text-sm text-zamra-text focus:bg-zamra-surface focus:border-zamra-gold"
-            >
-              {Object.entries(SPACE_LABELS).map(([val, label]) => (
-                <option key={val} value={val}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* 4. Event Date */}
-          <div>
-            <label
-              htmlFor="eventDate"
-              className="block text-xs font-bold uppercase tracking-wider text-zamra-ink mb-1.5"
-            >
-              Preferred Event / Visit Date <span className="text-red-600">*</span>
-            </label>
-            <input
-              id="eventDate"
-              type="date"
-              min={minDate || undefined}
-              value={eventDate}
-              aria-invalid={Boolean(errors.eventDate)}
-              onChange={(e) => {
-                setEventDate(e.target.value);
-                setErrors((p) => ({ ...p, eventDate: "" }));
-              }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-3.5 py-3 text-base sm:text-sm text-zamra-text focus:bg-zamra-surface focus:border-zamra-gold"
-            />
-            {errors.eventDate ? (
-              <p role="alert" className="text-xs text-red-600 mt-1 font-medium">
-                {errors.eventDate}
-              </p>
-            ) : dateHint ? (
-              <p className="text-[11px] text-emerald-700 mt-1 font-medium">
-                &#10003; {dateHint}
-              </p>
-            ) : null}
-          </div>
-
-          {/* 5. Expected Guest Count */}
-          <div>
-            <label
-              htmlFor="guestCount"
-              className="block text-xs font-bold uppercase tracking-wider text-zamra-ink mb-1.5"
-            >
-              Expected Guests (or Rooms) <span className="text-red-600">*</span>
-            </label>
-            <input
-              id="guestCount"
-              type="number"
-              min={1}
-              max={25000}
-              placeholder="e.g. 1500 guests (or 4 rooms)"
-              value={guestCount}
-              aria-invalid={Boolean(errors.guestCount)}
-              onChange={(e) => {
-                setGuestCount(e.target.value);
-                setErrors((p) => ({ ...p, guestCount: "" }));
-              }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-3.5 py-3 text-base sm:text-sm text-zamra-text focus:bg-zamra-surface focus:border-zamra-gold"
-            />
-            {errors.guestCount ? (
-              <p role="alert" className="text-xs text-red-600 mt-1 font-medium">
-                {errors.guestCount}
-              </p>
-            ) : null}
-          </div>
-
-          {/* 6. Full Name */}
+          {/* 1. Full Name * */}
           <div>
             <label
               htmlFor="fullName"
-              className="block text-xs font-bold uppercase tracking-wider text-zamra-ink mb-1.5"
+              className="block text-xs font-semibold uppercase tracking-[0.1em] text-zamra-text mb-1.5"
             >
-              Your Full Name <span className="text-red-600">*</span>
+              Full Name <span className="text-zamra-gold-deep">*</span>
             </label>
             <input
               id="fullName"
               type="text"
               autoComplete="name"
-              placeholder="Enter your name"
+              required
+              placeholder="Your full name"
               value={fullName}
               aria-invalid={Boolean(errors.fullName)}
               onChange={(e) => {
                 setFullName(e.target.value);
                 setErrors((p) => ({ ...p, fullName: "" }));
               }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-3.5 py-3 text-base sm:text-sm text-zamra-text focus:bg-zamra-surface focus:border-zamra-gold"
+              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text placeholder:text-zamra-muted/65 focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
             />
             {errors.fullName ? (
               <p role="alert" className="text-xs text-red-600 mt-1 font-medium">
@@ -563,18 +291,20 @@ export function EnquiryFormClient({
             ) : null}
           </div>
 
-          {/* 7. Phone / WhatsApp */}
+          {/* 2. Phone / WhatsApp Number * */}
           <div>
             <label
               htmlFor="phone"
-              className="block text-xs font-bold uppercase tracking-wider text-zamra-ink mb-1.5"
+              className="block text-xs font-semibold uppercase tracking-[0.1em] text-zamra-text mb-1.5"
             >
-              Phone / WhatsApp Number <span className="text-red-600">*</span>
+              Phone / WhatsApp Number{" "}
+              <span className="text-zamra-gold-deep">*</span>
             </label>
             <input
               id="phone"
               type="tel"
               autoComplete="tel"
+              required
               placeholder="+91 98XXX XXXXX"
               value={phone}
               aria-invalid={Boolean(errors.phone)}
@@ -582,7 +312,7 @@ export function EnquiryFormClient({
                 setPhone(e.target.value);
                 setErrors((p) => ({ ...p, phone: "" }));
               }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-3.5 py-3 text-base sm:text-sm text-zamra-text focus:bg-zamra-surface focus:border-zamra-gold"
+              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text placeholder:text-zamra-muted/65 focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
             />
             {errors.phone ? (
               <p role="alert" className="text-xs text-red-600 mt-1 font-medium">
@@ -591,53 +321,66 @@ export function EnquiryFormClient({
             ) : null}
           </div>
 
-          {/* 8. Email */}
+          {/* 3. Occasion Type (dropdown) */}
           <div>
             <label
-              htmlFor="email"
-              className="block text-xs font-bold uppercase tracking-wider text-zamra-ink mb-1.5"
+              htmlFor="occasion"
+              className="block text-xs font-semibold uppercase tracking-[0.1em] text-zamra-text mb-1.5"
             >
-              Email Address{" "}
-              <span className="font-normal lowercase text-zamra-muted">
-                (optional)
-              </span>
+              Occasion Type
+            </label>
+            <select
+              id="occasion"
+              value={occasion}
+              onChange={(e) => setOccasion(e.target.value)}
+              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
+            >
+              <option value="">Select occasion type</option>
+              {OCCASION_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* 4. Preferred Date */}
+          <div>
+            <label
+              htmlFor="eventDate"
+              className="block text-xs font-semibold uppercase tracking-[0.1em] text-zamra-text mb-1.5"
+            >
+              Preferred Date
             </label>
             <input
-              id="email"
-              type="email"
-              autoComplete="email"
-              placeholder="you@example.com"
-              value={email}
-              aria-invalid={Boolean(errors.email)}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                setErrors((p) => ({ ...p, email: "" }));
-              }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-3.5 py-3 text-base sm:text-sm text-zamra-text focus:bg-zamra-surface focus:border-zamra-gold"
+              id="eventDate"
+              type="date"
+              min={minDate || undefined}
+              value={eventDate}
+              onChange={(e) => setEventDate(e.target.value)}
+              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
             />
-            {errors.email ? (
-              <p role="alert" className="text-xs text-red-600 mt-1 font-medium">
-                {errors.email}
-              </p>
-            ) : null}
           </div>
         </div>
 
-        {/* 9. Notes */}
+        {/* 5. Message (optional) */}
         <div>
           <label
             htmlFor="notes"
-            className="block text-xs font-bold uppercase tracking-wider text-zamra-ink mb-1.5"
+            className="block text-xs font-semibold uppercase tracking-[0.1em] text-zamra-text mb-1.5"
           >
-            Additional Details (seating style, stage/stall needs, catering, or visit timing)
+            Message{" "}
+            <span className="font-normal normal-case text-zamra-muted">
+              (optional)
+            </span>
           </label>
           <textarea
             id="notes"
             rows={3}
-            placeholder="Share anything helpful about your wedding reception, conference schedule, expo stalls, or room count..."
+            placeholder="Tell us briefly about your event, expected guest count, or preferred tour time..."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-3.5 py-3 text-base sm:text-sm text-zamra-text focus:bg-zamra-surface focus:border-zamra-gold"
+            className="w-full rounded-xl bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text placeholder:text-zamra-muted/65 focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
           />
         </div>
 
@@ -645,17 +388,17 @@ export function EnquiryFormClient({
           type="submit"
           id="enquiry-submit-btn"
           disabled={submitting}
-          className="w-full min-h-[52px] inline-flex items-center justify-center gap-2.5 px-8 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover disabled:opacity-60 text-[#121212] text-sm font-semibold shadow-gold transition-all"
+          className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-8 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover disabled:opacity-60 text-[#121212] text-sm font-semibold shadow-gold transition-all hover:-translate-y-0.5"
         >
           {submitting ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
-              <span>Submitting Enquiry...</span>
+              <span>Sending...</span>
             </>
           ) : (
             <>
               <Send className="w-4 h-4" />
-              <span>Submit Enquiry</span>
+              <span>Send Enquiry</span>
             </>
           )}
         </button>

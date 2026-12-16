@@ -8,6 +8,7 @@ export type RequestedServiceType =
   | "site-visit";
 
 export type OccasionType =
+  | ""
   | "wedding"
   | "celebration"
   | "corporate"
@@ -45,7 +46,7 @@ const EnquirySchema = new Schema<IEnquiryDocument>(
     },
     requestedService: {
       type: String,
-      required: true,
+      default: "venue-and-events",
       enum: [
         "venue-and-events",
         "venue-only",
@@ -56,8 +57,9 @@ const EnquirySchema = new Schema<IEnquiryDocument>(
     },
     occasion: {
       type: String,
-      required: true,
+      default: "",
       enum: [
+        "",
         "wedding",
         "celebration",
         "corporate",
@@ -73,14 +75,14 @@ const EnquirySchema = new Schema<IEnquiryDocument>(
     },
     eventDate: {
       type: String,
-      required: true,
+      default: "",
       index: true,
       trim: true
     },
     guestCount: {
       type: Number,
-      required: true,
-      min: 1,
+      default: 0,
+      min: 0,
       max: 25000
     },
     fullName: {

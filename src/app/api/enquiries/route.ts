@@ -28,11 +28,21 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
 
-    const requestedService = String(body.requestedService ?? "").trim() as RequestedServiceType;
-    const occasion = String(body.occasion ?? "").trim() as OccasionType;
+    const rawService = String(body.requestedService ?? "").trim() as RequestedServiceType;
+    const requestedService: RequestedServiceType = VALID_SERVICES.has(rawService)
+      ? rawService
+      : "venue-and-events";
+    const rawOccasion = String(body.occasion ?? "").trim() as OccasionType;
+    const occasion: OccasionType = VALID_OCCASIONS.has(rawOccasion)
+      ? rawOccasion
+      : "";
     const preferredSpace = String(body.preferredSpace ?? "advise").trim() || "advise";
     const eventDate = String(body.eventDate ?? "").trim();
-    const guestCount = Number(body.guestCount);
+    const rawGuests = Number(body.guestCount);
+    const guestCount =
+      Number.isFinite(rawGuests) && rawGuests >= 0 && rawGuests <= 25000
+        ? rawGuests
+        : 0;
     const fullName = String(body.fullName ?? "").trim();
     const phone = String(body.phone ?? "").trim();
     const email = String(body.email ?? "").trim();
@@ -40,18 +50,11 @@ export async function POST(req: NextRequest) {
 
     const fieldErrors: Record<string, string> = {};
 
-    if (!VALID_SERVICES.has(requestedService)) {
-      fieldErrors.requestedService = "Please select a valid service.";
+    if (rawOccasion && !VALID_OCCASIONS.has(rawOccasion)) {
+      fieldErrors.occasion = "Please choose a valid occasion type.";
     }
-    if (!VALID_OCCASIONS.has(occasion)) {
-      fieldErrors.occasion = "Please choose an occasion or stay type.";
-    }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(eventDate)) {
-      fieldErrors.eventDate = "Please select a valid event or check-in date.";
-    }
-    if (!Number.isFinite(guestCount) || guestCount < 1 || guestCount > 25000) {
-      fieldErrors.guestCount =
-        "Please enter an expected guest count or number of rooms (1–25,000).";
+    if (eventDate && !/^\d{4}-\d{2}-\d{2}$/.test(eventDate)) {
+      fieldErrors.eventDate = "Please select a valid preferred date.";
     }
     if (fullName.length < 2) {
       fieldErrors.fullName = "Please enter your full name.";
