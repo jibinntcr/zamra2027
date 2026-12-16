@@ -24,6 +24,7 @@ export function Footer() {
                   alt="Zamra International"
                   width={608}
                   height={367}
+                  loading="eager"
                   className="h-16 w-auto object-contain"
                 />
               </Link>

@@ -83,6 +83,7 @@ export default function VenuePage() {
                         src={hall.image}
                         alt={`${hall.name} at Zamra International Kalamassery`}
                         fill
+                        loading="eager"
                         sizes="(max-width: 1024px) 100vw, 50vw"
                         className="object-cover"
                       />
@@ -160,7 +161,15 @@ export default function VenuePage() {
                           }#enquiry-form`}
                           className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zamra-obsidian hover:bg-zamra-walnut text-zamra-gold text-xs font-bold uppercase tracking-[0.12em] transition-colors"
                         >
-                          <span>Enquire for {hall.name}</span>
+                          <span>
+                            {hall.slug === "main-hall"
+                              ? "Enquire Main Hall"
+                              : hall.slug === "exhibition-hall"
+                              ? "Enquire Exhibition Floor"
+                              : hall.slug === "dining-hall"
+                              ? "Enquire Banquet Dining"
+                              : "Enquire Mini Hall"}
+                          </span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
@@ -307,6 +316,7 @@ export default function VenuePage() {
                 src="/img/webp/carousel-1.webp"
                 alt="Illuminated evening facade and paved parking forecourt at Zamra International"
                 fill
+                loading="eager"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />

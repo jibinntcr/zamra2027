@@ -16,6 +16,7 @@ export interface GalleryPhoto {
   title: string;
   caption: string;
   featured?: boolean;
+  objectPosition?: string;
 }
 
 export interface HallSpec {
@@ -99,12 +100,12 @@ export const HERO_SCENES = [
     accentMood: "from-[#140F07]/85 via-[#120E08]/45 to-transparent"
   },
   {
-    id: "celebration",
-    tag: "Same-Level Banquet Hospitality",
-    title: "Luminous Receptions & Royal Feasts",
+    id: "crystal-aisle",
+    tag: "Pillarless Ceremony Grandeur",
+    title: "Crystal Floral Archways & Unbroken Sightlines",
     caption:
-      "Gold-draped banquet dining flowing step-free toward our floral stage for up to 3,500 seated and 5,250 floating guests.",
-    image: "/img/webp/gallery-01.webp",
+      "Walk beneath suspended floral chandeliers down a sweeping ceremonial aisle scaling up to 3,500 seated and 5,250 floating guests.",
+    image: "/img/celebrations/chandelier-aisle-arch.webp",
     fallback: "/img/webp/gallery-01.webp",
     accentMood: "from-[#140F07]/85 via-[#120E08]/50 to-transparent"
   },
@@ -148,7 +149,7 @@ export const HALLS_SEED: HallSpec[] = [
     subtitle: "Pillar-free architectural grandeur for monumental gatherings.",
     description:
       "Designed without intrusive interior columns so every guest enjoys a clear line of sight to the elevated main stage. High coffered acoustic ceilings support bespoke floral installations, concert-grade audio rigging, twin LED projection walls, and smooth indoor crane or drone videography.",
-    image: "/img/webp/gallery-02.webp",
+    image: "/img/celebrations/chandelier-aisle-arch.webp",
     seatedCapacity: "Up to 3,500",
     floatingCapacity: "Up to 5,250",
     footprintLabel: "Precinct Scale",
@@ -187,8 +188,8 @@ export const HALLS_SEED: HallSpec[] = [
     name: "Same-Level Banquet & Dining Hall",
     subtitle: "Effortless, step-free transition from ceremony applause to dining hospitality.",
     description:
-      "Positioned on the exact same floor level as the main auditorium so elders, families, and VIP delegates never climb or descend stairs to dine. Easily styled with gold-sashed round banquet tables, traditional Kerala sadhya rows, or artisanal timber-pergola live buffet stations.",
-    image: "/img/webp/gallery-01.webp",
+      "Positioned on the exact same floor level as the main auditorium so elders, families, and VIP delegates never climb or descend stairs to dine. Easily styled with chandelier-draped reception pavilions, gold-sashed round banquet tables, traditional Kerala sadhya rows, or artisanal timber-pergola live buffet stations.",
+    image: "/img/celebrations/draped-banquet-pavilion.webp",
     seatedCapacity: "~800 / Sitting",
     floatingCapacity: "Continuous Flow",
     footprintLabel: "Accessibility",
@@ -207,21 +208,21 @@ export const HALLS_SEED: HallSpec[] = [
     name: "The Mini Hall",
     subtitle: "Refined scale for pre-wedding ceremonies, private milestones, and seminars.",
     description:
-      "Created for occasions that call for intimacy without sacrificing five-star climate control, backup power, or parking convenience. Host engagements, nikah ceremonies, haldi and mehendi evenings, press briefings, board meetings, or parallel conference breakout tracks.",
-    image: "/img/webp/facility3.webp",
+      "Created for occasions that call for intimacy without sacrificing five-star climate control, wave acoustic ceiling baffles, backup power, or parking convenience. Host engagements, nikah ceremonies, haldi and mehendi evenings, press briefings, board meetings, or parallel conference breakout tracks.",
+    image: "/img/celebrations/mini-hall-boutique-stage.webp",
     seatedCapacity: "Intimate Scale*",
     floatingCapacity: "Flexible Setup*",
     footprintLabel: "Configuration",
     footprintOrDining: "Standalone / Breakout",
     highlights: [
-      "Central Air Conditioning & Acoustic Comfort",
-      "Presentation & Boutique Stage Ready",
+      "Central Air Conditioning & Wave Acoustic Ceiling",
+      "Boutique Floral Stage & Presentation Ready",
       "Full Generator Power Redundancy",
       "Same 500+ Vehicle Parking Forecourt"
     ],
     idealFor: ["Engagements & Pre-Wedding", "Family Celebrations", "Corporate Workshops"],
     assetFlag:
-      "Preview Asset Flag: Wide-angle interior photograph & final confirmed seat count of the Mini Hall queued for client sign-off before launch."
+      "Client Confirmation Note: Exact seated & floating capacity count for The Mini Hall is queued on the pre-launch sign-off checklist."
   }
 ];
 
@@ -332,8 +333,8 @@ export const GALLERY_SEED: GalleryPhoto[] = [
     id: "gal-cel-01",
     src: "/img/celebrations/royal-gold-stage.webp",
     webp: "/img/celebrations/royal-gold-stage.webp",
-    width: 678,
-    height: 452,
+    width: 1439,
+    height: 959,
     category: "weddings",
     occasionLabel: "Weddings & Receptions",
     hall: "Main Convention Stage",
@@ -343,11 +344,25 @@ export const GALLERY_SEED: GalleryPhoto[] = [
     featured: true
   },
   {
+    id: "gal-cel-08",
+    src: "/img/celebrations/chandelier-aisle-arch.webp",
+    webp: "/img/celebrations/chandelier-aisle-arch.webp",
+    width: 1440,
+    height: 842,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Convention Hall",
+    title: "Crystal Chandelier Floral Arch & Ceremonial Aisle",
+    caption:
+      "Sweeping pillarless view across white-draped ceremony seating and suspended crystal floral archway toward the illuminated main stage.",
+    featured: true
+  },
+  {
     id: "gal-cel-02",
     src: "/img/celebrations/wedding-confetti-moment.webp",
     webp: "/img/celebrations/wedding-confetti-moment.webp",
-    width: 547,
-    height: 365,
+    width: 1439,
+    height: 959,
     category: "weddings",
     occasionLabel: "Weddings & Receptions",
     hall: "Main Stage Celebration",
@@ -360,8 +375,8 @@ export const GALLERY_SEED: GalleryPhoto[] = [
     id: "gal-cel-03",
     src: "/img/celebrations/golden-lattice-chandeliers.webp",
     webp: "/img/celebrations/golden-lattice-chandeliers.webp",
-    width: 605,
-    height: 507,
+    width: 1440,
+    height: 1080,
     category: "weddings",
     occasionLabel: "Weddings & Receptions",
     hall: "Main Convention Stage",
@@ -371,25 +386,54 @@ export const GALLERY_SEED: GalleryPhoto[] = [
     featured: true
   },
   {
+    id: "gal-cel-10",
+    src: "/img/celebrations/draped-banquet-pavilion.webp",
+    webp: "/img/celebrations/draped-banquet-pavilion.webp",
+    width: 1440,
+    height: 810,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Banquet Reception Pavilion",
+    title: "Chandelier-Draped Gala Pavilion & Live Buffet",
+    caption:
+      "Pleated ivory ceiling canopy, luminous crystal chandelier rig, live culinary counters, and round-table celebration dining.",
+    featured: true
+  },
+  {
+    id: "gal-cel-11",
+    src: "/img/celebrations/mini-hall-boutique-stage.webp",
+    webp: "/img/celebrations/mini-hall-boutique-stage.webp",
+    width: 1440,
+    height: 810,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "The Mini Hall",
+    title: "Boutique Floral Arch & Intimate Celebration Stage",
+    caption:
+      "Intimate engagement and pre-wedding stage inside The Mini Hall featuring wave acoustic ceiling baffles, stone columns, and pastel florals.",
+    featured: true
+  },
+  {
     id: "gal-cel-04",
     src: "/img/celebrations/floral-arch-stage.webp",
     webp: "/img/celebrations/floral-arch-stage.webp",
-    width: 547,
-    height: 365,
+    width: 1439,
+    height: 959,
     category: "weddings",
     occasionLabel: "Weddings & Receptions",
     hall: "Main Convention Hall",
     title: "Rose-Gold Draped Reception Framed Through Floral Arch",
     caption:
-      "View down the ceremonial aisle through a lit floral archway toward the rose-draped wedding stage.",
+      "View down the ceremonial aisle through a fairy-lit floral archway toward the rose-draped wedding stage.",
     featured: true
   },
   {
     id: "gal-cel-05",
     src: "/img/celebrations/chandelier-gala-banquet.webp",
     webp: "/img/celebrations/chandelier-gala-banquet.webp",
-    width: 399,
-    height: 501,
+    width: 1080,
+    height: 1440,
+    objectPosition: "50% 62%",
     category: "weddings",
     occasionLabel: "Weddings & Receptions",
     hall: "Evening Gala Pavilion",
@@ -398,11 +442,25 @@ export const GALLERY_SEED: GalleryPhoto[] = [
       "Evening celebration dining under pleated radial ceiling drapery, crystal chandelier centrepiece, and shimmering table settings."
   },
   {
+    id: "gal-cel-09",
+    src: "/img/celebrations/couple-celebration-entry.webp",
+    webp: "/img/celebrations/couple-celebration-entry.webp",
+    width: 810,
+    height: 1440,
+    objectPosition: "50% 24%",
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Auditorium Walkway",
+    title: "Grand Couple Entrance Beneath Falling Petals",
+    caption:
+      "Bride and groom welcomed down an illuminated celebration walkway beneath falling petals inside Zamra’s main hall."
+  },
+  {
     id: "gal-cel-06",
     src: "/img/celebrations/blossom-welcome-promenade.webp",
     webp: "/img/celebrations/blossom-welcome-promenade.webp",
-    width: 1280,
-    height: 853,
+    width: 1439,
+    height: 959,
     category: "weddings",
     occasionLabel: "Weddings & Receptions",
     hall: "Covered Arrival Promenade",
@@ -414,8 +472,8 @@ export const GALLERY_SEED: GalleryPhoto[] = [
     id: "gal-cel-07",
     src: "/img/celebrations/twilight-porte-cochere.webp",
     webp: "/img/celebrations/twilight-porte-cochere.webp",
-    width: 1000,
-    height: 667,
+    width: 1440,
+    height: 1076,
     category: "venue",
     occasionLabel: "Architecture & Arrival",
     hall: "Grand Porte-Cochère",

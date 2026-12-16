@@ -99,10 +99,11 @@ export function Navbar() {
 
       {/* Main Sticky Luxury Header */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
+        style={{ backgroundColor: scrolled ? "rgba(11, 10, 9, 0.97)" : "rgba(11, 10, 9, 0.94)" }}
+        className={`sticky top-0 z-50 bg-[#0B0A09] text-zamra-ivory transition-all duration-300 ${
           scrolled
-            ? "bg-zamra-obsidian/95 backdrop-blur-xl border-b border-zamra-gold/30 shadow-luxe py-2.5"
-            : "bg-zamra-obsidian/95 backdrop-blur-md border-b border-zamra-gold/20 py-3.5"
+            ? "backdrop-blur-xl border-b border-zamra-gold/35 shadow-luxe py-2.5"
+            : "backdrop-blur-md border-b border-zamra-gold/20 py-3.5"
         }`}
       >
         <nav

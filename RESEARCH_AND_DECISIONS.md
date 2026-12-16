@@ -4,7 +4,7 @@
 
 | Source | URL / Location | Status & Findings |
 | :--- | :--- | :--- |
-| **Supplied Project & Assets** | Local repository (`/index.html`, `/facilities.html`, `/gallery.html`, `/contact.html`, `/img/*`) | Inspected all HTML/CSS/JS and visually audited every image. Extracted primary brand gold **`#D4AF36`** (`rgb(212, 175, 54)`) directly from `img/logo.png`. Identified 20+ authentic Zamra photos (night exterior arrival, main convention stage with dual LED screens, gold-and-ivory round-table banquet setup, wooden pergola buffet station, full-capacity convention assembly, inauguration ribbon cutting, and multi-stall B2B apparel trade exhibition). Identified and excluded non-Zamra template/stock images (`facility2.jpg` US "NORWOOD" trade show, `facility5.jpg` US strip-mall 3D render, and leftover barbershop template assets). Fixed false "Kozhikode" location copy in draft HTML. |
+| **Supplied Project & Assets** | Local repository (`/public/img/*`, `/Zamra Public/*`) | Inspected all supplied designs, assets, and the 11 public Zamra event/venue photographs in `Zamra Public/`. Extracted primary brand gold **`#D4AF36`** (`rgb(212, 175, 54)`) directly from `public/img/logo.png` (exact `608×367` proportions preserved). Professionally edited, upscaled, color-graded, and removed all third-party watermarks/stamps/clutter across all 11 `Zamra Public` photos into retina WebP assets (`public/img/celebrations/*.webp`), alongside 19 verified Zamra convention, banquet, and B2B trade-expo WebP photos (`public/img/webp/*.webp`). Excluded non-Zamra template/stock images. |
 | **Existing Website** | `https://www.zamrainternational.com/` & `https://zamrainternational.co.in/` | `zamrainternational.com` currently fails DNS resolution; `zamrainternational.co.in` resolves to a default domain lander page. Flagged for client domain/DNS cutover confirmation. |
 | **Official Linktree** | `https://linktr.ee/zamrainternational` | **Verified live.** Bio: *"We offer professionally managed venues to assist you to organize your events"*. Lists four official destinations only: Website, Facebook, Instagram, and Google Maps ("Visit Us"). |
 | **Facebook & Instagram** | `facebook.com/zamrainternational` & `instagram.com/zamrainternational/` | Confirmed active social handles (`@zamrainternational`) and geo-tagged event coverage in North Kalamassery. Shows multi-faith grand Kerala weddings & evening receptions, stage florals, sadhya/buffet banquets, textile & lifestyle trade expos, medical/academic conferences, and community conventions. Used for research only; no unapproved social media photos were copied to the site. |
@@ -23,14 +23,14 @@
 2. **Warm Celebration Palette + Composed Corporate Contrast:**
    - Extracted **`#D4AF36`** directly from `img/logo.png` as the brand gold accent, paired with warm ivory (`#FAF6EE` / `#F3ECE0`) and deep warm obsidian-charcoal (`#141311` / `#1E1C18`) inspired by Zamra's warm amber architectural night facade (`carousel-1.jpg`) and walnut-and-gold hall interiors (`gallery/01.jpg`, `gallery/02.jpg`).
    - Weddings, receptions, and private celebrations carry warm ivory-and-gold editorial warmth; conferences and exhibitions shift into a composed, structured architectural presentation.
-3. **Authentic Photography Only + Explicit Asset Flags:**
-   - Removed stock/non-Zamra images (`facility2.jpg`, `facility5.jpg`) and corrected inaccurate captions from the old gallery.
-   - Added explicit, high-craft **"Approved Photo Needed"** flags in the preview wherever an approved asset is missing from the project (specifically Rooms/Bridal Suites interior photos, Mini Hall wide interior photo, and recent bespoke wedding stage decor photos).
+3. **Authentic Enhanced Photography Only + Explicit Asset Flags:**
+   - Edited, de-watermarked, clutter-cleaned, and upscaled all 11 `Zamra Public` photos (`royal-gold-stage.webp`, `chandelier-aisle-arch.webp`, `twilight-porte-cochere.webp`, `couple-celebration-entry.webp`, `wedding-confetti-moment.webp`, `blossom-welcome-promenade.webp`, `draped-banquet-pavilion.webp`, `chandelier-gala-banquet.webp`, `golden-lattice-chandeliers.webp`, `mini-hall-boutique-stage.webp`, `floral-arch-stage.webp`).
+   - Added explicit **"Approved Photo Needed"** flags on `/rooms` where approved Bridal Suite, Guest Room, and VIP Green Room interior photos are still queued before launch.
 4. **Dedicated Rooms Experience & Separate Room Enquiry:**
-   - Following Adlux and LBICC benchmarks, gave **Rooms** its own dedicated page (`rooms.html`) covering on-site Bridal & Groom Suites, VIP/Organiser Rooms, and Event Guest Accommodation support, complete with a direct Room Enquiry path.
-5. **Centralised Config & Honest Enquiry Confirmation Flow:**
-   - Created `js/site-config.js` so phone numbers, WhatsApp, email, address, social URLs, form webhook endpoint, and gallery metadata can be updated in one place.
-   - Replaced the broken `mailto:` form POST with a validated enquiry workflow capturing service requested, occasion, event date, expected guest count, name, and contact details—showing confirmation only after valid submission and clearly displaying the preview endpoint configuration status until Zamra connects its live webhook/inbox handler.
+   - Following Adlux and LBICC benchmarks, gave **Rooms & Suites** its own dedicated Next.js route (`/rooms`) covering on-site Bridal & Groom Suites, Guest Accommodation, and VIP/Organiser Green Rooms, complete with a direct Room Enquiry path (`/contact?service=rooms&occasion=room-stay&space=rooms#enquiry-form`).
+5. **Next.js 15 + MongoDB Architecture & Honest Enquiry Confirmation Flow:**
+   - Centralised venue data, contacts, halls, rooms, and gallery items in `src/data/zamra-data.ts`, paired with Mongoose schemas (`src/models/Enquiry.ts`, `Hall.ts`, `GalleryItem.ts`) and Next.js App Router API routes (`/api/enquiries`, `/api/availability`, `/api/halls`, `/api/gallery`, `/api/health`).
+   - Validated enquiry submissions store directly in MongoDB when `MONGODB_URI` is configured (with graceful preview fallback and transparent status banner when unset) and render confirmation only after HTTP `201` persistence.
 
 ---
 
@@ -41,10 +41,8 @@
 - **Rooms Inventory & Booking Policy:** Public listings confirm on-site AC/non-AC bridal & guest rooms with dressing and locker facilities. Client to confirm exact number of overnight guest rooms/suites, room categories, check-in/check-out terms, and whether rooms can be booked standalone or exclusively alongside events.
 - **Secondary Phone Number:** `+91 98471 44445` is verified across public directories and WhatsApp. Confirm whether `+91 98471 33335` (from previous project footer) remains active.
 - **Primary Domain & DNS:** Confirm whether `zamrainternational.com` or `zamrainternational.co.in` will be the canonical production domain (both currently offline/parked) and update canonical/OG URLs accordingly.
-- **Enquiry Form Destination:** Configure `enquiryEndpoint` in `js/site-config.js` (e.g., Formspree, Web3Forms, or company CRM/SMTP endpoint routing to `info@zamrainternational.com`).
+- **Enquiry Database Destination:** Set `MONGODB_URI` (e.g., MongoDB Atlas connection string) in Vercel Project Environment Variables / `.env.local` for persistent production bookings storage.
 
 ### Approved Photography Needed Before Launch
-1. **Rooms & Suites (3–4 photos):** Interior shots of the Bridal Suite, VIP/Organiser Green Room, and Guest Accommodation beds/ensuite.
-2. **Mini Hall (1–2 photos):** Wide interior view set up for an intimate celebration or corporate seminar.
-3. **Recent Weddings & Celebrations (4–6 photos):** Client-approved high-resolution photos from recent wedding receptions, mandap/nikah/engagement stage setups featured on `@zamrainternational`.
-4. **Daytime Exterior & Parking (1–2 photos):** Wide daytime architectural exterior and full parking forecourt view.
+1. **Rooms & Suites (3–4 photos):** Interior shots of the Bridal & Groom Suite, VIP/Organiser Green Room, and Guest Accommodation beds/ensuite.
+2. **Daytime Exterior & Parking (1–2 photos):** Wide daytime architectural exterior and full 500+ vehicle parking forecourt view.

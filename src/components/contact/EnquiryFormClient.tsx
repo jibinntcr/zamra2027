@@ -79,6 +79,7 @@ export function EnquiryFormClient({
     SPACE_LABELS[initialSpace] ? initialSpace : "advise"
   );
   const [eventDate, setEventDate] = useState(initialDate);
+  const [minDate, setMinDate] = useState("");
   const [guestCount, setGuestCount] = useState(initialGuests);
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -90,6 +91,11 @@ export function EnquiryFormClient({
   const [submitting, setSubmitting] = useState(false);
   const [dateHint, setDateHint] = useState<string | null>(null);
   const [confirmed, setConfirmed] = useState<SavedConfirmation | null>(null);
+
+  // Sync client-local minimum date to avoid UTC/local SSR hydration mismatch
+  useEffect(() => {
+    setMinDate(new Date().toISOString().split("T")[0]);
+  }, []);
 
   // Sync if user clicks external "Schedule a Site Visit" button via custom event
   useEffect(() => {
@@ -480,7 +486,7 @@ export function EnquiryFormClient({
             <input
               id="eventDate"
               type="date"
-              min={new Date().toISOString().split("T")[0]}
+              min={minDate || undefined}
               value={eventDate}
               aria-invalid={Boolean(errors.eventDate)}
               onChange={(e) => {

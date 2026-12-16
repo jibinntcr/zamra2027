@@ -30,11 +30,16 @@ export function CelebrativeHero() {
   const [occasion, setOccasion] = useState("wedding");
   const [service, setService] = useState("venue-and-events");
   const [date, setDate] = useState("");
+  const [minDate, setMinDate] = useState("");
   const [guests, setGuests] = useState("1200");
   const [checking, setChecking] = useState(false);
   const [availability, setAvailability] = useState<AvailabilityReply | null>(
     null
   );
+
+  useEffect(() => {
+    setMinDate(new Date().toISOString().split("T")[0]);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -97,19 +102,21 @@ export function CelebrativeHero() {
               src={currentScene.image}
               alt={currentScene.title}
               fill
-              priority={sceneIdx === 0}
+              priority
+              loading="eager"
               sizes="100vw"
               className="object-cover object-center"
             />
           </motion.div>
         </AnimatePresence>
 
-        {/* Multi-layer Celebration Lighting Vignette */}
+        {/* Multi-layer Celebration Lighting Vignette — crisp contrast on left, luminous stage on right */}
         <div
           className={`absolute inset-0 bg-gradient-to-r ${currentScene.accentMood} transition-colors duration-1000`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-zamra-obsidian via-zamra-obsidian/30 to-zamra-obsidian/50" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_35%,rgba(212,175,54,0.16),transparent_55%)]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0A09]/92 via-[#0B0A09]/68 to-[#0B0A09]/18" />
+        <div className="absolute inset-0 bg-gradient-to-t from-zamra-obsidian via-zamra-obsidian/25 to-zamra-obsidian/55" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_74%_38%,rgba(212,175,54,0.18),transparent_52%)]" />
       </div>
 
       {/* Golden Chandelier Bokeh & Celebration Sparkles */}
@@ -134,7 +141,7 @@ export function CelebrativeHero() {
             >
               <MapPin className="w-3.5 h-3.5 text-zamra-gold shrink-0" />
               <span>Kalamassery, Kochi</span>
-              <span className="text-zamra-gold">&bull;</span>
+              <span className="hidden sm:inline text-zamra-gold">&bull;</span>
               <span className="text-zamra-ivory/80">
                 Venue &bull; Suites &bull; Event Management
               </span>
@@ -346,7 +353,7 @@ export function CelebrativeHero() {
                   id="hero-date"
                   type="date"
                   value={date}
-                  min={new Date().toISOString().split("T")[0]}
+                  min={minDate || undefined}
                   onChange={(e) => {
                     setDate(e.target.value);
                     setAvailability(null);

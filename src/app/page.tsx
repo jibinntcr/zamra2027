@@ -54,9 +54,9 @@ const JOURNEY_STEPS = [
   {
     time: "04 • The Feast",
     title: "Effortless Single-Level Banquet Hospitality",
-    text: "Ceremony applause flows directly onto the 800-guest dining floor on the exact same level—no stairs, no bottlenecks, and handcrafted timber-pergola live buffet stations.",
-    image: "/img/webp/gallery-01.webp",
-    alt: "Gold and ivory round-table banquet setup inside Zamra"
+    text: "Ceremony applause flows directly onto the 800-guest dining floor on the exact same level—no stairs, no bottlenecks, and chandelier-lit banquet pavilions with live buffet counters.",
+    image: "/img/celebrations/draped-banquet-pavilion.webp",
+    alt: "Chandelier-draped banquet reception pavilion and live buffet counter at Zamra International"
   }
 ];
 
@@ -172,9 +172,10 @@ export default function HomePage() {
             {/* Large Primary Bento: 01 The Venue */}
             <article className="lg:col-span-7 group relative rounded-3xl overflow-hidden bg-zamra-obsidian text-zamra-ivory min-h-[460px] flex flex-col justify-end p-7 sm:p-10 shadow-luxe border border-zamra-gold/25">
               <Image
-                src="/img/webp/gallery-01.webp"
-                alt="Zamra International main convention and gold-dressed banquet floor"
+                src="/img/celebrations/chandelier-aisle-arch.webp"
+                alt="Zamra International Main Convention Hall ceremonial aisle and crystal floral archway"
                 fill
+                loading="eager"
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -214,6 +215,7 @@ export default function HomePage() {
                     src="/img/webp/gallery-16.webp"
                     alt="Multi-stall trade exhibition produced at Zamra International"
                     fill
+                    loading="eager"
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -320,6 +322,7 @@ export default function HomePage() {
                     src={step.image}
                     alt={step.alt}
                     fill
+                    loading="eager"
                     sizes="(max-width: 768px) 100vw, 25vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -398,6 +401,7 @@ export default function HomePage() {
                 src="/img/webp/carousel-1.webp"
                 alt=""
                 fill
+                loading="eager"
                 sizes="100vw"
                 className="object-cover"
               />

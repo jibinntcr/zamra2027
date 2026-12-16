@@ -133,7 +133,13 @@ export function GalleryClient({
                   src={photo.webp}
                   alt={`${photo.title} at Zamra International Kalamassery`}
                   fill
+                  loading="eager"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  style={
+                    photo.objectPosition
+                      ? { objectPosition: photo.objectPosition }
+                      : undefined
+                  }
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <span className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-zamra-obsidian/85 border border-zamra-gold/40 text-zamra-gold group-hover:bg-zamra-gold group-hover:text-zamra-obsidian flex items-center justify-center transition-colors">

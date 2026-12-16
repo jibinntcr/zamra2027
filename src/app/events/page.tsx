@@ -19,7 +19,7 @@ export default function EventsPage() {
         eyebrow="Celebrations, Conventions & Trade Shows"
         title="Book the venue, ask Zamra to organise your event, or bring both together."
         subtitle="Warm and luminous for weddings and family milestones; composed, technical, and punctual for corporate summits, conferences, and multi-stall exhibitions."
-        image="/img/webp/gallery-01.webp"
+        image="/img/celebrations/golden-lattice-chandeliers.webp"
         actions={
           <>
             <Link
@@ -159,6 +159,7 @@ export default function EventsPage() {
                 src="/img/celebrations/royal-gold-stage.webp"
                 alt="Royal chandelier wedding stage with illuminated golden steps and twin Zamra LED walls"
                 fill
+                loading="eager"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
@@ -202,6 +203,7 @@ export default function EventsPage() {
                 src="/img/celebrations/wedding-confetti-moment.webp"
                 alt="Joyous family celebration beneath confetti shower and floral chandelier at Zamra"
                 fill
+                loading="eager"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
@@ -221,14 +223,88 @@ export default function EventsPage() {
                 parking.
               </p>
               <div className="pt-2">
-                <Link
-                  href="/contact?service=venue-and-events&occasion=celebration#enquiry-form"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-zamra-obsidian hover:bg-zamra-walnut text-zamra-gold text-xs font-bold uppercase tracking-[0.12em] transition-colors"
-                >
-                  <span>Plan a Private Celebration</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                  <Link
+                    href="/contact?service=venue-and-events&occasion=celebration#enquiry-form"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-zamra-obsidian hover:bg-zamra-walnut text-zamra-gold text-xs font-bold uppercase tracking-[0.12em] transition-colors"
+                  >
+                    <span>Plan a Private Celebration</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
+            </div>
+
+          {/* 4-Photo Celebration Signature Craft Showcase */}
+          <div className="pt-4 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-[0.16em] text-zamra-gold-deep">
+                  Signature Celebration Craft
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-zamra-ink mt-1">
+                  Every space transformed around your family’s aesthetic.
+                </h3>
+              </div>
+              <Link
+                href="/gallery?occasion=weddings"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-zamra-gold-deep hover:text-zamra-ink"
+              >
+                <span>Explore Full Celebration Gallery</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {[
+                {
+                  src: "/img/celebrations/golden-lattice-chandeliers.webp",
+                  label: "Golden Jaali & Chandeliers",
+                  sub: "Main Convention Stage",
+                  pos: "center center"
+                },
+                {
+                  src: "/img/celebrations/floral-arch-stage.webp",
+                  label: "Illuminated Floral Aisle Arch",
+                  sub: "Main Auditorium Vista",
+                  pos: "center center"
+                },
+                {
+                  src: "/img/celebrations/chandelier-gala-banquet.webp",
+                  label: "Crystal Chiavari Gala Dining",
+                  sub: "Draped Reception Pavilion",
+                  pos: "center 60%"
+                },
+                {
+                  src: "/img/celebrations/mini-hall-boutique-stage.webp",
+                  label: "Boutique Pre-Wedding Stage",
+                  sub: "The Mini Hall",
+                  pos: "center center"
+                }
+              ].map((shot) => (
+                <div
+                  key={shot.src}
+                  className="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-zamra-obsidian border border-zamra-gold/30 shadow-md"
+                >
+                  <Image
+                    src={shot.src}
+                    alt={`${shot.label} at Zamra International`}
+                    fill
+                    loading="eager"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    style={{ objectPosition: shot.pos }}
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-zamra-obsidian/90 via-zamra-obsidian/20 to-transparent" />
+                  <div className="absolute bottom-3.5 left-4 right-4">
+                    <div className="text-[10px] font-bold uppercase tracking-widest text-zamra-gold">
+                      {shot.sub}
+                    </div>
+                    <div className="font-display text-lg font-semibold text-zamra-ivory leading-snug">
+                      {shot.label}
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -302,6 +378,7 @@ export default function EventsPage() {
                     src={card.image}
                     alt={card.alt}
                     fill
+                    loading="eager"
                     sizes="(max-width: 1024px) 100vw, 33vw"
                     className="object-cover"
                   />
