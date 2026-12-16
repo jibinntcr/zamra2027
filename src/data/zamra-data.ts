@@ -91,7 +91,7 @@ export const ZAMRA_BRAND = {
 export const HERO_SCENES = [
   {
     id: "royal-stage",
-    tag: "Royal Weddings & Receptions",
+    tag: "Royal Weddings",
     title: "Chandelier Arches & Stepped Gold Stage",
     caption:
       "Bespoke chandelier mandap architecture flanked by Zamra’s twin high-definition LED walls inside our climate-controlled auditorium.",
@@ -101,7 +101,7 @@ export const HERO_SCENES = [
   },
   {
     id: "crystal-aisle",
-    tag: "Pillarless Ceremony Grandeur",
+    tag: "Ceremony Hall",
     title: "Crystal Floral Archways & Unbroken Sightlines",
     caption:
       "Walk beneath suspended floral chandeliers down a sweeping ceremonial aisle scaling up to 3,500 seated and 5,250 floating guests.",
@@ -111,7 +111,7 @@ export const HERO_SCENES = [
   },
   {
     id: "confetti-vows",
-    tag: "Unforgettable Celebration Moments",
+    tag: "Celebrations",
     title: "Where Every Vow Fills the Air With Joy",
     caption:
       "Soaring ceilings built for floral chandeliers, confetti showers, dry-ice entries, and sweeping indoor crane cinematography.",
@@ -121,7 +121,7 @@ export const HERO_SCENES = [
   },
   {
     id: "arrival",
-    tag: "Arriving in Kalamassery",
+    tag: "Twilight Arrival",
     title: "Twilight Welcome Under the Porte-Cochère",
     caption:
       "Champagne-tower hospitality beneath our iconic covered arrival canopy, backed by paved on-site parking for 500+ cars.",
@@ -131,7 +131,7 @@ export const HERO_SCENES = [
   },
   {
     id: "exhibition",
-    tag: "International Summits & Expos",
+    tag: "Summits & Expos",
     title: "Pillarless Precision for Global Trade",
     caption:
       "Gleaming marble floor plate engineered for multi-stall B2B exhibitions, medical conventions, and product launches.",

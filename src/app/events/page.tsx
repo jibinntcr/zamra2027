@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ENGAGEMENT_MODES } from "@/data/zamra-data";
 
@@ -15,25 +15,25 @@ export default function EventsPage() {
   return (
     <>
       <PageHero
-        breadcrumb="Events & Management"
+        breadcrumb="Events & Production"
         eyebrow="Celebrations, Conventions & Trade Shows"
-        title="Book the venue, ask Zamra to organise your event, or bring both together."
+        title="Book the venue, ask Zamra to organise, or bring both together."
         subtitle="Warm and luminous for weddings and family milestones; composed, technical, and punctual for corporate summits, conferences, and multi-stall exhibitions."
         image="/img/celebrations/golden-lattice-chandeliers.webp"
         actions={
           <>
             <Link
               href="/contact?service=venue-and-events#enquiry-form"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-zamra-gold hover:bg-zamra-gold-light text-zamra-obsidian text-xs font-bold uppercase tracking-[0.12em] shadow-gold transition-all"
+              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] bg-zamra-gold hover:bg-zamra-gold-light text-zamra-obsidian text-xs font-bold uppercase tracking-[0.15em] transition-colors"
             >
-              <span>Plan Your Event With Us</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Plan Your Event</span>
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
             <a
               href="#engagement-modes"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-zamra-ivory/40 text-zamra-ivory text-xs font-semibold uppercase tracking-[0.12em] transition-all"
+              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] border border-white/25 hover:border-zamra-gold text-zamra-ivory text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
             >
-              <span>Compare 3 Booking Options</span>
+              <span>Compare 3 Hosting Modes</span>
             </a>
           </>
         }
@@ -42,65 +42,63 @@ export default function EventsPage() {
       {/* 1. Three Flexible Ways to Work With Zamra */}
       <section
         id="engagement-modes"
-        className="py-20 sm:py-24 bg-zamra-parchment border-b border-zamra-sand"
+        className="py-24 bg-zamra-parchment border-b border-zamra-sand"
         aria-labelledby="modes-heading"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-zamra-gold-deep">
-              <Sparkles className="w-3.5 h-3.5 text-zamra-gold" />
-              <span>Flexible Engagement Models</span>
-            </span>
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-8">
+          <div className="max-w-2xl space-y-3 mb-14">
+            <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-zamra-gold-deep">
+              <span className="w-7 h-px bg-zamra-gold-deep" />
+              <span>Three Engagement Models</span>
+            </div>
             <h2
               id="modes-heading"
-              className="font-display text-4xl sm:text-5xl font-semibold text-zamra-ink"
+              className="font-display text-4xl sm:text-5xl font-medium text-zamra-ink"
             >
               Choose the space, the planning team, or both.
             </h2>
             <p className="text-zamra-muted text-sm sm:text-base">
-              Whether you arrive with a full production agency or want Zamra to
-              handle every floral stem, buffet counter, and spotlight, our desk
-              adapts to you.
+              Whether you arrive with your own creative agency or want Zamra to
+              orchestrate every floral stem, LED screen, and buffet counter, our
+              team adapts to your way of working.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {ENGAGEMENT_MODES.map((mode) => (
               <article
                 key={mode.key}
-                className={`rounded-3xl p-8 flex flex-col justify-between border transition-all ${
+                className={`rounded-[6px] p-8 flex flex-col justify-between border ${
                   mode.featured
-                    ? "bg-zamra-obsidian text-zamra-ivory border-zamra-gold shadow-luxe lg:-translate-y-2"
-                    : "bg-white text-zamra-ink border-zamra-sand shadow-md"
+                    ? "bg-zamra-obsidian text-zamra-ivory border-zamra-obsidian"
+                    : "bg-white text-zamra-ink border-zamra-sand"
                 }`}
               >
                 <div className="space-y-4">
                   <div
-                    className={`text-xs font-bold uppercase tracking-[0.16em] ${
+                    className={`text-[10px] font-bold uppercase tracking-[0.2em] ${
                       mode.featured ? "text-zamra-gold" : "text-zamra-gold-deep"
                     }`}
                   >
-                    Option {mode.step} &bull; {mode.label}
+                    {mode.step} / {mode.label}
                   </div>
-                  <h3 className="font-display text-3xl font-semibold">
+                  <h3 className="font-display text-3xl font-medium">
                     {mode.title}
                   </h3>
                   <p
                     className={`text-sm leading-relaxed ${
-                      mode.featured ? "text-zamra-ivory/75" : "text-zamra-muted"
+                      mode.featured ? "text-zamra-ivory/70" : "text-zamra-muted"
                     }`}
                   >
                     {mode.summary}
                   </p>
 
-                  <ul className="space-y-2.5 pt-2 text-sm">
+                  <ul className="space-y-2.5 pt-3 border-t border-current/10 text-sm">
                     {mode.deliverables.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
-                        <Check
-                          className={`w-4 h-4 shrink-0 mt-0.5 ${
-                            mode.featured
-                              ? "text-zamra-gold"
-                              : "text-zamra-gold-deep"
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full shrink-0 mt-2 ${
+                            mode.featured ? "bg-zamra-gold" : "bg-zamra-gold-deep"
                           }`}
                         />
                         <span>{item}</span>
@@ -112,14 +110,14 @@ export default function EventsPage() {
                 <div className="pt-8">
                   <Link
                     href={`/contact?service=${mode.key}#enquiry-form`}
-                    className={`w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full text-xs font-bold uppercase tracking-[0.12em] transition-all ${
+                    className={`w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-6 rounded-[4px] text-xs font-bold uppercase tracking-[0.15em] transition-colors ${
                       mode.featured
-                        ? "bg-zamra-gold hover:bg-zamra-gold-light text-zamra-obsidian shadow-gold"
+                        ? "bg-zamra-gold hover:bg-zamra-gold-light text-zamra-obsidian"
                         : "bg-zamra-obsidian hover:bg-zamra-walnut text-zamra-ivory"
                     }`}
                   >
                     <span>{mode.cta}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
               </article>
@@ -130,17 +128,18 @@ export default function EventsPage() {
 
       {/* 2. WARM CELEBRATION TREATMENT: Weddings, Receptions & Private Celebrations */}
       <section
-        className="py-24 bg-zamra-ivory"
+        className="py-24 sm:py-32 bg-zamra-ivory"
         aria-labelledby="warm-celebrations-heading"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
-          <div className="max-w-3xl space-y-3">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-zamra-gold-deep">
-              Part I &bull; Warmth &amp; Grandeur
-            </span>
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 space-y-20">
+          <div className="max-w-3xl space-y-3 pb-10 border-b border-zamra-sand">
+            <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-zamra-gold-deep">
+              <span className="w-7 h-px bg-zamra-gold-deep" />
+              <span>Part I / Warmth &amp; Grandeur</span>
+            </div>
             <h2
               id="warm-celebrations-heading"
-              className="font-display text-4xl sm:text-5xl font-semibold text-zamra-ink"
+              className="font-display text-4xl sm:text-5xl font-medium text-zamra-ink"
             >
               Weddings, Receptions &amp; Private Celebrations
             </h2>
@@ -153,8 +152,8 @@ export default function EventsPage() {
           </div>
 
           {/* Weddings & Receptions */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 relative aspect-[3/2] rounded-3xl overflow-hidden shadow-xl border border-zamra-gold/30">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 relative aspect-[3/2] rounded-[6px] overflow-hidden border border-zamra-sand bg-zamra-obsidian">
               <Image
                 src="/img/celebrations/royal-gold-stage.webp"
                 alt="Royal chandelier wedding stage with illuminated golden steps and twin Zamra LED walls"
@@ -165,13 +164,13 @@ export default function EventsPage() {
               />
             </div>
             <div className="lg:col-span-6 space-y-5">
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-zamra-gold-deep">
-                01 &bull; Weddings &amp; Evening Receptions
-              </span>
-              <h3 className="font-display text-3xl sm:text-4xl font-semibold text-zamra-ink">
+              <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-zamra-gold-deep">
+                01 / Weddings &amp; Evening Receptions
+              </div>
+              <h3 className="font-display text-3xl sm:text-4xl font-medium text-zamra-ink">
                 A stage worthy of the vows—and an effortless feast right beside it.
               </h3>
-              <p className="text-sm sm:text-base text-zamra-muted leading-relaxed">
+              <p className="text-sm sm:text-[15px] text-zamra-muted leading-relaxed">
                 Zamra hosts grand Muslim nikahs and receptions, Hindu vivahams
                 with traditional sadhya rows, and Christian wedding banquets.
                 Our wide stage accommodates extended family photo lines, floral
@@ -181,14 +180,14 @@ export default function EventsPage() {
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href="/contact?service=venue-and-events&occasion=wedding#enquiry-form"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-zamra-gold hover:bg-zamra-gold-light text-zamra-obsidian text-xs font-bold uppercase tracking-[0.12em]"
+                  className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-[4px] bg-zamra-gold hover:bg-zamra-gold-light text-zamra-obsidian text-xs font-bold uppercase tracking-[0.15em]"
                 >
-                  <span>Enquire for a Wedding</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>Inquire for a Wedding</span>
+                  <ArrowUpRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/rooms"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-zamra-ink text-zamra-ink hover:bg-zamra-obsidian hover:text-zamra-ivory text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-[4px] border border-zamra-ink text-zamra-ink hover:bg-zamra-obsidian hover:text-zamra-ivory text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
                 >
                   <span>Explore Bridal Suites</span>
                 </Link>
@@ -197,8 +196,8 @@ export default function EventsPage() {
           </div>
 
           {/* Private Celebrations */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 lg:order-2 relative aspect-[3/2] rounded-3xl overflow-hidden shadow-xl border border-zamra-gold/30">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 lg:order-2 relative aspect-[3/2] rounded-[6px] overflow-hidden border border-zamra-sand bg-zamra-obsidian">
               <Image
                 src="/img/celebrations/wedding-confetti-moment.webp"
                 alt="Joyous family celebration beneath confetti shower and floral chandelier at Zamra"
@@ -209,13 +208,13 @@ export default function EventsPage() {
               />
             </div>
             <div className="lg:col-span-6 lg:order-1 space-y-5">
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-zamra-gold-deep">
-                02 &bull; Private Celebrations &amp; Milestones
-              </span>
-              <h3 className="font-display text-3xl sm:text-4xl font-semibold text-zamra-ink">
+              <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-zamra-gold-deep">
+                02 / Private Celebrations &amp; Milestones
+              </div>
+              <h3 className="font-display text-3xl sm:text-4xl font-medium text-zamra-ink">
                 Engagements, pre-wedding evenings, anniversaries &amp; cultural galas.
               </h3>
-              <p className="text-sm sm:text-base text-zamra-muted leading-relaxed">
+              <p className="text-sm sm:text-[15px] text-zamra-muted leading-relaxed">
                 Between our dedicated Mini Hall and tailored banquet floor
                 partitions, families celebrate betrothals, haldi and mehendi
                 nights, milestone birthdays, and musical evenings with warm
@@ -223,38 +222,38 @@ export default function EventsPage() {
                 parking.
               </p>
               <div className="pt-2">
-                  <Link
-                    href="/contact?service=venue-and-events&occasion=celebration#enquiry-form"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-zamra-obsidian hover:bg-zamra-walnut text-zamra-gold text-xs font-bold uppercase tracking-[0.12em] transition-colors"
-                  >
-                    <span>Plan a Private Celebration</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
+                <Link
+                  href="/contact?service=venue-and-events&occasion=celebration#enquiry-form"
+                  className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-[4px] bg-zamra-obsidian hover:bg-zamra-walnut text-zamra-ivory text-xs font-bold uppercase tracking-[0.15em] transition-colors"
+                >
+                  <span>Plan a Private Celebration</span>
+                  <ArrowUpRight className="w-4 h-4 text-zamra-gold" />
+                </Link>
               </div>
             </div>
+          </div>
 
-          {/* 4-Photo Celebration Signature Craft Showcase */}
-          <div className="pt-4 space-y-6">
+          {/* 4-Photo Celebration Signature Craft Lookbook */}
+          <div className="pt-8 border-t border-zamra-sand space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.16em] text-zamra-gold-deep">
-                  Signature Celebration Craft
-                </span>
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-zamra-ink mt-1">
+                <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-zamra-gold-deep">
+                  Celebration Lookbook
+                </div>
+                <h3 className="font-display text-2xl sm:text-3xl font-medium text-zamra-ink mt-1">
                   Every space transformed around your family’s aesthetic.
                 </h3>
               </div>
               <Link
                 href="/gallery?occasion=weddings"
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-zamra-gold-deep hover:text-zamra-ink"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-zamra-ink hover:text-zamra-gold-deep"
               >
-                <span>Explore Full Celebration Gallery</span>
+                <span>Open Full Celebration Gallery</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
                 {
                   src: "/img/celebrations/golden-lattice-chandeliers.webp",
@@ -281,25 +280,23 @@ export default function EventsPage() {
                   pos: "center center"
                 }
               ].map((shot) => (
-                <div
-                  key={shot.src}
-                  className="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-zamra-obsidian border border-zamra-gold/30 shadow-md"
-                >
-                  <Image
-                    src={shot.src}
-                    alt={`${shot.label} at Zamra International`}
-                    fill
-                    loading="eager"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    style={{ objectPosition: shot.pos }}
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-zamra-obsidian/90 via-zamra-obsidian/20 to-transparent" />
-                  <div className="absolute bottom-3.5 left-4 right-4">
-                    <div className="text-[10px] font-bold uppercase tracking-widest text-zamra-gold">
+                <div key={shot.src} className="space-y-2.5">
+                  <div className="relative aspect-[4/3] rounded-[6px] overflow-hidden bg-zamra-obsidian border border-zamra-sand">
+                    <Image
+                      src={shot.src}
+                      alt={`${shot.label} at Zamra International`}
+                      fill
+                      loading="eager"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      style={{ objectPosition: shot.pos }}
+                      className="object-cover"
+                    />
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-zamra-gold-deep">
                       {shot.sub}
                     </div>
-                    <div className="font-display text-lg font-semibold text-zamra-ivory leading-snug">
+                    <div className="font-display text-xl font-medium text-zamra-ink">
                       {shot.label}
                     </div>
                   </div>
@@ -312,22 +309,23 @@ export default function EventsPage() {
 
       {/* 3. COMPOSED EXECUTIVE TREATMENT: Corporate Events, Conferences & Exhibitions */}
       <section
-        className="py-24 bg-zamra-slate text-zamra-ivory border-t border-zamra-gold/25"
+        className="py-24 sm:py-32 bg-zamra-slate text-zamra-ivory border-t border-white/10"
         aria-labelledby="composed-corporate-heading"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-14">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 space-y-14">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/10">
             <div className="max-w-3xl space-y-3">
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-zamra-gold">
-                Part II &bull; Composed Precision for Business &amp; Trade
-              </span>
+              <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-zamra-gold">
+                <span className="w-7 h-px bg-zamra-gold" />
+                <span>Part II / Composed Precision for Business &amp; Trade</span>
+              </div>
               <h2
                 id="composed-corporate-heading"
-                className="font-display text-4xl sm:text-5xl font-semibold"
+                className="font-display text-4xl sm:text-5xl font-medium"
               >
                 Corporate Events, Conferences &amp; Exhibitions
               </h2>
-              <p className="text-zamra-ivory/75 text-base leading-relaxed">
+              <p className="text-zamra-ivory/70 text-base leading-relaxed">
                 Structured floorplates, dependable generator backup, clear
                 acoustics, and swift transit connectivity for Kochi’s business,
                 medical, academic, and trade-show calendars.
@@ -335,25 +333,25 @@ export default function EventsPage() {
             </div>
             <Link
               href="/contact?service=venue-and-events&occasion=conference#enquiry-form"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-zamra-gold hover:bg-zamra-gold-light text-zamra-obsidian text-xs font-bold uppercase tracking-[0.12em] shrink-0"
+              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] bg-zamra-gold hover:bg-zamra-gold-light text-zamra-obsidian text-xs font-bold uppercase tracking-[0.15em] shrink-0"
             >
               <span>Request Corporate / Expo RFP</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {[
               {
-                num: "03 • Corporate Events",
+                num: "03 / Corporate Events",
                 title: "Product Launches, Dealers’ Meets & Award Nights",
-                desc: "Pair high-impact stage reveals and dual LED projection walls with plated or round-table gala dining, foyer brand activations, and VIP green rooms.",
+                desc: "Pair high-impact stage reveals and dual LED projection walls with round-table gala dining, foyer brand activations, and VIP green rooms.",
                 image: "/img/webp/gallery-04.webp",
                 alt: "VIP leather lounge armchairs and convention hall setup at Zamra",
                 href: "/contact?service=venue-and-events&occasion=corporate#enquiry-form"
               },
               {
-                num: "04 • Conferences & Conventions",
+                num: "04 / Conferences & Conventions",
                 title: "Medical, Academic & Institutional Summits",
                 desc: "Adjacent to Govt. Medical College and minutes from CUSAT & NUALS, offering plenary seating up to 3,500, protocol VIP lounges, and Mini Hall breakouts.",
                 image: "/img/webp/gallery-09.webp",
@@ -361,7 +359,7 @@ export default function EventsPage() {
                 href: "/contact?service=venue-only&occasion=conference#enquiry-form"
               },
               {
-                num: "05 • Exhibitions & Trade Fairs",
+                num: "05 / Exhibitions & Trade Fairs",
                 title: "Multi-Day B2B Expos & Consumer Showcases",
                 desc: "Pillarless marble exhibition floor supporting custom-lit stalls, overhead track spotlighting, buyer registration counters, and heavy-duty backup power.",
                 image: "/img/webp/gallery-12.webp",
@@ -371,38 +369,38 @@ export default function EventsPage() {
             ].map((card) => (
               <article
                 key={card.num}
-                className="rounded-3xl bg-white/[0.04] border border-zamra-gold/20 hover:border-zamra-gold/55 overflow-hidden flex flex-col transition-all"
+                className="flex flex-col justify-between space-y-5"
               >
-                <div className="relative aspect-[3/2] bg-zamra-obsidian">
-                  <Image
-                    src={card.image}
-                    alt={card.alt}
-                    fill
-                    loading="eager"
-                    sizes="(max-width: 1024px) 100vw, 33vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-7 flex-1 flex flex-col justify-between space-y-5">
-                  <div className="space-y-2.5">
-                    <div className="text-xs font-bold uppercase tracking-[0.14em] text-zamra-gold">
+                <div className="space-y-4">
+                  <div className="relative aspect-[3/2] rounded-[6px] overflow-hidden bg-zamra-obsidian border border-white/10">
+                    <Image
+                      src={card.image}
+                      alt={card.alt}
+                      fill
+                      loading="eager"
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-zamra-gold">
                       {card.num}
                     </div>
-                    <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white">
+                    <h3 className="font-display text-2xl sm:text-3xl font-medium text-white">
                       {card.title}
                     </h3>
-                    <p className="text-sm text-zamra-ivory/75 leading-relaxed">
+                    <p className="text-sm text-zamra-ivory/70 leading-relaxed">
                       {card.desc}
                     </p>
                   </div>
-                  <Link
-                    href={card.href}
-                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-zamra-gold hover:text-zamra-gold-light"
-                  >
-                    <span>Enquire Now</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
                 </div>
+                <Link
+                  href={card.href}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.15em] text-zamra-gold hover:text-zamra-gold-light pt-1"
+                >
+                  <span>Inquire Now</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
               </article>
             ))}
           </div>

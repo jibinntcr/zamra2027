@@ -1,12 +1,5 @@
 import type { Metadata } from "next";
-import {
-  ExternalLink,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Navigation,
-  Phone
-} from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { EnquiryFormClient } from "@/components/contact/EnquiryFormClient";
 import { SiteVisitTriggerButton } from "@/components/contact/SiteVisitTriggerButton";
@@ -50,34 +43,35 @@ export default async function ContactPage({
               href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#156038] hover:bg-[#1B7746] text-white text-xs font-bold uppercase tracking-[0.12em] transition-all"
+              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] bg-[#156038] hover:bg-[#1B7746] text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Message on WhatsApp</span>
+              <span>WhatsApp Desk</span>
             </a>
             <a
               href={ZAMRA_BRAND.location.mapsDirectionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-zamra-ivory/40 text-zamra-ivory text-xs font-semibold uppercase tracking-[0.12em] transition-all"
+              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] border border-white/25 hover:border-zamra-gold text-zamra-ivory text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
             >
-              <Navigation className="w-4 h-4 text-zamra-gold" />
-              <span>Google Maps Directions</span>
+              <span>Directions</span>
+              <ArrowUpRight className="w-4 h-4 text-zamra-gold" />
             </a>
           </>
         }
       />
 
-      <section className="py-20 sm:py-24 bg-zamra-ivory">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
+      <section className="py-24 sm:py-32 bg-zamra-ivory">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 space-y-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Left 5 Cols: Verified Contact Channels & Site Visit Box */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="space-y-2">
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-zamra-gold-deep">
-                  Direct Bookings Desk
-                </span>
-                <h2 className="font-display text-4xl font-semibold text-zamra-ink">
+            {/* Left 5 Cols: Clean Hairline Architectural Contact Index */}
+            <div className="lg:col-span-5 space-y-8">
+              <div className="space-y-3">
+                <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-zamra-gold-deep">
+                  <span className="w-7 h-px bg-zamra-gold-deep" />
+                  <span>Direct Bookings Desk</span>
+                </div>
+                <h2 className="font-display text-4xl font-medium text-zamra-ink">
                   Reach us directly or visit in North Kalamassery.
                 </h2>
                 <p className="text-sm text-zamra-muted leading-relaxed">
@@ -87,113 +81,95 @@ export default async function ContactPage({
                 </p>
               </div>
 
-              <div className="space-y-3.5">
-                <div className="rounded-2xl bg-white border border-zamra-sand p-5 flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-zamra-gold/15 border border-zamra-gold/35 text-zamra-gold-deep flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5" />
+              <div className="divide-y divide-zamra-sand border-y border-zamra-sand">
+                <div className="py-5 space-y-1">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-zamra-gold-deep">
+                    01 / Verified Phone Desk
                   </div>
-                  <div>
-                    <div className="text-[11px] font-bold uppercase tracking-widest text-zamra-gold-deep">
-                      Verified Phone Desk
-                    </div>
-                    <a
-                      href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
-                      className="font-display text-2xl font-bold text-zamra-ink hover:text-zamra-gold-deep block"
-                    >
-                      {ZAMRA_BRAND.contact.phonePrimary}
-                    </a>
-                    <a
-                      href={`tel:${ZAMRA_BRAND.contact.phoneSecondaryTel}`}
-                      className="text-xs text-zamra-muted hover:text-zamra-ink block mt-0.5"
-                    >
-                      {ZAMRA_BRAND.contact.phoneSecondary}{" "}
-                      <span className="italic">
-                        (secondary desk — queued for active-line confirmation)
-                      </span>
-                    </a>
-                  </div>
-                </div>
-
-                <div className="rounded-2xl bg-white border border-zamra-sand p-5 flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-zamra-gold/15 border border-zamra-gold/35 text-zamra-gold-deep flex items-center justify-center shrink-0">
-                    <MessageCircle className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-[11px] font-bold uppercase tracking-widest text-zamra-gold-deep">
-                      Verified WhatsApp Concierge
-                    </div>
-                    <a
-                      href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-display text-2xl font-bold text-zamra-ink hover:text-zamra-gold-deep block"
-                    >
-                      {ZAMRA_BRAND.contact.phonePrimary}
-                    </a>
-                    <span className="text-xs text-zamra-muted">
-                      Fastest channel for instant date checks &amp; floorplan PDFs
+                  <a
+                    href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
+                    className="font-display text-3xl font-medium text-zamra-ink hover:text-zamra-gold-deep block"
+                  >
+                    {ZAMRA_BRAND.contact.phonePrimary}
+                  </a>
+                  <a
+                    href={`tel:${ZAMRA_BRAND.contact.phoneSecondaryTel}`}
+                    className="text-xs text-zamra-muted hover:text-zamra-ink block"
+                  >
+                    {ZAMRA_BRAND.contact.phoneSecondary}{" "}
+                    <span className="italic">
+                      (secondary desk — queued for active-line confirmation)
                     </span>
-                  </div>
+                  </a>
                 </div>
 
-                <div className="rounded-2xl bg-white border border-zamra-sand p-5 flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-zamra-gold/15 border border-zamra-gold/35 text-zamra-gold-deep flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5" />
+                <div className="py-5 space-y-1">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-zamra-gold-deep">
+                    02 / WhatsApp Concierge
                   </div>
-                  <div>
-                    <div className="text-[11px] font-bold uppercase tracking-widest text-zamra-gold-deep">
-                      Official Email
-                    </div>
-                    <a
-                      href={`mailto:${ZAMRA_BRAND.contact.email}`}
-                      className="text-sm font-semibold text-zamra-ink hover:text-zamra-gold-deep block mt-0.5"
-                    >
-                      {ZAMRA_BRAND.contact.email}
-                    </a>
-                    <span className="text-xs text-zamra-muted">
-                      For corporate RFPs, exhibition proposals &amp; documentation
-                    </span>
-                  </div>
+                  <a
+                    href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-display text-3xl font-medium text-zamra-ink hover:text-zamra-gold-deep block"
+                  >
+                    {ZAMRA_BRAND.contact.phonePrimary}
+                  </a>
+                  <span className="text-xs text-zamra-muted block">
+                    Fastest channel for instant date checks &amp; floorplan PDFs
+                  </span>
                 </div>
 
-                <div className="rounded-2xl bg-white border border-zamra-sand p-5 flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-zamra-gold/15 border border-zamra-gold/35 text-zamra-gold-deep flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5" />
+                <div className="py-5 space-y-1">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-zamra-gold-deep">
+                    03 / Official Email
                   </div>
-                  <div className="space-y-1.5">
-                    <div className="text-[11px] font-bold uppercase tracking-widest text-zamra-gold-deep">
-                      Campus Address
-                    </div>
-                    <address className="not-italic text-sm text-zamra-ink leading-relaxed">
-                      {ZAMRA_BRAND.location.line1},
-                      <br />
-                      {ZAMRA_BRAND.location.line2}
-                      <br />
-                      {ZAMRA_BRAND.location.cityPin}
-                    </address>
-                    <a
-                      href={ZAMRA_BRAND.location.mapsDirectionsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zamra-gold-deep hover:text-zamra-ink pt-1"
-                    >
-                      <span>Launch Turn-by-Turn Directions</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
+                  <a
+                    href={`mailto:${ZAMRA_BRAND.contact.email}`}
+                    className="text-base font-medium text-zamra-ink hover:text-zamra-gold-deep block"
+                  >
+                    {ZAMRA_BRAND.contact.email}
+                  </a>
+                  <span className="text-xs text-zamra-muted block">
+                    For corporate RFPs, exhibition proposals &amp; documentation
+                  </span>
+                </div>
+
+                <div className="py-5 space-y-2">
+                  <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-zamra-gold-deep">
+                    04 / Campus Address
                   </div>
+                  <address className="not-italic text-sm text-zamra-ink leading-relaxed">
+                    {ZAMRA_BRAND.location.line1},
+                    <br />
+                    {ZAMRA_BRAND.location.line2}
+                    <br />
+                    {ZAMRA_BRAND.location.cityPin}
+                  </address>
+                  <a
+                    href={ZAMRA_BRAND.location.mapsDirectionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.15em] text-zamra-gold-deep hover:text-zamra-ink pt-1"
+                  >
+                    <span>Launch Turn-by-Turn Directions</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
                 </div>
               </div>
 
               {/* Site Visit Highlight Card */}
-              <div className="rounded-3xl bg-zamra-obsidian text-zamra-ivory p-7 border border-zamra-gold/40 space-y-4">
-                <h3 className="font-display text-2xl font-semibold text-zamra-gold-light">
-                  Walk the halls before you decide
+              <div className="rounded-[6px] bg-zamra-obsidian text-zamra-ivory p-7 border border-white/10 space-y-4">
+                <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-zamra-gold">
+                  Private Walkthrough
+                </div>
+                <h3 className="font-display text-2xl font-medium text-zamra-ivory">
+                  Walk the halls before you decide.
                 </h3>
-                <p className="text-xs sm:text-sm text-zamra-ivory/75 leading-relaxed">
-                  Click below to pre-select{" "}
-                  <strong className="text-white">Guided Site Visit</strong> in
-                  the enquiry form so our venue manager reserves time to tour
-                  the Main Hall, Dining Zone, Mini Hall, and Suites with you.
+                <p className="text-xs sm:text-sm text-zamra-ivory/70 leading-relaxed">
+                  Select <strong className="text-white">Guided Site Visit</strong>{" "}
+                  so our venue manager reserves time to tour the Main Hall,
+                  Dining Zone, Mini Hall, and Suites with you.
                 </p>
                 <SiteVisitTriggerButton
                   label="Schedule a Site Visit"
@@ -217,13 +193,13 @@ export default async function ContactPage({
           </div>
 
           {/* Embedded Google Map */}
-          <div className="rounded-3xl bg-white border border-zamra-sand overflow-hidden shadow-md">
-            <div className="p-5 sm:p-6 border-b border-zamra-sand flex flex-wrap items-center justify-between gap-4">
+          <div className="rounded-[6px] bg-white border border-zamra-sand overflow-hidden">
+            <div className="p-6 border-b border-zamra-sand flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-zamra-gold-deep block">
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-zamra-gold-deep block">
                   Kalamassery Location Map
                 </span>
-                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-zamra-ink">
+                <h2 className="font-display text-2xl sm:text-3xl font-medium text-zamra-ink mt-0.5">
                   GS Business Park, Near Government Medical College, HMT Colony
                 </h2>
               </div>
@@ -231,10 +207,10 @@ export default async function ContactPage({
                 href={ZAMRA_BRAND.location.mapsShareUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zamra-obsidian text-zamra-gold hover:bg-zamra-walnut text-xs font-bold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-[4px] bg-zamra-obsidian text-zamra-ivory hover:bg-zamra-walnut text-xs font-bold uppercase tracking-[0.15em] transition-colors"
               >
-                <span>Open Full Google Map</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Open Google Map</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-zamra-gold" />
               </a>
             </div>
             <div className="h-[420px] w-full">

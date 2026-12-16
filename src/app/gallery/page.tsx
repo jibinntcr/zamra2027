@@ -23,11 +23,11 @@ export default async function GalleryPage({
         eyebrow="Authentic Zamra Photography"
         title="One landmark, dressed for every kind of occasion."
         subtitle="Filter real events hosted at Zamra International in Kalamassery to see how our pillarless halls transform from gold-draped wedding banquets to full-capacity conventions and commercial trade expos."
-        image="/img/webp/gallery-16.webp"
+        image="/img/celebrations/royal-gold-stage.webp"
       />
 
-      <section className="py-20 sm:py-24 bg-zamra-ivory">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="py-24 bg-zamra-ivory">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-8">
           <GalleryClient
             items={GALLERY_SEED}
             initialOccasion={resolved.occasion || "all"}

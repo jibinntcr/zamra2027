@@ -11,71 +11,44 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: #0B0A09;
-    color: #191613;
+    background-color: #0A0A09;
+    color: #141311;
   }
 
   body {
     @apply bg-zamra-ivory text-zamra-ink font-sans antialiased selection:bg-zamra-gold selection:text-zamra-obsidian overflow-x-hidden;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   [id] {
-    scroll-margin-top: 104px;
+    scroll-margin-top: 96px;
   }
 
   :focus-visible {
-    outline: 2px solid #D4AF36 !important;
+    outline: 1.5px solid #D4AF36 !important;
     outline-offset: 3px !important;
   }
 }
 
-/* Subtle luxury architectural filigree & shimmer helpers */
+/* 2026 Quiet-Luxury Editorial Typography & Architectural Helpers */
 .gold-text-gradient {
-  background: linear-gradient(120deg, #ECCE6B 0%, #D4AF36 45%, #FFF0B8 70%, #C79F27 100%);
+  background: linear-gradient(120deg, #E7C963 0%, #D4AF36 48%, #F6E7B8 74%, #C59E28 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.gold-hairline-card {
-  position: relative;
-}
-
-.gold-hairline-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(212, 175, 54, 0.55) 0%,
-    rgba(212, 175, 54, 0.08) 50%,
-    rgba(212, 175, 54, 0.4) 100%
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-@keyframes marqueeScroll {
+@keyframes kenBurnsSlow {
   0% {
-    transform: translateX(0%);
+    transform: scale(1.0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: scale(1.055);
   }
 }
 
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 38s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
+.animate-ken-burns {
+  animation: kenBurnsSlow 11s ease-out forwards;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -94,7 +67,7 @@
   html {
     scroll-behavior: auto !important;
   }
-  .animate-marquee {
+  .animate-ken-burns {
     animation: none !important;
   }
 }

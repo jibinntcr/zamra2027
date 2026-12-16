@@ -242,7 +242,7 @@ export function EnquiryFormClient({
         id="enquiry-confirmation-card"
         role="region"
         aria-live="polite"
-        className="rounded-3xl bg-white border-2 border-zamra-gold p-7 sm:p-10 shadow-luxe space-y-6"
+        className="rounded-[6px] bg-white border border-zamra-gold p-7 sm:p-10 space-y-6"
       >
         <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-700 flex items-center justify-center">
           <CheckCircle2 className="w-7 h-7" />
@@ -262,7 +262,7 @@ export function EnquiryFormClient({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl bg-zamra-ivory border border-zamra-sand p-5 text-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-[4px] bg-zamra-ivory border border-zamra-sand p-5 text-sm">
           <div>
             <span className="text-xs uppercase tracking-wider text-zamra-muted block">
               Requested Service
@@ -312,7 +312,7 @@ export function EnquiryFormClient({
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#156038] hover:bg-[#1B7746] text-white text-xs font-bold uppercase tracking-[0.12em] transition-all"
+            className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-[4px] bg-[#156038] hover:bg-[#1B7746] text-white text-xs font-bold uppercase tracking-[0.15em] transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Send This Enquiry via WhatsApp Now</span>
@@ -323,7 +323,7 @@ export function EnquiryFormClient({
               setConfirmed(null);
               setNotes("");
             }}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-zamra-ink text-zamra-ink hover:bg-zamra-obsidian hover:text-zamra-ivory text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
+            className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-[4px] border border-zamra-ink text-zamra-ink hover:bg-zamra-obsidian hover:text-zamra-ivory text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
           >
             <span>Submit Another Enquiry</span>
           </button>
@@ -333,14 +333,14 @@ export function EnquiryFormClient({
   }
 
   return (
-    <div className="rounded-3xl bg-white border border-zamra-sand p-6 sm:p-10 shadow-xl space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+    <div className="rounded-[6px] bg-white border border-zamra-sand p-6 sm:p-10 space-y-6">
+      <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-zamra-sand">
         <div className="space-y-1">
-          <span className="text-xs font-bold uppercase tracking-[0.16em] text-zamra-gold-deep">
-            Availability, Event Planning &amp; Rooms
+          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-zamra-gold-deep">
+            Availability, Event Planning &amp; Suites
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-zamra-ink">
-            Send an Enquiry
+          <h2 className="font-display text-3xl sm:text-4xl font-medium text-zamra-ink">
+            Request Consultation &amp; Dates
           </h2>
         </div>
         <button
@@ -350,7 +350,7 @@ export function EnquiryFormClient({
             if (!occasion) setOccasion("wedding");
             setErrors((prev) => ({ ...prev, requestedService: "" }));
           }}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zamra-parchment hover:bg-zamra-gold/25 border border-zamra-gold/45 text-xs font-bold uppercase tracking-wider text-zamra-ink transition-colors"
+          className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-[4px] bg-zamra-parchment hover:bg-zamra-obsidian hover:text-zamra-ivory border border-zamra-sand text-[11px] font-bold uppercase tracking-[0.14em] text-zamra-ink transition-colors"
         >
           <Footprints className="w-3.5 h-3.5 text-zamra-gold-deep" />
           <span>Pre-fill Site Visit</span>
@@ -360,7 +360,7 @@ export function EnquiryFormClient({
       {/* Transparent MongoDB Destination Status Banner */}
       <div
         role="status"
-        className={`rounded-2xl p-4 flex items-start gap-3 text-xs leading-relaxed border ${
+        className={`rounded-[4px] p-4 flex items-start gap-3 text-xs leading-relaxed border ${
           dbConnected
             ? "bg-emerald-50 border-emerald-300 text-emerald-900"
             : "bg-amber-50 border-zamra-gold/55 text-amber-950"
@@ -380,7 +380,7 @@ export function EnquiryFormClient({
       {globalError ? (
         <div
           role="alert"
-          className="rounded-2xl bg-red-50 border border-red-300 p-4 flex items-start gap-2.5 text-xs text-red-800 font-medium"
+          className="rounded-[4px] bg-red-50 border border-red-300 p-4 flex items-start gap-2.5 text-xs text-red-800 font-medium"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{globalError}</span>
@@ -405,7 +405,7 @@ export function EnquiryFormClient({
                 setRequestedService(e.target.value);
                 setErrors((p) => ({ ...p, requestedService: "" }));
               }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
+              className="w-full min-h-[48px] rounded-[4px] bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
             >
               <option value="">Select service needed...</option>
               {Object.entries(SERVICE_LABELS).map(([val, label]) => (
@@ -437,7 +437,7 @@ export function EnquiryFormClient({
                 setOccasion(e.target.value);
                 setErrors((p) => ({ ...p, occasion: "" }));
               }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
+              className="w-full min-h-[48px] rounded-[4px] bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
             >
               <option value="">Select occasion...</option>
               {Object.entries(OCCASION_LABELS).map(([val, label]) => (
@@ -465,7 +465,7 @@ export function EnquiryFormClient({
               id="preferredSpace"
               value={preferredSpace}
               onChange={(e) => setPreferredSpace(e.target.value)}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
+              className="w-full min-h-[48px] rounded-[4px] bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
             >
               {Object.entries(SPACE_LABELS).map(([val, label]) => (
                 <option key={val} value={val}>
@@ -493,7 +493,7 @@ export function EnquiryFormClient({
                 setEventDate(e.target.value);
                 setErrors((p) => ({ ...p, eventDate: "" }));
               }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
+              className="w-full min-h-[48px] rounded-[4px] bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
             />
             {errors.eventDate ? (
               <p role="alert" className="text-xs text-red-600 mt-1 font-medium">
@@ -526,7 +526,7 @@ export function EnquiryFormClient({
                 setGuestCount(e.target.value);
                 setErrors((p) => ({ ...p, guestCount: "" }));
               }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
+              className="w-full min-h-[48px] rounded-[4px] bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
             />
             {errors.guestCount ? (
               <p role="alert" className="text-xs text-red-600 mt-1 font-medium">
@@ -554,7 +554,7 @@ export function EnquiryFormClient({
                 setFullName(e.target.value);
                 setErrors((p) => ({ ...p, fullName: "" }));
               }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
+              className="w-full min-h-[48px] rounded-[4px] bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
             />
             {errors.fullName ? (
               <p role="alert" className="text-xs text-red-600 mt-1 font-medium">
@@ -582,7 +582,7 @@ export function EnquiryFormClient({
                 setPhone(e.target.value);
                 setErrors((p) => ({ ...p, phone: "" }));
               }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
+              className="w-full min-h-[48px] rounded-[4px] bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
             />
             {errors.phone ? (
               <p role="alert" className="text-xs text-red-600 mt-1 font-medium">
@@ -613,7 +613,7 @@ export function EnquiryFormClient({
                 setEmail(e.target.value);
                 setErrors((p) => ({ ...p, email: "" }));
               }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
+              className="w-full min-h-[48px] rounded-[4px] bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
             />
             {errors.email ? (
               <p role="alert" className="text-xs text-red-600 mt-1 font-medium">
@@ -637,7 +637,7 @@ export function EnquiryFormClient({
             placeholder="Share anything helpful about your wedding reception, conference schedule, expo stalls, or room count..."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="w-full min-h-[48px] rounded-xl bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
+            className="w-full min-h-[48px] rounded-[4px] bg-zamra-ivory border border-zamra-sand px-3.5 py-3 text-base sm:text-sm text-zamra-ink focus:bg-white focus:border-zamra-gold-deep"
           />
         </div>
 
@@ -645,7 +645,7 @@ export function EnquiryFormClient({
           type="submit"
           id="enquiry-submit-btn"
           disabled={submitting}
-          className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-8 rounded-full bg-zamra-gold hover:bg-zamra-gold-light disabled:opacity-60 text-zamra-obsidian text-xs sm:text-sm font-bold uppercase tracking-[0.14em] shadow-gold transition-all"
+          className="w-full min-h-[52px] inline-flex items-center justify-center gap-2.5 px-8 rounded-[4px] bg-zamra-gold hover:bg-zamra-gold-light disabled:opacity-60 text-zamra-obsidian text-xs font-bold uppercase tracking-[0.16em] transition-colors"
         >
           {submitting ? (
             <>

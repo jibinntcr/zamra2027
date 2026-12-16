@@ -11,34 +11,29 @@ module.exports = {
       colors: {
         zamra: {
           gold: "#D4AF36",
-          "gold-light": "#ECCE6B",
-          "gold-pale": "#F5E6B3",
-          "gold-deep": "#8A6D14",
-          obsidian: "#0B0A09",
-          noir: "#12100E",
-          charcoal: "#1A1714",
-          walnut: "#252019",
-          slate: "#11151A",
-          ivory: "#FAF6EE",
-          parchment: "#F2EBDF",
-          sand: "#E3D9C6",
-          ink: "#191613",
-          muted: "#5D554A"
+          "gold-light": "#E7C963",
+          "gold-pale": "#F3E5B5",
+          "gold-deep": "#856812",
+          obsidian: "#0A0A09",
+          noir: "#11100F",
+          charcoal: "#181715",
+          walnut: "#221E19",
+          slate: "#0E1217",
+          ivory: "#FAF8F4",
+          parchment: "#F3EFE7",
+          sand: "#E4DDD0",
+          ink: "#141311",
+          muted: "#5E584F"
         }
       },
       fontFamily: {
         display: ["var(--font-cormorant)", "Georgia", "serif"],
         sans: ["var(--font-jakarta)", "system-ui", "sans-serif"]
       },
-      backgroundImage: {
-        "gold-shimmer":
-          "linear-gradient(110deg, #B89222 0%, #D4AF36 35%, #F3DC8A 50%, #D4AF36 65%, #9E7B18 100%)",
-        "radial-celebration":
-          "radial-gradient(ellipse at top, rgba(212, 175, 54, 0.18), transparent 65%)"
-      },
       boxShadow: {
-        gold: "0 12px 40px -8px rgba(212, 175, 54, 0.32)",
-        luxe: "0 24px 60px -15px rgba(11, 10, 9, 0.45)"
+        gold: "0 10px 30px -10px rgba(212, 175, 54, 0.28)",
+        luxe: "0 24px 64px -16px rgba(10, 10, 9, 0.42)",
+        subtle: "0 12px 32px -12px rgba(20, 19, 17, 0.07)"
       }
     }
   },
