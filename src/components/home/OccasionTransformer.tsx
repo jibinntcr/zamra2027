@@ -10,104 +10,104 @@ const WORLDS = [
   {
     key: "weddings",
     tabLabel: "Weddings & Receptions",
-    moodBadge: "Warm Celebration Atmosphere",
-    title: "Dressed in golden light, florals, and family warmth.",
+    moodBadge: "Weddings & Receptions",
+    title: "Warm, spacious halls for weddings and receptions.",
     description:
-      "Three thousand well-wishers arrive under a rain-sheltered canopy, step into a cool auditorium where twin LED walls frame your floral stage—and move straight onto the 800-seat banquet floor without climbing a single stair.",
+      "Guests arrive under a covered entrance, take their seats in an air-conditioned hall with twin LED screens framing the stage, and walk straight onto the dining floor on the same level without climbing stairs.",
     stats: [
-      { label: "Ceremony Seating", value: "Up to 3,500" },
-      { label: "Same-Level Feast", value: "~800 / Sitting" },
-      { label: "Bridal Sanctuary", value: "AC + Lockers" }
+      { label: "Seated Capacity", value: "Up to 3,500" },
+      { label: "Dining / Sitting", value: "~800 Guests" },
+      { label: "Bridal Suites", value: "AC + Lockers" }
     ],
     highlights: [
-      "Nikah, Vivaham, Betrothals & Grand Evening Receptions",
-      "High coffered ceiling for suspended florals & indoor crane shots",
-      "Traditional sadhya rows or artisanal timber-pergola live buffets"
+      "Suitable for weddings, receptions, and large family gatherings",
+      "Stage decoration and event management available on request",
+      "Step-free dining area for sadhya or buffet service"
     ],
     primaryImg: "/img/celebrations/royal-gold-stage.webp",
-    primaryAlt: "Royal chandelier wedding stage and illuminated golden steps at Zamra",
+    primaryAlt: "Wedding stage and twin LED screens at Zamra International",
     secondaryImg: "/img/celebrations/wedding-confetti-moment.webp",
-    secondaryAlt: "Wedding couple celebrating beneath confetti shower and floral chandelier",
+    secondaryAlt: "Wedding couple celebrating on stage at Zamra International",
     tertiaryImg: "/img/celebrations/draped-banquet-pavilion.webp",
-    tertiaryAlt: "Chandelier-draped reception banquet pavilion and live buffet hospitality at Zamra",
+    tertiaryAlt: "Same-level dining area at Zamra International",
     tourHref: "/contact?service=site-visit&occasion=wedding#enquiry-form",
     galleryHref: "/gallery?occasion=weddings"
   },
   {
     key: "intimate",
     tabLabel: "Pre-Wedding & Mini Hall",
-    moodBadge: "Boutique Intimacy",
-    title: "Intimate celebrations with five-star campus poise.",
+    moodBadge: "Smaller Family Events",
+    title: "Comfortable spaces for engagements and family celebrations.",
     description:
-      "Our wave-baffled Mini Hall and tailored banquet partitions host engagements, haldi and mehendi evenings, milestone birthdays, and family dinners with private dressing access and 500+ car parking.",
+      "The Mini Hall hosts engagements, pre-wedding events, birthdays, and family dinners with air conditioning, on-site suite access, and parking for 500+ cars.",
     stats: [
-      { label: "Boutique Venue", value: "The Mini Hall" },
-      { label: "Climate & Sound", value: "Wave Baffles" },
-      { label: "Event Styling", value: "Custom Stage" }
+      { label: "Space", value: "The Mini Hall" },
+      { label: "Comfort", value: "Central AC" },
+      { label: "Stage Styling", value: "Optional Décor" }
     ],
     highlights: [
-      "Pastel floral arches, lounge seating & warm candlelit dining",
-      "On-site AC dressing suites for immediate family elders & hosts",
-      "Hire the space alone or ask Zamra’s planners to style every detail"
+      "Ideal for engagements, pre-wedding evenings, and family milestones",
+      "On-site air-conditioned suites for family members and hosts",
+      "Hire the space alone, or ask Zamra about decoration and coordination"
     ],
     primaryImg: "/img/celebrations/mini-hall-boutique-stage.webp",
-    primaryAlt: "Boutique floral arch stage inside The Mini Hall at Zamra International",
+    primaryAlt: "Pre-wedding stage inside The Mini Hall at Zamra International",
     secondaryImg: "/img/celebrations/chandelier-gala-banquet.webp",
-    secondaryAlt: "Crystal Chiavari gala dining beneath radial draped chandelier canopy",
+    secondaryAlt: "Banquet dining setup at Zamra International",
     tertiaryImg: "/img/celebrations/blossom-welcome-promenade.webp",
-    tertiaryAlt: "Blossom-lined welcome mocktail bar at Zamra International",
+    tertiaryAlt: "Covered welcome area at Zamra International",
     tourHref: "/contact?service=site-visit&occasion=celebration&space=mini-hall#enquiry-form",
     galleryHref: "/gallery?occasion=weddings"
   },
   {
     key: "conferences",
     tabLabel: "Conferences & Summits",
-    moodBadge: "Composed Executive Precision",
-    title: "Protocol-ready command for congresses and convocations.",
+    moodBadge: "Conferences & Conventions",
+    title: "Clear sightlines and easy access for conferences.",
     description:
-      "Adjacent to Government Medical College and minutes from CUSAT and NUALS in North Kalamassery, Zamra delivers unobstructed sightlines, camel-leather VIP front lounges, and rapid single-level delegate dining.",
+      "Located near Government Medical College and minutes from CUSAT and NUALS in North Kalamassery, Zamra offers pillarless seating, VIP front-row lounges, and step-free delegate dining.",
     stats: [
-      { label: "Plenary Theatre", value: "Up to 3,500" },
-      { label: "Front Protocol", value: "VIP Lounges" },
-      { label: "Breakout Track", value: "Mini Hall" }
+      { label: "Seated Capacity", value: "Up to 3,500" },
+      { label: "Front Row", value: "VIP Lounges" },
+      { label: "Breakout Room", value: "Mini Hall" }
     ],
     highlights: [
-      "Twin high-definition presentation LED walls & clear podium acoustics",
-      "Speaker holding green rooms & organiser secretariat suites",
-      "Direct Metro, NH 544 & Cochin International Airport connectivity"
+      "Twin LED presentation screens and clear hall acoustics",
+      "On-site green rooms for speakers and event organisers",
+      "Easy access from Kalamassery Metro, NH 544, and Cochin Airport"
     ],
     primaryImg: "/img/webp/gallery-08.webp",
-    primaryAlt: "Thousands of delegates attending a live convention at Zamra",
+    primaryAlt: "Delegates attending a convention at Zamra",
     secondaryImg: "/img/webp/gallery-09.webp",
-    secondaryAlt: "Keynote speaker at the main podium addressing delegates",
+    secondaryAlt: "Speaker at the main podium addressing delegates",
     tertiaryImg: "/img/webp/gallery-04.webp",
-    tertiaryAlt: "Camel leather VIP lounge seating in the front row",
+    tertiaryAlt: "Front-row VIP lounge seating at Zamra",
     tourHref: "/contact?service=site-visit&occasion=conference#enquiry-form",
     galleryHref: "/gallery?occasion=conferences"
   },
   {
     key: "exhibitions",
     tabLabel: "Exhibitions & Trade Fairs",
-    moodBadge: "Pillarless Commercial Arena",
-    title: "An unbroken marble canvas built for high-footfall trade.",
+    moodBadge: "Exhibitions & Trade Fairs",
+    title: "A pillarless floor built for exhibitions and trade shows.",
     description:
-      "The column-free floor reconfigures rapidly into multi-aisle B2B and consumer expos supporting custom retail pavilions, overhead track spotlighting, ground-level cargo load-in, and heavy-duty generator backup.",
+      "The open exhibition floor adapts easily for B2B and public trade fairs, with room for custom stalls, overhead lighting, ground-level loading access, and generator power backup.",
     stats: [
-      { label: "Floor Geometry", value: "100% Pillarless" },
+      { label: "Hall Layout", value: "Pillarless" },
       { label: "Visitor Parking", value: "500+ Cars" },
-      { label: "Power & HVAC", value: "Full Backup" }
+      { label: "Power & AC", value: "Full Backup" }
     ],
     highlights: [
-      "Proven host for apparel, textile, medical, lifestyle & tech expos",
-      "Dedicated booth electrical distribution & registration foyer",
-      "Optional booth fabrication & turnkey expo management by Zamra"
+      "Hosts apparel, medical, lifestyle, technology, and consumer expos",
+      "Ground-level loading access and registration foyer",
+      "Hire the hall alone, or ask Zamra about event coordination"
     ],
     primaryImg: "/img/webp/gallery-16.webp",
-    primaryAlt: "Panorama of multi-stall B2B trade exhibition at Zamra",
+    primaryAlt: "Multi-stall trade exhibition at Zamra",
     secondaryImg: "/img/webp/gallery-12.webp",
-    secondaryAlt: "Custom LED-lit timber retail booth at Zamra exhibition hall",
+    secondaryAlt: "Exhibition booth inside Zamra exhibition hall",
     tertiaryImg: "/img/webp/gallery-14.webp",
-    tertiaryAlt: "Spotlighted commercial display aisles at Zamra expo",
+    tertiaryAlt: "Display aisles at Zamra exhibition hall",
     tourHref: "/contact?service=site-visit&occasion=exhibition&space=exhibition-hall#enquiry-form",
     galleryHref: "/gallery?occasion=exhibitions"
   }
@@ -127,13 +127,13 @@ export function OccasionTransformer() {
         <div className="space-y-6 mb-10">
           <div className="space-y-3 max-w-2xl">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-              One Campus, Four Worlds
+              One Venue, Many Occasions
             </span>
             <h2
               id="transformer-heading"
               className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
             >
-              See how the same landmark shifts mood for every occasion.
+              Spaces suited to weddings, family events, conferences and exhibitions
             </h2>
           </div>
 
@@ -260,7 +260,7 @@ export function OccasionTransformer() {
                   href={current.tourHref}
                   className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-[13px] font-semibold shadow-gold transition-all"
                 >
-                  <span>Book Private Tour</span>
+                  <span>Book a Venue Tour</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
                 <Link

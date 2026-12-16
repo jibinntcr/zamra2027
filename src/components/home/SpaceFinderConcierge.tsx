@@ -8,39 +8,39 @@ import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 const OCCASIONS = [
   { id: "wedding", label: "Wedding & Reception", tag: "Celebration" },
-  { id: "celebration", label: "Engagement / Milestone", tag: "Family & Pre-Wedding" },
-  { id: "conference", label: "Conference / Summit", tag: "Medical & Corporate" },
-  { id: "exhibition", label: "Trade Exhibition / Expo", tag: "B2B & Consumer" },
-  { id: "room-stay", label: "Bridal & Guest Suites", tag: "On-Campus Stay" }
+  { id: "celebration", label: "Engagement / Family Event", tag: "Pre-Wedding & Family" },
+  { id: "conference", label: "Conference / Convention", tag: "Corporate & Academic" },
+  { id: "exhibition", label: "Exhibition / Trade Fair", tag: "B2B & Public Expo" },
+  { id: "room-stay", label: "Rooms & Bridal Suites", tag: "On-Site Stay" }
 ] as const;
 
 const SCALES = [
-  { id: "intimate", label: "Up to 300", guests: 250, desc: "Boutique / Breakout" },
-  { id: "classic", label: "300 – 1,000", guests: 800, desc: "Single-Sitting Feast" },
-  { id: "grand", label: "1,000 – 2,500", guests: 1800, desc: "Grand Auditorium" },
-  { id: "monumental", label: "2,500 – 5,250", guests: 3500, desc: "Full Precinct Scale" }
+  { id: "intimate", label: "Up to 300", guests: 250, desc: "Smaller Event" },
+  { id: "classic", label: "300 – 1,000", guests: 800, desc: "Mid-Sized Event" },
+  { id: "grand", label: "1,000 – 2,500", guests: 1800, desc: "Large Event" },
+  { id: "monumental", label: "2,500 – 5,250", guests: 3500, desc: "Seated / Floating*" }
 ] as const;
 
 const MODES = [
   {
     id: "venue-and-events",
-    label: "Venue + Zamra Event Management",
-    note: "Turnkey space, suites, stage/booth styling, AV & dining flow."
+    label: "Venue + Décor & Event Management",
+    note: "Hire the venue and ask Zamra for stage decoration, planning, and coordination."
   },
   {
     id: "venue-only",
     label: "Venue Hire Only",
-    note: "Bring your own planners & caterers with full AC, power & parking."
+    note: "Book the space and facilities, and work with your own decorator and event team."
   },
   {
     id: "event-management",
-    label: "Ask Zamra to Organise",
-    note: "Dedicated Zamra producers designing and running your occasion."
+    label: "Decoration or Event Management",
+    note: "Ask Zamra about stage styling or on-the-day coordination for your booking."
   },
   {
     id: "site-visit",
-    label: "Guided Private Tour First",
-    note: "Walk the halls, dining floor, Mini Hall, and suites in person."
+    label: "Book a Venue Tour",
+    note: "Visit North Kalamassery to view the halls, dining area, and rooms in person."
   }
 ] as const;
 
@@ -59,49 +59,49 @@ export function SpaceFinderConcierge() {
       ? {
           spaceParam: "rooms",
           image: "/img/celebrations/twilight-porte-cochere.webp",
-          recommendedSpace: "Bridal & Groom Suites + On-Site Guest Rooms",
+          recommendedSpace: "On-Site Bridal Suites & Guest Rooms",
           spatialFlow:
-            "Climate-controlled private dressing suites with built-in ornament lockers steps from the main stage, plus family & VIP green rooms.",
-          parkingAndSupport: "Reserved on-campus guest parking & 24/7 power redundancy."
+            "Air-conditioned bridal and groom dressing suites with built-in lockers near the stage, plus on-site guest rooms and VIP green rooms.",
+          parkingAndSupport: "On-site guest parking and 24/7 generator power backup."
         }
       : occasion === "exhibition"
       ? {
           spaceParam: "exhibition-hall",
           image: "/img/webp/gallery-16.webp",
-          recommendedSpace: "Pillarless Exhibition Floor + Registration Foyer",
+          recommendedSpace: "Pillarless Exhibition Hall + Registration Foyer",
           spatialFlow:
-            "100% column-free marble trade floor supporting custom brand pavilions, overhead truss spotlighting, and ground-level cargo access.",
+            "Open pillarless floor for multi-stall exhibitions and trade fairs, with overhead lighting and ground-level loading access.",
           parkingAndSupport:
-            "500+ visitor parking spaces, heavy-duty DG power backup & organizer green rooms."
+            "On-site parking for 500+ cars, generator power backup, and organiser green rooms."
         }
       : activeScale.id === "intimate"
       ? {
           spaceParam: "mini-hall",
           image: "/img/celebrations/mini-hall-boutique-stage.webp",
-          recommendedSpace: "The Mini Hall + Private Hospitality Suites",
+          recommendedSpace: "The Mini Hall + On-Site Suites",
           spatialFlow:
-            "Acoustic wave-baffled boutique hall ideal for 100–300 guests with custom stage styling and single-sitting dining.",
+            "Air-conditioned hall suited to smaller celebrations and meetings (exact capacity being confirmed*), with optional stage decoration.",
           parkingAndSupport:
-            "Full 500+ car campus forecourt & covered porte-cochère arrival."
+            "On-site parking for 500+ cars and covered drop-off at the entrance."
         }
       : activeScale.id === "monumental"
       ? {
           spaceParam: "full-precinct",
           image: "/img/celebrations/royal-gold-stage.webp",
-          recommendedSpace: "Full Precinct: Main Hall + Same-Level 800-Seat Banquet",
+          recommendedSpace: "Main Convention Hall + Step-Free Dining Hall",
           spatialFlow:
-            "Up to 3,500 seated / 5,250 floating guests with continuous step-free rotational dining (~800 per sitting) on the exact same level.",
+            "Up to 3,500 seated guests (or up to 5,250 floating guests*), with step-free dining accommodating about 800 guests per sitting on the same floor.",
           parkingAndSupport:
-            "Full suite allocation, dual LED walls, coach bays & 500+ car valet supervision."
+            "Bridal and VIP suites, twin LED screens, coach access, and 500+ car parking."
         }
       : {
           spaceParam: "main-hall",
           image: "/img/celebrations/chandelier-aisle-arch.webp",
-          recommendedSpace: "Main Convention Hall + Same-Level Banquet Zone",
+          recommendedSpace: "Main Convention Hall + Same-Level Dining Area",
           spatialFlow:
-            "Unbroken sightlines to the elevated stage and twin LED walls, flowing step-free into our 800-seat air-conditioned dining zone.",
+            "Pillarless seating up to 3,500 with twin LED screens, connected step-free to our dining area (about 800 guests per sitting).",
           parkingAndSupport:
-            "Includes access to AC Bridal / VIP Suites with lockers & 500+ car parking."
+            "Access to air-conditioned bridal or VIP suites with lockers and 500+ car parking."
         };
 
   const serviceParam = occasion === "room-stay" ? "rooms" : modeId;
@@ -116,7 +116,7 @@ export function SpaceFinderConcierge() {
     blueprint.spaceParam
   )}&guests=${activeScale.guests}#enquiry-form`;
 
-  const waMessage = `Hello Zamra International, we are planning a ${activeOccasion.label} (${activeScale.label} guests) and are interested in: ${activeMode.label}. Recommended setup: ${blueprint.recommendedSpace}. We would love to check dates or book a private tour.`;
+  const waMessage = `Hello Zamra International, we are planning a ${activeOccasion.label} (${activeScale.label} guests) and are interested in: ${activeMode.label}. Recommended setup: ${blueprint.recommendedSpace}. We would like to enquire about availability or book a venue tour.`;
   const waHref = `https://wa.me/${
     ZAMRA_BRAND.contact.whatsappDigits
   }?text=${encodeURIComponent(waMessage)}`;
@@ -129,18 +129,17 @@ export function SpaceFinderConcierge() {
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="max-w-2xl space-y-3 mb-14">
           <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-            Interactive Venue Concierge
+            Event &amp; Space Planner
           </span>
           <h2
             id="bespoke-planner-heading"
             className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
           >
-            Tailor Zamra to your occasion in three steps.
+            Find the right setup in three steps
           </h2>
           <p className="text-sm sm:text-base text-zamra-muted leading-relaxed">
-            Select your occasion, guest count range, and preferred hosting
-            support to preview your recommended campus blueprint and book a
-            private walkthrough.
+            Select your occasion, expected guest range, and the services you
+            need to preview a recommended setup and enquire about availability.
           </p>
         </div>
 
@@ -197,7 +196,7 @@ export function SpaceFinderConcierge() {
                   2
                 </span>
                 <span className="text-xs font-semibold uppercase tracking-[0.12em] text-zamra-muted">
-                  Expected Guest Scale
+                  Expected Guest Count
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -233,7 +232,7 @@ export function SpaceFinderConcierge() {
                   3
                 </span>
                 <span className="text-xs font-semibold uppercase tracking-[0.12em] text-zamra-muted">
-                  How Should Zamra Assist?
+                  Services Needed
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -286,7 +285,7 @@ export function SpaceFinderConcierge() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#141413] via-[#141413]/25 to-transparent" />
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
                   <span className="px-3.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-zamra-gold-light">
-                    Recommended Blueprint
+                    Recommended Setup
                   </span>
                   <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[11px] text-white/85">
                     {activeScale.label} Guests
@@ -307,13 +306,13 @@ export function SpaceFinderConcierge() {
                 <div className="space-y-3.5 pt-3 border-t border-white/10 text-sm text-white/75 leading-relaxed">
                   <div>
                     <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/45 mb-0.5">
-                      Spatial Flow
+                      Space &amp; Capacity
                     </span>
                     {blueprint.spatialFlow}
                   </div>
                   <div>
                     <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/45 mb-0.5">
-                      Suites, Power &amp; Arrival
+                      Rooms, Power &amp; Parking
                     </span>
                     {blueprint.parkingAndSupport}
                   </div>
@@ -326,15 +325,15 @@ export function SpaceFinderConcierge() {
                 href={tourHref}
                 className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
               >
-                <span>Book Private Tour for This Setup</span>
+                <span>Book a Venue Tour</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
               <div className="grid grid-cols-2 gap-2.5">
                 <Link
                   href={enquiryHref}
-                  className="min-h-[44px] inline-flex items-center justify-center px-4 rounded-full border border-white/20 hover:border-zamra-gold text-white text-xs font-medium transition-colors"
+                  className="min-h-[44px] inline-flex items-center justify-center px-3 text-center leading-tight rounded-full border border-white/20 hover:border-zamra-gold text-white text-xs font-medium transition-colors"
                 >
-                  Check Dates
+                  Enquire About Availability
                 </Link>
                 <a
                   href={waHref}

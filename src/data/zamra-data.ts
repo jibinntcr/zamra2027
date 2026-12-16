@@ -93,50 +93,50 @@ export const ZAMRA_BRAND = {
 export const HERO_SCENES = [
   {
     id: "royal-stage",
-    tag: "Royal Weddings",
-    title: "Chandelier Arches & Stepped Gold Stage",
+    tag: "Weddings & Receptions",
+    title: "Wedding Stage Styling & Twin LED Screens",
     caption:
-      "Bespoke chandelier mandap architecture flanked by Zamra’s twin high-definition LED walls inside our climate-controlled auditorium.",
+      "Spacious main stage flanked by twin LED screens inside our air-conditioned convention hall.",
     image: "/img/celebrations/royal-gold-stage.webp",
     fallback: "/img/celebrations/royal-gold-stage.webp",
     accentMood: "from-[#140F07]/85 via-[#120E08]/45 to-transparent"
   },
   {
     id: "crystal-aisle",
-    tag: "Ceremony Hall",
-    title: "Crystal Floral Archways & Unbroken Sightlines",
+    tag: "Main Convention Hall",
+    title: "Pillarless Seating for Up to 3,500 Guests",
     caption:
-      "Walk beneath suspended floral chandeliers down a sweeping ceremonial aisle scaling up to 3,500 seated and 5,250 floating guests.",
+      "Clear views across the hall, accommodating up to 3,500 seated guests or 5,250 floating guests*.",
     image: "/img/celebrations/chandelier-aisle-arch.webp",
     fallback: "/img/webp/gallery-01.webp",
     accentMood: "from-[#140F07]/85 via-[#120E08]/50 to-transparent"
   },
   {
     id: "confetti-vows",
-    tag: "Celebrations",
-    title: "Where Every Vow Fills the Air With Joy",
+    tag: "Family Celebrations",
+    title: "Stages Styled Around Your Occasion",
     caption:
-      "Soaring ceilings built for floral chandeliers, confetti showers, dry-ice entries, and sweeping indoor crane cinematography.",
+      "High ceilings suited to custom stage decoration, lighting, and family celebrations.",
     image: "/img/celebrations/wedding-confetti-moment.webp",
     fallback: "/img/celebrations/wedding-confetti-moment.webp",
     accentMood: "from-[#14100B]/85 via-[#120F0B]/45 to-transparent"
   },
   {
     id: "arrival",
-    tag: "Twilight Arrival",
-    title: "Twilight Welcome Under the Porte-Cochère",
+    tag: "Covered Arrival",
+    title: "Covered Drop-Off & 500+ Car Parking",
     caption:
-      "Champagne-tower hospitality beneath our iconic covered arrival canopy, backed by paved on-site parking for 500+ cars.",
+      "Convenient covered entrance at GS Business Park with paved on-site parking for 500+ cars.",
     image: "/img/celebrations/twilight-porte-cochere.webp",
     fallback: "/img/webp/carousel-1.webp",
     accentMood: "from-[#0E0C0A]/85 via-[#110E0B]/45 to-transparent"
   },
   {
     id: "exhibition",
-    tag: "Summits & Expos",
-    title: "Pillarless Precision for Global Trade",
+    tag: "Conferences & Expos",
+    title: "Pillarless Floor for Conferences & Exhibitions",
     caption:
-      "Gleaming marble floor plate engineered for multi-stall B2B exhibitions, medical conventions, and product launches.",
+      "Open, air-conditioned exhibition and convention space for B2B expos, conferences, and launches.",
     image: "/img/webp/gallery-16.webp",
     fallback: "/img/webp/gallery-16.webp",
     accentMood: "from-[#0D1015]/85 via-[#0F1318]/50 to-transparent"
@@ -146,85 +146,85 @@ export const HERO_SCENES = [
 export const HALLS_SEED: HallSpec[] = [
   {
     slug: "main-hall",
-    badge: "01 • Flagship Auditorium",
+    badge: "01 • Main Auditorium",
     name: "Main Convention Hall",
-    subtitle: "Pillar-free architectural grandeur for monumental gatherings.",
+    subtitle: "Pillarless air-conditioned hall for large weddings and conferences.",
     description:
-      "Designed without intrusive interior columns so every guest enjoys a clear line of sight to the elevated main stage. High coffered acoustic ceilings support bespoke floral installations, concert-grade audio rigging, twin LED projection walls, and smooth indoor crane or drone videography.",
+      "Built without interior pillars so guests have a clear view of the main stage from across the hall. High acoustic ceilings support custom stage decoration, twin LED screens, central air conditioning, and full generator power backup.",
     image: "/img/celebrations/chandelier-aisle-arch.webp",
     seatedCapacity: "Up to 3,500",
-    floatingCapacity: "Up to 5,250",
-    footprintLabel: "Precinct Scale",
+    floatingCapacity: "Up to 5,250*",
+    footprintLabel: "Campus Area",
     footprintOrDining: "~26,000 sq. ft.*",
     highlights: [
-      "Wide Elevated Stage with Dual Ramp Access",
-      "Twin High-Definition LED Video Walls",
-      "Front-Row Camel Leather VIP Lounge Sofas",
-      "100% Central Air Conditioning & Generator Backup"
+      "Wide Elevated Stage with Ramp Access",
+      "Twin High-Definition LED Screens",
+      "Front-Row VIP Lounge Seating",
+      "Central Air Conditioning & Generator Backup"
     ],
-    idealFor: ["Grand Weddings", "Evening Receptions", "Plenary Summits", "Convocations"]
+    idealFor: ["Weddings", "Receptions", "Conferences", "Convocations"]
   },
   {
     slug: "exhibition-hall",
-    badge: "02 • Trade & Expo Floor",
+    badge: "02 • Exhibition Space",
     name: "Pillarless Exhibition Hall",
-    subtitle: "Engineered for commercial trade fairs, B2B pavilions, and brand launches.",
+    subtitle: "Open floor for trade fairs, exhibitions, and product launches.",
     description:
-      "A high-load, gleaming marble floor plate that reconfigures rapidly into multi-aisle B2B and consumer exhibitions. Overhead truss and track spotlighting, dedicated stall power distribution, ground-level cargo load-in, and wide buyer promenades make multi-day expos effortless.",
+      "An open, pillarless floor that adapts easily for multi-stall B2B and public exhibitions. Supports custom booth layouts, overhead lighting, ground-level loading access, and reliable backup power.",
     image: "/img/webp/gallery-16.webp",
-    seatedCapacity: "Modular Grid",
-    floatingCapacity: "5,000+ Footfall",
-    footprintLabel: "Power & HVAC",
-    footprintOrDining: "100% Redundant",
+    seatedCapacity: "Custom Stalls",
+    floatingCapacity: "5,000+ Visitors*",
+    footprintLabel: "Power & AC",
+    footprintOrDining: "Full Backup",
     highlights: [
-      "Column-Free Multi-Stall Pavilion Grid",
-      "Custom Track & Truss Spotlighting Support",
-      "Ground-Level Exhibitor Loading Access",
-      "Dedicated Registration Foyer & High-Speed Wi-Fi"
+      "Pillarless Multi-Stall Floor Layout",
+      "Overhead Exhibition Lighting Support",
+      "Ground-Level Loading Access",
+      "Registration Foyer & On-Site Parking"
     ],
-    idealFor: ["Apparel & Textile Expos", "Medical & Tech Fairs", "Auto & Lifestyle Launches"]
+    idealFor: ["Trade Fairs", "Medical & Tech Expos", "Consumer Exhibitions"]
   },
   {
     slug: "dining-hall",
-    badge: "03 • Culinary & Banquet Zone",
+    badge: "03 • Dining Area",
     name: "Same-Level Banquet & Dining Hall",
-    subtitle: "Effortless, step-free transition from ceremony applause to dining hospitality.",
+    subtitle: "Step-free dining on the same floor as the main hall.",
     description:
-      "Positioned on the exact same floor level as the main auditorium so elders, families, and VIP delegates never climb or descend stairs to dine. Easily styled with chandelier-draped reception pavilions, gold-sashed round banquet tables, traditional Kerala sadhya rows, or artisanal timber-pergola live buffet stations.",
+      "Located on the same floor level as the main convention hall so elders, families, and delegates never need to use stairs to dine. Accommodates about 800 guests per sitting for sadhya, buffet, or round-table banquet meals.",
     image: "/img/celebrations/draped-banquet-pavilion.webp",
     seatedCapacity: "~800 / Sitting",
-    floatingCapacity: "Continuous Flow",
-    footprintLabel: "Accessibility",
-    footprintOrDining: "Zero-Step Level",
+    floatingCapacity: "Rotational Flow",
+    footprintLabel: "Access",
+    footprintOrDining: "Step-Free Floor",
     highlights: [
-      "Artisanal Timber-Pergola Buffet Counters",
-      "Supports In-House or Client-Chosen Caterers",
-      "Air-Conditioned Dining Comfort",
-      "Discrete Back-of-House Service Corridor"
+      "Seats About 800 Guests per Sitting",
+      "Suited to Sadhya, Buffet, or Banquet Dining",
+      "Air-Conditioned Dining Area",
+      "Separate Service Access for Caterers"
     ],
-    idealFor: ["Wedding Receptions", "Traditional Sadhya", "Corporate Gala Dinners"]
+    idealFor: ["Wedding Feasts", "Traditional Sadhya", "Conference Lunches"]
   },
   {
     slug: "mini-hall",
-    badge: "04 • Intimate & Breakout Space",
+    badge: "04 • Smaller Events & Meetings",
     name: "The Mini Hall",
-    subtitle: "Refined scale for pre-wedding ceremonies, private milestones, and seminars.",
+    subtitle: "Air-conditioned hall for smaller celebrations, meetings, and breakouts.",
     description:
-      "Created for occasions that call for intimacy without sacrificing five-star climate control, wave acoustic ceiling baffles, backup power, or parking convenience. Host engagements, nikah ceremonies, haldi and mehendi evenings, press briefings, board meetings, or parallel conference breakout tracks.",
+      "Designed for smaller family events and business sessions, with central air conditioning, acoustic ceiling panels, generator backup, and access to the main 500+ car parking area.",
     image: "/img/celebrations/mini-hall-boutique-stage.webp",
-    seatedCapacity: "Intimate Scale*",
-    floatingCapacity: "Flexible Setup*",
-    footprintLabel: "Configuration",
+    seatedCapacity: "To Confirm*",
+    floatingCapacity: "Flexible*",
+    footprintLabel: "Use",
     footprintOrDining: "Standalone / Breakout",
     highlights: [
-      "Central Air Conditioning & Wave Acoustic Ceiling",
-      "Boutique Floral Stage & Presentation Ready",
-      "Full Generator Power Redundancy",
-      "Same 500+ Vehicle Parking Forecourt"
+      "Central Air Conditioning & Acoustic Ceiling",
+      "Suitable for Stage Décor or Presentations",
+      "Generator Power Backup",
+      "Access to 500+ Car Campus Parking"
     ],
-    idealFor: ["Engagements & Pre-Wedding", "Family Celebrations", "Corporate Workshops"],
+    idealFor: ["Engagements & Pre-Wedding", "Family Gatherings", "Workshops & Meetings"],
     assetFlag:
-      "Client Confirmation Note: Exact seated & floating capacity count for The Mini Hall is queued on the pre-launch sign-off checklist."
+      "Confirmation Note: Exact seated and floating capacity figures for The Mini Hall are pending final confirmation from Zamra."
   }
 ];
 
@@ -232,46 +232,46 @@ export const ENGAGEMENT_MODES = [
   {
     key: "venue-only",
     step: "01",
-    label: "Space & Infrastructure",
-    title: "Venue Hire Only",
+    label: "Space & Facilities",
+    title: "Venue Hire",
     summary:
-      "Bring your own wedding planner, decorator, caterer, or exhibition contractor while enjoying Zamra’s air-conditioned halls, power redundancy, and parking team.",
+      "Book the space and work with your own event team, or ask Zamra about decoration and event management.",
     deliverables: [
-      "Exclusive hire of selected hall(s) & dining zone",
-      "Central HVAC, house lighting & automatic generator backup",
-      "Smooth vendor load-in access & 500+ car parking supervision"
+      "Use of your selected hall(s) and same-level dining area",
+      "Central air conditioning, house lighting, and generator backup",
+      "Covered guest drop-off and on-site parking for 500+ cars"
     ],
-    cta: "Enquire for Venue Only",
+    cta: "Enquire About Availability",
     featured: false
   },
   {
     key: "venue-and-events",
     step: "02",
-    label: "Signature Turnkey Experience",
-    title: "Venue + Zamra Event Management",
+    label: "Stage & Space Styling",
+    title: "Event Decoration",
     summary:
-      "One accountable team uniting your halls, bridal & guest rooms, custom stage architecture, floral styling, sound & LED walls, dining flow, and guest reception.",
+      "Zamra’s team can style the stage and event space to suit your occasion, using your preferred theme and colours.",
     deliverables: [
-      "Synchronised hall, room & floorplan architecture",
-      "Bespoke stage fabrication, florals, lighting & twin LED production",
-      "End-to-end catering coordination, hospitality hosts & valet flow"
+      "Stage styling and backdrop setups tailored to your occasion",
+      "Theme and colour coordination for the halls or Mini Hall",
+      "Specific décor items and inclusions confirmed per event brief*"
     ],
-    cta: "Request Complete Package",
+    cta: "Enquire About Availability",
     featured: true
   },
   {
     key: "event-management",
     step: "03",
-    label: "Dedicated Planning Desk",
-    title: "Ask Zamra to Organise Your Event",
+    label: "Planning & Coordination",
+    title: "Event Management",
     summary:
-      "Already secured your date or looking for seasoned producers in Kochi to conceptualise, design, and run your celebration, conference, or trade exhibition?",
+      "Zamra can help plan your event and coordinate the arrangements on the day.",
     deliverables: [
-      "Creative direction, stage design & ceremonial run-of-show",
-      "Curated culinary partners (banquet, multi-cuisine buffet, sadhya)",
-      "Expo stall fabrication, delegate registration & technical stage crew"
+      "Event planning support leading up to your date at Zamra",
+      "On-the-day schedule and guest flow coordination",
+      "Can be booked alongside venue hire and event decoration*"
     ],
-    cta: "Consult Our Event Planners",
+    cta: "Enquire About Availability",
     featured: false
   }
 ] as const;
@@ -279,53 +279,53 @@ export const ENGAGEMENT_MODES = [
 export const ROOMS_SEED: RoomCategory[] = [
   {
     slug: "bridal-suites",
-    eyebrow: "Weddings & Celebrations",
-    name: "Air-Conditioned Bridal & Groom Suites",
+    eyebrow: "For Brides, Grooms & Close Family",
+    name: "Bridal & Groom Dressing Suites",
     description:
-      "Calm, private sanctuaries steps from the main stage—thoughtfully arranged for bridal styling teams, attire draping, secure jewellery storage in built-in lockers, and quiet family portraits before the grand entrance.",
+      "Private air-conditioned suites close to the main stage where the bride, groom, and immediate family can get ready, rest between ceremonies, and store jewellery or valuables in built-in lockers.",
     amenities: [
-      "Dedicated Split Air Conditioning",
-      "Built-In Lockers for Ornaments & Valuables",
-      "Step-Free Private Access to Main Stage",
-      "Attached Restroom & Dressing Lounge"
+      "Air-Conditioned Private Dressing Rooms",
+      "Built-In Lockers for Jewellery & Valuables",
+      "Step-Free Access Near the Main Stage",
+      "Attached Restroom & Seating Area"
     ],
     photoNeededTitle: "Bridal & Groom Suite Interior",
     photoNeededSpec:
-      "Approved interior photo needed before launch: vanity mirror lighting, lounge seating & suite finish (1600×1067 px).",
+      "Approved interior photo needed before launch: dressing mirror, seating, and room finish (1600×1067 px).",
     defaultOccasion: "wedding"
   },
   {
     slug: "guest-rooms",
-    eyebrow: "Families & Outstation Guests",
-    name: "Family & Event Guest Accommodation",
+    eyebrow: "For Family & Out-of-Town Guests",
+    name: "On-Site Guest Rooms",
     description:
-      "On-site air-conditioned and non-AC guest rooms allowing immediate family elders, outstation relatives, and multi-day hosts to rest inside the venue—plus coordinated room blocks in North Kalamassery for larger wedding or conference delegations.",
+      "On-site air-conditioned and non-AC guest rooms so family elders, relatives, and out-of-town guests attending an event at Zamra can rest comfortably within the campus.",
     amenities: [
-      "AC & Non-AC Room Configurations",
+      "AC & Non-AC Room Options",
       "24/7 Generator Power Backup",
-      "Reserved On-Premise Guest Parking",
-      "Direct Indoor Access to Dining & Halls"
+      "On-Site Guest Parking",
+      "Easy Indoor Access to Halls & Dining"
     ],
     photoNeededTitle: "Guest Accommodation Room",
     photoNeededSpec:
-      "Approved interior photo needed before launch: bedding setup, wardrobe & attached bath (1600×1067 px).",
+      "Approved interior photo needed before launch: bed setup, storage, and attached bathroom (1600×1067 px).",
     defaultOccasion: "room-stay"
   },
   {
     slug: "vip-green-rooms",
-    eyebrow: "Summits, Galas & Trade Expos",
-    name: "VIP Speaker & Organiser Green Rooms",
+    eyebrow: "For Speakers, Performers & Organisers",
+    name: "VIP & Organiser Green Rooms",
     description:
-      "Composed backstage holding rooms and organiser secretariat suites for keynote speakers, visiting dignitaries, performing artists, and multi-day exhibition command teams.",
+      "Quiet air-conditioned rooms near the stage for keynote speakers, visiting guests, performers, and conference or exhibition organisers.",
     amenities: [
-      "Controlled Backstage & Stage-Wing Entry",
-      "High-Speed Wi-Fi & Briefing Seating",
-      "Lockable Equipment & Collateral Storage",
-      "Climate-Controlled Quiet Environment"
+      "Convenient Stage-Side Access",
+      "Seating for Briefings & Preparation",
+      "Lockable Storage Space",
+      "Air-Conditioned Quiet Setting"
     ],
-    photoNeededTitle: "VIP Green Room / Secretariat Lounge",
+    photoNeededTitle: "VIP Green Room Interior",
     photoNeededSpec:
-      "Approved interior photo needed before launch: VIP lounge seating & backstage hospitality room (1600×1067 px).",
+      "Approved interior photo needed before launch: seating layout and backstage room view (1600×1067 px).",
     defaultOccasion: "conference"
   }
 ];

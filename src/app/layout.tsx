@@ -22,15 +22,15 @@ export const metadata: Metadata = {
     template: "%s | Zamra International Kochi"
   },
   description:
-    "Where every occasion finds its space. Kochi’s premier convention & exhibition centre in North Kalamassery uniting grand air-conditioned halls (up to 3,500 seated), bridal & guest suites, and turnkey event management.",
+    "Where every occasion finds its space. Host weddings, conferences, exhibitions, and celebrations at Zamra International in North Kalamassery, Kochi—offering venue hire, event decoration, event management, and on-site bridal suites and guest rooms.",
   keywords: [
     "Zamra International",
     "convention centre Kalamassery",
     "exhibition centre Kochi",
-    "luxury wedding venue Kochi",
-    "banquet hall Ernakulam",
+    "wedding venue Kochi",
+    "event decoration Kochi",
     "event management Kochi",
-    "trade fair venue Kerala"
+    "bridal suites and guest rooms Kalamassery"
   ],
   openGraph: {
     type: "website",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title:
       "Zamra International Convention & Exhibition Centre | Kalamassery, Kochi",
     description:
-      "Grand pillarless air-conditioned halls, bridal & guest suites, and full event management in North Kalamassery, Kochi.",
+      "Pillarless halls, on-site bridal suites and guest rooms, event decoration, and event management in North Kalamassery, Kochi.",
     images: [
       {
         url: "/img/og-share.jpg",
@@ -70,7 +70,7 @@ export default function RootLayout({
     "@type": "EventVenue",
     name: ZAMRA_BRAND.name,
     description:
-      "Pillarless air-conditioned convention and exhibition halls, on-site bridal and guest rooms, and turnkey event management in Kalamassery, Kochi.",
+      "Convention and exhibition venue in North Kalamassery, Kochi offering venue hire, event decoration, event management, and on-site bridal suites and guest rooms.",
     telephone: ZAMRA_BRAND.contact.phonePrimary,
     email: ZAMRA_BRAND.contact.email,
     maximumAttendeeCapacity: 5250,

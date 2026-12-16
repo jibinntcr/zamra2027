@@ -8,10 +8,10 @@ import { ZAMRA_BRAND } from "@/data/zamra-data";
 const OCCASION_OPTIONS: { value: string; label: string }[] = [
   { value: "wedding", label: "Wedding & Reception" },
   { value: "celebration", label: "Private Celebration / Engagement" },
-  { value: "corporate", label: "Corporate Event / Gala" },
+  { value: "corporate", label: "Corporate Event" },
   { value: "conference", label: "Conference / Convention" },
   { value: "exhibition", label: "Exhibition / Trade Fair" },
-  { value: "room-stay", label: "Bridal & Guest Suites" }
+  { value: "room-stay", label: "Rooms & Bridal Suites" }
 ];
 
 const OCCASION_MAP: Record<string, string> = Object.fromEntries(
@@ -240,13 +240,14 @@ export function EnquiryFormClient({
     <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-6 sm:p-9 shadow-card space-y-6">
       <div className="space-y-1.5 pb-4 border-b border-zamra-border">
         <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-          Quick Enquiry
+          Enquiries &amp; Venue Tours
         </span>
         <h2 className="font-display text-3xl sm:text-[2.15rem] font-medium text-zamra-text">
-          Send us a message
+          Enquire About Availability
         </h2>
         <p className="text-sm text-zamra-muted">
-          Share your preferred date or occasion and our team will call you back.
+          Ask about venue dates, event decoration, event management, rooms and
+          suites, or a venue tour.
         </p>
       </div>
 
@@ -377,7 +378,7 @@ export function EnquiryFormClient({
           <textarea
             id="notes"
             rows={3}
-            placeholder="Tell us briefly about your event, expected guest count, or preferred tour time..."
+            placeholder="Let us know if you are enquiring about venue hire, event decoration, event management, rooms, or a venue tour..."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             className="w-full rounded-xl bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text placeholder:text-zamra-muted/65 focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
@@ -398,7 +399,7 @@ export function EnquiryFormClient({
           ) : (
             <>
               <Send className="w-4 h-4" />
-              <span>Send Enquiry</span>
+              <span>Enquire About Availability</span>
             </>
           )}
         </button>

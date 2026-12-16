@@ -11,7 +11,7 @@ import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 const NAV_LINKS = [
   { href: "/venue", label: "Venue" },
-  { href: "/rooms", label: "Suites" },
+  { href: "/rooms", label: "Rooms & Suites" },
   { href: "/events", label: "Events" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" }
@@ -130,7 +130,7 @@ export function Navbar() {
               href="/contact#enquiry-form"
               className="zamra-enquire-btn inline-flex items-center justify-center px-6 py-2.5 rounded-full text-[#121212] text-[13px] font-semibold tracking-[0.01em]"
             >
-              <span className="relative z-10">Enquire Now</span>
+              <span className="relative z-10">Enquire About Availability</span>
             </Link>
           </div>
 
@@ -149,7 +149,7 @@ export function Navbar() {
               href="/contact#enquiry-form"
               className="zamra-enquire-btn hidden sm:inline-flex items-center justify-center px-4 py-2 min-h-[40px] rounded-full text-[#121212] text-xs font-semibold"
             >
-              <span className="relative z-10">Enquire Now</span>
+              <span className="relative z-10">Enquire About Availability</span>
             </Link>
 
             <button
@@ -221,7 +221,7 @@ export function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="zamra-enquire-btn inline-flex items-center justify-center min-h-[46px] px-5 rounded-full text-[#121212] text-sm font-semibold"
                 >
-                  <span className="relative z-10">Enquire Now</span>
+                  <span className="relative z-10">Enquire About Availability</span>
                 </Link>
                 <a
                   href={ZAMRA_BRAND.contact.whatsappDefaultUrl}

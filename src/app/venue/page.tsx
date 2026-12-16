@@ -7,9 +7,9 @@ import { LayoutExplorer } from "@/components/venue/LayoutExplorer";
 import { HALLS_SEED, ZAMRA_BRAND } from "@/data/zamra-data";
 
 export const metadata: Metadata = {
-  title: "The Venue, Hall Capacities & Kalamassery Access",
+  title: "Venue & Hall Capacities | North Kalamassery, Kochi",
   description:
-    "Explore Zamra International’s Main Convention Hall (up to 3,500 seated / 5,250 floating), Pillarless Exhibition Floor, 800-seat Banquet Dining Zone, Mini Hall, and 500+ car parking in Kalamassery, Kochi."
+    "Explore Zamra International’s Main Convention Hall (up to 3,500 seated / 5,250 floating*), Pillarless Exhibition Hall, step-free dining for about 800 guests per sitting, The Mini Hall, and 500+ car parking."
 };
 
 export default function VenuePage() {
@@ -17,9 +17,9 @@ export default function VenuePage() {
     <>
       <PageHero
         breadcrumb="Venue"
-        eyebrow="Spaces, Capacities & Infrastructure"
-        title="Architectural scale engineered around guest comfort."
-        subtitle="Four adaptable air-conditioned spaces within one single-level precinct in North Kalamassery—featuring pillar-free sightlines, heavy-duty generator backup, and parking for 500+ cars."
+        eyebrow="Halls, Capacities & Facilities"
+        title="Spacious, air-conditioned halls on one ground level."
+        subtitle="Four adaptable spaces in North Kalamassery—with pillarless views, step-free dining, generator power backup, and on-site parking for 500+ cars."
         image="/img/celebrations/chandelier-aisle-arch.webp"
         actions={
           <>
@@ -27,14 +27,14 @@ export default function VenuePage() {
               href="/contact?service=site-visit#enquiry-form"
               className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
             >
-              <span>Book Private Tour</span>
+              <span>Book a Venue Tour</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
             <Link
               href="/contact#enquiry-form"
               className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full border border-white/25 hover:border-zamra-gold text-white text-sm font-medium transition-colors"
             >
-              <span>Check Hall Availability</span>
+              <span>Enquire About Availability</span>
             </Link>
           </>
         }
@@ -55,26 +55,19 @@ export default function VenuePage() {
                 id="spaces-heading"
                 className="font-display text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-zamra-text"
               >
-                Every gathering sized with intention.
+                Spaces for large and smaller occasions
               </h2>
             </div>
             <p className="text-sm text-zamra-muted max-w-md">
-              All primary spaces connect on a single step-free ground level
-              supported by central climate control and 100% power redundancy.
+              All main spaces connect on a single step-free ground floor with
+              central air conditioning and generator power backup.
             </p>
           </div>
 
           <div className="space-y-10">
             {HALLS_SEED.map((hall, index) => {
               const reversed = index % 2 === 1;
-              const ctaLabel =
-                hall.slug === "main-hall"
-                  ? "Book Tour — Main Hall"
-                  : hall.slug === "exhibition-hall"
-                  ? "Book Tour — Exhibition Floor"
-                  : hall.slug === "dining-hall"
-                  ? "Book Tour — Banquet Hall"
-                  : "Book Tour — Mini Hall";
+              const ctaLabel = "Book a Venue Tour";
               return (
                 <article
                   key={hall.slug}
@@ -177,7 +170,7 @@ export default function VenuePage() {
                           }#enquiry-form`}
                           className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-full border border-zamra-border hover:border-zamra-gold text-zamra-text text-[13px] font-medium transition-colors"
                         >
-                          <span>Check Dates</span>
+                          <span>Enquire About Availability</span>
                         </Link>
                       </div>
                     </div>
@@ -212,40 +205,40 @@ export default function VenuePage() {
               <thead>
                 <tr className="bg-[#121212] text-zamra-gold-light text-xs uppercase tracking-wider">
                   <th className="py-4 px-5">Space</th>
-                  <th className="py-4 px-5">Theatre / Seated</th>
-                  <th className="py-4 px-5">Floating / Reception</th>
-                  <th className="py-4 px-5">Banquet / Stalls</th>
-                  <th className="py-4 px-5">Climate &amp; Power</th>
+                  <th className="py-4 px-5">Seated Capacity</th>
+                  <th className="py-4 px-5">Floating Capacity</th>
+                  <th className="py-4 px-5">Dining / Stalls</th>
+                  <th className="py-4 px-5">Cooling &amp; Power</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zamra-border text-sm text-zamra-text">
                 <tr>
                   <td className="py-4 px-5 font-semibold">Main Convention Hall</td>
                   <td className="py-4 px-5">Up to 3,500</td>
-                  <td className="py-4 px-5">Up to 5,250</td>
-                  <td className="py-4 px-5">Custom Stage + Banquet</td>
-                  <td className="py-4 px-5">100% Central AC + Gen Backup</td>
+                  <td className="py-4 px-5">Up to 5,250*</td>
+                  <td className="py-4 px-5">Stage + Ceremony / Conference</td>
+                  <td className="py-4 px-5">Central AC + Generator Backup</td>
                 </tr>
                 <tr>
-                  <td className="py-4 px-5 font-semibold">Pillarless Exhibition Floor</td>
+                  <td className="py-4 px-5 font-semibold">Pillarless Exhibition Hall</td>
                   <td className="py-4 px-5">Configurable</td>
-                  <td className="py-4 px-5">5,000+ Footfall</td>
-                  <td className="py-4 px-5">Multi-Stall B2B Pavilion Grid</td>
-                  <td className="py-4 px-5">100% Central AC + Booth Power</td>
+                  <td className="py-4 px-5">5,000+ Visitors*</td>
+                  <td className="py-4 px-5">Multi-Stall Exhibition Layout</td>
+                  <td className="py-4 px-5">Central AC + Generator Backup</td>
                 </tr>
                 <tr>
-                  <td className="py-4 px-5 font-semibold">Same-Level Dining Zone</td>
+                  <td className="py-4 px-5 font-semibold">Same-Level Dining Hall</td>
                   <td className="py-4 px-5">&mdash;</td>
-                  <td className="py-4 px-5">Continuous Rotation</td>
-                  <td className="py-4 px-5">~800 Guests / Sitting</td>
-                  <td className="py-4 px-5">Air-Conditioned + Buffet Pergolas</td>
+                  <td className="py-4 px-5">Rotational Dining</td>
+                  <td className="py-4 px-5">~800 Guests per Sitting</td>
+                  <td className="py-4 px-5">Air-Conditioned + Step-Free</td>
                 </tr>
                 <tr>
                   <td className="py-4 px-5 font-semibold">The Mini Hall</td>
-                  <td className="py-4 px-5 italic text-zamra-muted">Confirming exact cap*</td>
-                  <td className="py-4 px-5 italic text-zamra-muted">Confirming exact cap*</td>
-                  <td className="py-4 px-5">Boardroom / Boutique Stage</td>
-                  <td className="py-4 px-5">100% AC + Gen Backup</td>
+                  <td className="py-4 px-5 italic text-zamra-muted">To confirm*</td>
+                  <td className="py-4 px-5 italic text-zamra-muted">To confirm*</td>
+                  <td className="py-4 px-5">Meetings &amp; Smaller Celebrations</td>
+                  <td className="py-4 px-5">Central AC + Generator Backup</td>
                 </tr>
               </tbody>
             </table>
@@ -265,13 +258,12 @@ export default function VenuePage() {
                 Parking &amp; Connectivity
               </span>
               <h2 className="font-display text-4xl sm:text-5xl font-medium leading-[1.08]">
-                Campus-scale parking in Kochi’s northern institutional hub.
+                Easy parking and access in North Kalamassery.
               </h2>
               <p className="text-white/75 text-sm sm:text-base leading-relaxed">
-                Situated inside GS Business Park near Government Medical
-                College, HMT Colony, Zamra spares your guests congested
-                city-centre bottlenecks while connecting effortlessly to Metro,
-                highway, and airport corridors.
+                Located inside GS Business Park near Government Medical College,
+                HMT Colony, Zamra avoids busy city-centre traffic while staying
+                well connected to the Metro, NH 544, and Cochin Airport.
               </p>
             </div>
 
@@ -334,7 +326,7 @@ export default function VenuePage() {
                 href="/contact?service=site-visit#enquiry-form"
                 className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full border border-white/25 hover:border-zamra-gold text-white text-sm font-medium transition-colors"
               >
-                <span>Book Private Tour</span>
+                <span>Book a Venue Tour</span>
               </Link>
             </div>
           </div>

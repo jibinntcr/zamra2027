@@ -7,39 +7,39 @@ import { ArrowUpRight } from "lucide-react";
 const LAYOUTS = [
   {
     key: "theatre",
-    tab: "Theatre & Plenary",
+    tab: "Seated Hall",
     hall: "Main Convention Hall",
-    title: "Grand Plenary & Wedding Ceremony Layout",
-    capacity: "Up to 3,500 Seated / 5,250 Floating",
+    title: "Wedding Ceremony & Conference Seating",
+    capacity: "Up to 3,500 Seated / 5,250 Floating*",
     notes:
-      "Cushioned auditorium rows split by a central ceremonial aisle, camel-leather VIP front-row lounge sofas, and unbroken sightlines to the wide floral stage and twin LED projection walls."
+      "Cushioned auditorium seating with a central aisle, front-row VIP lounge sofas, and a clear pillarless view of the main stage and twin LED screens."
   },
   {
     key: "banquet",
-    tab: "Banquet Reception",
-    hall: "Main Hall & Integrated Dining Zone",
-    title: "Round-Table Gala & Wedding Feast Configuration",
-    capacity: "~800 Dining Guests / Sitting + Ceremony Seating",
+    tab: "Dining Setup",
+    hall: "Same-Level Dining Hall",
+    title: "Step-Free Wedding Feast & Banquet Dining",
+    capacity: "About 800 Dining Guests per Sitting",
     notes:
-      "Ivory-and-gold round banquet tables paired with artisanal timber-pergola live buffet stations on the exact same floor level—allowing seamless rotational dining for multi-thousand-guest weddings."
+      "Located on the same floor level as the main hall—accommodating about 800 guests per sitting for sadhya, buffet, or round-table dining without stairs."
   },
   {
     key: "exhibition",
     tab: "Exhibition Stalls",
-    hall: "Pillarless Exhibition Floor",
-    title: "Multi-Aisle Commercial Trade Expo Grid",
-    capacity: "Modular B2B Pavilions (~26,000 sq. ft. Precinct*)",
+    hall: "Pillarless Exhibition Hall",
+    title: "Multi-Aisle Exhibition & Trade Fair Floor",
+    capacity: "Custom Stall Layout (~26,000 sq. ft.*)",
     notes:
-      "Column-free marble floor supporting custom retail pavilions, overhead truss and track spotlighting, ground-level cargo loading, buyer registration foyer, and 100% generator backup."
+      "Open pillarless floor supporting custom exhibition stalls, overhead lighting, ground-level loading access, registration foyer, and backup power."
   },
   {
     key: "intimate",
-    tab: "Mini Hall & Seminar",
+    tab: "Mini Hall & Meetings",
     hall: "The Mini Hall",
-    title: "Boutique Celebrations, Boardrooms & Breakout Tracks",
-    capacity: "Intimate & Mid-Scale (Client Confirming Exact Cap*)",
+    title: "Smaller Celebrations, Meetings & Breakout Sessions",
+    capacity: "Smaller Events (Confirming Exact Capacity*)",
     notes:
-      "Dedicated air-conditioned hall tailored for engagements, nikah, haldi/mehendi gatherings, medical/academic workshops, press briefings, and corporate training."
+      "Air-conditioned hall suited to engagements, pre-wedding events, family dinners, workshops, and conference breakout sessions."
   }
 ] as const;
 
@@ -91,7 +91,7 @@ export function LayoutExplorer() {
         <div className="lg:col-span-4">
           <div className="rounded-2xl bg-zamra-subtle border border-zamra-border p-5 space-y-3">
             <div className="text-xs font-medium text-zamra-muted">
-              Indicative Capacity
+              Capacity Guide
             </div>
             <div className="font-display text-2xl sm:text-3xl font-semibold text-zamra-text">
               {current.capacity}
@@ -100,7 +100,7 @@ export function LayoutExplorer() {
               href="/contact?service=site-visit#enquiry-form"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-zamra-gold-deep hover:underline"
             >
-              <span>Book Private Tour</span>
+              <span>Book a Venue Tour</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>

@@ -19,34 +19,34 @@ const CHOREOGRAPHY_STEPS = [
   {
     step: "01",
     stage: "Arrival",
-    title: "Covered Porte-Cochère Drop-Off",
-    text: "Guests glide into our paved 500+ car campus in GS Business Park, greeted beneath a wide rain-sheltered canopy with welcome refreshments.",
+    title: "Covered Drop-Off",
+    text: "Guests arrive at our GS Business Park campus with on-site parking for 500+ cars and a wide covered entrance.",
     image: "/img/celebrations/twilight-porte-cochere.webp",
-    alt: "Twilight champagne-tower welcome beneath Zamra International porte-cochère"
+    alt: "Covered arrival entrance at Zamra International"
   },
   {
     step: "02",
     stage: "Welcome",
-    title: "Blossom Promenade & Private Suites",
-    text: "While families and speakers prepare in air-conditioned suites with built-in lockers, guests mingle along our blossom-canopied welcome bar.",
+    title: "Welcome Foyer & Private Suites",
+    text: "While families and speakers get ready in air-conditioned suites with lockers, guests gather comfortably in the welcome area.",
     image: "/img/celebrations/blossom-welcome-promenade.webp",
-    alt: "Covered blossom-lined welcome drink promenade at Zamra International"
+    alt: "Covered welcome area at Zamra International"
   },
   {
     step: "03",
-    stage: "Grand Hall",
-    title: "Unbroken Pillarless Sightlines",
-    text: "Every guest—from front-row leather VIP lounges to the 3,500th seat—enjoys an unobstructed vista of bespoke stages and twin LED walls.",
+    stage: "Main Hall",
+    title: "Clear Pillarless Views",
+    text: "Up to 3,500 seated guests enjoy an unobstructed view of the main stage and twin LED screens in air-conditioned comfort.",
     image: "/img/celebrations/royal-gold-stage.webp",
-    alt: "Royal chandelier wedding stage with illuminated golden steps and twin Zamra LED screens"
+    alt: "Wedding stage and twin LED screens inside Zamra International"
   },
   {
     step: "04",
-    stage: "Feast",
-    title: "Zero-Step 800-Seat Banquet Flow",
-    text: "Ceremony applause flows straight onto the air-conditioned dining floor on the exact same level—no stairs for elders, effortless hospitality.",
+    stage: "Dining",
+    title: "Step-Free Dining for About 800 Guests per Sitting",
+    text: "Guests walk straight from the main hall onto the air-conditioned dining floor on the same level, with no stairs to climb.",
     image: "/img/celebrations/draped-banquet-pavilion.webp",
-    alt: "Chandelier-draped banquet reception pavilion and live buffet counter at Zamra International"
+    alt: "Same-level dining area at Zamra International"
   }
 ];
 
@@ -54,31 +54,31 @@ const GALLERY_PREVIEW = [
   {
     src: "/img/celebrations/royal-gold-stage.webp",
     tag: "Weddings",
-    title: "Royal Chandelier Mandap",
+    title: "Wedding Stage Styling",
     span: "md:col-span-2 md:row-span-2 aspect-[16/11] md:aspect-auto md:min-h-[420px]"
   },
   {
     src: "/img/celebrations/wedding-confetti-moment.webp",
     tag: "Celebrations",
-    title: "Confetti & Floral Canopy",
+    title: "Wedding Receptions",
     span: "aspect-[4/3]"
   },
   {
     src: "/img/webp/gallery-16.webp",
     tag: "Exhibitions",
-    title: "Multi-Stall Trade Expo Arena",
+    title: "Pillarless Exhibition Hall",
     span: "aspect-[4/3]"
   },
   {
     src: "/img/celebrations/mini-hall-boutique-stage.webp",
     tag: "The Mini Hall",
-    title: "Boutique Pre-Wedding Stage",
+    title: "Pre-Wedding Stage Setup",
     span: "aspect-[4/3]"
   },
   {
     src: "/img/webp/gallery-08.webp",
-    tag: "Conventions",
-    title: "Full-Capacity Plenary Summit",
+    tag: "Conferences",
+    title: "Conferences & Conventions",
     span: "aspect-[4/3]"
   }
 ];
@@ -98,20 +98,20 @@ export default function HomePage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
             <div className="space-y-3 max-w-2xl">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-                Scale &amp; Infrastructure
+                Halls, Dining &amp; Services
               </span>
               <h2
                 id="capacity-bento-heading"
                 className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
               >
-                Monumental capacity, thoughtfully proportioned.
+                Spaces for celebrations, conferences and exhibitions
               </h2>
             </div>
             <Link
               href="/venue"
               className="inline-flex items-center gap-2 text-sm font-semibold text-zamra-gold-deep hover:underline shrink-0"
             >
-              <span>Inspect full floorplans &amp; specs</span>
+              <span>View hall details &amp; capacities</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -148,9 +148,9 @@ export default function HomePage() {
                   </span>
                 </div>
                 <p className="text-sm sm:text-[15px] text-white/80 leading-relaxed">
-                  Scales up to <strong>5,250 floating guests*</strong> with
-                  unobstructed sightlines, twin high-definition LED walls, and
-                  central climate control.
+                  Accommodates up to <strong>5,250 floating guests*</strong>{" "}
+                  with a clear pillarless view of the stage, twin LED screens,
+                  and central air conditioning.
                 </p>
               </div>
             </article>
@@ -161,10 +161,10 @@ export default function HomePage() {
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zamra-subtle text-xs font-semibold text-zamra-gold-deep">
                     <Utensils className="w-3.5 h-3.5" />
-                    <span>Same-Level Banquet</span>
+                    <span>Same-Level Dining</span>
                   </span>
                   <span className="text-xs font-medium text-zamra-muted">
-                    Zero Stairs
+                    Step-Free
                   </span>
                 </div>
                 <div className="font-display text-5xl font-semibold tracking-[-0.03em] text-zamra-text pt-1">
@@ -174,8 +174,9 @@ export default function HomePage() {
                   </span>
                 </div>
                 <p className="text-sm text-zamra-muted leading-relaxed">
-                  Step-free dining on the exact same floor as the main hall—with
-                  live timber-pergola buffets or traditional sadhya layouts.
+                  Step-free dining on the same floor as the main hall, seating
+                  about 800 guests per sitting for wedding feasts and event
+                  meals.
                 </p>
               </div>
 
@@ -197,7 +198,7 @@ export default function HomePage() {
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zamra-surface text-xs font-semibold text-zamra-gold-deep">
                     <Car className="w-3.5 h-3.5" />
-                    <span>Arrival &amp; Forecourt</span>
+                    <span>Parking &amp; Arrival</span>
                   </span>
                   <span className="text-xs font-medium text-zamra-muted">
                     GS Business Park
@@ -210,15 +211,15 @@ export default function HomePage() {
                   </span>
                 </div>
                 <p className="text-sm text-zamra-muted leading-relaxed">
-                  Paved campus parking plus 250 two-wheelers, coach turning
-                  bays, valet supervision, and covered canopy drop-off.
+                  Paved on-site parking for 500+ cars and 250 two-wheelers, with
+                  coach access and a covered drop-off at the entrance.
                 </p>
               </div>
 
               <div className="relative aspect-[16/8] rounded-xl overflow-hidden bg-[#121212]">
                 <Image
                   src="/img/celebrations/twilight-porte-cochere.webp"
-                  alt="Covered porte-cochère arrival at Zamra International"
+                  alt="Covered drop-off entrance at Zamra International"
                   fill
                   loading="eager"
                   sizes="(max-width: 1024px) 100vw, 38vw"
@@ -233,32 +234,32 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zamra-gold/15 border border-zamra-gold/35 text-xs font-semibold text-zamra-gold-light">
                     <Sparkles className="w-3.5 h-3.5" />
-                    <span>Hosting Flexibility</span>
+                    <span>Flexible Services</span>
                   </span>
                   <span className="text-xs text-white/55">
-                    Tailored to how you plan
+                    Choose what you need
                   </span>
                 </div>
 
                 <div className="font-display text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-white">
-                  3 Modes{" "}
+                  4 Services{" "}
                   <span className="text-xl sm:text-2xl font-normal italic text-zamra-gold-light">
-                    of engagement
+                    in one place
                   </span>
                 </div>
                 <p className="text-sm sm:text-[15px] text-white/75 max-w-xl leading-relaxed">
-                  Bring your own decorator and caterer, ask Zamra’s in-house
-                  event producers to design and run your entire occasion, or
-                  unite venue, suites, and production under one desk.
+                  Hire our halls and on-site rooms on their own, or ask Zamra’s
+                  team to help with event decoration, planning, and on-the-day
+                  coordination.
                 </p>
               </div>
 
               <div className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[
-                    { num: "01", title: "Venue Hire Only" },
-                    { num: "02", title: "Venue + Event Mgmt" },
-                    { num: "03", title: "Event Production Desk" }
+                    { num: "01", title: "Venue Hire" },
+                    { num: "02", title: "Event Decoration" },
+                    { num: "03", title: "Event Management" }
                   ].map((m) => (
                     <div
                       key={m.num}
@@ -279,14 +280,14 @@ export default function HomePage() {
                     href="/events#engagement-modes"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-xs font-semibold transition-colors"
                   >
-                    <span>Compare Hosting Modes</span>
+                    <span>Explore Event Services</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   <Link
                     href="/contact?service=site-visit#enquiry-form"
                     className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/20 hover:border-zamra-gold text-white text-xs font-medium transition-colors"
                   >
-                    <span>Book Private Tour</span>
+                    <span>Book a Venue Tour</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -339,20 +340,21 @@ export default function HomePage() {
             <div className="lg:col-span-6 space-y-7">
               <div className="space-y-3">
                 <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-                  The Zamra Difference
+                  Why Host at Zamra
                 </span>
                 <h2
                   id="zamra-difference-heading"
                   className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
                 >
-                  The venue, the suites, and the producers—
+                  Venue, rooms, décor and coordination—
                   <span className="italic text-zamra-gold-deep">
-                    all on one calm campus.
+                    all at one campus.
                   </span>
                 </h2>
                 <p className="text-sm sm:text-base text-zamra-muted leading-relaxed">
-                  No splitting guests across stairs, distant hotels, or
-                  disconnected vendors across Kochi traffic.
+                  Keep your ceremony, dining, accommodation, and event support
+                  together in North Kalamassery without moving guests across
+                  town.
                 </p>
               </div>
 
@@ -361,21 +363,21 @@ export default function HomePage() {
                   {
                     icon: Building2,
                     title: "Four Spaces on One Ground Level",
-                    desc: "Main Hall, Pillarless Expo Arena, 800-Seat Banquet Zone, and The Mini Hall—backed by 100% DG power redundancy.",
+                    desc: "Main Convention Hall, Pillarless Exhibition Hall, step-free dining for about 800 guests per sitting, and The Mini Hall.",
                     href: "/venue",
                     cta: "Explore Venue"
                   },
                   {
                     icon: BedDouble,
-                    title: "Bridal Suites & Green Rooms With Lockers",
-                    desc: "Air-conditioned dressing suites steps from the main stage wing with built-in ornament lockers, plus guest stays.",
+                    title: "On-Site Bridal Suites & Guest Rooms",
+                    desc: "Air-conditioned bridal and groom dressing suites with lockers near the stage, plus guest rooms and VIP green rooms.",
                     href: "/rooms",
-                    cta: "View Suites"
+                    cta: "View Rooms & Suites"
                   },
                   {
                     icon: Sparkles,
-                    title: "In-House Event Management Optional",
-                    desc: "Bring your own creative team or let Zamra orchestrate bespoke stages, twin LED walls, feasts, and expo booths.",
+                    title: "Event Decoration & Event Management",
+                    desc: "Hire the venue on its own, or ask Zamra’s team for stage decoration, event planning, and on-the-day coordination.",
                     href: "/events",
                     cta: "Event Services"
                   }
@@ -418,17 +420,17 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-              Guest Choreography
+              Guest Flow
             </span>
             <h2
               id="choreography-heading"
               className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
             >
-              Designed around how a great evening unfolds.
+              Easy movement from arrival to dining
             </h2>
             <p className="text-sm sm:text-base text-zamra-muted">
-              Friction removed at every threshold—from covered arrival to
-              same-level banquet hospitality.
+              Simple, step-free access across the ground floor for elders,
+              families, and delegates.
             </p>
           </div>
 
@@ -495,20 +497,20 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
               <div className="space-y-2.5 max-w-xl">
                 <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-                  Real Moments at Zamra
+                  Real Events at Zamra
                 </span>
                 <h2
                   id="gallery-preview-heading"
                   className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
                 >
-                  A canvas dressed for every milestone.
+                  See how our spaces look across occasions
                 </h2>
               </div>
               <Link
                 href="/gallery"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs sm:text-sm font-semibold shadow-card transition-all shrink-0"
               >
-                <span>Explore All 30 Event Photos</span>
+                <span>View All 30 Event Photos</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -562,15 +564,15 @@ export default function HomePage() {
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
                 <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-zamra-gold-light">
-                  Private Campus Walkthrough &bull; North Kalamassery
+                  Venue Tours &bull; North Kalamassery
                 </span>
                 <h2 className="font-display text-3xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em]">
-                  Experience the scale of Zamra in person.
+                  Visit Zamra in person before you book.
                 </h2>
                 <p className="text-sm sm:text-base text-white/75 max-w-xl leading-relaxed">
-                  Walk the pillarless Main Hall, step onto the same-level
-                  banquet floor, and inspect The Mini Hall and private suites
-                  with our venue director in GS Business Park.
+                  Walk through the Main Convention Hall, the step-free dining
+                  area, The Mini Hall, and our on-site rooms and suites at GS
+                  Business Park.
                 </p>
               </div>
 
@@ -579,7 +581,7 @@ export default function HomePage() {
                   href="/contact?service=site-visit#enquiry-form"
                   className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
                 >
-                  <span>Book Private Tour</span>
+                  <span>Book a Venue Tour</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
                 <a
@@ -589,17 +591,17 @@ export default function HomePage() {
                   className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 rounded-full bg-[#156038] hover:bg-[#1B7746] text-white text-sm font-semibold transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>WhatsApp Concierge</span>
+                  <span>WhatsApp Us</span>
                 </a>
               </div>
             </div>
           </div>
 
           <p className="text-xs text-zamra-muted text-center">
-            *Indicative capacities reflect verified configurations for Zamra
-            International (up to 3,500 seated / 5,250 floating; ~800 dining per
-            sitting). Final counts adapt to your custom stage, stall, and dining
-            floorplan.
+            *Capacities reflect standard configurations at Zamra International
+            (up to 3,500 seated or 5,250 floating guests in the Main Hall; about
+            800 dining guests per sitting). Final counts depend on your stage,
+            stall, and seating layout.
           </p>
         </div>
       </section>

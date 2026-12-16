@@ -6,9 +6,9 @@ import { PageHero } from "@/components/PageHero";
 import { ENGAGEMENT_MODES } from "@/data/zamra-data";
 
 export const metadata: Metadata = {
-  title: "Events & Turnkey Event Management | Weddings, Summits & Expos",
+  title: "Events, Decoration & Event Management | Weddings, Conferences & Exhibitions",
   description:
-    "Host weddings, receptions, private celebrations, corporate events, conferences, and trade exhibitions at Zamra International Kalamassery. Enquire for venue hire, Zamra event management, or both."
+    "Host weddings, receptions, family celebrations, conferences, and exhibitions at Zamra International in North Kalamassery, Kochi. Enquire about venue hire, event decoration, and event management."
 };
 
 export default function EventsPage() {
@@ -16,9 +16,9 @@ export default function EventsPage() {
     <>
       <PageHero
         breadcrumb="Events"
-        eyebrow="Celebrations, Conventions & Trade Shows"
-        title="Book the venue, ask Zamra to organise, or bring both together."
-        subtitle="Warm and luminous for weddings and family milestones; composed, technical, and punctual for corporate summits, conferences, and multi-stall exhibitions."
+        eyebrow="Venue Hire, Decoration & Event Management"
+        title="Hire the venue, or add event decoration and coordination."
+        subtitle="Host weddings, family celebrations, conferences, and exhibitions in North Kalamassery. Work with your own event team, or ask Zamra to help with stage decoration, planning, and on-the-day coordination."
         image="/img/celebrations/golden-lattice-chandeliers.webp"
         actions={
           <>
@@ -26,14 +26,14 @@ export default function EventsPage() {
               href="/contact?service=site-visit#enquiry-form"
               className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
             >
-              <span>Book Private Tour</span>
+              <span>Book a Venue Tour</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
             <a
               href="#engagement-modes"
               className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full border border-white/25 hover:border-zamra-gold text-white text-sm font-medium transition-colors"
             >
-              <span>Compare 3 Hosting Modes</span>
+              <span>View Services &amp; Options</span>
             </a>
           </>
         }
@@ -48,18 +48,18 @@ export default function EventsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="max-w-2xl space-y-3 mb-14">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-              Three Engagement Models
+              Services at Zamra
             </span>
             <h2
               id="modes-heading"
               className="font-display text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-zamra-text"
             >
-              Choose the space, the planning team, or both.
+              Venue hire, event decoration, and event management
             </h2>
             <p className="text-zamra-muted text-sm sm:text-base">
-              Whether you arrive with your own creative agency or want Zamra to
-              orchestrate every floral stem, LED screen, and buffet counter, our
-              team adapts to your way of working.
+              Hire the space on its own and bring your own suppliers, or ask
+              Zamra’s team to help with stage decoration, planning, and
+              on-the-day coordination.
             </p>
           </div>
 
@@ -126,6 +126,11 @@ export default function EventsPage() {
               </article>
             ))}
           </div>
+          <p className="text-xs text-zamra-muted mt-8">
+            *Service Note: Exact decoration, AV, catering, or supplier
+            inclusions—and whether decoration or event management can be booked
+            for events held outside Zamra—are confirmed directly with our team.
+          </p>
         </div>
       </section>
 
@@ -137,7 +142,7 @@ export default function EventsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-20">
           <div className="max-w-3xl space-y-3">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-              Warmth &amp; Grandeur
+              Celebrations at Zamra
             </span>
             <h2
               id="warm-celebrations-heading"
@@ -146,10 +151,9 @@ export default function EventsPage() {
               Weddings, Receptions &amp; Private Celebrations
             </h2>
             <p className="text-zamra-muted text-base leading-relaxed">
-              Every family milestone at Zamra carries the warmth of arriving at
-              a beautifully lit reception—where thousands of guests feel
-              welcomed without crowding, and elders move step-free from vows to
-              feast.
+              Spacious, air-conditioned halls where large wedding gatherings
+              feel comfortable, and elders and families move step-free from the
+              ceremony to dining.
             </p>
           </div>
 
@@ -157,7 +161,7 @@ export default function EventsPage() {
             <div className="lg:col-span-6 relative aspect-[3/2] rounded-2xl overflow-hidden shadow-card bg-[#121212]">
               <Image
                 src="/img/celebrations/royal-gold-stage.webp"
-                alt="Royal chandelier wedding stage with illuminated golden steps and twin Zamra LED walls"
+                alt="Wedding stage with twin LED screens at Zamra International"
                 fill
                 loading="eager"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -166,31 +170,31 @@ export default function EventsPage() {
             </div>
             <div className="lg:col-span-6 space-y-5">
               <span className="text-xs font-semibold uppercase tracking-[0.14em] text-zamra-gold-deep">
-                01 &bull; Weddings &amp; Evening Receptions
+                01 &bull; Weddings &amp; Receptions
               </span>
               <h3 className="font-display text-3xl sm:text-4xl font-medium text-zamra-text">
-                A stage worthy of the vows—and an effortless feast right beside it.
+                Spacious ceremony seating with step-free dining next door.
               </h3>
               <p className="text-sm sm:text-[15px] text-zamra-muted leading-relaxed">
-                Zamra hosts grand Muslim nikahs and receptions, Hindu vivahams
-                with traditional sadhya rows, and Christian wedding banquets.
-                Our wide stage accommodates extended family photo lines, floral
-                mandaps or arches, live musicians, and twin LED walls, while
-                air-conditioned bridal suites with lockers sit steps backstage.
+                Zamra hosts weddings and receptions across traditions, with a
+                wide main stage, twin LED screens, and step-free dining for
+                about 800 guests per sitting. Air-conditioned bridal suites with
+                lockers sit close to the stage, and our team can assist with
+                stage decoration and on-the-day coordination.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href="/contact?service=site-visit&occasion=wedding#enquiry-form"
                   className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
                 >
-                  <span>Book Wedding Tour</span>
+                  <span>Book a Venue Tour</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/rooms"
                   className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full border border-zamra-border hover:border-zamra-gold text-zamra-text text-sm font-medium transition-colors"
                 >
-                  <span>Explore Bridal Suites</span>
+                  <span>View Rooms &amp; Suites</span>
                 </Link>
               </div>
             </div>
@@ -200,7 +204,7 @@ export default function EventsPage() {
             <div className="lg:col-span-6 lg:order-2 relative aspect-[3/2] rounded-2xl overflow-hidden shadow-card bg-[#121212]">
               <Image
                 src="/img/celebrations/wedding-confetti-moment.webp"
-                alt="Joyous family celebration beneath confetti shower and floral chandelier at Zamra"
+                alt="Family celebration on stage at Zamra International"
                 fill
                 loading="eager"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -209,24 +213,23 @@ export default function EventsPage() {
             </div>
             <div className="lg:col-span-6 lg:order-1 space-y-5">
               <span className="text-xs font-semibold uppercase tracking-[0.14em] text-zamra-gold-deep">
-                02 &bull; Private Celebrations &amp; Milestones
+                02 &bull; Family Celebrations &amp; Pre-Wedding Events
               </span>
               <h3 className="font-display text-3xl sm:text-4xl font-medium text-zamra-text">
-                Engagements, pre-wedding evenings, anniversaries &amp; cultural galas.
+                Engagements, pre-wedding evenings, birthdays, and family gatherings.
               </h3>
               <p className="text-sm sm:text-[15px] text-zamra-muted leading-relaxed">
-                Between our dedicated Mini Hall and tailored banquet floor
-                partitions, families celebrate betrothals, haldi and mehendi
-                nights, milestone birthdays, and musical evenings with warm
-                hospitality, custom buffet stations, and stress-free guest
-                parking.
+                Host smaller family occasions in The Mini Hall or configure our
+                banquet spaces for engagements, pre-wedding functions,
+                anniversaries, and cultural evenings—with on-site parking and
+                optional stage decoration and event management from Zamra.
               </p>
               <div className="pt-2">
                 <Link
                   href="/contact?service=venue-and-events&occasion=celebration#enquiry-form"
                   className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-[#121212] hover:bg-[#242321] text-white text-sm font-semibold transition-colors"
                 >
-                  <span>Plan a Private Celebration</span>
+                  <span>Enquire About Availability</span>
                   <ArrowUpRight className="w-4 h-4 text-zamra-gold-light" />
                 </Link>
               </div>
@@ -238,17 +241,17 @@ export default function EventsPage() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-                  Celebration Atmospheres
+                  Stage &amp; Venue Setups
                 </span>
                 <h3 className="font-display text-2xl sm:text-3xl font-medium text-zamra-text mt-1">
-                  Every space transformed around your family’s aesthetic.
+                  Real celebration setups hosted at Zamra
                 </h3>
               </div>
               <Link
                 href="/gallery?occasion=weddings"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-zamra-gold-deep hover:underline"
               >
-                <span>Open Full Celebration Gallery</span>
+                <span>View Celebration Gallery</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -319,7 +322,7 @@ export default function EventsPage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl space-y-3">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
-                Composed Precision for Business &amp; Trade
+                Business, Academic &amp; Trade Events
               </span>
               <h2
                 id="composed-corporate-heading"
@@ -328,16 +331,16 @@ export default function EventsPage() {
                 Corporate Events, Conferences &amp; Exhibitions
               </h2>
               <p className="text-white/75 text-base leading-relaxed">
-                Structured floorplates, dependable generator backup, clear
-                acoustics, and swift transit connectivity for Kochi’s business,
-                medical, academic, and trade-show calendars.
+                Pillarless halls, backup power, clear acoustics, and easy access
+                from Kalamassery Metro, NH 544, and Cochin International
+                Airport.
               </p>
             </div>
             <Link
               href="/contact?service=venue-and-events&occasion=conference#enquiry-form"
               className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold shrink-0"
             >
-              <span>Request Corporate / Expo RFP</span>
+              <span>Enquire About Availability</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
@@ -346,26 +349,26 @@ export default function EventsPage() {
             {[
               {
                 num: "03 • Corporate Events",
-                title: "Product Launches, Dealers’ Meets & Award Nights",
-                desc: "Pair high-impact stage reveals and dual LED projection walls with round-table gala dining, foyer brand activations, and VIP green rooms.",
+                title: "Product Launches, Meetings & Award Evenings",
+                desc: "Combine main-stage presentations and twin LED screens with banquet dining, foyer displays, and on-site VIP green rooms.",
                 image: "/img/webp/gallery-04.webp",
-                alt: "VIP leather lounge armchairs and convention hall setup at Zamra",
+                alt: "VIP front-row seating and convention hall setup at Zamra",
                 href: "/contact?service=venue-and-events&occasion=corporate#enquiry-form"
               },
               {
                 num: "04 • Conferences & Conventions",
-                title: "Medical, Academic & Institutional Summits",
-                desc: "Adjacent to Govt. Medical College and minutes from CUSAT & NUALS, offering plenary seating up to 3,500, protocol VIP lounges, and Mini Hall breakouts.",
+                title: "Medical, Academic & Industry Conferences",
+                desc: "Near Government Medical College, CUSAT, and NUALS, offering seated capacity up to 3,500, front-row VIP lounges, and Mini Hall breakout sessions.",
                 image: "/img/webp/gallery-09.webp",
-                alt: "Speaker addressing full plenary audience from Zamra main stage podium",
+                alt: "Speaker addressing audience from Zamra main stage podium",
                 href: "/contact?service=venue-only&occasion=conference#enquiry-form"
               },
               {
                 num: "05 • Exhibitions & Trade Fairs",
-                title: "Multi-Day B2B Expos & Consumer Showcases",
-                desc: "Pillarless marble exhibition floor supporting custom-lit stalls, overhead track spotlighting, buyer registration counters, and heavy-duty backup power.",
+                title: "Multi-Day B2B & Public Exhibitions",
+                desc: "Open pillarless exhibition floor with space for custom stalls, overhead lighting, visitor registration, ground-level loading, and backup power.",
                 image: "/img/webp/gallery-12.webp",
-                alt: "Custom LED-lit commercial trade exhibition pavilion inside Zamra",
+                alt: "Trade exhibition stall inside Zamra",
                 href: "/contact?service=venue-and-events&occasion=exhibition#enquiry-form"
               }
             ].map((card) => (
@@ -401,7 +404,7 @@ export default function EventsPage() {
                     href={card.href}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-zamra-gold-light hover:underline"
                   >
-                    <span>Inquire Now</span>
+                    <span>Enquire About Availability</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>

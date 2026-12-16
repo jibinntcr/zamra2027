@@ -5,19 +5,19 @@ import { PageHero } from "@/components/PageHero";
 import { ROOMS_SEED, ZAMRA_BRAND } from "@/data/zamra-data";
 
 export const metadata: Metadata = {
-  title: "Suites, Bridal Rooms & Guest Accommodation",
+  title: "Rooms & Suites | Bridal Suites & Guest Accommodation",
   description:
-    "On-site air-conditioned bridal and groom dressing suites, VIP speaker green rooms, locker storage, and guest accommodation enquiries at Zamra International in Kalamassery, Kochi."
+    "Explore on-site air-conditioned bridal and groom dressing suites, guest rooms, and VIP green rooms at Zamra International in North Kalamassery, Kochi."
 };
 
 export default function RoomsPage() {
   return (
     <>
       <PageHero
-        breadcrumb="Suites"
-        eyebrow="Sanctuary Inside the Campus"
-        title="Private suites & guest rooms steps from the main stage."
-        subtitle="Give brides, grooms, elder family members, keynote speakers, and multi-day exhibition organisers a calm, climate-controlled space to rest, prepare, and secure valuables on-site."
+        breadcrumb="Rooms & Suites"
+        eyebrow="On-Site Rooms & Bridal Suites"
+        title="Bridal suites and guest rooms right at the venue."
+        subtitle="Private air-conditioned dressing suites with lockers near the main stage for brides, grooms, and speakers, plus on-site guest rooms for family members and event guests."
         image="/img/celebrations/twilight-porte-cochere.webp"
         actions={
           <>
@@ -25,14 +25,14 @@ export default function RoomsPage() {
               href="/contact?service=site-visit&space=rooms#enquiry-form"
               className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
             >
-              <span>Book Private Tour</span>
+              <span>Book a Venue Tour</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
             <Link
               href="/contact?service=rooms&occasion=room-stay&space=rooms#enquiry-form"
               className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full border border-white/25 hover:border-zamra-gold text-white text-sm font-medium transition-colors"
             >
-              <span>Separate Room Enquiry</span>
+              <span>Enquire About Availability</span>
             </Link>
           </>
         }
@@ -46,19 +46,19 @@ export default function RoomsPage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-3">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-                On-Site Suites &amp; Hospitality Rooms
+                Bridal Suites, Guest Rooms &amp; Green Rooms
               </span>
               <h2
                 id="rooms-grid-heading"
                 className="font-display text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-zamra-text"
               >
-                Privacy and comfort for the people at the heart of your occasion.
+                Comfortable on-site rooms for families, guests and organisers
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-zamra-muted max-w-md">
-              We publish strictly authentic, approved Zamra photography. Suite
-              interior slots below are flagged for final approved interior
-              uploads prior to launch.
+              We publish only real, approved Zamra photos. Interior photos for
+              our suites and guest rooms are flagged below for upload before
+              launch.
             </p>
           </div>
 
@@ -117,7 +117,7 @@ export default function RoomsPage() {
                       href={`/contact?service=rooms&occasion=${room.defaultOccasion}&space=rooms#enquiry-form`}
                       className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 rounded-full bg-[#121212] hover:bg-[#242321] text-white text-xs sm:text-[13px] font-semibold transition-colors"
                     >
-                      <span>Inquire About Suites</span>
+                      <span>Enquire About Availability</span>
                       <ArrowUpRight className="w-4 h-4 text-zamra-gold-light" />
                     </Link>
                   </div>
@@ -132,26 +132,25 @@ export default function RoomsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-5">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-              Dedicated Room Booking Desk
+              Room &amp; Suite Enquiries
             </span>
             <h2 className="font-display text-4xl font-medium tracking-[-0.02em] text-zamra-text">
-              Enquiring exclusively about rooms—or adding suites to your event?
+              Ask about bridal suites or guest rooms for your event
             </h2>
             <p className="text-sm sm:text-base text-zamra-muted leading-relaxed">
-              Use our dedicated Room Enquiry option whether you are reserving
-              additional guest rooms for an upcoming wedding at Zamra, booking
-              organiser suites across a multi-day trade fair, or coordinating
-              stays in North Kalamassery.
+              Contact our team to reserve guest rooms alongside a wedding or
+              conference at Zamra, ask about bridal suite access, or check room
+              availability for multi-day exhibitions in North Kalamassery.
             </p>
 
             <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-5 text-xs sm:text-sm text-zamra-muted shadow-card">
               <strong className="text-zamra-text block mb-1">
-                Client Pre-Launch Confirmation Item
+                Details Pending Confirmation
               </strong>
-              Exact room count, complimentary suite allocation bundled with Main
-              Hall bookings, standalone overnight room tariff schedule, and
-              check-in/check-out hours are flagged for management confirmation
-              prior to publishing public room rates.
+              Total room count, whether suites are included with hall bookings
+              or booked separately, overnight room rates, standalone room
+              bookings, and check-in/check-out times are flagged for Zamra’s
+              confirmation before publishing.
             </div>
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -159,7 +158,7 @@ export default function RoomsPage() {
                 href="/contact?service=rooms&occasion=room-stay&space=rooms#enquiry-form"
                 className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
               >
-                <span>Open Room Enquiry</span>
+                <span>Enquire About Availability</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
               <a
@@ -184,29 +183,29 @@ export default function RoomsPage() {
           <div className="lg:col-span-5">
             <div className="rounded-2xl bg-[#141413] text-white p-8 border border-white/10 shadow-card space-y-5">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
-                The On-Campus Advantage
+                Why On-Site Rooms Help
               </span>
               <ul className="space-y-4 text-sm text-white/75">
                 <li className="border-b border-white/10 pb-4">
                   <strong className="text-white block mb-1">
-                    Zero Weather or Traffic Anxiety
+                    No Travel Delays on Event Day
                   </strong>
-                  Step straight from the dressing suite onto the air-conditioned
-                  stage wing—no last-minute transfers in Kerala rain or heat.
+                  Walk straight from the dressing suite to the air-conditioned
+                  stage area without dealing with traffic or rain.
                 </li>
                 <li className="border-b border-white/10 pb-4">
                   <strong className="text-white block mb-1">
-                    Built-In Lockers for Peace of Mind
+                    Built-In Lockers in Suites
                   </strong>
-                  Keep bridal jewellery, ceremonial gifts, and summit laptops
-                  locked safely inside private suites.
+                  Store wedding jewellery, gifts, or event equipment safely
+                  inside private lockable suites.
                 </li>
                 <li>
                   <strong className="text-white block mb-1">
-                    Rest Space for Elders &amp; Children
+                    Quiet Rest Space for Elders &amp; Children
                   </strong>
-                  Give elder family members a quiet air-conditioned room during
-                  day-long celebrations without leaving the campus.
+                  Give family elders and young children a comfortable room on
+                  campus to rest during full-day celebrations.
                 </li>
               </ul>
             </div>

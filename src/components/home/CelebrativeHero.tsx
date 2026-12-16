@@ -69,7 +69,7 @@ export function CelebrativeHero() {
               <span>North Kalamassery, Kochi</span>
               <span className="hidden sm:inline text-zamra-gold-light">&bull;</span>
               <span className="text-white/75">
-                Venue &bull; Suites &bull; Event Management
+                Venue &bull; Rooms &bull; Décor &bull; Event Management
               </span>
             </motion.div>
 
@@ -92,9 +92,10 @@ export function CelebrativeHero() {
               transition={{ duration: 0.7, delay: 0.14 }}
               className="text-base sm:text-lg text-white/80 max-w-xl leading-relaxed"
             >
-              Kochi’s landmark single-level celebration and convention
-              precinct—uniting pillarless air-conditioned halls, private bridal
-              &amp; guest suites, and bespoke event production.
+              Host your wedding, conference or celebration at Zamra
+              International in North Kalamassery, Kochi. Explore our pillarless
+              halls and on-site rooms, and ask our team about event décor,
+              planning and coordination.
             </motion.p>
 
             {/* Primary & Secondary Pill CTAs */}
@@ -105,17 +106,17 @@ export function CelebrativeHero() {
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1"
             >
               <Link
-                href="/contact?service=site-visit#enquiry-form"
+                href="/contact#enquiry-form"
                 className="inline-flex items-center justify-center gap-2 min-h-[52px] px-8 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all hover:-translate-y-0.5"
               >
-                <span>Book Private Tour</span>
+                <span>Enquire About Availability</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/venue"
                 className="inline-flex items-center justify-center gap-2 min-h-[52px] px-8 rounded-full bg-white/10 hover:bg-white hover:text-[#121212] backdrop-blur-md border border-white/25 text-white text-sm font-medium transition-all"
               >
-                <span>Explore Venue Spaces</span>
+                <span>Explore the Venue</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </motion.div>
@@ -129,9 +130,9 @@ export function CelebrativeHero() {
             >
               {[
                 "Up to 3,500 Seated",
-                "~800 Same-Level Banquet",
+                "~800 Dining per Sitting",
                 "500+ On-Site Parking",
-                "100% Central AC & Power Backup"
+                "Central AC & Power Backup"
               ].map((chip) => (
                 <span
                   key={chip}

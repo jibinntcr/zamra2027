@@ -9,9 +9,9 @@ import {
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 export const metadata: Metadata = {
-  title: "Contact & Enquiries",
+  title: "Contact & Enquiries | Venue, Décor, Event Management & Rooms",
   description:
-    "Contact Zamra International Convention & Exhibition Centre in North Kalamassery, Kochi by phone, WhatsApp, email, or quick enquiry form, and get Google Maps directions."
+    "Contact Zamra International in North Kalamassery, Kochi to enquire about venue availability, event decoration, event management, bridal suites and guest rooms, or to book a venue tour."
 };
 
 export default async function ContactPage({
@@ -34,7 +34,7 @@ export default async function ContactPage({
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="max-w-2xl space-y-5">
             <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-              Contact &amp; Enquiries &bull; Kalamassery, Kochi
+              Contact &amp; Enquiries &bull; North Kalamassery, Kochi
             </span>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text">
@@ -42,8 +42,9 @@ export default async function ContactPage({
             </h1>
 
             <p className="text-base sm:text-lg text-zamra-muted leading-relaxed">
-              Call our bookings desk, message us on WhatsApp, or send a quick
-              enquiry below to check dates and arrange a private walkthrough.
+              Contact our North Kalamassery team to enquire about venue
+              availability, event decoration, event management, bridal suites
+              and guest rooms, or to book a venue tour.
             </p>
 
             {/* Prominent Row of Icon CTA Buttons (Phone, Green WhatsApp, Email, Map/Directions) */}

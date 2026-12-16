@@ -33,17 +33,17 @@ export function Footer() {
 
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href="/contact?service=site-visit#enquiry-form"
+                href="/contact#enquiry-form"
                 className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
               >
-                <span>Book Private Tour</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <span>Enquire About Availability</span>
               </Link>
               <Link
-                href="/contact#enquiry-form"
+                href="/contact?service=site-visit#enquiry-form"
                 className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full border border-white/20 hover:border-zamra-gold text-white text-sm font-medium transition-colors"
               >
-                <span>Send Enquiry</span>
+                <span>Book a Venue Tour</span>
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -67,17 +67,17 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/rooms" className="hover:text-white transition-colors">
-                    Bridal &amp; Guest Suites
+                    Rooms &amp; Suites
                   </Link>
                 </li>
                 <li>
                   <Link href="/events" className="hover:text-white transition-colors">
-                    Events &amp; Production
+                    Events, Décor &amp; Management
                   </Link>
                 </li>
                 <li>
                   <Link href="/gallery" className="hover:text-white transition-colors">
-                    Occasion Gallery
+                    Event Gallery
                   </Link>
                 </li>
                 <li>
@@ -95,7 +95,7 @@ export function Footer() {
 
             <div className="lg:col-span-3 space-y-4">
               <div className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
-                Venue Spaces
+                Spaces &amp; Services
               </div>
               <ul className="space-y-2.5 text-white/75">
                 <li>
@@ -105,12 +105,12 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/venue#dining-hall" className="hover:text-white transition-colors">
-                    Same-Level Banquet (~800)
+                    Step-Free Dining (~800 / Sitting)
                   </Link>
                 </li>
                 <li>
                   <Link href="/venue#exhibition-hall" className="hover:text-white transition-colors">
-                    Pillarless Exhibition Floor
+                    Pillarless Exhibition Hall
                   </Link>
                 </li>
                 <li>
@@ -120,7 +120,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/events#engagement-modes" className="hover:text-white transition-colors">
-                    Turnkey Event Management
+                    Event Decoration &amp; Management
                   </Link>
                 </li>
               </ul>
@@ -181,7 +181,7 @@ export function Footer() {
 
           <div className="mt-16 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/45">
             <p>&copy; {new Date().getFullYear()} {ZAMRA_BRAND.name}.</p>
-            <p>Kalamassery, Kochi &bull; Venue &bull; Suites &bull; Event Management</p>
+            <p>North Kalamassery, Kochi &bull; Venue &bull; Rooms &bull; Décor &bull; Event Management</p>
           </div>
         </div>
       </footer>
@@ -201,9 +201,9 @@ export function Footer() {
         </a>
         <Link
           href="/contact#enquiry-form"
-          className="zamra-enquire-btn col-span-5 min-h-[44px] inline-flex items-center justify-center px-3 rounded-full text-[#121212] text-xs font-semibold"
+          className="zamra-enquire-btn col-span-5 min-h-[44px] inline-flex items-center justify-center px-3 rounded-full text-[#121212] text-[11px] leading-tight text-center font-semibold"
         >
-          <span className="relative z-10">Enquire Now</span>
+          <span className="relative z-10">Enquire About Availability</span>
         </Link>
         <a
           href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
