@@ -1,132 +1,184 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  MessageCircle
+} from "lucide-react";
 import { PageHero } from "@/components/PageHero";
-import { ENGAGEMENT_MODES } from "@/data/zamra-data";
+import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 export const metadata: Metadata = {
-  title: "Events, Decoration & Event Management | Weddings, Conferences & Exhibitions",
+  title:
+    "Events, Decoration & Event Management | Weddings, Conferences & Exhibitions",
   description:
-    "Host weddings, receptions, family celebrations, conferences, and exhibitions at Zamra International in North Kalamassery, Kochi. Enquire about venue hire, event decoration, and event management."
+    "Host weddings, receptions, family celebrations, conferences, and exhibitions at Zamra International in North Kalamassery, Kochi. Enquire about event decoration, event management, and venue hire."
 };
+
+const CORE_SERVICES = [
+  {
+    badge: "01 • Stage & Space Styling",
+    title: "Event Decoration",
+    description:
+      "Zamra’s team can style the stage and event space to suit your occasion, using your preferred theme and colours.",
+    image: "/img/celebrations/royal-gold-stage.webp",
+    alt: "Wedding stage decoration and twin LED screens inside Zamra International",
+    points: [
+      "Stage styling and backdrop setups suited to weddings, receptions, and celebrations",
+      "Theme and colour coordination for the Main Convention Hall and The Mini Hall",
+      "Specific décor items and setup inclusions confirmed for your event brief*"
+    ],
+    href: "/contact?service=venue-and-events#enquiry-form"
+  },
+  {
+    badge: "02 • Planning & Coordination",
+    title: "Event Management",
+    description:
+      "Zamra can help plan your event and coordinate the arrangements on the day.",
+    image: "/img/celebrations/chandelier-aisle-arch.webp",
+    alt: "Coordinated hall seating and ceremonial aisle setup at Zamra International",
+    points: [
+      "Planning support from initial layout discussions through event day",
+      "On-the-day schedule, hall readiness, and guest flow coordination",
+      "Available for celebrations, conferences, and exhibitions hosted at Zamra*"
+    ],
+    href: "/contact?service=event-management#enquiry-form"
+  }
+] as const;
+
+const EVENT_GALLERY_CARDS = [
+  {
+    src: "/img/celebrations/wedding-confetti-moment.webp",
+    tag: "Weddings & Celebrations",
+    title: "Weddings, Receptions & Family Events",
+    href: "/gallery?occasion=weddings"
+  },
+  {
+    src: "/img/webp/gallery-08.webp",
+    tag: "Conferences & Corporate",
+    title: "Conferences, Meetings & Launches",
+    href: "/gallery?occasion=conferences"
+  },
+  {
+    src: "/img/webp/gallery-16.webp",
+    tag: "Exhibitions & Trade Fairs",
+    title: "Pillarless B2B & Public Expos",
+    href: "/gallery?occasion=exhibitions"
+  }
+] as const;
 
 export default function EventsPage() {
   return (
     <>
+      {/* 1. Split Hero (Preserved) */}
       <PageHero
         breadcrumb="Events"
-        eyebrow="Venue Hire, Decoration & Event Management"
-        title="Hire the venue, or add event decoration and coordination."
-        subtitle="Host weddings, family celebrations, conferences, and exhibitions in North Kalamassery. Work with your own event team, or ask Zamra to help with stage decoration, planning, and on-the-day coordination."
+        eyebrow="Event Decoration, Event Management & Venue Hire"
+        title="Decoration, coordination, and venue hire in one place."
+        subtitle="Host weddings, family celebrations, conferences, and exhibitions in North Kalamassery—ask Zamra’s team for stage decoration and event management, or hire the venue on its own."
         image="/img/celebrations/golden-lattice-chandeliers.webp"
         actions={
           <>
             <Link
-              href="/contact?service=site-visit#enquiry-form"
+              href="/contact#enquiry-form"
               className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
             >
-              <span>Book a Venue Tour</span>
+              <span>Enquire About Availability</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
-            <a
-              href="#engagement-modes"
+            <Link
+              href="/contact?service=site-visit#enquiry-form"
               className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full border border-white/25 hover:border-zamra-gold text-white text-sm font-medium transition-colors"
             >
-              <span>View Services &amp; Options</span>
-            </a>
+              <span>Book a Venue Tour</span>
+            </Link>
           </>
         }
       />
 
-      {/* 1. Three Flexible Ways to Work With Zamra */}
+      {/* 2. Two Equal Service Panels: Event Decoration & Event Management */}
       <section
         id="engagement-modes"
-        className="py-24 bg-zamra-subtle border-b border-zamra-border transition-colors"
-        aria-labelledby="modes-heading"
+        className="py-24 sm:py-32 bg-zamra-bg transition-colors"
+        aria-labelledby="event-services-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="max-w-2xl space-y-3 mb-14">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-              Services at Zamra
+              In-House Event Services
             </span>
             <h2
-              id="modes-heading"
-              className="font-display text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-zamra-text"
+              id="event-services-heading"
+              className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
             >
-              Venue hire, event decoration, and event management
+              Event decoration and event management
             </h2>
-            <p className="text-zamra-muted text-sm sm:text-base">
-              Hire the space on its own and bring your own suppliers, or ask
-              Zamra’s team to help with stage decoration, planning, and
-              on-the-day coordination.
+            <p className="text-sm sm:text-base text-zamra-muted leading-relaxed">
+              Ask Zamra for stage decoration, event management, or both
+              alongside your venue booking in North Kalamassery.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {ENGAGEMENT_MODES.map((mode) => (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+            {CORE_SERVICES.map((service) => (
               <article
-                key={mode.key}
-                className={`rounded-2xl p-8 flex flex-col justify-between border shadow-card ${
-                  mode.featured
-                    ? "bg-[#141413] text-white border-zamra-gold/40 shadow-card-hover"
-                    : "bg-zamra-surface text-zamra-text border-zamra-border"
-                }`}
+                key={service.title}
+                className="group rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card hover:shadow-card-hover transition-shadow flex flex-col justify-between"
               >
-                <div className="space-y-4">
-                  <div
-                    className={`text-xs font-semibold uppercase tracking-[0.14em] ${
-                      mode.featured ? "text-zamra-gold-light" : "text-zamra-gold-deep"
-                    }`}
-                  >
-                    Option {mode.step} &bull; {mode.label}
+                <div>
+                  <div className="relative aspect-[16/10] bg-[#121212] overflow-hidden">
+                    <Image
+                      src={service.image}
+                      alt={service.alt}
+                      fill
+                      loading="eager"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#121212]/75 backdrop-blur-md border border-white/15 text-xs font-medium text-zamra-gold-light">
+                      {service.badge}
+                    </span>
                   </div>
-                  <h3 className="font-display text-3xl font-medium">
-                    {mode.title}
-                  </h3>
-                  <p
-                    className={`text-sm leading-relaxed ${
-                      mode.featured ? "text-white/75" : "text-zamra-muted"
-                    }`}
-                  >
-                    {mode.summary}
-                  </p>
 
-                  <ul className="space-y-2.5 pt-3 border-t border-current/10 text-sm">
-                    {mode.deliverables.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <span
-                          className={`w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0 mt-0.5 ${
-                            mode.featured
-                              ? "bg-zamra-gold/20 text-zamra-gold-light"
-                              : "bg-zamra-gold/15 text-zamra-gold-deep"
-                          }`}
-                        >
-                          <Check className="w-3 h-3" />
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="p-7 sm:p-9 space-y-5">
+                    <div className="space-y-2.5">
+                      <h3 className="font-display text-3xl sm:text-4xl font-medium text-zamra-text leading-[1.12] tracking-[-0.015em]">
+                        {service.title}
+                      </h3>
+                      <p className="text-sm sm:text-[15px] text-zamra-muted leading-relaxed">
+                        {service.description}
+                      </p>
+                    </div>
+
+                    <ul className="space-y-2.5 pt-4 border-t border-zamra-border text-sm text-zamra-text">
+                      {service.points.map((point) => (
+                        <li key={point} className="flex items-start gap-2.5">
+                          <span className="w-5 h-5 rounded-full bg-zamra-gold/15 text-zamra-gold-deep inline-flex items-center justify-center shrink-0 mt-0.5">
+                            <Check className="w-3 h-3" />
+                          </span>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
 
-                <div className="pt-8">
+                <div className="px-7 sm:px-9 pb-7 sm:pb-9">
                   <Link
-                    href={`/contact?service=${mode.key}#enquiry-form`}
-                    className={`w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 rounded-full text-sm font-semibold transition-all ${
-                      mode.featured
-                        ? "bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] shadow-gold"
-                        : "bg-[#121212] hover:bg-[#242321] text-white"
-                    }`}
+                    href={service.href}
+                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
                   >
-                    <span>{mode.cta}</span>
+                    <span>Enquire About Availability</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
               </article>
             ))}
           </div>
-          <p className="text-xs text-zamra-muted mt-8">
+
+          <p className="text-xs text-zamra-muted mt-6">
             *Service Note: Exact decoration, AV, catering, or supplier
             inclusions—and whether decoration or event management can be booked
             for events held outside Zamra—are confirmed directly with our team.
@@ -134,282 +186,159 @@ export default function EventsPage() {
         </div>
       </section>
 
-      {/* 2. Weddings, Receptions & Private Celebrations */}
+      {/* 3. Three Event Gallery Cards (Matched to Homepage Gallery Card Design) */}
       <section
-        className="py-24 sm:py-32 bg-zamra-bg transition-colors"
-        aria-labelledby="warm-celebrations-heading"
+        className="py-24 sm:py-32 bg-zamra-subtle border-y border-zamra-border transition-colors"
+        aria-labelledby="events-gallery-heading"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-20">
-          <div className="max-w-3xl space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-              Celebrations at Zamra
-            </span>
-            <h2
-              id="warm-celebrations-heading"
-              className="font-display text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-zamra-text"
-            >
-              Weddings, Receptions &amp; Private Celebrations
-            </h2>
-            <p className="text-zamra-muted text-base leading-relaxed">
-              Spacious, air-conditioned halls where large wedding gatherings
-              feel comfortable, and elders and families move step-free from the
-              ceremony to dining.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 relative aspect-[3/2] rounded-2xl overflow-hidden shadow-card bg-[#121212]">
-              <Image
-                src="/img/celebrations/royal-gold-stage.webp"
-                alt="Wedding stage with twin LED screens at Zamra International"
-                fill
-                loading="eager"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="lg:col-span-6 space-y-5">
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-zamra-gold-deep">
-                01 &bull; Weddings &amp; Receptions
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div className="space-y-2.5 max-w-xl">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
+                Occasions at Zamra
               </span>
-              <h3 className="font-display text-3xl sm:text-4xl font-medium text-zamra-text">
-                Spacious ceremony seating with step-free dining next door.
-              </h3>
-              <p className="text-sm sm:text-[15px] text-zamra-muted leading-relaxed">
-                Zamra hosts weddings and receptions across traditions, with a
-                wide main stage, twin LED screens, and step-free dining for
-                about 800 guests per sitting. Air-conditioned bridal suites with
-                lockers sit close to the stage, and our team can assist with
-                stage decoration and on-the-day coordination.
-              </p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <Link
-                  href="/contact?service=site-visit&occasion=wedding#enquiry-form"
-                  className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
-                >
-                  <span>Book a Venue Tour</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/rooms"
-                  className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full border border-zamra-border hover:border-zamra-gold text-zamra-text text-sm font-medium transition-colors"
-                >
-                  <span>View Rooms &amp; Suites</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 lg:order-2 relative aspect-[3/2] rounded-2xl overflow-hidden shadow-card bg-[#121212]">
-              <Image
-                src="/img/celebrations/wedding-confetti-moment.webp"
-                alt="Family celebration on stage at Zamra International"
-                fill
-                loading="eager"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="lg:col-span-6 lg:order-1 space-y-5">
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-zamra-gold-deep">
-                02 &bull; Family Celebrations &amp; Pre-Wedding Events
-              </span>
-              <h3 className="font-display text-3xl sm:text-4xl font-medium text-zamra-text">
-                Engagements, pre-wedding evenings, birthdays, and family gatherings.
-              </h3>
-              <p className="text-sm sm:text-[15px] text-zamra-muted leading-relaxed">
-                Host smaller family occasions in The Mini Hall or configure our
-                banquet spaces for engagements, pre-wedding functions,
-                anniversaries, and cultural evenings—with on-site parking and
-                optional stage decoration and event management from Zamra.
-              </p>
-              <div className="pt-2">
-                <Link
-                  href="/contact?service=venue-and-events&occasion=celebration#enquiry-form"
-                  className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-[#121212] hover:bg-[#242321] text-white text-sm font-semibold transition-colors"
-                >
-                  <span>Enquire About Availability</span>
-                  <ArrowUpRight className="w-4 h-4 text-zamra-gold-light" />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* 4-Photo Celebration Signature Craft Bento */}
-          <div className="pt-6 space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-                  Stage &amp; Venue Setups
-                </span>
-                <h3 className="font-display text-2xl sm:text-3xl font-medium text-zamra-text mt-1">
-                  Real celebration setups hosted at Zamra
-                </h3>
-              </div>
-              <Link
-                href="/gallery?occasion=weddings"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-zamra-gold-deep hover:underline"
+              <h2
+                id="events-gallery-heading"
+                className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
               >
-                <span>View Celebration Gallery</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+                Spaces for celebrations, conferences and expos
+              </h2>
             </div>
+            <Link
+              href="/gallery"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs sm:text-sm font-semibold shadow-card transition-all shrink-0"
+            >
+              <span>View All 30 Event Photos</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {[
-                {
-                  src: "/img/celebrations/golden-lattice-chandeliers.webp",
-                  label: "Golden Jaali & Chandeliers",
-                  sub: "Main Convention Stage",
-                  pos: "center center"
-                },
-                {
-                  src: "/img/celebrations/floral-arch-stage.webp",
-                  label: "Illuminated Floral Aisle Arch",
-                  sub: "Main Auditorium Vista",
-                  pos: "center center"
-                },
-                {
-                  src: "/img/celebrations/chandelier-gala-banquet.webp",
-                  label: "Crystal Chiavari Gala Dining",
-                  sub: "Draped Reception Pavilion",
-                  pos: "center 60%"
-                },
-                {
-                  src: "/img/celebrations/mini-hall-boutique-stage.webp",
-                  label: "Boutique Pre-Wedding Stage",
-                  sub: "The Mini Hall",
-                  pos: "center center"
-                }
-              ].map((shot) => (
-                <div
-                  key={shot.src}
-                  className="rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card"
-                >
-                  <div className="relative aspect-[4/3] bg-[#121212]">
-                    <Image
-                      src={shot.src}
-                      alt={`${shot.label} at Zamra International`}
-                      fill
-                      loading="eager"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      style={{ objectPosition: shot.pos }}
-                      className="object-cover"
-                    />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {EVENT_GALLERY_CARDS.map((card) => (
+              <Link
+                key={card.src}
+                href={card.href}
+                className="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#121212] shadow-card"
+              >
+                <Image
+                  src={card.src}
+                  alt={card.title}
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2 text-white">
+                  <div>
+                    <span className="text-[11px] font-medium text-zamra-gold-light block">
+                      {card.tag}
+                    </span>
+                    <span className="font-display text-lg sm:text-xl font-medium leading-snug">
+                      {card.title}
+                    </span>
                   </div>
-                  <div className="p-4">
-                    <div className="text-[11px] font-medium text-zamra-gold-deep">
-                      {shot.sub}
-                    </div>
-                    <div className="font-display text-lg font-medium text-zamra-text">
-                      {shot.label}
-                    </div>
-                  </div>
+                  <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md inline-flex items-center justify-center shrink-0 group-hover:bg-zamra-gold group-hover:text-[#121212] transition-colors">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
                 </div>
-              ))}
-            </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 3. Corporate Events, Conferences & Exhibitions */}
+      {/* 4. Compact Venue Hire Section + 5. Final Enquiry Banner (Matched to Homepage) */}
       <section
-        className="py-24 sm:py-32 bg-[#14181F] text-white border-t border-white/10"
-        aria-labelledby="composed-corporate-heading"
+        className="py-24 sm:py-32 bg-zamra-bg transition-colors"
+        aria-labelledby="venue-hire-heading"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-14">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-3xl space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
-                Business, Academic &amp; Trade Events
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-20">
+          {/* Compact Venue Hire Card */}
+          <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-7 sm:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-3">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
+                Space &amp; Facilities
               </span>
               <h2
-                id="composed-corporate-heading"
-                className="font-display text-4xl sm:text-5xl font-medium"
+                id="venue-hire-heading"
+                className="font-display text-3xl sm:text-4xl font-medium leading-[1.1] tracking-[-0.02em] text-zamra-text"
               >
-                Corporate Events, Conferences &amp; Exhibitions
+                Venue Hire
               </h2>
-              <p className="text-white/75 text-base leading-relaxed">
-                Pillarless halls, backup power, clear acoustics, and easy access
-                from Kalamassery Metro, NH 544, and Cochin International
-                Airport.
+              <p className="text-sm sm:text-base text-zamra-muted leading-relaxed">
+                Book the space and work with your own event team, or ask Zamra
+                about decoration and event management. Venue hire includes your
+                selected air-conditioned hall(s), step-free dining area (about
+                800 guests per sitting), generator power backup, and on-site
+                parking for 500+ cars.
               </p>
             </div>
-            <Link
-              href="/contact?service=venue-and-events&occasion=conference#enquiry-form"
-              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold shrink-0"
-            >
-              <span>Enquire About Availability</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
+
+            <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
+              <Link
+                href="/contact?service=venue-only#enquiry-form"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
+              >
+                <span>Enquire About Availability</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/venue"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-zamra-text text-sm font-semibold transition-colors"
+              >
+                <span>Explore Halls &amp; Capacities</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
-            {[
-              {
-                num: "03 • Corporate Events",
-                title: "Product Launches, Meetings & Award Evenings",
-                desc: "Combine main-stage presentations and twin LED screens with banquet dining, foyer displays, and on-site VIP green rooms.",
-                image: "/img/webp/gallery-04.webp",
-                alt: "VIP front-row seating and convention hall setup at Zamra",
-                href: "/contact?service=venue-and-events&occasion=corporate#enquiry-form"
-              },
-              {
-                num: "04 • Conferences & Conventions",
-                title: "Medical, Academic & Industry Conferences",
-                desc: "Near Government Medical College, CUSAT, and NUALS, offering seated capacity up to 3,500, front-row VIP lounges, and Mini Hall breakout sessions.",
-                image: "/img/webp/gallery-09.webp",
-                alt: "Speaker addressing audience from Zamra main stage podium",
-                href: "/contact?service=venue-only&occasion=conference#enquiry-form"
-              },
-              {
-                num: "05 • Exhibitions & Trade Fairs",
-                title: "Multi-Day B2B & Public Exhibitions",
-                desc: "Open pillarless exhibition floor with space for custom stalls, overhead lighting, visitor registration, ground-level loading, and backup power.",
-                image: "/img/webp/gallery-12.webp",
-                alt: "Trade exhibition stall inside Zamra",
-                href: "/contact?service=venue-and-events&occasion=exhibition#enquiry-form"
-              }
-            ].map((card) => (
-              <article
-                key={card.num}
-                className="rounded-2xl bg-white/[0.04] border border-white/10 overflow-hidden flex flex-col justify-between"
-              >
-                <div>
-                  <div className="relative aspect-[3/2] bg-[#121212]">
-                    <Image
-                      src={card.image}
-                      alt={card.alt}
-                      fill
-                      loading="eager"
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="p-6 space-y-2.5">
-                    <div className="text-xs font-semibold text-zamra-gold-light">
-                      {card.num}
-                    </div>
-                    <h3 className="font-display text-2xl font-medium text-white">
-                      {card.title}
-                    </h3>
-                    <p className="text-sm text-white/70 leading-relaxed">
-                      {card.desc}
-                    </p>
-                  </div>
-                </div>
-                <div className="px-6 pb-6">
-                  <Link
-                    href={card.href}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-zamra-gold-light hover:underline"
-                  >
-                    <span>Enquire About Availability</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </article>
-            ))}
+          {/* Final Enquiry Banner (Matched 1:1 to Homepage Final Banner) */}
+          <div className="relative rounded-3xl overflow-hidden bg-[#121212] text-white p-8 sm:p-12 lg:p-16 shadow-card-hover">
+            <Image
+              src="/img/webp/carousel-1.webp"
+              alt="Zamra International illuminated evening facade in Kalamassery"
+              fill
+              loading="eager"
+              sizes="100vw"
+              className="object-cover opacity-35"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#121212]/95 via-[#121212]/80 to-[#121212]/45" />
+
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-zamra-gold-light">
+                  Events &amp; Venue Tours &bull; North Kalamassery
+                </span>
+                <h2 className="font-display text-3xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em]">
+                  Check dates or visit Zamra in person.
+                </h2>
+                <p className="text-sm sm:text-base text-white/75 max-w-xl leading-relaxed">
+                  Ask our North Kalamassery team about hall availability, event
+                  decoration, event management, or on-site rooms—or book a venue
+                  tour at GS Business Park.
+                </p>
+              </div>
+
+              <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 lg:justify-end">
+                <Link
+                  href="/contact#enquiry-form"
+                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
+                >
+                  <span>Enquire About Availability</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 rounded-full bg-[#156038] hover:bg-[#1B7746] text-white text-sm font-semibold transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>WhatsApp Us</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
