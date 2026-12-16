@@ -79,12 +79,14 @@ export const ZAMRA_BRAND = {
   },
   /**
    * Strictly confirmed official profiles (verified via https://linktr.ee/zamrainternational)
-   * Unconfirmed YouTube / LinkedIn channels intentionally excluded.
+   * Add official linkedin / youtube URLs below once confirmed to automatically show their symbols.
    */
   socials: {
     instagram: "https://www.instagram.com/zamrainternational/",
     facebook: "https://www.facebook.com/zamrainternational",
-    linktree: "https://linktr.ee/zamrainternational"
+    linktree: "https://linktr.ee/zamrainternational",
+    linkedin: "",
+    youtube: ""
   }
 } as const;
 

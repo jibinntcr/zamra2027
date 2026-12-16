@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, Moon, Phone, Sun, X } from "lucide-react";
+import { SocialIconLinks } from "@/components/SocialIcons";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 const NAV_LINKS = [
@@ -233,8 +234,8 @@ export function Navbar() {
                 </Link>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-white/60">
-                <span>North Kalamassery, Kochi</span>
+              <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-white/60">
+                <SocialIconLinks variant="dark" />
                 <a
                   href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
                   className="inline-flex items-center gap-1.5 text-zamra-gold-light font-semibold"

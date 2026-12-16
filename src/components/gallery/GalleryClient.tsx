@@ -4,14 +4,13 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Expand,
   X
 } from "lucide-react";
+import { SocialIconLinks } from "@/components/SocialIcons";
 import type { GalleryPhoto, OccasionCategory } from "@/data/zamra-data";
-import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 const FILTERS: { key: "all" | OccasionCategory; label: string }[] = [
   { key: "all", label: "All Occasions" },
@@ -165,15 +164,9 @@ export function GalleryClient({
             verified Instagram profile for live event reels.
           </p>
         </div>
-        <a
-          href={ZAMRA_BRAND.socials.instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-full bg-[#121212] text-white hover:bg-[#242321] text-xs sm:text-sm font-semibold shrink-0 transition-colors"
-        >
-          <span>@zamrainternational</span>
-          <ArrowUpRight className="w-4 h-4 text-zamra-gold-light" />
-        </a>
+        <div className="shrink-0">
+          <SocialIconLinks variant="surface" includeWhatsApp={false} />
+        </div>
       </div>
 
       {/* Full-Screen Lightbox Modal */}

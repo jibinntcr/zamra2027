@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { SocialIconLinks, WhatsAppIcon } from "@/components/SocialIcons";
 import { EnquiryFormClient } from "@/components/contact/EnquiryFormClient";
 import { SiteVisitTriggerButton } from "@/components/contact/SiteVisitTriggerButton";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
@@ -45,7 +46,7 @@ export default async function ContactPage({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-[#156038] hover:bg-[#1B7746] text-white text-sm font-semibold transition-colors"
             >
-              <MessageCircle className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4" />
               <span>WhatsApp Desk</span>
             </a>
             <a
@@ -109,7 +110,7 @@ export default async function ContactPage({
 
                 <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-5 shadow-card flex items-start gap-4">
                   <div className="w-11 h-11 rounded-xl bg-zamra-gold/15 text-zamra-gold-deep flex items-center justify-center shrink-0">
-                    <MessageCircle className="w-5 h-5" />
+                    <WhatsAppIcon className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="text-xs font-semibold text-zamra-gold-deep">
@@ -174,6 +175,13 @@ export default async function ContactPage({
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
+                </div>
+
+                <div className="pt-1 flex items-center justify-between gap-4 px-1">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-zamra-muted">
+                    Social Channels
+                  </span>
+                  <SocialIconLinks variant="surface" />
                 </div>
               </div>
 

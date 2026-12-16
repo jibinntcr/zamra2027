@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
+import { SocialIconLinks, WhatsAppIcon } from "@/components/SocialIcons";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 export function Footer() {
@@ -172,31 +173,8 @@ export function Footer() {
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                <a
-                  href={ZAMRA_BRAND.socials.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-zamra-gold hover:text-[#121212] text-xs font-medium text-white/85 transition-colors"
-                >
-                  Instagram
-                </a>
-                <a
-                  href={ZAMRA_BRAND.socials.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-zamra-gold hover:text-[#121212] text-xs font-medium text-white/85 transition-colors"
-                >
-                  Facebook
-                </a>
-                <a
-                  href={ZAMRA_BRAND.socials.linktree}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-zamra-gold hover:text-[#121212] text-xs font-medium text-white/85 transition-colors"
-                >
-                  Linktree
-                </a>
+              <div className="pt-2">
+                <SocialIconLinks variant="dark" />
               </div>
             </div>
           </div>
@@ -234,7 +212,7 @@ export function Footer() {
           rel="noopener noreferrer"
           className="col-span-5 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 rounded-full bg-[#156038] text-white text-xs font-semibold"
         >
-          <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+          <WhatsAppIcon className="w-4 h-4 shrink-0" />
           <span>WhatsApp</span>
         </a>
       </div>
