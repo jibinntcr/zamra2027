@@ -201,10 +201,9 @@ export function Footer() {
         </a>
         <Link
           href="/contact#enquiry-form"
-          className="col-span-5 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 rounded-full bg-zamra-gold text-[#121212] text-xs font-semibold"
+          className="zamra-enquire-btn col-span-5 min-h-[44px] inline-flex items-center justify-center px-3 rounded-full text-[#121212] text-xs font-semibold"
         >
-          <span>Enquire Now</span>
-          <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="relative z-10">Enquire Now</span>
         </Link>
         <a
           href={ZAMRA_BRAND.contact.whatsappDefaultUrl}

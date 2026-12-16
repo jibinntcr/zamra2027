@@ -85,11 +85,76 @@
   padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
 }
 
+@keyframes zamraSheen {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  38%,
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+@keyframes zamraGlowPulse {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      0 0 0 1px rgba(244, 226, 158, 0.3),
+      0 4px 16px rgba(201, 162, 39, 0.34);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      0 0 0 2px rgba(244, 226, 158, 0.5),
+      0 6px 24px rgba(227, 193, 72, 0.6);
+  }
+}
+
+.zamra-enquire-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #E4C34A 0%, #C9A227 52%, #DFBD43 100%);
+  animation: zamraGlowPulse 3.2s ease-in-out infinite;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease, box-shadow 0.25s ease;
+}
+
+.zamra-enquire-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.52) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  animation: zamraSheen 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.zamra-enquire-btn:hover {
+  transform: translateY(-1.5px) scale(1.03);
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 0 0 2px rgba(244, 226, 158, 0.65),
+    0 8px 28px rgba(227, 193, 72, 0.68);
+}
+
+.zamra-enquire-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
   }
-  .animate-ken-burns {
+  .animate-ken-burns,
+  .zamra-enquire-btn,
+  .zamra-enquire-btn::after {
     animation: none !important;
   }
 }

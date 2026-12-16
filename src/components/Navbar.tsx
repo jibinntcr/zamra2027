@@ -128,10 +128,9 @@ export function Navbar() {
 
             <Link
               href="/contact#enquiry-form"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-[13px] font-semibold shadow-gold transition-all hover:-translate-y-0.5"
+              className="zamra-enquire-btn inline-flex items-center justify-center px-6 py-2.5 rounded-full text-[#121212] text-[13px] font-semibold tracking-[0.01em]"
             >
-              <span>Enquire Now</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <span className="relative z-10">Enquire Now</span>
             </Link>
           </div>
 
@@ -148,9 +147,9 @@ export function Navbar() {
 
             <Link
               href="/contact#enquiry-form"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full bg-zamra-gold text-[#121212] text-xs font-semibold"
+              className="zamra-enquire-btn hidden sm:inline-flex items-center justify-center px-4 py-2 min-h-[40px] rounded-full text-[#121212] text-xs font-semibold"
             >
-              <span>Enquire Now</span>
+              <span className="relative z-10">Enquire Now</span>
             </Link>
 
             <button
@@ -220,10 +219,9 @@ export function Navbar() {
                 <Link
                   href="/contact#enquiry-form"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full bg-zamra-gold text-[#121212] text-sm font-semibold"
+                  className="zamra-enquire-btn inline-flex items-center justify-center min-h-[46px] px-5 rounded-full text-[#121212] text-sm font-semibold"
                 >
-                  <span>Enquire Now</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <span className="relative z-10">Enquire Now</span>
                 </Link>
                 <a
                   href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
