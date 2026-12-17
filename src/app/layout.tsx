@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ZamraChatWidget } from "@/components/chat/ZamraChatWidget";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
+import { homeMetadata, homeTitle, siteUrl } from "@/lib/seo";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -14,50 +15,17 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://zamra2027.vercel.app"
-  ),
+  ...homeMetadata,
+  metadataBase: new URL(siteUrl),
   title: {
-    default:
-      "Zamra International Convention & Exhibition Centre | Kalamassery, Kochi",
-    template: "%s | Zamra International Kochi"
+    default: homeTitle,
+    template: `%s | ${ZAMRA_BRAND.name}`
   },
-  description:
-    "Where every occasion finds its space. Host weddings, conferences, exhibitions, and celebrations at Zamra International Convention & Exhibition Centre in North Kalamassery, Kochi—offering pillarless air-conditioned halls, step-free dining, event decoration, and event management.",
-  keywords: [
-    "Zamra International",
-    "convention centre Kalamassery",
-    "exhibition centre Kochi",
-    "wedding venue Kochi",
-    "event decoration Kochi",
-    "event management Kochi",
-    "convention hall North Kalamassery"
-  ],
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    siteName: ZAMRA_BRAND.shortName,
-    title:
-      "Zamra International Convention & Exhibition Centre | Kalamassery, Kochi",
-    description:
-      "Pillarless convention and exhibition halls, step-free 800-seat dining floor, event decoration, and event management in North Kalamassery, Kochi.",
-    images: [
-      {
-        url: "/img/og-share.jpg",
-        width: 1200,
-        height: 675,
-        alt: ZAMRA_BRAND.name
-      }
-    ]
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "Zamra International Convention & Exhibition Centre | Kalamassery, Kochi",
-    images: ["/img/og-share.jpg"]
-  },
+  alternates: null,
+  robots: { index: true, follow: true },
   icons: {
-    icon: "/img/logo.png"
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png"
   }
 };
 
@@ -66,37 +34,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "EventVenue",
-    name: ZAMRA_BRAND.name,
-    description:
-      "Convention and exhibition centre in North Kalamassery, Kochi offering pillarless air-conditioned halls, step-free dining, event decoration, and event management.",
-    telephone: ZAMRA_BRAND.contact.phonePrimary,
-    email: ZAMRA_BRAND.contact.email,
-    maximumAttendeeCapacity: 5250,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: `${ZAMRA_BRAND.location.line1}, ${ZAMRA_BRAND.location.line2}`,
-      addressLocality: "North Kalamassery, Kochi",
-      addressRegion: "Kerala",
-      postalCode: "683503",
-      addressCountry: "IN"
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: ZAMRA_BRAND.location.lat,
-      longitude: ZAMRA_BRAND.location.lng
-    },
-    sameAs: [
-      ZAMRA_BRAND.socials.facebook,
-      ZAMRA_BRAND.socials.instagram,
-      ZAMRA_BRAND.socials.linktree
-    ]
-  };
-
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -121,10 +60,6 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
         <MotionProvider>
           <Navbar />
           <main id="main-content">{children}</main>

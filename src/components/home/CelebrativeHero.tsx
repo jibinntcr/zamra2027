@@ -39,10 +39,10 @@ export function CelebrativeHero() {
           >
             <Image
               src={currentScene.image}
-              alt={currentScene.title}
+              alt={currentScene.alt}
               fill
-              priority
-              loading="eager"
+              priority={sceneIdx === 0}
+              fetchPriority={sceneIdx === 0 ? "high" : undefined}
               sizes="100vw"
               className="object-cover object-center animate-ken-burns"
             />
@@ -73,30 +73,24 @@ export function CelebrativeHero() {
               </span>
             </motion.div>
 
-            <motion.h1
+            <h1
               id="zamra-hero-heading"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.08 }}
               className="font-display text-[2.85rem] sm:text-6xl lg:text-7xl xl:text-[5.35rem] font-medium leading-[1.04] tracking-[-0.025em] text-white"
             >
-              Where every occasion
+              Convention &amp; Exhibition Centre
               <span className="block italic font-normal gold-text-gradient mt-1">
-                finds its space.
+                in North Kalamassery, Kochi.
               </span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.14 }}
+            <p
               className="text-base sm:text-lg text-white/80 max-w-xl leading-relaxed"
             >
               Host your wedding, conference, exhibition or celebration at Zamra
               International in North Kalamassery, Kochi. Explore our pillarless
               air-conditioned halls and step-free dining floor, and ask our team
               about event décor, planning and coordination.
-            </motion.p>
+            </p>
 
             {/* Primary & Secondary Pill CTAs */}
             <motion.div
@@ -180,7 +174,7 @@ export function CelebrativeHero() {
                     >
                       <Image
                         src={scene.image}
-                        alt={scene.tag}
+                        alt=""
                         fill
                         loading="eager"
                         sizes="64px"

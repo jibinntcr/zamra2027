@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -23,17 +24,21 @@ export async function generateMetadata(context: {
   const { slug } = await context.params;
   const post = await getBlogPostBySlug(slug, { includeDrafts: false });
   if (!post) {
-    return { title: "Article Not Found" };
+    return { title: "Article Not Found", robots: { index: false, follow: false } };
   }
+  const metadata = pageMetadata(
+    `/blog/${encodeURIComponent(post.slug)}`,
+    post.seoTitle || post.title,
+    post.seoDescription || post.excerpt,
+    post.coverImage ? { url: post.coverImage, alt: post.coverAlt || post.title } : undefined
+  );
   return {
-    title: post.seoTitle || post.title,
-    description: post.seoDescription || post.excerpt,
+    ...metadata,
     openGraph: {
-      title: post.seoTitle || post.title,
-      description: post.seoDescription || post.excerpt,
+      ...metadata.openGraph,
       type: "article",
       publishedTime: post.publishedAt,
-      images: post.coverImage ? [{ url: post.coverImage }] : undefined
+      modifiedTime: post.updatedAt
     }
   };
 }
@@ -140,6 +145,7 @@ export default async function BlogArticlePage(context: {
           <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#121212] border border-zamra-border shadow-card">
             <Image
               src={post.coverImage}
+              unoptimized={!post.coverImage.startsWith("/img/")}
               alt={post.coverAlt || post.title}
               fill
               priority
@@ -239,6 +245,7 @@ export default async function BlogArticlePage(context: {
                   <div className="relative aspect-[16/10] bg-[#121212] overflow-hidden">
                     <Image
                       src={item.coverImage}
+                      unoptimized={!item.coverImage.startsWith("/img/")}
                       alt={item.coverAlt || item.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"

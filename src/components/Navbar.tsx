@@ -84,7 +84,8 @@ export function Navbar() {
               alt="Zamra International"
               width={608}
               height={367}
-              priority
+              sizes="(min-width: 640px) 73px, 66px"
+              loading="eager"
               className="h-10 sm:h-11 w-auto object-contain"
             />
           </Link>

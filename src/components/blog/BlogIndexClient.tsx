@@ -119,9 +119,9 @@ export function BlogIndexClient({ posts }: { posts: IBlogPostRecord[] }) {
           <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[420px] bg-[#121212] overflow-hidden">
             <Image
               src={featuredPost.coverImage}
+              unoptimized={!featuredPost.coverImage.startsWith("/img/")}
               alt={featuredPost.coverAlt || featuredPost.title}
               fill
-              loading="eager"
               sizes="(max-width: 1024px) 100vw, 58vw"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
@@ -182,9 +182,9 @@ export function BlogIndexClient({ posts }: { posts: IBlogPostRecord[] }) {
               <div className="relative aspect-[16/10] bg-[#121212] overflow-hidden">
                 <Image
                   src={post.coverImage}
+                  unoptimized={!post.coverImage.startsWith("/img/")}
                   alt={post.coverAlt || post.title}
                   fill
-                  loading="eager"
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />

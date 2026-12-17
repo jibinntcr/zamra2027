@@ -31,3 +31,11 @@ Modernized, international-grade Next.js App Router website for **Zamra Internati
    npm run dev
    ```
    Open `http://localhost:3000`.
+
+## SEO and deployment
+
+- Production canonicals, the sitemap, social URLs and structured data use `NEXT_PUBLIC_SITE_URL`. It defaults to `https://zamra2027.vercel.app`. When switching domains, set it in Vercel before rebuilding and permanently redirect the old hostname.
+- `/rooms` is the canonical route for event-day dressing and green rooms. Venue schema lists these facilities, the 3,500 seated and 5,250 floating capacity options, and the same-level banquet. Publish opening hours in the structured data once confirmed. `/brand` serves the existing standalone visual guide with its own metadata.
+- The sitemap includes public pages and published articles. Update the relevant fixed-page date in `src/app/sitemap.ts` when a page changes substantially. Article dates come from the publishing backend.
+- Next.js now serves responsive sizes for bundled photos. Original files to monitor include `royal-gold-stage.webp` (279 KiB), `chandelier-aisle-arch.webp` (285 KiB), `golden-lattice-chandeliers.webp` (336 KiB), `blossom-welcome-promenade.webp` (323 KiB), and `chandelier-gala-banquet.webp` (352 KiB). Compress future CMS uploads before publishing and provide alt text that describes the image. CMS URLs outside `/img/` keep their original delivery path.
+- After deployment, check the production `/robots.txt` and `/sitemap.xml` and inspect the canonical and JSON-LD in raw HTML. In Google Search Console, submit `https://zamra2027.vercel.app/sitemap.xml` under Sitemaps and use URL Inspection for the home and venue pages. Check structured data with Google's Rich Results Test and measure mobile LCP in PageSpeed Insights.

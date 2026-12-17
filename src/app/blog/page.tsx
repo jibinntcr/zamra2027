@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -10,11 +10,12 @@ import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Blog & Event Planning Guides — Weddings, Conferences & Décor",
-  description:
-    "Editorial guides, planning insights, and venue updates from Zamra International Convention & Exhibition Centre in North Kalamassery, Kochi."
-};
+export const metadata = pageMetadata(
+  "/blog",
+  "Event Planning Guides in Kochi | Zamra",
+  "Read Zamra’s guides to wedding décor, event planning and venue layouts for celebrations and conferences in North Kalamassery, Kochi.",
+  { url: "/img/celebrations/chandelier-aisle-arch.webp", alt: "Wedding aisle inside Zamra’s main convention hall" }
+);
 
 export default async function BlogPage() {
   const { posts } = await listBlogPosts({ includeDrafts: false });
@@ -27,6 +28,7 @@ export default async function BlogPage() {
         title="Stories, planning guides, and campus updates."
         subtitle="Practical guides on hosting step-free weddings, stage decoration, event management, conferences, and multi-stall exhibitions in North Kalamassery, Kochi."
         image="/img/celebrations/chandelier-aisle-arch.webp"
+        imageAlt="Wedding aisle inside Zamra’s main convention hall"
         actions={
           <>
             <Link

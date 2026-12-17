@@ -86,6 +86,7 @@ export function ArticleBodyRenderer({ content }: { content: string }) {
           <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#121212] border border-zamra-border shadow-card">
             <Image
               src={src.trim()}
+              unoptimized={!src.trim().startsWith("/img/")}
               alt={alt || "Zamra International event photograph"}
               fill
               sizes="(max-width: 1024px) 100vw, 820px"
