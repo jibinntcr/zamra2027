@@ -10,6 +10,7 @@ import {
   createEnquiryRecord,
   deleteEnquiryRecord,
   listEnquiryRecords,
+  updateEnquiryDetailsRecord,
   updateEnquiryStatusRecord
 } from "@/lib/backend-store";
 import { isRequestAdminAuthenticated } from "@/lib/admin-auth";
@@ -173,6 +174,7 @@ export async function POST(req: NextRequest) {
     const phone = String(body.phone ?? "").trim();
     const email = String(body.email ?? "").trim();
     const notes = String(body.notes ?? "").trim();
+    const updateReference = String(body.updateReference ?? "").trim();
 
     const fieldErrors: Record<string, string> = {};
 
@@ -204,6 +206,32 @@ export async function POST(req: NextRequest) {
         },
         { status: 400 }
       );
+    }
+
+    if (updateReference) {
+      const enriched = await updateEnquiryDetailsRecord(updateReference, {
+        fullName,
+        phone,
+        ...(occasion ? { occasion } : {}),
+        ...(eventDate ? { eventDate } : {}),
+        ...(notes ? { notes } : {}),
+        language
+      });
+      if (enriched) {
+        metric("enquiries.submitted", 1, {
+          outcome: "updated_lead",
+          source,
+          backend: enriched.backend
+        });
+        return NextResponse.json(
+          {
+            ok: true,
+            storageMode: enriched.backend,
+            enquiry: enriched.record
+          },
+          { status: 200 }
+        );
+      }
     }
 
     const dateStamp = new Date().toISOString().slice(2, 10).replace(/-/g, "");

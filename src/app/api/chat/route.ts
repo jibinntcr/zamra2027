@@ -5,7 +5,6 @@ import {
   type ChatLanguage,
   type ChatTurnMessage
 } from "@/lib/zamra-chat-engine";
-import { appendChatLogRecord } from "@/lib/backend-store";
 
 export async function POST(req: NextRequest) {
   const startedAt = performance.now();
@@ -13,8 +12,6 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const message = String(body.message ?? "").trim();
-    const sessionId =
-      String(body.sessionId ?? "").trim().slice(0, 64) || "anon";
     const preferredLanguage: ChatLanguage =
       body.language === "ml" ? "ml" : "en";
     const history: ChatTurnMessage[] = Array.isArray(body.history)
@@ -37,19 +34,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Per privacy & backend policy, individual chat messages are NOT stored in the database;
+    // only the visitor's pre-chat Name & Phone lead is saved via /api/enquiries.
     const response = await generateZamraChatReply({
       message,
       history,
       preferredLanguage
-    });
-
-    await appendChatLogRecord({
-      sessionId,
-      language: response.language,
-      userMessage: message,
-      assistantReply: response.reply,
-      intent: response.intent,
-      engine: response.engine
     });
 
     metric("chat.message", 1, {

@@ -13,11 +13,6 @@ import {
   type IBlogPostInput,
   type IBlogPostRecord
 } from "@/models/BlogPost";
-import {
-  ChatLogModel,
-  type IChatLogInput,
-  type IChatLogRecord
-} from "@/models/ChatLog";
 import { GalleryItemModel } from "@/models/GalleryItem";
 import { BLOG_POSTS_SEED } from "@/data/blog-seed";
 import {
@@ -31,7 +26,6 @@ export type ActiveStorageBackend = "mongodb" | "vercel-blob" | "local-json";
 const BLOB_KEYS = {
   enquiries: "db/enquiries.json",
   blogPosts: "db/blog-posts.json",
-  chatLogs: "db/chat-logs.json",
   gallery: "db/gallery-items.json"
 } as const;
 
@@ -319,6 +313,82 @@ export async function updateEnquiryStatusRecord(
     await writeLocalJson("enquiries.json", nextLocal);
   }
   return matchedLocal;
+}
+
+export async function updateEnquiryDetailsRecord(
+  idOrRef: string,
+  updates: Partial<
+    Pick<
+      IEnquiryInput,
+      "fullName" | "phone" | "occasion" | "eventDate" | "notes" | "language"
+    >
+  >
+): Promise<{ record: IEnquiryRecord; backend: ActiveStorageBackend } | null> {
+  const mongo = await connectToDatabase();
+  if (mongo.connected) {
+    const query = mongoose.isValidObjectId(idOrRef)
+      ? { $or: [{ _id: idOrRef }, { reference: idOrRef }] }
+      : { reference: idOrRef };
+    const updated = await EnquiryModel.findOneAndUpdate(
+      query,
+      { $set: updates },
+      { new: true }
+    ).lean();
+    if (!updated) return null;
+    return {
+      backend: "mongodb",
+      record: normalizeEnquiryRecord({
+        ...(updated as unknown as Partial<IEnquiryRecord>),
+        id: String(updated._id)
+      })
+    };
+  }
+
+  const blobRead = await readPrivateBlobJson<IEnquiryRecord[]>(
+    BLOB_KEYS.enquiries,
+    []
+  );
+  if (blobRead.ok) {
+    let matched: IEnquiryRecord | null = null;
+    const next = blobRead.value.map((raw) => {
+      const item = normalizeEnquiryRecord(raw);
+      if (item.id === idOrRef || item.reference === idOrRef) {
+        matched = normalizeEnquiryRecord({
+          ...item,
+          ...updates,
+          updatedAt: new Date().toISOString()
+        });
+        return matched;
+      }
+      return item;
+    });
+    if (matched) {
+      const wrote = await writePrivateBlobJson(BLOB_KEYS.enquiries, next);
+      if (wrote) {
+        return { record: matched, backend: "vercel-blob" };
+      }
+    }
+  }
+
+  const local = await readLocalJson<IEnquiryRecord[]>("enquiries.json", []);
+  let matchedLocal: IEnquiryRecord | null = null;
+  const nextLocal = local.map((raw) => {
+    const item = normalizeEnquiryRecord(raw);
+    if (item.id === idOrRef || item.reference === idOrRef) {
+      matchedLocal = normalizeEnquiryRecord({
+        ...item,
+        ...updates,
+        updatedAt: new Date().toISOString()
+      });
+      return matchedLocal;
+    }
+    return item;
+  });
+  if (matchedLocal) {
+    await writeLocalJson("enquiries.json", nextLocal);
+    return { record: matchedLocal, backend: "local-json" };
+  }
+  return null;
 }
 
 export async function deleteEnquiryRecord(idOrRef: string): Promise<boolean> {
@@ -682,86 +752,6 @@ export async function deleteBlogPostRecord(id: string): Promise<boolean> {
 
   await writeLocalJson("blog-posts.json", nextPosts);
   return true;
-}
-
-// ---------------------------------------------------------------------------
-// Chat Engine Logs Repository
-// ---------------------------------------------------------------------------
-
-export async function appendChatLogRecord(
-  input: IChatLogInput
-): Promise<void> {
-  try {
-    const mongo = await connectToDatabase();
-    if (mongo.connected) {
-      await ChatLogModel.create(input);
-      return;
-    }
-
-    const record: IChatLogRecord = {
-      ...input,
-      id: `chat_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-      createdAt: new Date().toISOString()
-    };
-
-    const blobRead = await readPrivateBlobJson<IChatLogRecord[]>(
-      BLOB_KEYS.chatLogs,
-      []
-    );
-    if (blobRead.ok) {
-      const next = [record, ...blobRead.value].slice(0, 250);
-      const wrote = await writePrivateBlobJson(BLOB_KEYS.chatLogs, next);
-      if (wrote) return;
-    }
-
-    const local = await readLocalJson<IChatLogRecord[]>("chat-logs.json", []);
-    await writeLocalJson("chat-logs.json", [record, ...local].slice(0, 250));
-  } catch {
-    // Non-blocking audit log
-  }
-}
-
-export async function listChatLogRecords(): Promise<{
-  items: IChatLogRecord[];
-  backend: ActiveStorageBackend;
-}> {
-  const mongo = await connectToDatabase();
-  if (mongo.connected) {
-    const docs = await ChatLogModel.find({})
-      .sort({ createdAt: -1 })
-      .limit(150)
-      .lean();
-    return {
-      backend: "mongodb",
-      items: docs.map((d) => ({
-        id: String(d._id),
-        sessionId: d.sessionId,
-        language: d.language,
-        userMessage: d.userMessage,
-        assistantReply: d.assistantReply,
-        intent: d.intent,
-        engine: d.engine,
-        createdAt: new Date(d.createdAt).toISOString()
-      }))
-    };
-  }
-
-  const blobRead = await readPrivateBlobJson<IChatLogRecord[]>(
-    BLOB_KEYS.chatLogs,
-    []
-  );
-  if (blobRead.ok) {
-    return {
-      backend: "vercel-blob",
-      items: blobRead.value
-    };
-  }
-
-  const local = await readLocalJson<IChatLogRecord[]>("chat-logs.json", []);
-  return {
-    backend: "local-json",
-    items: local
-  };
 }
 
 // ---------------------------------------------------------------------------

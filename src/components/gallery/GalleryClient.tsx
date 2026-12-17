@@ -187,8 +187,7 @@ export function GalleryClient({
               onClick={(e) => e.stopPropagation()}
             >
               <div className="text-xs font-medium text-zamra-gold-light">
-                {activePhoto.occasionLabel} &mdash; {lightboxIndex + 1} /{" "}
-                {visibleItems.length}
+                {activePhoto.occasionLabel} &bull; {activePhoto.hall}
               </div>
               <button
                 type="button"

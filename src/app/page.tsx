@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   Building2,
   Car,
+  Check,
   ShieldCheck,
   Sparkles,
   Utensils
@@ -17,7 +18,7 @@ import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 const CHOREOGRAPHY_STEPS = [
   {
-    step: "01",
+    icon: Car,
     stage: "Arrival",
     title: "Covered Drop-Off",
     text: "Guests arrive at our GS Business Park campus with on-site parking for 500+ cars and a wide covered entrance.",
@@ -25,7 +26,7 @@ const CHOREOGRAPHY_STEPS = [
     alt: "Covered arrival entrance at Zamra International"
   },
   {
-    step: "02",
+    icon: Sparkles,
     stage: "Welcome",
     title: "Welcome Foyer & Stage Green Rooms",
     text: "While the bride and groom or keynote speakers prepare in air-conditioned dressing and green rooms with lockers, guests gather in the welcome foyer.",
@@ -33,7 +34,7 @@ const CHOREOGRAPHY_STEPS = [
     alt: "Covered welcome area at Zamra International"
   },
   {
-    step: "03",
+    icon: Building2,
     stage: "Main Hall",
     title: "Clear Pillarless Views",
     text: "Up to 3,500 seated guests enjoy an unobstructed view of the main stage and twin LED screens in air-conditioned comfort.",
@@ -41,7 +42,7 @@ const CHOREOGRAPHY_STEPS = [
     alt: "Wedding stage and twin LED screens inside Zamra International"
   },
   {
-    step: "04",
+    icon: Utensils,
     stage: "Dining",
     title: "Step-Free Dining for About 800 Guests per Sitting",
     text: "Guests walk straight from the main hall onto the air-conditioned dining floor on the same level, with no stairs to climb.",
@@ -268,18 +269,18 @@ export default function HomePage() {
               <div className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[
-                    { num: "01", title: "Venue Hire" },
-                    { num: "02", title: "Event Decoration" },
-                    { num: "03", title: "Event Management" }
+                    { title: "Venue Hire" },
+                    { title: "Event Decoration" },
+                    { title: "Event Management" }
                   ].map((m) => (
                     <div
-                      key={m.num}
-                      className="rounded-xl bg-white/[0.05] border border-white/10 px-4 py-3"
+                      key={m.title}
+                      className="rounded-xl bg-white/[0.05] border border-white/10 px-4 py-3 flex items-center gap-2.5"
                     >
-                      <span className="text-[11px] font-num font-bold text-zamra-gold-light">
-                        {m.num}
+                      <span className="w-5 h-5 rounded-full bg-zamra-gold/20 text-zamra-gold-light inline-flex items-center justify-center shrink-0">
+                        <Check className="w-3 h-3" />
                       </span>
-                      <div className="text-xs sm:text-[13px] font-semibold text-white mt-0.5">
+                      <div className="text-xs sm:text-[13px] font-semibold text-white">
                         {m.title}
                       </div>
                     </div>
@@ -455,11 +456,11 @@ export default function HomePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7 relative z-10">
               {CHOREOGRAPHY_STEPS.map((item) => (
-                <article key={item.step} className="group flex flex-col space-y-4">
+                <article key={item.stage} className="group flex flex-col space-y-4">
                   {/* Timeline Step Pill Node */}
                   <div className="flex items-center gap-3">
-                    <span className="w-10 h-10 rounded-full bg-zamra-surface border-2 border-zamra-gold text-zamra-text font-num text-xs font-bold inline-flex items-center justify-center shadow-sm">
-                      {item.step}
+                    <span className="w-10 h-10 rounded-full bg-zamra-surface border-2 border-zamra-gold text-zamra-gold-deep inline-flex items-center justify-center shadow-sm">
+                      <item.icon className="w-4 h-4" />
                     </span>
                     <span className="px-3 py-1 rounded-full bg-zamra-subtle border border-zamra-border text-xs font-semibold text-zamra-gold-deep">
                       {item.stage}

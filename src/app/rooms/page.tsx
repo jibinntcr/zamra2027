@@ -71,7 +71,7 @@ export default function RoomsPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {ROOMS_SEED.map((room, idx) => (
+            {ROOMS_SEED.map((room) => (
               <article
                 key={room.slug}
                 className="rounded-2xl bg-zamra-surface border border-zamra-border shadow-card flex flex-col justify-between overflow-hidden"
@@ -83,7 +83,6 @@ export default function RoomsPage() {
                         <Camera className="w-3.5 h-3.5" />
                         <span>Approved Interior Photo Queued</span>
                       </span>
-                      <span className="font-mono text-white/40">0{idx + 1}</span>
                     </div>
                     <div className="space-y-1 pt-5">
                       <h3 className="font-display text-xl font-medium">

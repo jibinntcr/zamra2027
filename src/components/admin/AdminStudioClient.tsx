@@ -44,7 +44,6 @@ import {
   type OccasionCategory
 } from "@/data/zamra-data";
 import type { BlogCategory, IBlogPostRecord } from "@/models/BlogPost";
-import type { IChatLogRecord } from "@/models/ChatLog";
 import type { EnquiryStatusType, IEnquiryRecord } from "@/models/Enquiry";
 
 // ---------------------------------------------------------------------------
@@ -445,7 +444,7 @@ export function AdminStudioClient({
 
   // Navigation
   const [activeSection, setActiveSection] = useState<
-    "overview" | "gallery" | "blog" | "enquiries" | "chat"
+    "overview" | "gallery" | "blog" | "enquiries"
   >("overview");
   const [loadingData, setLoadingData] = useState(false);
   const [toast, setToast] = useState("");
@@ -482,13 +481,15 @@ export function AdminStudioClient({
     null | { kind: "cover" } | { kind: "block"; blockId: string }
   >(null);
 
-  // Enquiries & Chat Logs State
+  // Enquiries & Chatbot Visitor Leads State
   const [enquiries, setEnquiries] = useState<IEnquiryRecord[]>([]);
   const [enquiryFilter, setEnquiryFilter] = useState<"all" | EnquiryStatusType>(
     "all"
   );
+  const [enquirySourceFilter, setEnquirySourceFilter] = useState<
+    "all" | "contact-form" | "chat-engine"
+  >("all");
   const [enquirySearch, setEnquirySearch] = useState("");
-  const [chatLogs, setChatLogs] = useState<IChatLogRecord[]>([]);
 
   const galleryFileRef = useRef<HTMLInputElement | null>(null);
   const blogCoverFileRef = useRef<HTMLInputElement | null>(null);
@@ -507,11 +508,10 @@ export function AdminStudioClient({
   const loadWorkspaceData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [galRes, blogRes, enqRes, chatRes] = await Promise.all([
+      const [galRes, blogRes, enqRes] = await Promise.all([
         fetch("/api/gallery"),
         fetch("/api/blog?all=1"),
-        fetch("/api/enquiries"),
-        fetch("/api/admin/chat-logs")
+        fetch("/api/enquiries")
       ]);
 
       if (blogRes.status === 401 || enqRes.status === 401) {
@@ -519,11 +519,10 @@ export function AdminStudioClient({
         return;
       }
 
-      const [galJson, blogJson, enqJson, chatJson] = await Promise.all([
+      const [galJson, blogJson, enqJson] = await Promise.all([
         galRes.json(),
         blogRes.json(),
-        enqRes.json(),
-        chatRes.json()
+        enqRes.json()
       ]);
 
       if (galJson.ok && Array.isArray(galJson.items)) {
@@ -534,9 +533,6 @@ export function AdminStudioClient({
       }
       if (enqJson.ok && Array.isArray(enqJson.enquiries)) {
         setEnquiries(enqJson.enquiries);
-      }
-      if (chatJson.ok && Array.isArray(chatJson.logs)) {
-        setChatLogs(chatJson.logs);
       }
     } catch {
       // ignore transient errors
@@ -1070,6 +1066,15 @@ export function AdminStudioClient({
       if (enquiryFilter !== "all" && item.status !== enquiryFilter) {
         return false;
       }
+      if (enquirySourceFilter === "chat-engine" && item.source !== "chat-engine") {
+        return false;
+      }
+      if (
+        enquirySourceFilter === "contact-form" &&
+        item.source === "chat-engine"
+      ) {
+        return false;
+      }
       if (!q) return true;
       return (
         item.fullName.toLowerCase().includes(q) ||
@@ -1079,9 +1084,12 @@ export function AdminStudioClient({
         (item.notes || "").toLowerCase().includes(q)
       );
     });
-  }, [enquiries, enquiryFilter, enquirySearch]);
+  }, [enquiries, enquiryFilter, enquirySourceFilter, enquirySearch]);
 
   const newEnquiryCount = enquiries.filter((e) => e.status === "new").length;
+  const chatbotLeadCount = enquiries.filter(
+    (e) => e.source === "chat-engine"
+  ).length;
   const compiledPreviewMarkdown = useMemo(
     () => visualBlocksToMarkdown(blogForm.blocks),
     [blogForm.blocks]
@@ -1192,12 +1200,6 @@ export function AdminStudioClient({
       label: "Customer Enquiries",
       icon: Inbox,
       badge: newEnquiryCount > 0 ? `${newEnquiryCount} new` : String(enquiries.length)
-    },
-    {
-      id: "chat" as const,
-      label: "Chatbot Questions",
-      icon: MessageSquareText,
-      badge: String(chatLogs.length)
     }
   ];
 
@@ -1306,7 +1308,6 @@ export function AdminStudioClient({
               {activeSection === "blog" &&
                 (blogEditorOpen ? "Blog Post Editor" : "Blog Posts")}
               {activeSection === "enquiries" && "Customer Enquiries"}
-              {activeSection === "chat" && "Chatbot Questions"}
             </h1>
           </div>
 
@@ -1474,7 +1475,10 @@ export function AdminStudioClient({
 
                 <button
                   type="button"
-                  onClick={() => setActiveSection("enquiries")}
+                  onClick={() => {
+                    setEnquirySourceFilter("all");
+                    setActiveSection("enquiries");
+                  }}
                   className="text-left bg-white hover:border-[#C9A227] rounded-2xl border border-gray-200 p-5 shadow-sm transition-all"
                 >
                   <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
@@ -1495,20 +1499,23 @@ export function AdminStudioClient({
 
                 <button
                   type="button"
-                  onClick={() => setActiveSection("chat")}
+                  onClick={() => {
+                    setEnquirySourceFilter("chat-engine");
+                    setActiveSection("enquiries");
+                  }}
                   className="text-left bg-white hover:border-[#C9A227] rounded-2xl border border-gray-200 p-5 shadow-sm transition-all"
                 >
                   <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center mb-3">
                     <MessageSquareText className="w-5 h-5" />
                   </div>
                   <div className="font-num text-3xl font-bold text-gray-900">
-                    {chatLogs.length}
+                    {chatbotLeadCount}
                   </div>
                   <div className="text-sm font-semibold text-gray-800 mt-0.5">
-                    Chatbot Questions
+                    Chatbot Leads
                   </div>
                   <div className="text-xs text-gray-500 mt-1">
-                    English &amp; മലയാളം chats &rarr;
+                    Names &amp; numbers from live chat &rarr;
                   </div>
                 </button>
               </div>
@@ -2374,11 +2381,68 @@ export function AdminStudioClient({
           ) : null}
 
           {/* =============================================================== */}
-          {/* SECTION 4: CUSTOMER ENQUIRIES                                   */}
+          {/* SECTION 4: CUSTOMER ENQUIRIES & CHATBOT VISITOR LEADS           */}
           {/* =============================================================== */}
           {activeSection === "enquiries" ? (
             <div className="space-y-5">
-              <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm space-y-3.5">
+                {/* Source Filter Row (All | Contact Form | Chatbot Leads) */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-gray-100">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {(
+                      [
+                        { id: "all", label: `All Leads (${enquiries.length})` },
+                        {
+                          id: "contact-form",
+                          label: `Contact Form (${
+                            enquiries.length - chatbotLeadCount
+                          })`
+                        },
+                        {
+                          id: "chat-engine",
+                          label: `Chatbot Leads (${chatbotLeadCount})`
+                        }
+                      ] as const
+                    ).map((src) => (
+                      <button
+                        key={src.id}
+                        type="button"
+                        onClick={() => setEnquirySourceFilter(src.id)}
+                        className={`font-num px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
+                          enquirySourceFilter === src.id
+                            ? "bg-[#C9A227] text-[#121212]"
+                            : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        }`}
+                      >
+                        {src.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-2.5 w-full sm:w-auto">
+                    <div className="relative flex-1 sm:w-56">
+                      <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="search"
+                        value={enquirySearch}
+                        onChange={(e) => setEnquirySearch(e.target.value)}
+                        placeholder="Search name or phone..."
+                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227]"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={exportEnquiriesCsv}
+                      disabled={enquiries.length === 0}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800 disabled:opacity-45 shrink-0"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Download CSV</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Status Filter Row */}
                 <div className="flex flex-wrap items-center gap-1.5">
                   {(
                     [
@@ -2399,31 +2463,11 @@ export function AdminStudioClient({
                           : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                       }`}
                     >
-                      {st === "all" ? "All" : ENQUIRY_STATUS_LABELS[st]}
+                      {st === "all"
+                        ? "All Statuses"
+                        : ENQUIRY_STATUS_LABELS[st]}
                     </button>
                   ))}
-                </div>
-
-                <div className="flex items-center gap-2.5">
-                  <div className="relative flex-1 sm:w-56">
-                    <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="search"
-                      value={enquirySearch}
-                      onChange={(e) => setEnquirySearch(e.target.value)}
-                      placeholder="Search name or phone..."
-                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227]"
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={exportEnquiriesCsv}
-                    disabled={enquiries.length === 0}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800 disabled:opacity-45"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Download CSV</span>
-                  </button>
                 </div>
               </div>
 
@@ -2555,47 +2599,6 @@ export function AdminStudioClient({
                     );
                   })}
                 </div>
-              )}
-            </div>
-          ) : null}
-
-          {/* =============================================================== */}
-          {/* SECTION 5: CHATBOT QUESTIONS                                    */}
-          {/* =============================================================== */}
-          {activeSection === "chat" ? (
-            <div className="space-y-4">
-              {chatLogs.length === 0 ? (
-                <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center space-y-2">
-                  <MessageSquareText className="w-8 h-8 text-gray-400 mx-auto" />
-                  <h3 className="text-base font-bold text-gray-900">
-                    No chatbot conversations yet
-                  </h3>
-                  <p className="text-xs text-gray-500">
-                    Visitor questions in English and Malayalam appear here.
-                  </p>
-                </div>
-              ) : (
-                chatLogs.map((log) => (
-                  <div
-                    key={log.id}
-                    className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm space-y-2.5"
-                  >
-                    <div className="flex items-center justify-between text-xs text-gray-500">
-                      <span className="px-2.5 py-0.5 rounded-md bg-gray-100 text-gray-800 font-semibold">
-                        {log.language === "ml" ? "മലയാളം" : "English"}
-                      </span>
-                      <span className="font-num">
-                        {formatDateTime(log.createdAt)}
-                      </span>
-                    </div>
-                    <div className="text-sm font-bold text-gray-900">
-                      Visitor asked: &ldquo;{log.userMessage}&rdquo;
-                    </div>
-                    <div className="text-xs sm:text-sm text-gray-600 bg-gray-50 rounded-xl p-3.5 border border-gray-100 whitespace-pre-line">
-                      {log.assistantReply}
-                    </div>
-                  </div>
-                ))
               )}
             </div>
           ) : null}

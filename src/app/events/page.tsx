@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 const CORE_SERVICES = [
   {
-    badge: "01 • Stage & Space Styling",
+    badge: "Stage & Space Styling",
     title: "Event Decoration",
     description:
       "Zamra’s team can style the stage and event space to suit your occasion, using your preferred theme and colours.",
@@ -33,7 +33,7 @@ const CORE_SERVICES = [
     href: "/contact?service=venue-and-events#enquiry-form"
   },
   {
-    badge: "02 • Planning & Coordination",
+    badge: "Planning & Coordination",
     title: "Event Management",
     description:
       "Zamra can help plan your event and coordinate the arrangements on the day.",

@@ -146,7 +146,7 @@ export const HERO_SCENES = [
 export const HALLS_SEED: HallSpec[] = [
   {
     slug: "main-hall",
-    badge: "01 • Main Auditorium",
+    badge: "Main Auditorium",
     name: "Main Convention Hall",
     subtitle: "Pillarless air-conditioned hall for large weddings and conferences.",
     description:
@@ -166,7 +166,7 @@ export const HALLS_SEED: HallSpec[] = [
   },
   {
     slug: "exhibition-hall",
-    badge: "02 • Exhibition Space",
+    badge: "Exhibition Space",
     name: "Pillarless Exhibition Hall",
     subtitle: "Open floor for trade fairs, exhibitions, and product launches.",
     description:
@@ -186,7 +186,7 @@ export const HALLS_SEED: HallSpec[] = [
   },
   {
     slug: "dining-hall",
-    badge: "03 • Dining Area",
+    badge: "Dining Area",
     name: "Same-Level Banquet & Dining Hall",
     subtitle: "Step-free dining on the same floor as the main hall.",
     description:
@@ -206,7 +206,7 @@ export const HALLS_SEED: HallSpec[] = [
   },
   {
     slug: "mini-hall",
-    badge: "04 • Smaller Events & Meetings",
+    badge: "Smaller Events & Meetings",
     name: "The Mini Hall",
     subtitle: "Air-conditioned hall for smaller celebrations, meetings, and breakouts.",
     description:
