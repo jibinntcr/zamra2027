@@ -41,6 +41,7 @@ export function ZamraBrandLoader({
   return (
     <div
       id={id}
+      data-zamra-loader={variant}
       role="status"
       aria-live="polite"
       aria-label={statusText || "Loading Zamra International"}

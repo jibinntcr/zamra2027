@@ -20,6 +20,7 @@ import type {
   ChatActionLink,
   ChatLanguage
 } from "@/lib/zamra-chat-engine";
+import { ZamraBrandLoader } from "@/components/ZamraBrandLoader";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 interface UIMessageItem {
@@ -548,7 +549,17 @@ export function ZamraChatWidget() {
               /* =========================================================== */
               /* PRE-CHAT VISITOR REGISTRATION GATE (SAVED TO BACKEND)       */
               /* =========================================================== */
-              <div className="flex-1 overflow-y-auto p-5 bg-zamra-bg space-y-4">
+              <div className="relative flex-1 overflow-y-auto p-5 bg-zamra-bg space-y-4">
+                {gateSubmitting ? (
+                  <ZamraBrandLoader
+                    variant="overlay"
+                    statusText={
+                      language === "ml"
+                        ? "സാംറ കൺസിയർജിലേക്ക് ബന്ധിപ്പിക്കുന്നു..."
+                        : "Connecting to Zamra Concierge..."
+                    }
+                  />
+                ) : null}
                 <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-4 shadow-sm space-y-1.5">
                   <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zamra-gold-deep">
                     {language === "ml"

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { WhatsAppIcon } from "@/components/SocialIcons";
+import { ZamraBrandLoader } from "@/components/ZamraBrandLoader";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 const OCCASION_OPTIONS: { value: string; label: string }[] = [
@@ -236,7 +237,13 @@ export function EnquiryFormClient({
   }
 
   return (
-    <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-6 sm:p-9 shadow-card space-y-6">
+    <div className="relative overflow-hidden rounded-2xl bg-zamra-surface border border-zamra-border p-6 sm:p-9 shadow-card space-y-6">
+      {submitting ? (
+        <ZamraBrandLoader
+          variant="overlay"
+          statusText="Sending Your Enquiry..."
+        />
+      ) : null}
       <div className="space-y-1.5 pb-4 border-b border-zamra-border">
         <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
           Enquiries &amp; Venue Tours

@@ -1103,7 +1103,13 @@ export function AdminStudioClient({
   if (!authenticated) {
     return (
       <div className="min-h-screen bg-[#F3F4F6] text-[#111827] flex flex-col items-center justify-center p-4">
-        <div className="w-full max-w-md bg-white rounded-2xl border border-gray-200 shadow-lg overflow-hidden">
+        <div className="relative w-full max-w-md bg-white rounded-2xl border border-gray-200 shadow-lg overflow-hidden">
+          {authLoading ? (
+            <ZamraBrandLoader
+              variant="overlay"
+              statusText="Signing In to Website Manager..."
+            />
+          ) : null}
           <div className="bg-[#121212] text-white px-7 py-6 flex items-center gap-3.5">
             <Image
               src="/img/logo.png"

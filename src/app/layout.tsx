@@ -50,7 +50,7 @@ export default function RootLayout({
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('zamra-theme');if(t==='dark'){document.documentElement.classList.add('dark');}var ua=navigator.userAgent||'';var isBot=/Googlebot|bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Lighthouse|Chrome-Lighthouse|PTST|PageSpeed/i.test(ua);if(isBot||window.location.pathname.indexOf('/admin')===0||sessionStorage.getItem('zamra_loader_shown')==='1'){document.documentElement.classList.add('zamra-skip-loader');}}catch(e){}})();`
+            __html: `(function(){try{var t=localStorage.getItem('zamra-theme');if(t==='dark'){document.documentElement.classList.add('dark');}var ua=navigator.userAgent||'';var isBot=/Googlebot|bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Lighthouse|Chrome-Lighthouse|PTST|PageSpeed/i.test(ua);if(isBot){document.documentElement.classList.add('zamra-skip-loader');}}catch(e){}})();`
           }}
         />
       </head>
