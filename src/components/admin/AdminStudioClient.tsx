@@ -1647,6 +1647,7 @@ export function AdminStudioClient({
                     <div>
                       <div className="relative aspect-[3/2] bg-gray-900">
                         <Image
+                          unoptimized
                           src={photo.webp || photo.src}
                           alt={photo.title}
                           fill
@@ -1867,6 +1868,7 @@ export function AdminStudioClient({
                       </label>
                       <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-gray-900 border border-gray-200">
                         <Image
+                          unoptimized
                           src={
                             blogForm.coverImage ||
                             "/img/celebrations/royal-gold-stage.webp"
@@ -2139,6 +2141,7 @@ export function AdminStudioClient({
                           <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
                             <div className="sm:col-span-5 relative aspect-[16/10] rounded-xl overflow-hidden bg-gray-900 border border-gray-200">
                               <Image
+                                unoptimized
                                 src={block.src}
                                 alt={block.caption || "Article photo"}
                                 fill
@@ -2284,6 +2287,7 @@ export function AdminStudioClient({
                       <div>
                         <div className="relative aspect-[16/9] bg-gray-900">
                           <Image
+                            unoptimized
                             src={post.coverImage}
                             alt={post.title}
                             fill
@@ -2647,6 +2651,7 @@ export function AdminStudioClient({
                   <div className="space-y-2.5">
                     <div className="relative aspect-[3/2] rounded-xl overflow-hidden bg-gray-900 border border-gray-200">
                       <Image
+                        unoptimized
                         src={galSrc}
                         alt="Preview"
                         fill
@@ -2872,6 +2877,7 @@ export function AdminStudioClient({
                 >
                   <div className="relative aspect-[4/3] bg-gray-900">
                     <Image
+                      unoptimized
                       src={photo.webp || photo.src}
                       alt={photo.title}
                       fill
@@ -2924,6 +2930,7 @@ export function AdminStudioClient({
               </h1>
               <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-black">
                 <Image
+                  unoptimized
                   src={
                     blogForm.coverImage ||
                     "/img/celebrations/royal-gold-stage.webp"

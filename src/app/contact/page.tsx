@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { VenueStructuredData } from "@/components/VenueStructuredData";
+import { pageMetadata } from "@/lib/seo";
 import { ArrowUpRight, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { EnquiryFormClient } from "@/components/contact/EnquiryFormClient";
 import {
@@ -8,11 +9,11 @@ import {
 } from "@/components/SocialIcons";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
-export const metadata: Metadata = {
-  title: "Contact & Enquiries | Venue, Décor & Event Management",
-  description:
-    "Contact Zamra International Convention & Exhibition Centre in North Kalamassery, Kochi to enquire about hall availability, event decoration, event management, or to book a venue tour."
-};
+export const metadata = pageMetadata(
+  "/contact",
+  "Contact Zamra | Venue Tours in Kalamassery, Kochi",
+  "Contact Zamra in North Kalamassery, Kochi to check hall availability, book a venue tour or enquire about event decoration and management."
+);
 
 export default async function ContactPage({
   searchParams
@@ -29,6 +30,7 @@ export default async function ContactPage({
 
   return (
     <div className="bg-zamra-bg text-zamra-text transition-colors">
+      <VenueStructuredData />
       {/* 1. Hero Section: Heading + Short Text + Prominent Row of Icon Buttons */}
       <section className="pt-32 sm:pt-36 pb-10 sm:pb-14 border-b border-zamra-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">

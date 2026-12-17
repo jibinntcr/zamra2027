@@ -118,9 +118,9 @@ export function GalleryClient({
             >
               <Image
                 src={photo.webp}
+                unoptimized={!photo.webp.startsWith("/img/")}
                 alt={`${photo.title} at Zamra International Kalamassery`}
                 fill
-                loading="eager"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 style={
                   photo.objectPosition
@@ -225,6 +225,7 @@ export function GalleryClient({
               <div className="relative w-full h-full min-h-[280px] max-h-[68vh]">
                 <Image
                   src={activePhoto.webp}
+                  unoptimized={!activePhoto.webp.startsWith("/img/")}
                   alt={activePhoto.title}
                   fill
                   sizes="95vw"

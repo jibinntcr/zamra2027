@@ -1,3 +1,5 @@
+import { homeMetadata } from "@/lib/seo";
+import { VenueStructuredData } from "@/components/VenueStructuredData";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -15,6 +17,8 @@ import { CelebrativeHero } from "@/components/home/CelebrativeHero";
 import { OccasionTransformer } from "@/components/home/OccasionTransformer";
 import { SpaceFinderConcierge } from "@/components/home/SpaceFinderConcierge";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
+
+export const metadata = homeMetadata;
 
 const CHOREOGRAPHY_STEPS = [
   {
@@ -87,6 +91,7 @@ const GALLERY_PREVIEW = [
 export default function HomePage() {
   return (
     <>
+      <VenueStructuredData />
       {/* 1 & 2. Floating Glass Nav + Full-Viewport Photography Hero */}
       <CelebrativeHero />
 
@@ -125,7 +130,6 @@ export default function HomePage() {
                 src="/img/celebrations/chandelier-aisle-arch.webp"
                 alt="Zamra International Main Convention Hall ceremonial aisle and crystal floral archway"
                 fill
-                loading="eager"
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -190,7 +194,6 @@ export default function HomePage() {
                   src="/img/celebrations/draped-banquet-pavilion.webp"
                   alt="Same-level banquet dining pavilion at Zamra"
                   fill
-                  loading="eager"
                   sizes="(max-width: 1024px) 100vw, 38vw"
                   className="object-cover"
                 />
@@ -228,7 +231,6 @@ export default function HomePage() {
                   src="/img/celebrations/twilight-porte-cochere.webp"
                   alt="Covered drop-off entrance at Zamra International"
                   fill
-                  loading="eager"
                   sizes="(max-width: 1024px) 100vw, 38vw"
                   className="object-cover"
                 />
@@ -323,7 +325,6 @@ export default function HomePage() {
                   src="/img/celebrations/golden-lattice-chandeliers.webp"
                   alt="Golden jaali lattice wedding stage and crystal chandeliers at Zamra International"
                   fill
-                  loading="eager"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
@@ -335,7 +336,6 @@ export default function HomePage() {
                   src="/img/celebrations/mini-hall-boutique-stage.webp"
                   alt="The Mini Hall boutique celebration setup at Zamra"
                   fill
-                  loading="eager"
                   sizes="260px"
                   className="object-cover"
                 />
@@ -474,7 +474,6 @@ export default function HomePage() {
                         src={item.image}
                         alt={item.alt}
                         fill
-                        loading="eager"
                         sizes="(max-width: 768px) 100vw, 25vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
@@ -538,7 +537,6 @@ export default function HomePage() {
                     src={photo.src}
                     alt={photo.title}
                     fill
-                    loading="eager"
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -567,7 +565,6 @@ export default function HomePage() {
               src="/img/webp/carousel-1.webp"
               alt="Zamra International illuminated evening facade in Kalamassery"
               fill
-              loading="eager"
               sizes="100vw"
               className="object-cover opacity-35"
             />

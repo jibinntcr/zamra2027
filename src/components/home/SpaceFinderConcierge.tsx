@@ -555,7 +555,6 @@ export function SpaceFinderConcierge() {
                       src={blueprint.image}
                       alt={blueprint.recommendedSpace}
                       fill
-                      loading="eager"
                       sizes="(max-width: 1024px) 100vw, 42vw"
                       className="object-cover"
                     />

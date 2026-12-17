@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { VenueStructuredData } from "@/components/VenueStructuredData";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
@@ -6,21 +7,24 @@ import { PageHero } from "@/components/PageHero";
 import { LayoutExplorer } from "@/components/venue/LayoutExplorer";
 import { HALLS_SEED, ZAMRA_BRAND } from "@/data/zamra-data";
 
-export const metadata: Metadata = {
-  title: "Venue & Hall Capacities | North Kalamassery, Kochi",
-  description:
-    "Explore Zamra International’s Main Convention Hall (up to 3,500 seated / 5,250 floating*), Pillarless Exhibition Hall, step-free dining for about 800 guests per sitting, The Mini Hall, and 500+ car parking."
-};
+export const metadata = pageMetadata(
+  "/venue",
+  "Pillarless Convention Halls in Kochi | Zamra",
+  "Tour Zamra’s pillarless halls in North Kalamassery, Kochi. The auditorium seats 3,500, with same-level dining for about 800 and parking for 500+ cars.",
+  { url: "/img/celebrations/chandelier-aisle-arch.webp", alt: "Ceremonial aisle and stage in Zamra’s pillarless main convention hall" }
+);
 
 export default function VenuePage() {
   return (
     <>
+      <VenueStructuredData />
       <PageHero
         breadcrumb="Venue"
         eyebrow="Halls, Capacities & Facilities"
         title="Spacious, air-conditioned halls on one ground level."
         subtitle="Four adaptable spaces in North Kalamassery—with pillarless views, step-free dining, generator power backup, and on-site parking for 500+ cars."
         image="/img/celebrations/chandelier-aisle-arch.webp"
+        imageAlt="Ceremonial aisle and stage in Zamra’s pillarless main convention hall"
         actions={
           <>
             <Link
@@ -84,7 +88,6 @@ export default function VenuePage() {
                         src={hall.image}
                         alt={`${hall.name} at Zamra International Kalamassery`}
                         fill
-                        loading="eager"
                         sizes="(max-width: 1024px) 100vw, 50vw"
                         className="object-cover"
                       />
@@ -307,7 +310,6 @@ export default function VenuePage() {
                 src="/img/webp/carousel-1.webp"
                 alt="Illuminated evening facade and paved parking forecourt at Zamra International"
                 fill
-                loading="eager"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />

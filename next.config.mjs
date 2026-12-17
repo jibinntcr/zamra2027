@@ -1,18 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    unoptimized: true
+    localPatterns: [{ pathname: "/img/**", search: "" }]
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"]
   },
-  async rewrites() {
-    return [
-      { source: "/brand", destination: "/brand/index.html" }
-    ];
-  },
+  htmlLimitedBots: /.*/,
   async redirects() {
     return [
+      { source: "/brand/index.html", destination: "/brand", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/facilities.html", destination: "/venue", permanent: true },
       { source: "/venue.html", destination: "/venue", permanent: true },

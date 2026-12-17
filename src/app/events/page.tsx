@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,12 +10,12 @@ import { PageHero } from "@/components/PageHero";
 import { WhatsAppIcon } from "@/components/SocialIcons";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
-export const metadata: Metadata = {
-  title:
-    "Events, Decoration & Event Management | Weddings, Conferences & Exhibitions",
-  description:
-    "Host weddings, receptions, family celebrations, conferences, and exhibitions at Zamra International in North Kalamassery, Kochi. Enquire about event decoration, event management, and venue hire."
-};
+export const metadata = pageMetadata(
+  "/events",
+  "Event Décor & Management in Kochi | Zamra",
+  "Plan weddings, conferences and exhibitions at Zamra in North Kalamassery, Kochi, with in-house stage decoration, event planning and coordination.",
+  { url: "/img/celebrations/royal-gold-stage.webp", alt: "Gold wedding stage and twin LED screens in Zamra’s main convention hall" }
+);
 
 const CORE_SERVICES = [
   {
@@ -79,6 +79,7 @@ export default function EventsPage() {
         title="Decoration, coordination, and venue hire in one place."
         subtitle="Host weddings, family celebrations, conferences, and exhibitions in North Kalamassery—ask Zamra’s team for stage decoration and event management, or hire the venue on its own."
         image="/img/celebrations/golden-lattice-chandeliers.webp"
+        imageAlt="Gold lattice wedding stage and crystal chandeliers in Zamra’s convention hall"
         actions={
           <>
             <Link
@@ -133,7 +134,6 @@ export default function EventsPage() {
                       src={service.image}
                       alt={service.alt}
                       fill
-                      loading="eager"
                       sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
@@ -224,7 +224,6 @@ export default function EventsPage() {
                   src={card.src}
                   alt={card.title}
                   fill
-                  loading="eager"
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
@@ -299,7 +298,6 @@ export default function EventsPage() {
               src="/img/webp/carousel-1.webp"
               alt="Zamra International illuminated evening facade in Kalamassery"
               fill
-              loading="eager"
               sizes="100vw"
               className="object-cover opacity-35"
             />

@@ -8,6 +8,7 @@ interface PageHeroProps {
   title: string;
   subtitle: string;
   image: string;
+  imageAlt: string;
   actions?: ReactNode;
 }
 
@@ -17,6 +18,7 @@ export function PageHero({
   title,
   subtitle,
   image,
+  imageAlt,
   actions
 }: PageHeroProps) {
   return (
@@ -63,11 +65,10 @@ export function PageHero({
           <div className="relative aspect-[16/11] rounded-2xl overflow-hidden border border-white/15 bg-[#181817] shadow-glass">
             <Image
               src={image}
-              alt={breadcrumb}
+              alt={imageAlt}
               fill
               priority
-              loading="eager"
-              sizes="(max-width: 1024px) 100vw, 42vw"
+              sizes="(max-width: 1023px) 100vw, 42vw"
               className="object-cover"
             />
           </div>

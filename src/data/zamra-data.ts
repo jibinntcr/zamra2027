@@ -56,8 +56,8 @@ export const ZAMRA_BRAND = {
     neighbourhood: "North Kalamassery, Kochi • Kerala",
     line1: "Plot No. F, GS Business Park",
     line2: "Near Government Medical College, HMT Colony P.O.",
-    cityPin: "North Kalamassery, Kochi, Kerala 683503",
-    full: "Plot No. F, GS Business Park, Near Government Medical College, HMT Colony P.O., North Kalamassery, Kochi, Kerala 683503",
+    cityPin: "North Kalamassery, Kochi, Kerala 683503, India",
+    full: "Plot No. F, GS Business Park, Near Government Medical College, HMT Colony P.O., North Kalamassery, Kochi, Kerala 683503, India",
     lat: 10.0587644,
     lng: 76.3594262,
     mapsShareUrl: "https://goo.gl/maps/3vGiw3vRcnv2FtWg8",
@@ -98,6 +98,7 @@ export const HERO_SCENES = [
     caption:
       "Spacious main stage flanked by twin LED screens inside our air-conditioned convention hall.",
     image: "/img/celebrations/royal-gold-stage.webp",
+    alt: "Wedding stage and twin LED screens inside Zamra’s main convention hall",
     fallback: "/img/celebrations/royal-gold-stage.webp",
     accentMood: "from-[#140F07]/85 via-[#120E08]/45 to-transparent"
   },
@@ -108,6 +109,7 @@ export const HERO_SCENES = [
     caption:
       "Clear views across the hall, accommodating up to 3,500 seated guests or 5,250 floating guests*.",
     image: "/img/celebrations/chandelier-aisle-arch.webp",
+    alt: "Pillarless main convention hall with a floral arch over the aisle",
     fallback: "/img/webp/gallery-01.webp",
     accentMood: "from-[#140F07]/85 via-[#120E08]/50 to-transparent"
   },
@@ -118,6 +120,7 @@ export const HERO_SCENES = [
     caption:
       "High ceilings suited to custom stage decoration, lighting, and family celebrations.",
     image: "/img/celebrations/wedding-confetti-moment.webp",
+    alt: "Wedding confetti and stage décor inside Zamra’s main convention hall",
     fallback: "/img/celebrations/wedding-confetti-moment.webp",
     accentMood: "from-[#14100B]/85 via-[#120F0B]/45 to-transparent"
   },
@@ -128,6 +131,7 @@ export const HERO_SCENES = [
     caption:
       "Convenient covered entrance at GS Business Park with paved on-site parking for 500+ cars.",
     image: "/img/celebrations/twilight-porte-cochere.webp",
+    alt: "Covered drop-off entrance at Zamra’s convention centre",
     fallback: "/img/webp/carousel-1.webp",
     accentMood: "from-[#0E0C0A]/85 via-[#110E0B]/45 to-transparent"
   },
@@ -138,6 +142,7 @@ export const HERO_SCENES = [
     caption:
       "Open, air-conditioned exhibition and convention space for B2B expos, conferences, and launches.",
     image: "/img/webp/gallery-16.webp",
+    alt: "Open convention hall arranged for an exhibition at Zamra",
     fallback: "/img/webp/gallery-16.webp",
     accentMood: "from-[#0D1015]/85 via-[#0F1318]/50 to-transparent"
   }

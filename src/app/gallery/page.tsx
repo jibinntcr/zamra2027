@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
@@ -7,11 +7,12 @@ import { listGalleryPhotos } from "@/lib/backend-store";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Event Gallery | Weddings, Conferences & Exhibitions",
-  description:
-    "View real photos of weddings, receptions, stage decoration, conferences, and exhibitions hosted at Zamra International in North Kalamassery, Kochi."
-};
+export const metadata = pageMetadata(
+  "/gallery",
+  "Wedding & Event Gallery in Kochi | Zamra",
+  "See photos of wedding stages, banquet layouts, conferences and exhibitions hosted at Zamra in North Kalamassery, Kochi.",
+  { url: "/img/celebrations/royal-gold-stage.webp", alt: "Wedding stage and chandeliers inside Zamra’s main convention hall" }
+);
 
 export default async function GalleryPage({
   searchParams
@@ -31,6 +32,7 @@ export default async function GalleryPage({
         title="See how our spaces look for different occasions."
         subtitle="Browse real photos from Zamra International in North Kalamassery—including wedding stages, dining setups, conferences, and trade exhibitions."
         image="/img/celebrations/royal-gold-stage.webp"
+        imageAlt="Wedding stage and chandeliers inside Zamra’s main convention hall"
         actions={
           <Link
             href="/contact?service=site-visit#enquiry-form"

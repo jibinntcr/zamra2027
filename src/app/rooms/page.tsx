@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -11,11 +11,12 @@ import { WhatsAppIcon } from "@/components/SocialIcons";
 import { PageHero } from "@/components/PageHero";
 import { ROOMS_SEED, ZAMRA_BRAND } from "@/data/zamra-data";
 
-export const metadata: Metadata = {
-  title: "Bridal Dressing & VIP Green Rooms | Event-Day Facilities",
-  description:
-    "Explore Zamra International’s event-day air-conditioned bridal and groom dressing rooms with built-in lockers and backstage VIP speaker green rooms in North Kalamassery, Kochi."
-};
+export const metadata = pageMetadata(
+  "/rooms",
+  "Bridal Dressing & VIP Green Rooms in Kochi | Zamra",
+  "Explore air-conditioned bridal and groom dressing rooms with lockers, plus VIP green rooms near the stage at Zamra in North Kalamassery, Kochi.",
+  { url: "/img/celebrations/twilight-porte-cochere.webp", alt: "Covered entrance to the Zamra venue in North Kalamassery, Kochi" }
+);
 
 export default function RoomsPage() {
   return (
@@ -26,6 +27,7 @@ export default function RoomsPage() {
         title="Stage-side bridal dressing and VIP green rooms."
         subtitle="Air-conditioned dressing and green rooms with built-in lockers near the main stage—provided for brides, grooms, keynote speakers, and performers during events at Zamra."
         image="/img/celebrations/twilight-porte-cochere.webp"
+        imageAlt="Covered entrance to the Zamra venue in North Kalamassery, Kochi"
         actions={
           <>
             <Link

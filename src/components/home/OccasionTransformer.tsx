@@ -181,7 +181,6 @@ export function OccasionTransformer() {
                   src={current.primaryImg}
                   alt={current.primaryAlt}
                   fill
-                  loading="eager"
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover"
                 />
@@ -194,7 +193,6 @@ export function OccasionTransformer() {
                   src={current.secondaryImg}
                   alt={current.secondaryAlt}
                   fill
-                  loading="eager"
                   sizes="(max-width: 1024px) 50vw, 28vw"
                   className="object-cover"
                   style={
@@ -209,7 +207,6 @@ export function OccasionTransformer() {
                   src={current.tertiaryImg}
                   alt={current.tertiaryAlt}
                   fill
-                  loading="eager"
                   sizes="(max-width: 1024px) 50vw, 28vw"
                   className="object-cover"
                 />
