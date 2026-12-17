@@ -4,10 +4,10 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  Check,
-  MessageCircle
+  Check
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { WhatsAppIcon } from "@/components/SocialIcons";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 export const metadata: Metadata = {
@@ -208,7 +208,7 @@ export default function EventsPage() {
               href="/gallery"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs sm:text-sm font-semibold shadow-card transition-all shrink-0"
             >
-              <span>View All 30 Event Photos</span>
+              <span>View Event Gallery</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -320,7 +320,7 @@ export default function EventsPage() {
                 </p>
               </div>
 
-              <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 lg:justify-end">
+              <div className="lg:col-span-5 flex flex-wrap items-center gap-3 lg:justify-end">
                 <Link
                   href="/contact#enquiry-form"
                   className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
@@ -332,10 +332,11 @@ export default function EventsPage() {
                   href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 rounded-full bg-[#156038] hover:bg-[#1B7746] text-white text-sm font-semibold transition-colors"
+                  aria-label="Chat with Zamra International on WhatsApp"
+                  title="Chat on WhatsApp"
+                  className="w-[52px] h-[52px] rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>WhatsApp Us</span>
+                  <WhatsAppIcon className="w-6 h-6" />
                 </a>
               </div>
             </div>

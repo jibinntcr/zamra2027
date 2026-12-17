@@ -93,7 +93,7 @@ export function LayoutExplorer() {
             <div className="text-xs font-medium text-zamra-muted">
               Capacity Guide
             </div>
-            <div className="font-display text-2xl sm:text-3xl font-semibold text-zamra-text">
+            <div className="font-num text-xl sm:text-2xl font-bold text-zamra-text tracking-tight">
               {current.capacity}
             </div>
             <Link

@@ -37,7 +37,8 @@ module.exports = {
       },
       fontFamily: {
         display: ["var(--font-playfair)", "Georgia", "serif"],
-        sans: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"]
+        sans: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"],
+        num: ["var(--font-jakarta)", "var(--font-inter)", "system-ui", "sans-serif"]
       },
       borderRadius: {
         card: "16px",

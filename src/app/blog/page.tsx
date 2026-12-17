@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { WhatsAppIcon } from "@/components/SocialIcons";
 import { PageHero } from "@/components/PageHero";
 import { BlogIndexClient } from "@/components/blog/BlogIndexClient";
 import { listBlogPosts } from "@/lib/backend-store";
@@ -78,7 +79,7 @@ export default async function BlogPage() {
                 </p>
               </div>
 
-              <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 lg:justify-end">
+              <div className="lg:col-span-5 flex flex-wrap items-center gap-3 lg:justify-end">
                 <Link
                   href="/contact#enquiry-form"
                   className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
@@ -90,10 +91,11 @@ export default async function BlogPage() {
                   href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 rounded-full bg-[#156038] hover:bg-[#1B7746] text-white text-sm font-semibold transition-colors"
+                  aria-label="Chat with Zamra International on WhatsApp"
+                  title="Chat on WhatsApp"
+                  className="w-[52px] h-[52px] rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>WhatsApp Us</span>
+                  <WhatsAppIcon className="w-6 h-6" />
                 </a>
               </div>
             </div>

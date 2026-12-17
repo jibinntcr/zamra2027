@@ -151,7 +151,7 @@ export function CelebrativeHero() {
                 <span className="font-medium text-zamra-gold-light">
                   {currentScene.tag}
                 </span>
-                <span className="font-mono text-[11px]">
+                <span className="font-num font-semibold text-[11px]">
                   0{sceneIdx + 1} / 0{HERO_SCENES.length}
                 </span>
               </div>

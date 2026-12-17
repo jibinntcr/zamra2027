@@ -115,7 +115,7 @@ export default function VenuePage() {
                           <div className="text-[11px] text-zamra-muted font-medium">
                             Seated
                           </div>
-                          <div className="font-display text-xl sm:text-2xl font-semibold text-zamra-text mt-0.5">
+                          <div className="font-num text-lg sm:text-xl font-bold text-zamra-text mt-0.5 tracking-tight">
                             {hall.seatedCapacity}
                           </div>
                         </div>
@@ -123,7 +123,7 @@ export default function VenuePage() {
                           <div className="text-[11px] text-zamra-muted font-medium">
                             Floating
                           </div>
-                          <div className="font-display text-xl sm:text-2xl font-semibold text-zamra-text mt-0.5">
+                          <div className="font-num text-lg sm:text-xl font-bold text-zamra-text mt-0.5 tracking-tight">
                             {hall.floatingCapacity}
                           </div>
                         </div>
@@ -131,7 +131,7 @@ export default function VenuePage() {
                           <div className="text-[11px] text-zamra-muted font-medium">
                             {hall.footprintLabel}
                           </div>
-                          <div className="font-display text-xl sm:text-2xl font-semibold text-zamra-text mt-0.5">
+                          <div className="font-num text-lg sm:text-xl font-bold text-zamra-text mt-0.5 tracking-tight">
                             {hall.footprintOrDining}
                           </div>
                         </div>

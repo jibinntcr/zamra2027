@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
+import { WhatsAppIcon } from "@/components/SocialIcons";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 const OCCASIONS = [
@@ -139,7 +140,7 @@ export function SpaceFinderConcierge() {
             {/* Step 1 */}
             <div className="space-y-3.5">
               <div className="flex items-center gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-zamra-gold/20 text-zamra-gold-deep text-xs font-bold inline-flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-zamra-gold/20 text-zamra-gold-deep font-num text-xs font-bold inline-flex items-center justify-center">
                   1
                 </span>
                 <span className="text-xs font-semibold uppercase tracking-[0.12em] text-zamra-muted">
@@ -182,7 +183,7 @@ export function SpaceFinderConcierge() {
             {/* Step 2 */}
             <div className="space-y-3.5">
               <div className="flex items-center gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-zamra-gold/20 text-zamra-gold-deep text-xs font-bold inline-flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-zamra-gold/20 text-zamra-gold-deep font-num text-xs font-bold inline-flex items-center justify-center">
                   2
                 </span>
                 <span className="text-xs font-semibold uppercase tracking-[0.12em] text-zamra-muted">
@@ -203,7 +204,7 @@ export function SpaceFinderConcierge() {
                           : "bg-zamra-subtle/70 border-zamra-border hover:border-zamra-gold/60"
                       }`}
                     >
-                      <div className="font-display text-lg sm:text-xl font-semibold text-zamra-text leading-tight">
+                      <div className="font-num text-base sm:text-lg font-bold text-zamra-text leading-tight tracking-tight">
                         {sc.label}
                       </div>
                       <div className="text-[11px] text-zamra-muted mt-1">
@@ -218,7 +219,7 @@ export function SpaceFinderConcierge() {
             {/* Step 3 */}
             <div className="space-y-3.5">
               <div className="flex items-center gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-zamra-gold/20 text-zamra-gold-deep text-xs font-bold inline-flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-zamra-gold/20 text-zamra-gold-deep font-num text-xs font-bold inline-flex items-center justify-center">
                   3
                 </span>
                 <span className="text-xs font-semibold uppercase tracking-[0.12em] text-zamra-muted">
@@ -277,7 +278,7 @@ export function SpaceFinderConcierge() {
                   <span className="px-3.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-zamra-gold-light">
                     Recommended Setup
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[11px] text-white/85">
+                  <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 font-num text-[11px] font-semibold text-white/85">
                     {activeScale.label} Guests
                   </span>
                 </div>
@@ -318,10 +319,10 @@ export function SpaceFinderConcierge() {
                 <span>Book a Venue Tour</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="flex items-center gap-2.5">
                 <Link
                   href={enquiryHref}
-                  className="min-h-[44px] inline-flex items-center justify-center px-3 text-center leading-tight rounded-full border border-white/20 hover:border-zamra-gold text-white text-xs font-medium transition-colors"
+                  className="flex-1 min-h-[46px] inline-flex items-center justify-center px-4 text-center leading-tight rounded-full border border-white/20 hover:border-zamra-gold text-white text-xs font-medium transition-colors"
                 >
                   Enquire About Availability
                 </Link>
@@ -329,10 +330,11 @@ export function SpaceFinderConcierge() {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 rounded-full bg-[#156038] hover:bg-[#1B7746] text-white text-xs font-semibold transition-colors"
+                  aria-label="Chat with Zamra International on WhatsApp"
+                  title="Chat on WhatsApp"
+                  className="w-[46px] h-[46px] rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
                 >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span>WhatsApp</span>
+                  <WhatsAppIcon className="w-5 h-5" />
                 </a>
               </div>
             </div>

@@ -312,9 +312,7 @@ export default async function ContactPage({
               <iframe
                 title="Google Map of Zamra International Convention & Exhibition Centre in Kalamassery, Kochi"
                 src={ZAMRA_BRAND.location.mapsEmbedUrl}
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
+                className="w-full h-full block border-0"
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

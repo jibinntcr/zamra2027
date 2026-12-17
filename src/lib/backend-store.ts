@@ -18,14 +18,21 @@ import {
   type IChatLogInput,
   type IChatLogRecord
 } from "@/models/ChatLog";
+import { GalleryItemModel } from "@/models/GalleryItem";
 import { BLOG_POSTS_SEED } from "@/data/blog-seed";
+import {
+  GALLERY_SEED,
+  type GalleryPhoto,
+  type OccasionCategory
+} from "@/data/zamra-data";
 
 export type ActiveStorageBackend = "mongodb" | "vercel-blob" | "local-json";
 
 const BLOB_KEYS = {
   enquiries: "db/enquiries.json",
   blogPosts: "db/blog-posts.json",
-  chatLogs: "db/chat-logs.json"
+  chatLogs: "db/chat-logs.json",
+  gallery: "db/gallery-items.json"
 } as const;
 
 function hasVercelBlobConfig(): boolean {
@@ -755,4 +762,265 @@ export async function listChatLogRecords(): Promise<{
     backend: "local-json",
     items: local
   };
+}
+
+// ---------------------------------------------------------------------------
+// Gallery Photos Repository (Auto-Seeds 30 Zamra Event Photos + Custom Uploads)
+// ---------------------------------------------------------------------------
+
+export const OCCASION_LABELS: Record<OccasionCategory, string> = {
+  weddings: "Weddings & Receptions",
+  conferences: "Conferences & Conventions",
+  exhibitions: "Exhibitions & Trade Shows",
+  venue: "Architecture & Arrival"
+};
+
+export interface IGalleryPhotoInput {
+  src: string;
+  webp?: string;
+  width?: number;
+  height?: number;
+  category: OccasionCategory;
+  occasionLabel?: string;
+  hall: string;
+  title: string;
+  caption: string;
+  featured?: boolean;
+  objectPosition?: string;
+}
+
+function normalizeGalleryPhoto(
+  raw: Partial<GalleryPhoto> & { photoId?: string; _id?: unknown }
+): GalleryPhoto {
+  const cat: OccasionCategory =
+    raw.category === "weddings" ||
+    raw.category === "conferences" ||
+    raw.category === "exhibitions" ||
+    raw.category === "venue"
+      ? raw.category
+      : "weddings";
+  const imageUrl = String(raw.webp || raw.src || "");
+  return {
+    id: String(raw.id || raw.photoId || raw._id || `gal_${Date.now()}`),
+    src: String(raw.src || imageUrl),
+    webp: imageUrl,
+    width: Number(raw.width || 1440),
+    height: Number(raw.height || 960),
+    category: cat,
+    occasionLabel: String(raw.occasionLabel || OCCASION_LABELS[cat]),
+    hall: String(raw.hall || "Main Convention Hall"),
+    title: String(raw.title || "Zamra International Event"),
+    caption: String(raw.caption || ""),
+    featured: Boolean(raw.featured),
+    ...(raw.objectPosition ? { objectPosition: String(raw.objectPosition) } : {})
+  };
+}
+
+async function loadAllGalleryPhotosRaw(): Promise<{
+  items: GalleryPhoto[];
+  backend: ActiveStorageBackend;
+}> {
+  const mongo = await connectToDatabase();
+  if (mongo.connected) {
+    const count = await GalleryItemModel.countDocuments();
+    if (count === 0) {
+      await GalleryItemModel.insertMany(
+        GALLERY_SEED.map((g) => ({
+          photoId: g.id,
+          src: g.src,
+          webp: g.webp,
+          width: g.width,
+          height: g.height,
+          category: g.category,
+          occasionLabel: g.occasionLabel,
+          hall: g.hall,
+          title: g.title,
+          caption: g.caption,
+          featured: Boolean(g.featured)
+        }))
+      );
+    }
+    const docs = await GalleryItemModel.find({}).sort({ createdAt: -1 }).lean();
+    return {
+      backend: "mongodb",
+      items: docs.map((d) =>
+        normalizeGalleryPhoto({
+          ...(d as unknown as Partial<GalleryPhoto> & { photoId?: string }),
+          id: d.photoId || String(d._id)
+        })
+      )
+    };
+  }
+
+  const blobRead = await readPrivateBlobJson<GalleryPhoto[] | null>(
+    BLOB_KEYS.gallery,
+    null
+  );
+  if (blobRead.ok) {
+    if (!blobRead.value) {
+      const seeded = GALLERY_SEED.map((g) => normalizeGalleryPhoto(g));
+      const wrote = await writePrivateBlobJson(BLOB_KEYS.gallery, seeded);
+      if (wrote) {
+        return { backend: "vercel-blob", items: seeded };
+      }
+    } else {
+      return {
+        backend: "vercel-blob",
+        items: blobRead.value.map((g) => normalizeGalleryPhoto(g))
+      };
+    }
+  }
+
+  const local = await readLocalJson<GalleryPhoto[] | null>(
+    "gallery-items.json",
+    null
+  );
+  if (!local) {
+    const seeded = GALLERY_SEED.map((g) => normalizeGalleryPhoto(g));
+    await writeLocalJson("gallery-items.json", seeded);
+    return { backend: "local-json", items: seeded };
+  }
+  return {
+    backend: "local-json",
+    items: local.map((g) => normalizeGalleryPhoto(g))
+  };
+}
+
+export async function listGalleryPhotos(category?: string | null): Promise<{
+  items: GalleryPhoto[];
+  backend: ActiveStorageBackend;
+}> {
+  const { items, backend } = await loadAllGalleryPhotosRaw();
+  const filtered =
+    category && category !== "all"
+      ? items.filter((item) => item.category === category)
+      : items;
+  return { items: filtered, backend };
+}
+
+export async function createGalleryPhotoRecord(
+  input: IGalleryPhotoInput
+): Promise<{ item: GalleryPhoto; backend: ActiveStorageBackend }> {
+  const photoId = `gal_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+  const normalized = normalizeGalleryPhoto({
+    ...input,
+    id: photoId,
+    webp: input.webp || input.src,
+    occasionLabel: input.occasionLabel || OCCASION_LABELS[input.category]
+  });
+
+  const mongo = await connectToDatabase();
+  if (mongo.connected) {
+    await GalleryItemModel.create({
+      photoId: normalized.id,
+      src: normalized.src,
+      webp: normalized.webp,
+      width: normalized.width,
+      height: normalized.height,
+      category: normalized.category,
+      occasionLabel: normalized.occasionLabel,
+      hall: normalized.hall,
+      title: normalized.title,
+      caption: normalized.caption,
+      featured: Boolean(normalized.featured)
+    });
+    return { item: normalized, backend: "mongodb" };
+  }
+
+  const { items, backend } = await loadAllGalleryPhotosRaw();
+  const next = [normalized, ...items];
+
+  if (backend === "vercel-blob") {
+    const wrote = await writePrivateBlobJson(BLOB_KEYS.gallery, next);
+    if (wrote) return { item: normalized, backend: "vercel-blob" };
+  }
+
+  await writeLocalJson("gallery-items.json", next);
+  return { item: normalized, backend: "local-json" };
+}
+
+export async function updateGalleryPhotoRecord(
+  id: string,
+  updates: Partial<IGalleryPhotoInput>
+): Promise<{ item: GalleryPhoto; backend: ActiveStorageBackend } | null> {
+  const mongo = await connectToDatabase();
+  if (mongo.connected) {
+    const setDoc: Record<string, unknown> = {};
+    if (updates.title !== undefined) setDoc.title = updates.title;
+    if (updates.caption !== undefined) setDoc.caption = updates.caption;
+    if (updates.hall !== undefined) setDoc.hall = updates.hall;
+    if (updates.category !== undefined) {
+      setDoc.category = updates.category;
+      setDoc.occasionLabel =
+        updates.occasionLabel || OCCASION_LABELS[updates.category];
+    }
+    if (updates.featured !== undefined) setDoc.featured = Boolean(updates.featured);
+    if (updates.src !== undefined) {
+      setDoc.src = updates.src;
+      setDoc.webp = updates.webp || updates.src;
+    }
+
+    const updated = await GalleryItemModel.findOneAndUpdate(
+      { photoId: id },
+      { $set: setDoc },
+      { new: true }
+    ).lean();
+    if (!updated) return null;
+    return {
+      backend: "mongodb",
+      item: normalizeGalleryPhoto({
+        ...(updated as unknown as Partial<GalleryPhoto> & { photoId?: string }),
+        id: updated.photoId || String(updated._id)
+      })
+    };
+  }
+
+  const { items, backend } = await loadAllGalleryPhotosRaw();
+  const idx = items.findIndex((g) => g.id === id);
+  if (idx === -1) return null;
+
+  const current = items[idx];
+  const nextCat = updates.category || current.category;
+  const updatedItem = normalizeGalleryPhoto({
+    ...current,
+    ...updates,
+    id: current.id,
+    category: nextCat,
+    occasionLabel:
+      updates.category && !updates.occasionLabel
+        ? OCCASION_LABELS[nextCat]
+        : updates.occasionLabel || current.occasionLabel,
+    webp: updates.webp || updates.src || current.webp,
+    src: updates.src || current.src
+  });
+
+  const next = items.map((g, i) => (i === idx ? updatedItem : g));
+
+  if (backend === "vercel-blob") {
+    const wrote = await writePrivateBlobJson(BLOB_KEYS.gallery, next);
+    if (wrote) return { item: updatedItem, backend: "vercel-blob" };
+  }
+
+  await writeLocalJson("gallery-items.json", next);
+  return { item: updatedItem, backend: "local-json" };
+}
+
+export async function deleteGalleryPhotoRecord(id: string): Promise<boolean> {
+  const mongo = await connectToDatabase();
+  if (mongo.connected) {
+    const res = await GalleryItemModel.deleteOne({ photoId: id });
+    return res.deletedCount > 0;
+  }
+
+  const { items, backend } = await loadAllGalleryPhotosRaw();
+  const next = items.filter((g) => g.id !== id);
+  if (next.length === items.length) return false;
+
+  if (backend === "vercel-blob") {
+    const wrote = await writePrivateBlobJson(BLOB_KEYS.gallery, next);
+    if (wrote) return true;
+  }
+
+  await writeLocalJson("gallery-items.json", next);
+  return true;
 }

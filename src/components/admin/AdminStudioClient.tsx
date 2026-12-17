@@ -5,20 +5,20 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  ArrowDown,
   ArrowLeft,
-  ArrowUpRight,
-  Bold,
+  ArrowUp,
   CheckCircle2,
-  Database,
   Download,
   ExternalLink,
   Eye,
   FileText,
+  FolderOpen,
   Heading2,
-  Heading3,
+  Image as ImageIcon,
   ImagePlus,
   Inbox,
-  Italic,
+  LayoutDashboard,
   List,
   Lock,
   LogOut,
@@ -32,14 +32,24 @@ import {
   Sparkles,
   Star,
   Trash2,
+  Type,
   Upload,
   X
 } from "lucide-react";
 import { ArticleBodyRenderer } from "@/components/blog/ArticleBodyRenderer";
-import { GALLERY_SEED, ZAMRA_BRAND } from "@/data/zamra-data";
+import { WhatsAppIcon } from "@/components/SocialIcons";
+import {
+  ZAMRA_BRAND,
+  type GalleryPhoto,
+  type OccasionCategory
+} from "@/data/zamra-data";
 import type { BlogCategory, IBlogPostRecord } from "@/models/BlogPost";
 import type { IChatLogRecord } from "@/models/ChatLog";
 import type { EnquiryStatusType, IEnquiryRecord } from "@/models/Enquiry";
+
+// ---------------------------------------------------------------------------
+// Constants & Helpers
+// ---------------------------------------------------------------------------
 
 const BLOG_CATEGORIES: BlogCategory[] = [
   "Weddings & Celebrations",
@@ -48,48 +58,48 @@ const BLOG_CATEGORIES: BlogCategory[] = [
   "Venue Updates"
 ];
 
+const GALLERY_CATEGORIES: {
+  key: OccasionCategory;
+  label: string;
+  helper: string;
+}[] = [
+  {
+    key: "weddings",
+    label: "Weddings & Receptions",
+    helper: "Wedding stages, receptions, dining & family events"
+  },
+  {
+    key: "conferences",
+    label: "Conferences & Conventions",
+    helper: "Seminars, medical congresses, podiums & seating"
+  },
+  {
+    key: "exhibitions",
+    label: "Exhibitions & Trade Shows",
+    helper: "Stalls, expos, product launches & trade fairs"
+  },
+  {
+    key: "venue",
+    label: "Venue & Exterior",
+    helper: "Building facade, entrance canopy, foyer & parking"
+  }
+];
+
+const HALL_CHOICES = [
+  "Main Convention Hall",
+  "Main Convention Stage",
+  "Same-Level Dining Hall",
+  "Pillarless Exhibition Hall",
+  "The Mini Hall",
+  "Arrival Forecourt & Parking",
+  "Grand Foyer"
+];
+
 const ENQUIRY_STATUS_LABELS: Record<EnquiryStatusType, string> = {
   new: "New",
   contacted: "Contacted",
   "site-visit-scheduled": "Tour Scheduled",
   confirmed: "Confirmed"
-};
-
-interface BlogDraftForm {
-  id?: string;
-  title: string;
-  slug: string;
-  subtitle: string;
-  excerpt: string;
-  content: string;
-  coverImage: string;
-  coverAlt: string;
-  category: BlogCategory;
-  tagsInput: string;
-  authorName: string;
-  authorRole: string;
-  featured: boolean;
-  published: boolean;
-  seoTitle: string;
-  seoDescription: string;
-}
-
-const EMPTY_DRAFT: BlogDraftForm = {
-  title: "",
-  slug: "",
-  subtitle: "",
-  excerpt: "",
-  content: `Write your opening paragraph here, introducing the occasion, hall setup, or planning insight at **Zamra International** in North Kalamassery, Kochi.\n\n## Key Highlights\n\n- Pillarless Main Convention Hall accommodating up to 3,500 seated guests\n- Same-level step-free Dining Hall seating about 800 guests per sitting\n- In-house Event Decoration, Event Management, and 500+ car parking\n\n> "Where every occasion finds its space in North Kalamassery, Kochi."`,
-  coverImage: "/img/celebrations/royal-gold-stage.webp",
-  coverAlt: "Zamra International Convention & Exhibition Centre",
-  category: "Weddings & Celebrations",
-  tagsInput: "Weddings, North Kalamassery, Event Planning",
-  authorName: "Zamra Editorial Desk",
-  authorRole: "Events & Hospitality Team • North Kalamassery",
-  featured: false,
-  published: true,
-  seoTitle: "",
-  seoDescription: ""
 };
 
 function clientSlugify(raw: string): string {
@@ -117,6 +127,306 @@ function formatDateTime(iso?: string): string {
   }
 }
 
+/**
+ * Automatically resizes/compresses large phone or camera photos in the browser
+ * (up to max 1600px wide WebP) so non-technical users can upload any photo
+ * without hitting serverless file-size limits.
+ */
+async function optimizeImageFileForUpload(
+  file: File
+): Promise<{ file: File; width: number; height: number }> {
+  if (typeof window === "undefined") {
+    return { file, width: 1440, height: 960 };
+  }
+  return new Promise((resolve) => {
+    const img = new window.Image();
+    const objectUrl = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      const maxDim = 1600;
+      let width = img.naturalWidth || 1440;
+      let height = img.naturalHeight || 960;
+
+      if (width <= maxDim && height <= maxDim && file.size <= 1.8 * 1024 * 1024) {
+        resolve({ file, width, height });
+        return;
+      }
+
+      if (width > height && width > maxDim) {
+        height = Math.round((height * maxDim) / width);
+        width = maxDim;
+      } else if (height >= width && height > maxDim) {
+        width = Math.round((width * maxDim) / height);
+        height = maxDim;
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        resolve({ file, width, height });
+        return;
+      }
+      ctx.drawImage(img, 0, 0, width, height);
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) {
+            resolve({ file, width, height });
+            return;
+          }
+          const baseName = file.name.replace(/\.[^.]+$/, "") || "zamra-photo";
+          const optimized = new File([blob], `${baseName}.webp`, {
+            type: "image/webp"
+          });
+          resolve({ file: optimized, width, height });
+        },
+        "image/webp",
+        0.86
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve({ file, width: 1440, height: 960 });
+    };
+    img.src = objectUrl;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Zero-Code Visual Block Parser & Serializer for Layman Blog Editing
+// ---------------------------------------------------------------------------
+
+type VisualBlock =
+  | { id: string; type: "heading"; text: string }
+  | { id: string; type: "subheading"; text: string }
+  | { id: string; type: "paragraph"; text: string }
+  | { id: string; type: "image"; src: string; caption: string }
+  | { id: string; type: "list"; items: string[] }
+  | { id: string; type: "quote"; text: string }
+  | { id: string; type: "callout"; text: string };
+
+function makeBlockId(): string {
+  return `blk_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+}
+
+function markdownToVisualBlocks(markdown: string): VisualBlock[] {
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  const blocks: VisualBlock[] = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i].trim();
+    if (!line) {
+      i++;
+      continue;
+    }
+
+    if (line.startsWith(":::callout")) {
+      const calloutLines: string[] = [];
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith(":::")) {
+        if (lines[i].trim()) calloutLines.push(lines[i].trim());
+        i++;
+      }
+      i++;
+      blocks.push({
+        id: makeBlockId(),
+        type: "callout",
+        text: calloutLines.join(" ")
+      });
+      continue;
+    }
+
+    const imgMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imgMatch) {
+      blocks.push({
+        id: makeBlockId(),
+        type: "image",
+        caption: imgMatch[1].trim(),
+        src: imgMatch[2].trim()
+      });
+      i++;
+      continue;
+    }
+
+    if (line.startsWith("### ")) {
+      blocks.push({
+        id: makeBlockId(),
+        type: "subheading",
+        text: line.slice(4).trim()
+      });
+      i++;
+      continue;
+    }
+
+    if (line.startsWith("## ")) {
+      blocks.push({
+        id: makeBlockId(),
+        type: "heading",
+        text: line.slice(3).trim()
+      });
+      i++;
+      continue;
+    }
+
+    if (line.startsWith(">")) {
+      const qLines: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith(">")) {
+        qLines.push(
+          lines[i]
+            .trim()
+            .replace(/^>\s?/, "")
+            .replace(/^"|"$/g, "")
+        );
+        i++;
+      }
+      blocks.push({
+        id: makeBlockId(),
+        type: "quote",
+        text: qLines.join(" ")
+      });
+      continue;
+    }
+
+    if (/^[-•]\s+/.test(line)) {
+      const items: string[] = [];
+      while (i < lines.length && /^[-•]\s+/.test(lines[i].trim())) {
+        items.push(
+          lines[i]
+            .trim()
+            .replace(/^[-•]\s+/, "")
+            .replace(/\*\*(.+?)\*\*/g, "$1")
+        );
+        i++;
+      }
+      blocks.push({
+        id: makeBlockId(),
+        type: "list",
+        items
+      });
+      continue;
+    }
+
+    const paraLines: string[] = [line];
+    i++;
+    while (
+      i < lines.length &&
+      lines[i].trim() &&
+      !lines[i].trim().startsWith("#") &&
+      !lines[i].trim().startsWith(">") &&
+      !lines[i].trim().startsWith(":::") &&
+      !lines[i].trim().startsWith("![") &&
+      !/^[-•]\s+/.test(lines[i].trim())
+    ) {
+      paraLines.push(lines[i].trim());
+      i++;
+    }
+    blocks.push({
+      id: makeBlockId(),
+      type: "paragraph",
+      text: paraLines.join(" ").replace(/\*\*(.+?)\*\*/g, "$1")
+    });
+  }
+
+  if (blocks.length === 0) {
+    blocks.push({
+      id: makeBlockId(),
+      type: "paragraph",
+      text: ""
+    });
+  }
+
+  return blocks;
+}
+
+function visualBlocksToMarkdown(blocks: VisualBlock[]): string {
+  return blocks
+    .map((b) => {
+      switch (b.type) {
+        case "heading":
+          return b.text.trim() ? `## ${b.text.trim()}` : "";
+        case "subheading":
+          return b.text.trim() ? `### ${b.text.trim()}` : "";
+        case "paragraph":
+          return b.text.trim();
+        case "image":
+          return b.src.trim()
+            ? `![${b.caption.trim() || "Zamra International"}](${b.src.trim()})`
+            : "";
+        case "list": {
+          const clean = b.items.map((x) => x.trim()).filter(Boolean);
+          return clean.map((x) => `- ${x}`).join("\n");
+        }
+        case "quote":
+          return b.text.trim() ? `> "${b.text.trim().replace(/^"|"$/g, "")}"` : "";
+        case "callout":
+          return b.text.trim() ? `:::callout\n${b.text.trim()}\n:::` : "";
+      }
+    })
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+interface BlogEditorState {
+  id?: string;
+  title: string;
+  slug: string;
+  subtitle: string;
+  excerpt: string;
+  coverImage: string;
+  coverAlt: string;
+  category: BlogCategory;
+  tagsInput: string;
+  authorName: string;
+  authorRole: string;
+  featured: boolean;
+  published: boolean;
+  blocks: VisualBlock[];
+}
+
+function createDefaultBlogState(): BlogEditorState {
+  return {
+    title: "",
+    slug: "",
+    subtitle: "",
+    excerpt: "",
+    coverImage: "/img/celebrations/royal-gold-stage.webp",
+    coverAlt: "Zamra International Convention & Exhibition Centre",
+    category: "Weddings & Celebrations",
+    tagsInput: "Weddings, North Kalamassery, Event Planning",
+    authorName: "Zamra Editorial Desk",
+    authorRole: "Events & Hospitality Team • North Kalamassery",
+    featured: false,
+    published: true,
+    blocks: [
+      {
+        id: makeBlockId(),
+        type: "paragraph",
+        text: "Write your opening paragraph here about the event, hall setup, or planning tip at Zamra International in North Kalamassery, Kochi."
+      },
+      {
+        id: makeBlockId(),
+        type: "heading",
+        text: "Key Highlights"
+      },
+      {
+        id: makeBlockId(),
+        type: "list",
+        items: [
+          "Pillarless Main Convention Hall for up to 3,500 seated guests",
+          "Step-free Dining Hall on the same floor (~800 guests per sitting)",
+          "On-site parking for 500+ cars, stage decoration, and event management"
+        ]
+      }
+    ]
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Main Standard Admin Dashboard Component
+// ---------------------------------------------------------------------------
+
 export function AdminStudioClient({
   initialAuthenticated,
   initialStorageLabel
@@ -126,45 +436,66 @@ export function AdminStudioClient({
 }) {
   const searchParams = useSearchParams();
 
+  // Auth
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
   const [storageLabel, setStorageLabel] = useState(initialStorageLabel);
   const [passcode, setPasscode] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState("");
 
-  const [activeTab, setActiveTab] = useState<"blog" | "enquiries" | "chat">(
-    "blog"
-  );
+  // Navigation
+  const [activeSection, setActiveSection] = useState<
+    "overview" | "gallery" | "blog" | "enquiries" | "chat"
+  >("overview");
   const [loadingData, setLoadingData] = useState(false);
-  const [toast, setToast] = useState<string>("");
+  const [toast, setToast] = useState("");
 
-  // Blog state
-  const [posts, setPosts] = useState<IBlogPostRecord[]>([]);
-  const [editingOpen, setEditingOpen] = useState(false);
-  const [editorView, setEditorView] = useState<"split" | "write" | "preview">(
-    "split"
+  // Gallery Photos State
+  const [galleryItems, setGalleryItems] = useState<GalleryPhoto[]>([]);
+  const [galleryFilter, setGalleryFilter] = useState<"all" | OccasionCategory>(
+    "all"
   );
-  const [form, setForm] = useState<BlogDraftForm>(EMPTY_DRAFT);
-  const [slugManuallyEdited, setSlugManuallyEdited] = useState(false);
-  const [savingPost, setSavingPost] = useState(false);
-  const [editorError, setEditorError] = useState("");
-  const [photoModalMode, setPhotoModalMode] = useState<
-    null | "cover" | "inline"
-  >(null);
-  const [uploadingCover, setUploadingCover] = useState(false);
+  const [galleryModalOpen, setGalleryModalOpen] = useState(false);
+  const [editingGalleryId, setEditingGalleryId] = useState<string | null>(null);
+  const [galSrc, setGalSrc] = useState("");
+  const [galWidth, setGalWidth] = useState(1440);
+  const [galHeight, setGalHeight] = useState(960);
+  const [galCategory, setGalCategory] = useState<OccasionCategory>("weddings");
+  const [galHall, setGalHall] = useState("Main Convention Hall");
+  const [galTitle, setGalTitle] = useState("");
+  const [galCaption, setGalCaption] = useState("");
+  const [galUploading, setGalUploading] = useState(false);
+  const [galSaving, setGalSaving] = useState(false);
+  const [galError, setGalError] = useState("");
 
-  // Enquiries state
+  // Blog Editor State
+  const [posts, setPosts] = useState<IBlogPostRecord[]>([]);
+  const [blogEditorOpen, setBlogEditorOpen] = useState(false);
+  const [blogPreviewOpen, setBlogPreviewOpen] = useState(false);
+  const [blogForm, setBlogForm] = useState<BlogEditorState>(
+    createDefaultBlogState
+  );
+  const [savingPost, setSavingPost] = useState(false);
+  const [blogError, setBlogError] = useState("");
+  const [uploadingBlogImg, setUploadingBlogImg] = useState(false);
+  const [photoPickerTarget, setPhotoPickerTarget] = useState<
+    null | { kind: "cover" } | { kind: "block"; blockId: string }
+  >(null);
+
+  // Enquiries & Chat Logs State
   const [enquiries, setEnquiries] = useState<IEnquiryRecord[]>([]);
   const [enquiryFilter, setEnquiryFilter] = useState<"all" | EnquiryStatusType>(
     "all"
   );
   const [enquirySearch, setEnquirySearch] = useState("");
-
-  // Chat logs state
   const [chatLogs, setChatLogs] = useState<IChatLogRecord[]>([]);
 
-  const contentRef = useRef<HTMLTextAreaElement | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const galleryFileRef = useRef<HTMLInputElement | null>(null);
+  const blogCoverFileRef = useRef<HTMLInputElement | null>(null);
+  const blogBlockFileRef = useRef<HTMLInputElement | null>(null);
+  const [uploadTargetBlockId, setUploadTargetBlockId] = useState<string | null>(
+    null
+  );
 
   function showToast(msg: string) {
     setToast(msg);
@@ -176,7 +507,8 @@ export function AdminStudioClient({
   const loadWorkspaceData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [blogRes, enqRes, chatRes] = await Promise.all([
+      const [galRes, blogRes, enqRes, chatRes] = await Promise.all([
+        fetch("/api/gallery"),
         fetch("/api/blog?all=1"),
         fetch("/api/enquiries"),
         fetch("/api/admin/chat-logs")
@@ -187,12 +519,16 @@ export function AdminStudioClient({
         return;
       }
 
-      const [blogJson, enqJson, chatJson] = await Promise.all([
+      const [galJson, blogJson, enqJson, chatJson] = await Promise.all([
+        galRes.json(),
         blogRes.json(),
         enqRes.json(),
         chatRes.json()
       ]);
 
+      if (galJson.ok && Array.isArray(galJson.items)) {
+        setGalleryItems(galJson.items);
+      }
       if (blogJson.ok && Array.isArray(blogJson.posts)) {
         setPosts(blogJson.posts);
       }
@@ -203,7 +539,7 @@ export function AdminStudioClient({
         setChatLogs(chatJson.logs);
       }
     } catch {
-      // ignore transient network errors
+      // ignore transient errors
     } finally {
       setLoadingData(false);
     }
@@ -215,15 +551,19 @@ export function AdminStudioClient({
     }
   }, [authenticated, loadWorkspaceData]);
 
-  // Deep-link ?edit=<postId> from /blog/[slug]
+  // Support deep link ?edit=<postId>
   useEffect(() => {
     const editId = searchParams?.get("edit");
     if (!authenticated || !editId || posts.length === 0) return;
     const found = posts.find((p) => p.id === editId || p.slug === editId);
     if (found) {
-      openEditPost(found);
+      openEditBlogPost(found);
     }
   }, [authenticated, searchParams, posts]);
+
+  // -------------------------------------------------------------------------
+  // Auth Handlers
+  // -------------------------------------------------------------------------
 
   async function handleSignIn(e: React.FormEvent) {
     e.preventDefault();
@@ -241,10 +581,10 @@ export function AdminStudioClient({
         if (data.storage?.label) setStorageLabel(data.storage.label);
         setPasscode("");
       } else {
-        setAuthError(data.error || "Incorrect Studio passcode.");
+        setAuthError(data.error || "Incorrect password. Please try again.");
       }
     } catch {
-      setAuthError("Unable to reach authentication endpoint.");
+      setAuthError("Could not connect. Please try again.");
     } finally {
       setAuthLoading(false);
     }
@@ -253,29 +593,171 @@ export function AdminStudioClient({
   async function handleSignOut() {
     await fetch("/api/admin/session", { method: "DELETE" });
     setAuthenticated(false);
-    setEditingOpen(false);
+    setBlogEditorOpen(false);
+    setGalleryModalOpen(false);
   }
 
   // -------------------------------------------------------------------------
-  // Blog Editor Actions
+  // Gallery Handlers (Upload, Add, Edit, Delete)
   // -------------------------------------------------------------------------
 
-  function openNewPost() {
-    setForm(EMPTY_DRAFT);
-    setSlugManuallyEdited(false);
-    setEditorError("");
-    setEditingOpen(true);
-    setActiveTab("blog");
+  function openAddGalleryModal() {
+    setEditingGalleryId(null);
+    setGalSrc("");
+    setGalWidth(1440);
+    setGalHeight(960);
+    setGalCategory("weddings");
+    setGalHall("Main Convention Hall");
+    setGalTitle("");
+    setGalCaption("");
+    setGalError("");
+    setGalleryModalOpen(true);
+    setActiveSection("gallery");
   }
 
-  function openEditPost(post: IBlogPostRecord) {
-    setForm({
+  function openEditGalleryModal(photo: GalleryPhoto) {
+    setEditingGalleryId(photo.id);
+    setGalSrc(photo.webp || photo.src);
+    setGalWidth(photo.width || 1440);
+    setGalHeight(photo.height || 960);
+    setGalCategory(photo.category);
+    setGalHall(photo.hall);
+    setGalTitle(photo.title);
+    setGalCaption(photo.caption);
+    setGalError("");
+    setGalleryModalOpen(true);
+  }
+
+  async function handleGalleryFilePicked(
+    e: React.ChangeEvent<HTMLInputElement>
+  ) {
+    const rawFile = e.target.files?.[0];
+    if (!rawFile) return;
+
+    setGalError("");
+    setGalUploading(true);
+    try {
+      const { file, width, height } = await optimizeImageFileForUpload(rawFile);
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("folder", "gallery");
+
+      const res = await fetch("/api/admin/upload", {
+        method: "POST",
+        body: fd
+      });
+      const data = await res.json();
+      if (res.ok && data.ok && data.url) {
+        setGalSrc(data.url);
+        setGalWidth(width);
+        setGalHeight(height);
+        if (!galTitle.trim()) {
+          const cleanName = rawFile.name
+            .replace(/\.[^.]+$/, "")
+            .replace(/[-_]+/g, " ")
+            .replace(/\b\w/g, (c) => c.toUpperCase());
+          if (cleanName.length >= 3 && !/^img\s*\d+/i.test(cleanName)) {
+            setGalTitle(cleanName);
+          }
+        }
+      } else {
+        setGalError(data.error || "Could not upload photo. Please try again.");
+      }
+    } catch {
+      setGalError("Network error while uploading photo.");
+    } finally {
+      setGalUploading(false);
+      if (galleryFileRef.current) galleryFileRef.current.value = "";
+    }
+  }
+
+  async function handleSaveGalleryPhoto(e: React.FormEvent) {
+    e.preventDefault();
+    setGalError("");
+
+    if (!galSrc) {
+      setGalError("Please upload a photo from your device first.");
+      return;
+    }
+    if (galTitle.trim().length < 2) {
+      setGalError("Please enter a short title for this photo.");
+      return;
+    }
+
+    setGalSaving(true);
+    try {
+      const isEdit = Boolean(editingGalleryId);
+      const url = isEdit
+        ? `/api/gallery/${encodeURIComponent(editingGalleryId!)}`
+        : "/api/gallery";
+      const res = await fetch(url, {
+        method: isEdit ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          src: galSrc,
+          webp: galSrc,
+          width: galWidth,
+          height: galHeight,
+          category: galCategory,
+          hall: galHall,
+          title: galTitle.trim(),
+          caption:
+            galCaption.trim() ||
+            `${galTitle.trim()} at Zamra International, North Kalamassery.`
+        })
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        setGalleryModalOpen(false);
+        await loadWorkspaceData();
+        showToast(
+          isEdit
+            ? "Gallery photo details updated!"
+            : "New photo added to the live website gallery!"
+        );
+      } else {
+        setGalError(data.error || "Could not save photo.");
+      }
+    } catch {
+      setGalError("Network error while saving photo.");
+    } finally {
+      setGalSaving(false);
+    }
+  }
+
+  async function handleDeleteGalleryPhoto(photo: GalleryPhoto) {
+    const ok = window.confirm(
+      `Remove "${photo.title}" from the website gallery?`
+    );
+    if (!ok) return;
+
+    const res = await fetch(`/api/gallery/${encodeURIComponent(photo.id)}`, {
+      method: "DELETE"
+    });
+    if (res.ok) {
+      await loadWorkspaceData();
+      showToast("Photo removed from gallery.");
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Layman Visual Blog Editor Handlers
+  // -------------------------------------------------------------------------
+
+  function openNewBlogPost() {
+    setBlogForm(createDefaultBlogState());
+    setBlogError("");
+    setBlogEditorOpen(true);
+    setActiveSection("blog");
+  }
+
+  function openEditBlogPost(post: IBlogPostRecord) {
+    setBlogForm({
       id: post.id,
       title: post.title,
       slug: post.slug,
       subtitle: post.subtitle || "",
       excerpt: post.excerpt,
-      content: post.content,
       coverImage: post.coverImage,
       coverAlt: post.coverAlt || post.title,
       category: post.category,
@@ -284,114 +766,152 @@ export function AdminStudioClient({
       authorRole: post.authorRole,
       featured: post.featured,
       published: post.published,
-      seoTitle: post.seoTitle || "",
-      seoDescription: post.seoDescription || ""
+      blocks: markdownToVisualBlocks(post.content)
     });
-    setSlugManuallyEdited(true);
-    setEditorError("");
-    setEditingOpen(true);
-    setActiveTab("blog");
+    setBlogError("");
+    setBlogEditorOpen(true);
+    setActiveSection("blog");
   }
 
-  function insertMarkdownSnippet(
-    prefix: string,
-    suffix = "",
-    placeholder = "text"
-  ) {
-    const el = contentRef.current;
-    if (!el) {
-      setForm((prev) => ({
-        ...prev,
-        content: `${prev.content}\n${prefix}${placeholder}${suffix}`
-      }));
-      return;
+  function addVisualBlock(type: VisualBlock["type"]) {
+    const id = makeBlockId();
+    let newBlock: VisualBlock;
+    if (type === "heading") {
+      newBlock = { id, type: "heading", text: "" };
+    } else if (type === "subheading") {
+      newBlock = { id, type: "subheading", text: "" };
+    } else if (type === "image") {
+      newBlock = {
+        id,
+        type: "image",
+        src: "/img/celebrations/chandelier-aisle-arch.webp",
+        caption: ""
+      };
+    } else if (type === "list") {
+      newBlock = { id, type: "list", items: ["", ""] };
+    } else if (type === "quote") {
+      newBlock = { id, type: "quote", text: "" };
+    } else if (type === "callout") {
+      newBlock = {
+        id,
+        type: "callout",
+        text: "Planning an upcoming event in Kochi? Book a venue tour with our North Kalamassery team."
+      };
+    } else {
+      newBlock = { id, type: "paragraph", text: "" };
     }
 
-    const start = el.selectionStart ?? form.content.length;
-    const end = el.selectionEnd ?? form.content.length;
-    const selected = form.content.slice(start, end) || placeholder;
-    const nextContent =
-      form.content.slice(0, start) +
-      prefix +
-      selected +
-      suffix +
-      form.content.slice(end);
+    setBlogForm((prev) => ({
+      ...prev,
+      blocks: [...prev.blocks, newBlock]
+    }));
+  }
 
-    setForm((prev) => ({ ...prev, content: nextContent }));
-    requestAnimationFrame(() => {
-      el.focus();
-      const cursor = start + prefix.length + selected.length;
-      el.setSelectionRange(cursor, cursor);
+  function updateVisualBlock(id: string, updater: (b: VisualBlock) => VisualBlock) {
+    setBlogForm((prev) => ({
+      ...prev,
+      blocks: prev.blocks.map((b) => (b.id === id ? updater(b) : b))
+    }));
+  }
+
+  function moveVisualBlock(index: number, direction: -1 | 1) {
+    const target = index + direction;
+    setBlogForm((prev) => {
+      if (target < 0 || target >= prev.blocks.length) return prev;
+      const copy = [...prev.blocks];
+      const [item] = copy.splice(index, 1);
+      copy.splice(target, 0, item);
+      return { ...prev, blocks: copy };
     });
   }
 
-  async function handleImageFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploadingCover(true);
-    setEditorError("");
+  function removeVisualBlock(id: string) {
+    setBlogForm((prev) => {
+      const next = prev.blocks.filter((b) => b.id !== id);
+      return {
+        ...prev,
+        blocks:
+          next.length > 0
+            ? next
+            : [{ id: makeBlockId(), type: "paragraph", text: "" }]
+      };
+    });
+  }
+
+  async function uploadImageForBlog(
+    rawFile: File,
+    onUrl: (url: string) => void
+  ) {
+    setUploadingBlogImg(true);
+    setBlogError("");
     try {
+      const { file } = await optimizeImageFileForUpload(rawFile);
       const fd = new FormData();
       fd.append("file", file);
+      fd.append("folder", "blog");
+
       const res = await fetch("/api/admin/upload", {
         method: "POST",
         body: fd
       });
       const data = await res.json();
       if (res.ok && data.ok && data.url) {
-        setForm((prev) => ({ ...prev, coverImage: data.url }));
-        showToast("Cover photograph uploaded to backend storage.");
+        onUrl(data.url);
+        showToast("Photo uploaded!");
       } else {
-        setEditorError(data.error || "Image upload failed.");
+        setBlogError(data.error || "Photo upload failed.");
       }
     } catch {
-      setEditorError("Network error while uploading image.");
+      setBlogError("Network error while uploading photo.");
     } finally {
-      setUploadingCover(false);
-      if (fileInputRef.current) fileInputRef.current.value = "";
+      setUploadingBlogImg(false);
     }
   }
 
-  async function saveArticle(publishOverride?: boolean) {
-    setEditorError("");
-    if (form.title.trim().length < 4) {
-      setEditorError("Please enter an article title (at least 4 characters).");
+  async function saveBlogArticle(publishOverride?: boolean) {
+    setBlogError("");
+    if (blogForm.title.trim().length < 4) {
+      setBlogError("Please enter a Blog Title at the top.");
       return;
     }
-    if (form.content.trim().length < 20) {
-      setEditorError("Please write your article content before saving.");
+
+    const compiledMarkdown = visualBlocksToMarkdown(blogForm.blocks);
+    if (compiledMarkdown.trim().length < 20) {
+      setBlogError("Please write at least one paragraph in your blog post.");
       return;
     }
 
     const published =
-      publishOverride !== undefined ? publishOverride : form.published;
+      publishOverride !== undefined ? publishOverride : blogForm.published;
 
     setSavingPost(true);
     try {
       const payload = {
-        title: form.title.trim(),
-        slug: form.slug.trim() || clientSlugify(form.title),
-        subtitle: form.subtitle.trim(),
-        excerpt: form.excerpt.trim(),
-        content: form.content.trim(),
-        coverImage: form.coverImage.trim(),
-        coverAlt: form.coverAlt.trim() || form.title.trim(),
-        category: form.category,
-        tags: form.tagsInput
+        title: blogForm.title.trim(),
+        slug: blogForm.slug.trim() || clientSlugify(blogForm.title),
+        subtitle: blogForm.subtitle.trim(),
+        excerpt: blogForm.excerpt.trim(),
+        content: compiledMarkdown,
+        coverImage: blogForm.coverImage.trim(),
+        coverAlt: blogForm.coverAlt.trim() || blogForm.title.trim(),
+        category: blogForm.category,
+        tags: blogForm.tagsInput
           .split(",")
           .map((t) => t.trim())
           .filter(Boolean),
-        authorName: form.authorName.trim(),
-        authorRole: form.authorRole.trim(),
-        featured: form.featured,
-        published,
-        seoTitle: form.seoTitle.trim(),
-        seoDescription: form.seoDescription.trim()
+        authorName: blogForm.authorName.trim() || "Zamra Editorial Desk",
+        authorRole:
+          blogForm.authorRole.trim() ||
+          "Events & Hospitality Team • North Kalamassery",
+        featured: blogForm.featured,
+        published
       };
 
-      const isEdit = Boolean(form.id);
+      const isEdit = Boolean(blogForm.id);
       const res = await fetch(
-        isEdit ? `/api/blog/${encodeURIComponent(form.id!)}` : "/api/blog",
+        isEdit
+          ? `/api/blog/${encodeURIComponent(blogForm.id!)}`
+          : "/api/blog",
         {
           method: isEdit ? "PUT" : "POST",
           headers: { "Content-Type": "application/json" },
@@ -402,28 +922,29 @@ export function AdminStudioClient({
 
       if (res.ok && data.ok && data.post) {
         await loadWorkspaceData();
-        setForm((prev) => ({
+        setBlogForm((prev) => ({
           ...prev,
           id: data.post.id,
           slug: data.post.slug,
           published: data.post.published
         }));
+        setBlogEditorOpen(false);
         showToast(
           published
-            ? "Article published live to /blog!"
-            : "Draft saved to backend."
+            ? "Blog post is now live on the website!"
+            : "Blog post saved as a draft."
         );
       } else {
-        setEditorError(data.error || "Unable to save article.");
+        setBlogError(data.error || "Could not save blog post.");
       }
     } catch {
-      setEditorError("Network error while saving article.");
+      setBlogError("Network error while saving blog post.");
     } finally {
       setSavingPost(false);
     }
   }
 
-  async function togglePostQuickFlag(
+  async function togglePostFlag(
     post: IBlogPostRecord,
     field: "published" | "featured"
   ) {
@@ -437,33 +958,28 @@ export function AdminStudioClient({
       showToast(
         field === "published"
           ? !post.published
-            ? "Article published live."
-            : "Article moved to drafts."
+            ? "Blog post is now visible on the website."
+            : "Blog post hidden (saved as draft)."
           : !post.featured
-          ? "Marked as featured lead story."
-          : "Removed featured badge."
+          ? "Set as the top featured blog story."
+          : "Removed featured highlight."
       );
     }
   }
 
-  async function deleteArticle(post: IBlogPostRecord) {
-    const confirmed = window.confirm(
-      `Delete "${post.title}" permanently from the blog?`
-    );
-    if (!confirmed) return;
-
+  async function deleteBlogPost(post: IBlogPostRecord) {
+    if (!window.confirm(`Delete "${post.title}" permanently?`)) return;
     const res = await fetch(`/api/blog/${encodeURIComponent(post.id)}`, {
       method: "DELETE"
     });
     if (res.ok) {
-      if (form.id === post.id) setEditingOpen(false);
       await loadWorkspaceData();
-      showToast("Article deleted.");
+      showToast("Blog post deleted.");
     }
   }
 
   // -------------------------------------------------------------------------
-  // Enquiries Actions
+  // Enquiries Handlers
   // -------------------------------------------------------------------------
 
   async function handleEnquiryStatusChange(
@@ -479,43 +995,53 @@ export function AdminStudioClient({
       body: JSON.stringify({ id, status })
     });
     if (res.ok) {
-      showToast(`Enquiry marked as ${ENQUIRY_STATUS_LABELS[status]}.`);
+      showToast(`Status changed to ${ENQUIRY_STATUS_LABELS[status]}.`);
     } else {
       await loadWorkspaceData();
+    }
+  }
+
+  async function handleDeleteEnquiry(enq: IEnquiryRecord) {
+    if (
+      !window.confirm(
+        `Delete enquiry ${enq.reference} from ${enq.fullName}?`
+      )
+    ) {
+      return;
+    }
+    const res = await fetch(
+      `/api/enquiries?id=${encodeURIComponent(enq.id)}`,
+      { method: "DELETE" }
+    );
+    if (res.ok) {
+      setEnquiries((prev) => prev.filter((item) => item.id !== enq.id));
+      showToast("Enquiry deleted.");
     }
   }
 
   function exportEnquiriesCsv() {
     const headers = [
       "Reference",
-      "Full Name",
-      "Phone",
-      "Email",
+      "Customer Name",
+      "Phone / WhatsApp",
       "Occasion",
-      "Service",
       "Preferred Date",
-      "Guests",
       "Status",
       "Source",
-      "Language",
-      "Notes",
-      "Created At"
+      "Message",
+      "Received At"
     ];
     const rows = enquiries.map((e) =>
       [
         e.reference,
         e.fullName,
         e.phone,
-        e.email || "",
-        e.occasion || "",
-        e.requestedService,
-        e.eventDate || "",
-        String(e.guestCount || ""),
-        e.status || "new",
-        e.source || "contact-form",
-        e.language || "en",
+        e.occasion || "General",
+        e.eventDate || "Flexible",
+        ENQUIRY_STATUS_LABELS[e.status || "new"],
+        e.source === "chat-engine" ? "Website Chatbot" : "Contact Form",
         (e.notes || "").replace(/\r?\n/g, " "),
-        e.createdAt
+        formatDateTime(e.createdAt)
       ]
         .map((cell) => `"${String(cell).replace(/"/g, '""')}"`)
         .join(",")
@@ -529,6 +1055,14 @@ export function AdminStudioClient({
     a.click();
     URL.revokeObjectURL(url);
   }
+
+  const visibleGallery = useMemo(
+    () =>
+      galleryFilter === "all"
+        ? galleryItems
+        : galleryItems.filter((g) => g.category === galleryFilter),
+    [galleryItems, galleryFilter]
+  );
 
   const filteredEnquiries = useMemo(() => {
     const q = enquirySearch.trim().toLowerCase();
@@ -547,1153 +1081,1795 @@ export function AdminStudioClient({
     });
   }, [enquiries, enquiryFilter, enquirySearch]);
 
-  const wordCount = useMemo(
-    () => form.content.trim().split(/\s+/).filter(Boolean).length,
-    [form.content]
-  );
-  const estimatedReadMin = Math.max(2, Math.round(wordCount / 185));
   const newEnquiryCount = enquiries.filter((e) => e.status === "new").length;
+  const compiledPreviewMarkdown = useMemo(
+    () => visualBlocksToMarkdown(blogForm.blocks),
+    [blogForm.blocks]
+  );
 
   // -------------------------------------------------------------------------
-  // Sign-In Screen
+  // 1. Clean Standard Admin Sign-In Screen
   // -------------------------------------------------------------------------
 
   if (!authenticated) {
     return (
-      <section className="min-h-[85vh] pt-32 pb-20 px-4 sm:px-8 bg-zamra-bg flex items-center justify-center">
-        <div className="w-full max-w-md rounded-2xl bg-zamra-surface border border-zamra-border shadow-card-hover overflow-hidden">
-          <div className="bg-[#121212] text-white p-7 space-y-2 border-b border-white/10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-zamra-gold-light">
-              <Lock className="w-3.5 h-3.5" />
-              <span>Zamra Backend &amp; Editorial Studio</span>
+      <div className="min-h-screen bg-[#F3F4F6] text-[#111827] flex flex-col items-center justify-center p-4">
+        <div className="w-full max-w-md bg-white rounded-2xl border border-gray-200 shadow-lg overflow-hidden">
+          <div className="bg-[#121212] text-white px-7 py-6 flex items-center gap-3.5">
+            <Image
+              src="/img/logo.png"
+              alt="Zamra International"
+              width={608}
+              height={367}
+              className="h-10 w-auto object-contain"
+            />
+            <div className="border-l border-white/15 pl-3.5">
+              <div className="text-sm font-semibold">Zamra Website Manager</div>
+              <div className="text-xs text-white/65">
+                Gallery, Blog &amp; Enquiries Login
+              </div>
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-medium">
-              Sign in to manage Blog &amp; Enquiries
-            </h1>
-            <p className="text-xs text-white/65 leading-relaxed">
-              Publish and edit blog articles, review customer enquiries, and
-              monitor bilingual chat concierge conversations.
-            </p>
           </div>
 
           <form onSubmit={handleSignIn} className="p-7 space-y-5">
-            <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-zamra-subtle border border-zamra-border text-xs text-zamra-muted">
-              <Database className="w-4 h-4 text-zamra-gold-deep shrink-0" />
-              <span className="truncate">
-                Storage: <strong className="text-zamra-text">{storageLabel}</strong>
-              </span>
-            </div>
-
             <div className="space-y-1.5">
               <label
                 htmlFor="studio-passcode"
-                className="block text-xs font-semibold uppercase tracking-[0.12em] text-zamra-muted"
+                className="block text-sm font-semibold text-gray-800"
               >
-                Studio Passcode
+                Admin Password
               </label>
-              <input
-                id="studio-passcode"
-                type="password"
-                required
-                autoFocus
-                value={passcode}
-                onChange={(e) => setPasscode(e.target.value)}
-                placeholder="Enter Studio passcode"
-                className="w-full px-4 py-3 rounded-xl bg-zamra-bg border border-zamra-border text-sm text-zamra-text focus:outline-none focus:border-zamra-gold"
-              />
+              <div className="relative">
+                <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  id="studio-passcode"
+                  type="password"
+                  required
+                  autoFocus
+                  value={passcode}
+                  onChange={(e) => setPasscode(e.target.value)}
+                  placeholder="Enter your admin password"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-sm text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227] focus:ring-2 focus:ring-[#C9A227]/20"
+                />
+              </div>
             </div>
 
             {authError ? (
-              <p className="text-xs text-red-600 font-medium">{authError}</p>
+              <p className="text-xs text-red-600 font-medium bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                {authError}
+              </p>
             ) : null}
 
             <button
               type="submit"
               disabled={authLoading}
-              className="w-full min-h-[48px] rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all disabled:opacity-60"
+              className="w-full min-h-[48px] rounded-xl bg-[#121212] hover:bg-[#242424] text-white text-sm font-semibold transition-colors disabled:opacity-60"
             >
-              {authLoading ? "Verifying..." : "Open Zamra Studio"}
+              {authLoading ? "Signing in..." : "Sign In to Dashboard"}
             </button>
 
-            <div className="text-center">
+            <div className="pt-2 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+              <span>Cloud Database Ready</span>
               <Link
-                href="/blog"
-                className="text-xs text-zamra-muted hover:text-zamra-gold-deep underline"
+                href="/"
+                className="font-semibold text-gray-700 hover:text-black inline-flex items-center gap-1"
               >
-                Return to Public Blog
+                <span>Back to Website</span>
+                <ExternalLink className="w-3 h-3" />
               </Link>
             </div>
           </form>
         </div>
-      </section>
+      </div>
     );
   }
 
   // -------------------------------------------------------------------------
-  // Authenticated Backend Studio Workspace
+  // 2. Standard SaaS Sidebar + Clean Workspace Admin UI
   // -------------------------------------------------------------------------
 
+  const navItems = [
+    {
+      id: "overview" as const,
+      label: "Dashboard Home",
+      icon: LayoutDashboard,
+      badge: ""
+    },
+    {
+      id: "gallery" as const,
+      label: "Gallery Photos",
+      icon: ImageIcon,
+      badge: String(galleryItems.length)
+    },
+    {
+      id: "blog" as const,
+      label: "Blog Posts",
+      icon: PenSquare,
+      badge: String(posts.length)
+    },
+    {
+      id: "enquiries" as const,
+      label: "Customer Enquiries",
+      icon: Inbox,
+      badge: newEnquiryCount > 0 ? `${newEnquiryCount} new` : String(enquiries.length)
+    },
+    {
+      id: "chat" as const,
+      label: "Chatbot Questions",
+      icon: MessageSquareText,
+      badge: String(chatLogs.length)
+    }
+  ];
+
   return (
-    <section className="min-h-screen pt-28 sm:pt-32 pb-24 bg-zamra-bg transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
-        {/* Studio Top Control Bar */}
-        <div className="rounded-2xl bg-[#121212] text-white p-6 sm:p-8 shadow-card-hover flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-semibold text-emerald-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                <span>{storageLabel}</span>
-              </span>
-              <span className="text-xs text-white/50">
-                North Kalamassery Backend Workspace
-              </span>
+    <div className="min-h-screen bg-[#F3F4F6] text-[#111827] flex flex-col lg:flex-row">
+      {/* Left Sidebar (Desktop) */}
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#121212] text-white border-r border-white/10 z-30">
+        <div className="px-6 py-5 border-b border-white/10 flex items-center gap-3">
+          <Image
+            src="/img/logo.png"
+            alt="Zamra International"
+            width={608}
+            height={367}
+            className="h-9 w-auto object-contain"
+          />
+          <div>
+            <div className="text-sm font-semibold leading-tight">
+              Zamra Admin
             </div>
-            <h1 className="font-display text-2xl sm:text-4xl font-medium">
-              Zamra Editorial &amp; Enquiries Studio
+            <div className="text-[11px] text-white/55">Website Manager</div>
+          </div>
+        </div>
+
+        <nav className="flex-1 px-3 py-5 space-y-1" aria-label="Admin sections">
+          {navItems.map((item) => {
+            const active = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveSection(item.id);
+                  if (item.id !== "blog") setBlogEditorOpen(false);
+                }}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-[#C9A227] text-[#121212] font-semibold"
+                    : "text-white/75 hover:bg-white/[0.07] hover:text-white"
+                }`}
+              >
+                <span className="inline-flex items-center gap-3">
+                  <item.icon className="w-4 h-4 shrink-0" />
+                  <span>{item.label}</span>
+                </span>
+                {item.badge ? (
+                  <span
+                    className={`font-num text-[11px] px-2 py-0.5 rounded-full ${
+                      active
+                        ? "bg-[#121212]/15 text-[#121212] font-bold"
+                        : item.badge.includes("new")
+                        ? "bg-[#C9A227] text-[#121212] font-bold"
+                        : "bg-white/10 text-white/75"
+                    }`}
+                  >
+                    {item.badge}
+                  </span>
+                ) : null}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="p-4 border-t border-white/10 space-y-2.5">
+          <div className="px-3 py-2 rounded-xl bg-white/[0.05] text-[11px] text-white/70 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+            <span className="truncate">{storageLabel}</span>
+          </div>
+
+          <Link
+            href="/"
+            target="_blank"
+            className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition-colors"
+          >
+            <span>Open Live Website</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </Link>
+
+          <button
+            type="button"
+            onClick={handleSignOut}
+            className="w-full flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs text-white/65 hover:text-white hover:bg-white/5 transition-colors"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span>Log Out</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="flex-1 lg:pl-64 flex flex-col min-h-screen">
+        {/* Top Header Bar */}
+        <header className="sticky top-0 z-20 bg-white border-b border-gray-200 px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="lg:hidden flex items-center gap-2 pr-2 border-r border-gray-200">
+              <Image
+                src="/img/logo.png"
+                alt="Zamra"
+                width={608}
+                height={367}
+                className="h-7 w-auto object-contain bg-[#121212] rounded-md px-1.5 py-0.5"
+              />
+            </div>
+            <h1 className="text-base sm:text-lg font-bold text-gray-900">
+              {activeSection === "overview" && "Dashboard Home"}
+              {activeSection === "gallery" && "Gallery Photos"}
+              {activeSection === "blog" &&
+                (blogEditorOpen ? "Blog Post Editor" : "Blog Posts")}
+              {activeSection === "enquiries" && "Customer Enquiries"}
+              {activeSection === "chat" && "Chatbot Questions"}
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={openNewPost}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-xs sm:text-sm font-semibold shadow-gold transition-all"
+              onClick={openAddGalleryModal}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-900 text-xs font-semibold transition-colors"
             >
-              <Plus className="w-4 h-4" />
-              <span>New Blog Article</span>
+              <ImagePlus className="w-4 h-4 text-[#8A6D12]" />
+              <span>+ Add Photo</span>
             </button>
 
-            <Link
-              href="/blog"
-              target="_blank"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-medium text-white transition-colors"
+            <button
+              type="button"
+              onClick={openNewBlogPost}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C9A227] hover:bg-[#B8961F] text-[#121212] text-xs font-semibold transition-colors"
             >
-              <span>Live Blog</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </Link>
+              <Plus className="w-4 h-4" />
+              <span>New Blog Post</span>
+            </button>
 
             <button
               type="button"
               onClick={loadWorkspaceData}
-              title="Refresh data"
-              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 inline-flex items-center justify-center text-white transition-colors"
+              title="Refresh"
+              aria-label="Refresh data"
+              className="w-9 h-9 rounded-xl border border-gray-200 hover:bg-gray-50 inline-flex items-center justify-center text-gray-600"
             >
               <RefreshCw
                 className={`w-4 h-4 ${loadingData ? "animate-spin" : ""}`}
               />
             </button>
 
-            <button
-              type="button"
-              onClick={handleSignOut}
-              title="Sign out"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/15 hover:border-red-400/60 text-xs text-white/75 hover:text-white transition-colors"
+            <Link
+              href="/"
+              target="_blank"
+              className="lg:hidden w-9 h-9 rounded-xl border border-gray-200 inline-flex items-center justify-center text-gray-700"
+              title="Open Website"
             >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>Sign Out</span>
-            </button>
+              <ExternalLink className="w-4 h-4" />
+            </Link>
           </div>
+        </header>
+
+        {/* Mobile Section Switcher Tabs */}
+        <div className="lg:hidden bg-white border-b border-gray-200 px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          {navItems.map((item) => {
+            const active = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveSection(item.id);
+                  if (item.id !== "blog") setBlogEditorOpen(false);
+                }}
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold ${
+                  active
+                    ? "bg-[#121212] text-white"
+                    : "bg-gray-100 text-gray-700"
+                }`}
+              >
+                <item.icon className="w-3.5 h-3.5" />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Toast Notification */}
-        {toast ? (
-          <div className="rounded-xl bg-emerald-950 text-emerald-200 border border-emerald-500/40 px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>{toast}</span>
-            </span>
-            <button
-              type="button"
-              onClick={() => setToast("")}
-              aria-label="Dismiss notification"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        ) : null}
-
-        {/* Workspace Navigation Tabs */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-zamra-border pb-4">
-          <button
-            type="button"
-            onClick={() => setActiveTab("blog")}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-              activeTab === "blog"
-                ? "bg-zamra-gold text-[#121212] shadow-gold"
-                : "bg-zamra-surface border border-zamra-border text-zamra-muted hover:text-zamra-text"
-            }`}
-          >
-            <PenSquare className="w-4 h-4" />
-            <span>Blog Editor &amp; Articles ({posts.length})</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab("enquiries");
-              setEditingOpen(false);
-            }}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-              activeTab === "enquiries"
-                ? "bg-zamra-gold text-[#121212] shadow-gold"
-                : "bg-zamra-surface border border-zamra-border text-zamra-muted hover:text-zamra-text"
-            }`}
-          >
-            <Inbox className="w-4 h-4" />
-            <span>Enquiries Inbox ({enquiries.length})</span>
-            {newEnquiryCount > 0 ? (
-              <span className="px-2 py-0.5 rounded-full bg-[#121212] text-zamra-gold-light text-[11px]">
-                {newEnquiryCount} new
+        {/* Workspace Body */}
+        <div className="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto space-y-6">
+          {/* Toast Banner */}
+          {toast ? (
+            <div className="rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 shadow-sm">
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>{toast}</span>
               </span>
-            ) : null}
-          </button>
+              <button
+                type="button"
+                onClick={() => setToast("")}
+                aria-label="Close alert"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          ) : null}
 
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab("chat");
-              setEditingOpen(false);
-            }}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-              activeTab === "chat"
-                ? "bg-zamra-gold text-[#121212] shadow-gold"
-                : "bg-zamra-surface border border-zamra-border text-zamra-muted hover:text-zamra-text"
-            }`}
-          >
-            <MessageSquareText className="w-4 h-4" />
-            <span>Chat Concierge Logs ({chatLogs.length})</span>
-          </button>
-        </div>
-
-        {/* ================================================================= */}
-        {/* TAB 1: BLOG EDITING WINDOW & ARTICLE LIBRARY                      */}
-        {/* ================================================================= */}
-        {activeTab === "blog" ? (
-          editingOpen ? (
-            <div className="space-y-6">
-              {/* Editor Top Toolbar */}
-              <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-4 sm:p-5 shadow-card flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setEditingOpen(false)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-xs font-semibold text-zamra-text"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>All Articles</span>
-                  </button>
-
-                  <span className="text-sm font-semibold text-zamra-text">
-                    {form.id ? "Editing Article" : "New Blog Article"}
-                  </span>
-
-                  <span
-                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
-                      form.published
-                        ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                        : "bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                    }`}
-                  >
-                    {form.published ? "Published" : "Draft"}
-                  </span>
+          {/* =============================================================== */}
+          {/* SECTION 1: OVERVIEW (SIMPLE LAYMAN HOME SCREEN)                 */}
+          {/* =============================================================== */}
+          {activeSection === "overview" ? (
+            <div className="space-y-8">
+              {/* Friendly Welcome Banner */}
+              <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-1.5">
+                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
+                    Welcome to the Zamra Website Manager
+                  </h2>
+                  <p className="text-sm text-gray-600 max-w-xl">
+                    Add new event photos to the Gallery, write or edit Blog
+                    posts without any coding, and reply to customer enquiries.
+                  </p>
                 </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  {/* View Mode Switcher */}
-                  <div className="inline-flex rounded-full bg-zamra-subtle border border-zamra-border p-0.5 text-xs font-semibold">
-                    {(["write", "split", "preview"] as const).map((mode) => (
-                      <button
-                        key={mode}
-                        type="button"
-                        onClick={() => setEditorView(mode)}
-                        className={`px-3 py-1.5 rounded-full capitalize transition-colors ${
-                          editorView === mode
-                            ? "bg-[#121212] text-white"
-                            : "text-zamra-muted hover:text-zamra-text"
-                        }`}
-                      >
-                        {mode === "split" ? "Split Window" : mode}
-                      </button>
-                    ))}
-                  </div>
-
-                  {form.slug && form.id ? (
-                    <Link
-                      href={`/blog/${form.slug}`}
-                      target="_blank"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-xs font-semibold text-zamra-text"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>Open Page</span>
-                    </Link>
-                  ) : null}
-
+                <div className="flex flex-wrap gap-3 shrink-0">
                   <button
                     type="button"
-                    disabled={savingPost}
-                    onClick={() => saveArticle(false)}
-                    className="px-4 py-2 rounded-full bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-xs font-semibold text-zamra-text disabled:opacity-50"
+                    onClick={openAddGalleryModal}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#121212] hover:bg-[#262626] text-white text-sm font-semibold transition-colors"
                   >
-                    Save as Draft
+                    <ImagePlus className="w-4 h-4 text-[#DFBD4B]" />
+                    <span>Add Gallery Photo</span>
                   </button>
-
                   <button
                     type="button"
-                    disabled={savingPost}
-                    onClick={() => saveArticle(true)}
-                    className="px-6 py-2 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-xs sm:text-sm font-semibold shadow-gold transition-all disabled:opacity-50"
+                    onClick={openNewBlogPost}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#C9A227] hover:bg-[#B8961F] text-[#121212] text-sm font-semibold transition-colors"
                   >
-                    {savingPost
-                      ? "Saving..."
-                      : form.id
-                      ? "Publish Update"
-                      : "Publish Article"}
+                    <PenSquare className="w-4 h-4" />
+                    <span>Write Blog Post</span>
                   </button>
                 </div>
               </div>
 
-              {editorError ? (
-                <div className="rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-300 dark:border-red-700 px-4 py-3 text-xs sm:text-sm text-red-700 dark:text-red-300 font-medium">
-                  {editorError}
+              {/* 4 Clean Summary Cards */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <button
+                  type="button"
+                  onClick={() => setActiveSection("gallery")}
+                  className="text-left bg-white hover:border-[#C9A227] rounded-2xl border border-gray-200 p-5 shadow-sm transition-all"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#8A6D12] flex items-center justify-center mb-3">
+                    <ImageIcon className="w-5 h-5" />
+                  </div>
+                  <div className="font-num text-3xl font-bold text-gray-900">
+                    {galleryItems.length}
+                  </div>
+                  <div className="text-sm font-semibold text-gray-800 mt-0.5">
+                    Gallery Photos
+                  </div>
+                  <div className="text-xs text-gray-500 mt-1">
+                    Click to upload or edit photos &rarr;
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveSection("blog")}
+                  className="text-left bg-white hover:border-[#C9A227] rounded-2xl border border-gray-200 p-5 shadow-sm transition-all"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-3">
+                    <PenSquare className="w-5 h-5" />
+                  </div>
+                  <div className="font-num text-3xl font-bold text-gray-900">
+                    {posts.length}
+                  </div>
+                  <div className="text-sm font-semibold text-gray-800 mt-0.5">
+                    Blog Posts
+                  </div>
+                  <div className="text-xs text-gray-500 mt-1">
+                    Click to write or edit articles &rarr;
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveSection("enquiries")}
+                  className="text-left bg-white hover:border-[#C9A227] rounded-2xl border border-gray-200 p-5 shadow-sm transition-all"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
+                    <Inbox className="w-5 h-5" />
+                  </div>
+                  <div className="font-num text-3xl font-bold text-gray-900">
+                    {enquiries.length}
+                  </div>
+                  <div className="text-sm font-semibold text-gray-800 mt-0.5">
+                    Customer Enquiries
+                  </div>
+                  <div className="text-xs text-emerald-700 font-medium mt-1">
+                    {newEnquiryCount > 0
+                      ? `${newEnquiryCount} new waiting for reply →`
+                      : "View booking requests →"}
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveSection("chat")}
+                  className="text-left bg-white hover:border-[#C9A227] rounded-2xl border border-gray-200 p-5 shadow-sm transition-all"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center mb-3">
+                    <MessageSquareText className="w-5 h-5" />
+                  </div>
+                  <div className="font-num text-3xl font-bold text-gray-900">
+                    {chatLogs.length}
+                  </div>
+                  <div className="text-sm font-semibold text-gray-800 mt-0.5">
+                    Chatbot Questions
+                  </div>
+                  <div className="text-xs text-gray-500 mt-1">
+                    English &amp; മലയാളം chats &rarr;
+                  </div>
+                </button>
+              </div>
+
+              {/* Recent Enquiries Quick View */}
+              <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-base font-bold text-gray-900">
+                    Latest Customer Enquiries
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSection("enquiries")}
+                    className="text-xs font-semibold text-[#8A6D12] hover:underline"
+                  >
+                    View all enquiries &rarr;
+                  </button>
                 </div>
-              ) : null}
 
-              {/* Article Metadata & Cover Image Setup */}
-              <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-6 sm:p-8 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-7">
-                <div className="lg:col-span-8 space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
-                    <div className="sm:col-span-8 space-y-1.5">
-                      <label className="block text-xs font-semibold uppercase tracking-[0.12em] text-zamra-muted">
-                        Article Title *
-                      </label>
-                      <input
-                        type="text"
-                        value={form.title}
-                        onChange={(e) => {
-                          const nextTitle = e.target.value;
-                          setForm((prev) => ({
-                            ...prev,
-                            title: nextTitle,
-                            slug: slugManuallyEdited
-                              ? prev.slug
-                              : clientSlugify(nextTitle)
-                          }));
-                        }}
-                        placeholder="e.g. Hosting a 3,000-Guest Wedding Reception in North Kalamassery"
-                        className="w-full px-4 py-2.5 rounded-xl bg-zamra-bg border border-zamra-border text-base font-medium text-zamra-text focus:outline-none focus:border-zamra-gold"
-                      />
-                    </div>
-
-                    <div className="sm:col-span-4 space-y-1.5">
-                      <label className="block text-xs font-semibold uppercase tracking-[0.12em] text-zamra-muted">
-                        Category
-                      </label>
-                      <select
-                        value={form.category}
-                        onChange={(e) =>
-                          setForm((prev) => ({
-                            ...prev,
-                            category: e.target.value as BlogCategory
-                          }))
-                        }
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-zamra-bg border border-zamra-border text-sm text-zamra-text focus:outline-none focus:border-zamra-gold"
+                {enquiries.length === 0 ? (
+                  <p className="text-sm text-gray-500 py-4">
+                    No customer enquiries yet. New form and chatbot requests
+                    will appear here automatically.
+                  </p>
+                ) : (
+                  <div className="divide-y divide-gray-100">
+                    {enquiries.slice(0, 4).map((enq) => (
+                      <div
+                        key={enq.id}
+                        className="py-3 flex flex-wrap items-center justify-between gap-3"
                       >
-                        {BLOG_CATEGORIES.map((cat) => (
-                          <option key={cat} value={cat}>
-                            {cat}
-                          </option>
-                        ))}
-                      </select>
+                        <div>
+                          <div className="text-sm font-semibold text-gray-900">
+                            {enq.fullName}{" "}
+                            <span className="font-num font-normal text-gray-500">
+                              &bull; {enq.phone}
+                            </span>
+                          </div>
+                          <div className="text-xs text-gray-500 capitalize">
+                            {enq.occasion || "General Enquiry"} &bull; Date:{" "}
+                            {enq.eventDate || "Flexible"}
+                          </div>
+                        </div>
+                        <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-800">
+                          {ENQUIRY_STATUS_LABELS[enq.status || "new"]}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          ) : null}
+
+          {/* =============================================================== */}
+          {/* SECTION 2: GALLERY PHOTOS MANAGER                               */}
+          {/* =============================================================== */}
+          {activeSection === "gallery" ? (
+            <div className="space-y-6">
+              <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-lg font-bold text-gray-900">
+                    Website Event Gallery ({galleryItems.length} Photos)
+                  </h2>
+                  <p className="text-sm text-gray-600">
+                    Upload new photos from weddings, conferences, or exhibitions
+                    directly to the{" "}
+                    <Link
+                      href="/gallery"
+                      target="_blank"
+                      className="text-[#8A6D12] font-semibold underline"
+                    >
+                      live Gallery page
+                    </Link>
+                    .
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={openAddGalleryModal}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#C9A227] hover:bg-[#B8961F] text-[#121212] text-sm font-semibold shrink-0 shadow-sm transition-colors"
+                >
+                  <ImagePlus className="w-4 h-4" />
+                  <span>Add Photo to Gallery</span>
+                </button>
+              </div>
+
+              {/* Category Filter Tabs */}
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setGalleryFilter("all")}
+                  className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
+                    galleryFilter === "all"
+                      ? "bg-[#121212] text-white"
+                      : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-50"
+                  }`}
+                >
+                  All Photos ({galleryItems.length})
+                </button>
+                {GALLERY_CATEGORIES.map((cat) => {
+                  const count = galleryItems.filter(
+                    (g) => g.category === cat.key
+                  ).length;
+                  return (
+                    <button
+                      key={cat.key}
+                      type="button"
+                      onClick={() => setGalleryFilter(cat.key)}
+                      className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
+                        galleryFilter === cat.key
+                          ? "bg-[#121212] text-white"
+                          : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-50"
+                      }`}
+                    >
+                      {cat.label} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Photo Cards Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {visibleGallery.map((photo) => (
+                  <div
+                    key={photo.id}
+                    className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="relative aspect-[3/2] bg-gray-900">
+                        <Image
+                          src={photo.webp || photo.src}
+                          alt={photo.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                          className="object-cover"
+                        />
+                        <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-black/75 text-white text-[11px] font-medium">
+                          {photo.occasionLabel}
+                        </span>
+                      </div>
+                      <div className="p-4 space-y-1">
+                        <div className="text-[11px] font-semibold text-[#8A6D12]">
+                          {photo.hall}
+                        </div>
+                        <h3 className="text-sm font-bold text-gray-900 leading-snug">
+                          {photo.title}
+                        </h3>
+                        <p className="text-xs text-gray-500 line-clamp-2">
+                          {photo.caption}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="px-4 py-3 bg-gray-50 border-t border-gray-100 flex items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => openEditGalleryModal(photo)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-gray-200 hover:border-gray-300 text-xs font-semibold text-gray-800"
+                      >
+                        <PenSquare className="w-3.5 h-3.5" />
+                        <span>Edit Details</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteGalleryPhoto(photo)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Remove</span>
+                      </button>
                     </div>
                   </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-semibold uppercase tracking-[0.12em] text-zamra-muted">
-                        URL Slug (/blog/...)
-                      </label>
-                      <input
-                        type="text"
-                        value={form.slug}
-                        onChange={(e) => {
-                          setSlugManuallyEdited(true);
-                          setForm((prev) => ({
-                            ...prev,
-                            slug: clientSlugify(e.target.value)
-                          }));
-                        }}
-                        placeholder="auto-generated-from-title"
-                        className="w-full px-3.5 py-2 rounded-xl bg-zamra-bg border border-zamra-border text-xs font-mono text-zamra-text focus:outline-none focus:border-zamra-gold"
-                      />
-                    </div>
+          {/* =============================================================== */}
+          {/* SECTION 3: LAYMAN ZERO-CODE BLOG EDITOR & POSTS LIST            */}
+          {/* =============================================================== */}
+          {activeSection === "blog" ? (
+            blogEditorOpen ? (
+              <div className="space-y-6">
+                {/* Sticky Simple Top Action Bar */}
+                <div className="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setBlogEditorOpen(false)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                    <span>Back to Blog Posts</span>
+                  </button>
 
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-semibold uppercase tracking-[0.12em] text-zamra-muted">
-                        Tags (comma-separated)
-                      </label>
-                      <input
-                        type="text"
-                        value={form.tagsInput}
-                        onChange={(e) =>
-                          setForm((prev) => ({
-                            ...prev,
-                            tagsInput: e.target.value
-                          }))
-                        }
-                        placeholder="Weddings, Stage Décor, Kalamassery"
-                        className="w-full px-3.5 py-2 rounded-xl bg-zamra-bg border border-zamra-border text-xs text-zamra-text focus:outline-none focus:border-zamra-gold"
-                      />
-                    </div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setBlogPreviewOpen(true)}
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-800"
+                    >
+                      <Eye className="w-4 h-4" />
+                      <span>Preview Article</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={savingPost}
+                      onClick={() => saveBlogArticle(false)}
+                      className="px-4 py-2.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-700 disabled:opacity-50"
+                    >
+                      Save as Draft
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={savingPost}
+                      onClick={() => saveBlogArticle(true)}
+                      className="px-6 py-2.5 rounded-xl bg-[#C9A227] hover:bg-[#B8961F] text-[#121212] text-xs sm:text-sm font-bold shadow-sm disabled:opacity-50"
+                    >
+                      {savingPost ? "Saving..." : "Publish to Website"}
+                    </button>
+                  </div>
+                </div>
+
+                {blogError ? (
+                  <div className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700 font-medium">
+                    {blogError}
+                  </div>
+                ) : null}
+
+                {/* Step 1: Basic Details & Cover Photo */}
+                <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-6">
+                  <div className="border-b border-gray-100 pb-3">
+                    <h2 className="text-base font-bold text-gray-900">
+                      1. Main Details &amp; Cover Photo
+                    </h2>
+                    <p className="text-xs text-gray-500">
+                      Fill in the title, choose a category, and pick a main
+                      photo for your article.
+                    </p>
                   </div>
 
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold uppercase tracking-[0.12em] text-zamra-muted">
-                      Subtitle (shown below headline)
-                    </label>
-                    <input
-                      type="text"
-                      value={form.subtitle}
-                      onChange={(e) =>
-                        setForm((prev) => ({
-                          ...prev,
-                          subtitle: e.target.value
-                        }))
-                      }
-                      placeholder="Optional editorial dek / subtitle..."
-                      className="w-full px-3.5 py-2 rounded-xl bg-zamra-bg border border-zamra-border text-sm text-zamra-text focus:outline-none focus:border-zamra-gold"
-                    />
-                  </div>
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
+                    <div className="lg:col-span-7 space-y-4">
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-800 mb-1.5">
+                          Blog Title <span className="text-red-500">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={blogForm.title}
+                          onChange={(e) =>
+                            setBlogForm((prev) => ({
+                              ...prev,
+                              title: e.target.value
+                            }))
+                          }
+                          placeholder="Example: How We Styled a Grand Reception at Zamra"
+                          className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-base font-semibold text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227]"
+                        />
+                      </div>
 
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold uppercase tracking-[0.12em] text-zamra-muted">
-                      Card Summary / Excerpt
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={form.excerpt}
-                      onChange={(e) =>
-                        setForm((prev) => ({
-                          ...prev,
-                          excerpt: e.target.value
-                        }))
-                      }
-                      placeholder="Short 1–2 sentence summary shown on /blog cards..."
-                      className="w-full px-3.5 py-2 rounded-xl bg-zamra-bg border border-zamra-border text-sm text-zamra-text focus:outline-none focus:border-zamra-gold"
-                    />
-                  </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-semibold text-gray-800 mb-1.5">
+                            Topic / Category
+                          </label>
+                          <select
+                            value={blogForm.category}
+                            onChange={(e) =>
+                              setBlogForm((prev) => ({
+                                ...prev,
+                                category: e.target.value as BlogCategory
+                              }))
+                            }
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-300 text-sm text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227]"
+                          >
+                            {BLOG_CATEGORIES.map((cat) => (
+                              <option key={cat} value={cat}>
+                                {cat}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
-                    <div className="space-y-1">
-                      <label className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-zamra-muted">
-                        Author Name
-                      </label>
-                      <input
-                        type="text"
-                        value={form.authorName}
-                        onChange={(e) =>
-                          setForm((prev) => ({
-                            ...prev,
-                            authorName: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl bg-zamra-bg border border-zamra-border text-xs text-zamra-text"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-zamra-muted">
-                        Author Role
-                      </label>
-                      <input
-                        type="text"
-                        value={form.authorRole}
-                        onChange={(e) =>
-                          setForm((prev) => ({
-                            ...prev,
-                            authorRole: e.target.value
-                          }))
-                        }
-                        className="w-full px-3 py-2 rounded-xl bg-zamra-bg border border-zamra-border text-xs text-zamra-text"
-                      />
-                    </div>
-                    <div className="flex items-end pb-1 gap-4">
-                      <label className="inline-flex items-center gap-2 text-xs font-semibold text-zamra-text cursor-pointer">
+                        <div>
+                          <label className="block text-sm font-semibold text-gray-800 mb-1.5">
+                            Written By
+                          </label>
+                          <input
+                            type="text"
+                            value={blogForm.authorName}
+                            onChange={(e) =>
+                              setBlogForm((prev) => ({
+                                ...prev,
+                                authorName: e.target.value
+                              }))
+                            }
+                            placeholder="Zamra Team"
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-300 text-sm text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227]"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-800 mb-1.5">
+                          Short Summary{" "}
+                          <span className="text-xs font-normal text-gray-500">
+                            (1–2 lines shown on the Blog listing page)
+                          </span>
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={blogForm.excerpt}
+                          onChange={(e) =>
+                            setBlogForm((prev) => ({
+                              ...prev,
+                              excerpt: e.target.value
+                            }))
+                          }
+                          placeholder="Write a brief 1–2 sentence summary..."
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-300 text-sm text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227]"
+                        />
+                      </div>
+
+                      <label className="inline-flex items-center gap-2.5 pt-1 cursor-pointer">
                         <input
                           type="checkbox"
-                          checked={form.featured}
+                          checked={blogForm.featured}
                           onChange={(e) =>
-                            setForm((prev) => ({
+                            setBlogForm((prev) => ({
                               ...prev,
                               featured: e.target.checked
                             }))
                           }
-                          className="rounded accent-[#C9A227]"
+                          className="w-4 h-4 rounded accent-[#C9A227]"
                         />
-                        <span>Featured Lead Story</span>
+                        <span className="text-sm font-medium text-gray-800">
+                          Highlight as the Top Featured Story on the Blog page
+                        </span>
                       </label>
                     </div>
-                  </div>
-                </div>
 
-                {/* Cover Image Selector */}
-                <div className="lg:col-span-4 space-y-3">
-                  <label className="block text-xs font-semibold uppercase tracking-[0.12em] text-zamra-muted">
-                    Cover Photograph
-                  </label>
-                  <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#121212] border border-zamra-border">
-                    <Image
-                      src={
-                        form.coverImage ||
-                        "/img/celebrations/royal-gold-stage.webp"
-                      }
-                      alt={form.coverAlt || "Cover preview"}
-                      fill
-                      sizes="400px"
-                      className="object-cover"
-                    />
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setPhotoModalMode("cover")}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-xs font-semibold text-zamra-text"
-                    >
-                      <ImagePlus className="w-3.5 h-3.5 text-zamra-gold-deep" />
-                      <span>Zamra Library</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      disabled={uploadingCover}
-                      onClick={() => fileInputRef.current?.click()}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-xs font-semibold text-zamra-text disabled:opacity-50"
-                    >
-                      <Upload className="w-3.5 h-3.5 text-zamra-gold-deep" />
-                      <span>
-                        {uploadingCover ? "Uploading..." : "Upload Photo"}
-                      </span>
-                    </button>
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp,image/avif"
-                      onChange={handleImageFileUpload}
-                      className="hidden"
-                    />
-                  </div>
-
-                  <input
-                    type="text"
-                    value={form.coverImage}
-                    onChange={(e) =>
-                      setForm((prev) => ({
-                        ...prev,
-                        coverImage: e.target.value
-                      }))
-                    }
-                    placeholder="/img/celebrations/royal-gold-stage.webp"
-                    aria-label="Cover image path or URL"
-                    className="w-full px-3 py-1.5 rounded-xl bg-zamra-bg border border-zamra-border text-[11px] font-mono text-zamra-muted focus:outline-none focus:border-zamra-gold"
-                  />
-                </div>
-              </div>
-
-              {/* Split-Pane Editing & Live Preview Window */}
-              <div className="rounded-2xl bg-zamra-surface border border-zamra-border shadow-card overflow-hidden">
-                {/* Formatting Toolbar */}
-                <div className="px-4 py-3 bg-zamra-subtle border-b border-zamra-border flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertMarkdownSnippet("\n## ", "\n", "Section Heading")
-                      }
-                      title="Insert Heading 2"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-xs font-medium text-zamra-text"
-                    >
-                      <Heading2 className="w-3.5 h-3.5" />
-                      <span>H2</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertMarkdownSnippet(
-                          "\n### ",
-                          "\n",
-                          "Subheading"
-                        )
-                      }
-                      title="Insert Heading 3"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-xs font-medium text-zamra-text"
-                    >
-                      <Heading3 className="w-3.5 h-3.5" />
-                      <span>H3</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertMarkdownSnippet("**", "**", "important phrase")
-                      }
-                      title="Bold"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-xs font-medium text-zamra-text"
-                    >
-                      <Bold className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertMarkdownSnippet("*", "*", "emphasis")
-                      }
-                      title="Italic"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-xs font-medium text-zamra-text"
-                    >
-                      <Italic className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertMarkdownSnippet(
-                          '\n> "',
-                          '"\n',
-                          "Memorable editorial pull-quote here."
-                        )
-                      }
-                      title="Insert Gold Pull-Quote"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-xs font-medium text-zamra-text"
-                    >
-                      <Quote className="w-3.5 h-3.5 text-zamra-gold-deep" />
-                      <span>Quote</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertMarkdownSnippet(
-                          "\n- ",
-                          "\n- Second point\n",
-                          "First highlight"
-                        )
-                      }
-                      title="Insert Bullet List"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-xs font-medium text-zamra-text"
-                    >
-                      <List className="w-3.5 h-3.5" />
-                      <span>List</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPhotoModalMode("inline")}
-                      title="Insert Approved Zamra Photograph"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-xs font-medium text-zamra-text"
-                    >
-                      <ImagePlus className="w-3.5 h-3.5 text-zamra-gold-deep" />
-                      <span>Insert Photo</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertMarkdownSnippet(
-                          "\n:::callout\n",
-                          "\n:::\n",
-                          "Schedule a private walkthrough of Zamra International in North Kalamassery with our events desk."
-                        )
-                      }
-                      title="Insert Concierge Invitation Box"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-xs font-medium text-zamra-text"
-                    >
-                      <Sparkles className="w-3.5 h-3.5 text-zamra-gold-deep" />
-                      <span>Callout</span>
-                    </button>
-                  </div>
-
-                  <div className="text-xs text-zamra-muted">
-                    {wordCount} words &bull; ~{estimatedReadMin} min read
-                  </div>
-                </div>
-
-                {/* Editor + Live Preview Columns */}
-                <div
-                  className={`grid grid-cols-1 ${
-                    editorView === "split" ? "lg:grid-cols-2" : ""
-                  } divide-y lg:divide-y-0 lg:divide-x divide-zamra-border`}
-                >
-                  {editorView !== "preview" ? (
-                    <div className="p-4 sm:p-6">
-                      <textarea
-                        ref={contentRef}
-                        rows={22}
-                        value={form.content}
-                        onChange={(e) =>
-                          setForm((prev) => ({
-                            ...prev,
-                            content: e.target.value
-                          }))
-                        }
-                        placeholder="Write your article using the toolbar above..."
-                        className="w-full min-h-[480px] bg-transparent text-sm sm:text-[15px] leading-relaxed text-zamra-text font-mono focus:outline-none resize-y"
-                      />
-                    </div>
-                  ) : null}
-
-                  {editorView !== "write" ? (
-                    <div className="p-6 sm:p-8 bg-zamra-bg max-h-[680px] overflow-y-auto space-y-6">
-                      <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zamra-gold-deep">
-                        Live Editorial Preview &bull; {form.category}
+                    {/* Easy Cover Photo Box */}
+                    <div className="lg:col-span-5 space-y-3">
+                      <label className="block text-sm font-semibold text-gray-800">
+                        Main Cover Photo
+                      </label>
+                      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-gray-900 border border-gray-200">
+                        <Image
+                          src={
+                            blogForm.coverImage ||
+                            "/img/celebrations/royal-gold-stage.webp"
+                          }
+                          alt="Cover preview"
+                          fill
+                          sizes="420px"
+                          className="object-cover"
+                        />
                       </div>
-                      <h2 className="font-display text-2xl sm:text-4xl font-medium leading-tight text-zamra-text">
-                        {form.title || "Untitled Zamra Article"}
-                      </h2>
-                      {form.subtitle ? (
-                        <p className="text-sm sm:text-base text-zamra-muted">
-                          {form.subtitle}
-                        </p>
-                      ) : null}
-                      <ArticleBodyRenderer content={form.content} />
-                    </div>
-                  ) : null}
-                </div>
-              </div>
-            </div>
-          ) : (
-            /* Blog Articles Management List */
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {posts.map((post) => (
-                <div
-                  key={post.id}
-                  className="rounded-2xl bg-zamra-surface border border-zamra-border shadow-card overflow-hidden flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="relative aspect-[16/9] bg-[#121212]">
-                      <Image
-                        src={post.coverImage}
-                        alt={post.coverAlt || post.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover"
-                      />
-                      <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                        <span
-                          className={`px-3 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md ${
-                            post.published
-                              ? "bg-emerald-950/85 text-emerald-300 border border-emerald-400/35"
-                              : "bg-amber-950/85 text-amber-300 border border-amber-400/35"
-                          }`}
+
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <button
+                          type="button"
+                          disabled={uploadingBlogImg}
+                          onClick={() => blogCoverFileRef.current?.click()}
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#121212] hover:bg-[#242424] text-white text-xs font-semibold disabled:opacity-50"
                         >
-                          {post.published ? "Published" : "Draft"}
-                        </span>
-                        {post.featured ? (
-                          <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#121212]/85 text-zamra-gold-light border border-zamra-gold/45">
-                            Featured Lead
+                          <Upload className="w-3.5 h-3.5 text-[#DFBD4B]" />
+                          <span>
+                            {uploadingBlogImg
+                              ? "Uploading..."
+                              : "Upload from Device"}
                           </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPhotoPickerTarget({ kind: "cover" })
+                          }
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-semibold"
+                        >
+                          <FolderOpen className="w-3.5 h-3.5 text-[#8A6D12]" />
+                          <span>Pick from Gallery</span>
+                        </button>
+                      </div>
+
+                      <input
+                        ref={blogCoverFileRef}
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          const f = e.target.files?.[0];
+                          if (f) {
+                            uploadImageForBlog(f, (url) =>
+                              setBlogForm((prev) => ({
+                                ...prev,
+                                coverImage: url
+                              }))
+                            );
+                          }
+                          e.target.value = "";
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Step 2: Zero-Code Visual Content Sections */}
+                <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-5">
+                  <div className="border-b border-gray-100 pb-3">
+                    <h2 className="text-base font-bold text-gray-900">
+                      2. Write Your Article Content
+                    </h2>
+                    <p className="text-xs text-gray-500">
+                      Type directly in the boxes below. Use the buttons at the
+                      bottom to add headings, paragraphs, photos, or bullet
+                      points—no coding needed.
+                    </p>
+                  </div>
+
+                  {/* Hidden file input for inline block photo upload */}
+                  <input
+                    ref={blogBlockFileRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      const targetId = uploadTargetBlockId;
+                      if (f && targetId) {
+                        uploadImageForBlog(f, (url) =>
+                          updateVisualBlock(targetId, (b) =>
+                            b.type === "image" ? { ...b, src: url } : b
+                          )
+                        );
+                      }
+                      e.target.value = "";
+                    }}
+                  />
+
+                  <div className="space-y-4">
+                    {blogForm.blocks.map((block, index) => (
+                      <div
+                        key={block.id}
+                        className="rounded-xl border border-gray-200 bg-gray-50/70 p-4 space-y-3"
+                      >
+                        {/* Block Header Controls */}
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                            {block.type === "heading" && "Section Heading"}
+                            {block.type === "subheading" && "Small Heading"}
+                            {block.type === "paragraph" && "Paragraph"}
+                            {block.type === "image" && "Photo inside Article"}
+                            {block.type === "list" && "Bullet Points List"}
+                            {block.type === "quote" && "Highlighted Quote"}
+                            {block.type === "callout" &&
+                              "Booking Invitation Box"}
+                          </span>
+
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              disabled={index === 0}
+                              onClick={() => moveVisualBlock(index, -1)}
+                              title="Move up"
+                              className="w-7 h-7 rounded-lg bg-white border border-gray-200 inline-flex items-center justify-center text-gray-600 hover:text-black disabled:opacity-35"
+                            >
+                              <ArrowUp className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              disabled={index === blogForm.blocks.length - 1}
+                              onClick={() => moveVisualBlock(index, 1)}
+                              title="Move down"
+                              className="w-7 h-7 rounded-lg bg-white border border-gray-200 inline-flex items-center justify-center text-gray-600 hover:text-black disabled:opacity-35"
+                            >
+                              <ArrowDown className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => removeVisualBlock(block.id)}
+                              title="Remove section"
+                              className="w-7 h-7 rounded-lg bg-white border border-gray-200 inline-flex items-center justify-center text-red-600 hover:bg-red-50"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Block Input UI */}
+                        {block.type === "heading" ||
+                        block.type === "subheading" ? (
+                          <input
+                            type="text"
+                            value={block.text}
+                            onChange={(e) =>
+                              updateVisualBlock(block.id, (b) =>
+                                b.type === "heading" || b.type === "subheading"
+                                  ? { ...b, text: e.target.value }
+                                  : b
+                              )
+                            }
+                            placeholder="Type section heading..."
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-base font-bold text-gray-900 focus:outline-none focus:border-[#C9A227]"
+                          />
+                        ) : null}
+
+                        {block.type === "paragraph" ? (
+                          <textarea
+                            rows={4}
+                            value={block.text}
+                            onChange={(e) =>
+                              updateVisualBlock(block.id, (b) =>
+                                b.type === "paragraph"
+                                  ? { ...b, text: e.target.value }
+                                  : b
+                              )
+                            }
+                            placeholder="Type your paragraph here..."
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-sm leading-relaxed text-gray-900 focus:outline-none focus:border-[#C9A227]"
+                          />
+                        ) : null}
+
+                        {block.type === "quote" ? (
+                          <textarea
+                            rows={2}
+                            value={block.text}
+                            onChange={(e) =>
+                              updateVisualBlock(block.id, (b) =>
+                                b.type === "quote"
+                                  ? { ...b, text: e.target.value }
+                                  : b
+                              )
+                            }
+                            placeholder="Type a memorable quote or highlight sentence..."
+                            className="w-full px-4 py-2.5 rounded-xl bg-white border-l-4 border-[#C9A227] border border-gray-300 text-sm italic text-gray-900 focus:outline-none"
+                          />
+                        ) : null}
+
+                        {block.type === "callout" ? (
+                          <textarea
+                            rows={2}
+                            value={block.text}
+                            onChange={(e) =>
+                              updateVisualBlock(block.id, (b) =>
+                                b.type === "callout"
+                                  ? { ...b, text: e.target.value }
+                                  : b
+                              )
+                            }
+                            placeholder="Invitation message shown above Enquire & Book Tour buttons..."
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-amber-50/60 border border-amber-300 text-sm text-gray-900 focus:outline-none"
+                          />
+                        ) : null}
+
+                        {block.type === "list" ? (
+                          <div className="space-y-2">
+                            {block.items.map((item, itemIdx) => (
+                              <div
+                                key={itemIdx}
+                                className="flex items-center gap-2"
+                              >
+                                <span className="w-2 h-2 rounded-full bg-[#C9A227] shrink-0" />
+                                <input
+                                  type="text"
+                                  value={item}
+                                  onChange={(e) =>
+                                    updateVisualBlock(block.id, (b) => {
+                                      if (b.type !== "list") return b;
+                                      const next = [...b.items];
+                                      next[itemIdx] = e.target.value;
+                                      return { ...b, items: next };
+                                    })
+                                  }
+                                  placeholder={`Bullet point ${itemIdx + 1}...`}
+                                  className="flex-1 px-3.5 py-2 rounded-xl bg-white border border-gray-300 text-sm text-gray-900 focus:outline-none focus:border-[#C9A227]"
+                                />
+                                {block.items.length > 1 ? (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      updateVisualBlock(block.id, (b) =>
+                                        b.type === "list"
+                                          ? {
+                                              ...b,
+                                              items: b.items.filter(
+                                                (_, idx) => idx !== itemIdx
+                                              )
+                                            }
+                                          : b
+                                      )
+                                    }
+                                    className="text-xs text-gray-400 hover:text-red-600 px-1.5"
+                                  >
+                                    Remove
+                                  </button>
+                                ) : null}
+                              </div>
+                            ))}
+                            <button
+                              type="button"
+                              onClick={() =>
+                                updateVisualBlock(block.id, (b) =>
+                                  b.type === "list"
+                                    ? { ...b, items: [...b.items, ""] }
+                                    : b
+                                )
+                              }
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#8A6D12] hover:underline pt-1"
+                            >
+                              <Plus className="w-3.5 h-3.5" />
+                              <span>Add another bullet point</span>
+                            </button>
+                          </div>
+                        ) : null}
+
+                        {block.type === "image" ? (
+                          <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                            <div className="sm:col-span-5 relative aspect-[16/10] rounded-xl overflow-hidden bg-gray-900 border border-gray-200">
+                              <Image
+                                src={block.src}
+                                alt={block.caption || "Article photo"}
+                                fill
+                                sizes="300px"
+                                className="object-cover"
+                              />
+                            </div>
+                            <div className="sm:col-span-7 space-y-2.5">
+                              <div className="flex flex-wrap gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setUploadTargetBlockId(block.id);
+                                    blogBlockFileRef.current?.click();
+                                  }}
+                                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#121212] text-white text-xs font-semibold"
+                                >
+                                  <Upload className="w-3.5 h-3.5 text-[#DFBD4B]" />
+                                  <span>Upload Photo</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setPhotoPickerTarget({
+                                      kind: "block",
+                                      blockId: block.id
+                                    })
+                                  }
+                                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-gray-300 text-xs font-semibold text-gray-800"
+                                >
+                                  <FolderOpen className="w-3.5 h-3.5 text-[#8A6D12]" />
+                                  <span>Choose from Gallery</span>
+                                </button>
+                              </div>
+                              <input
+                                type="text"
+                                value={block.caption}
+                                onChange={(e) =>
+                                  updateVisualBlock(block.id, (b) =>
+                                    b.type === "image"
+                                      ? { ...b, caption: e.target.value }
+                                      : b
+                                  )
+                                }
+                                placeholder="Optional caption under this photo..."
+                                className="w-full px-3.5 py-2 rounded-xl bg-white border border-gray-300 text-xs text-gray-800 focus:outline-none focus:border-[#C9A227]"
+                              />
+                            </div>
+                          </div>
                         ) : null}
                       </div>
-                    </div>
-
-                    <div className="p-6 space-y-2.5">
-                      <div className="text-xs font-semibold text-zamra-gold-deep">
-                        {post.category} &bull; {post.readTimeMinutes} min read
-                      </div>
-                      <h2 className="font-display text-xl sm:text-2xl font-medium text-zamra-text leading-snug">
-                        {post.title}
-                      </h2>
-                      <p className="text-xs sm:text-sm text-zamra-muted line-clamp-2 leading-relaxed">
-                        {post.excerpt}
-                      </p>
-                    </div>
+                    ))}
                   </div>
 
-                  <div className="px-6 py-4 bg-zamra-subtle border-t border-zamra-border flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => openEditPost(post)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-xs font-semibold transition-colors"
-                      >
-                        <PenSquare className="w-3.5 h-3.5" />
-                        <span>Edit in Window</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => togglePostQuickFlag(post, "published")}
-                        className="px-3.5 py-2 rounded-full bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-xs font-medium text-zamra-text"
-                      >
-                        {post.published ? "Unpublish" : "Publish"}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => togglePostQuickFlag(post, "featured")}
-                        title="Toggle Featured Lead Story"
-                        className={`w-8 h-8 rounded-full border inline-flex items-center justify-center transition-colors ${
-                          post.featured
-                            ? "bg-zamra-gold/20 border-zamra-gold text-zamra-gold-deep"
-                            : "bg-zamra-surface border-zamra-border text-zamra-muted hover:border-zamra-gold"
-                        }`}
-                      >
-                        <Star className="w-3.5 h-3.5" />
-                      </button>
+                  {/* Easy "+ Add Content Section" Buttons */}
+                  <div className="pt-3 border-t border-gray-100">
+                    <div className="text-xs font-semibold text-gray-500 mb-2.5">
+                      Add another section to your article:
                     </div>
-
-                    <div className="flex items-center gap-1.5">
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        target="_blank"
-                        title="View article"
-                        className="w-8 h-8 rounded-full bg-zamra-surface border border-zamra-border hover:border-zamra-gold inline-flex items-center justify-center text-zamra-text"
-                      >
-                        <ArrowUpRight className="w-4 h-4" />
-                      </Link>
+                    <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
-                        onClick={() => deleteArticle(post)}
-                        title="Delete article"
-                        className="w-8 h-8 rounded-full bg-zamra-surface border border-zamra-border hover:border-red-500 hover:text-red-600 inline-flex items-center justify-center text-zamra-muted transition-colors"
+                        onClick={() => addVisualBlock("paragraph")}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Type className="w-3.5 h-3.5" />
+                        <span>+ Paragraph</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => addVisualBlock("heading")}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800"
+                      >
+                        <Heading2 className="w-3.5 h-3.5" />
+                        <span>+ Heading</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => addVisualBlock("image")}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800"
+                      >
+                        <ImagePlus className="w-3.5 h-3.5 text-[#8A6D12]" />
+                        <span>+ Photo</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => addVisualBlock("list")}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800"
+                      >
+                        <List className="w-3.5 h-3.5" />
+                        <span>+ Bullet Points</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => addVisualBlock("quote")}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800"
+                      >
+                        <Quote className="w-3.5 h-3.5 text-[#8A6D12]" />
+                        <span>+ Quote</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => addVisualBlock("callout")}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800"
+                      >
+                        <Sparkles className="w-3.5 h-3.5 text-[#8A6D12]" />
+                        <span>+ Booking Box</span>
                       </button>
                     </div>
                   </div>
                 </div>
-              ))}
-            </div>
-          )
-        ) : null}
-
-        {/* ================================================================= */}
-        {/* TAB 2: ENQUIRIES INBOX (CRM)                                      */}
-        {/* ================================================================= */}
-        {activeTab === "enquiries" ? (
-          <div className="space-y-6">
-            {/* Summary Cards */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-5">
-                <div className="text-xs text-zamra-muted">Total Enquiries</div>
-                <div className="font-display text-3xl text-zamra-text mt-1">
-                  {enquiries.length}
-                </div>
-              </div>
-              <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-5">
-                <div className="text-xs text-zamra-muted">New / Unread</div>
-                <div className="font-display text-3xl text-zamra-gold-deep mt-1">
-                  {newEnquiryCount}
-                </div>
-              </div>
-              <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-5">
-                <div className="text-xs text-zamra-muted">Venue Tours</div>
-                <div className="font-display text-3xl text-zamra-text mt-1">
-                  {
-                    enquiries.filter(
-                      (e) =>
-                        e.requestedService === "site-visit" ||
-                        e.status === "site-visit-scheduled"
-                    ).length
-                  }
-                </div>
-              </div>
-              <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-5">
-                <div className="text-xs text-zamra-muted">
-                  From Chat Concierge
-                </div>
-                <div className="font-display text-3xl text-zamra-text mt-1">
-                  {enquiries.filter((e) => e.source === "chat-engine").length}
-                </div>
-              </div>
-            </div>
-
-            {/* Filter & CSV Export Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-2">
-                {(
-                  [
-                    "all",
-                    "new",
-                    "contacted",
-                    "site-visit-scheduled",
-                    "confirmed"
-                  ] as const
-                ).map((st) => (
-                  <button
-                    key={st}
-                    type="button"
-                    onClick={() => setEnquiryFilter(st)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-                      enquiryFilter === st
-                        ? "bg-[#121212] text-white"
-                        : "bg-zamra-surface border border-zamra-border text-zamra-muted hover:text-zamra-text"
-                    }`}
-                  >
-                    {st === "all" ? "All Statuses" : ENQUIRY_STATUS_LABELS[st]}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <div className="relative flex-1 sm:w-60">
-                  <Search className="w-4 h-4 text-zamra-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="search"
-                    value={enquirySearch}
-                    onChange={(e) => setEnquirySearch(e.target.value)}
-                    placeholder="Search name, phone, ref..."
-                    className="w-full pl-9 pr-3 py-2 rounded-full bg-zamra-surface border border-zamra-border text-xs text-zamra-text focus:outline-none focus:border-zamra-gold"
-                  />
-                </div>
-                <button
-                  type="button"
-                  onClick={exportEnquiriesCsv}
-                  disabled={enquiries.length === 0}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-xs font-semibold text-zamra-text disabled:opacity-45"
-                >
-                  <Download className="w-3.5 h-3.5 text-zamra-gold-deep" />
-                  <span>Export CSV</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Enquiries Cards */}
-            {filteredEnquiries.length === 0 ? (
-              <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-12 text-center space-y-2">
-                <FileText className="w-8 h-8 text-zamra-gold-deep mx-auto" />
-                <h3 className="font-display text-2xl text-zamra-text">
-                  No enquiries recorded yet
-                </h3>
-                <p className="text-sm text-zamra-muted">
-                  Submissions from the Contact form and Bilingual Chat Concierge
-                  appear here automatically.
-                </p>
               </div>
             ) : (
-              <div className="space-y-4">
-                {filteredEnquiries.map((enq) => {
-                  const cleanDigits = enq.phone.replace(/\D/g, "");
-                  const waDigits =
-                    cleanDigits.length === 10
-                      ? `91${cleanDigits}`
-                      : cleanDigits || ZAMRA_BRAND.contact.whatsappDigits;
+              /* Clean Blog Posts List */
+              <div className="space-y-6">
+                <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <h2 className="text-lg font-bold text-gray-900">
+                      Website Blog Posts ({posts.length})
+                    </h2>
+                    <p className="text-sm text-gray-600">
+                      Click <strong>Edit Post</strong> on any article to update
+                      its text or photos, or click{" "}
+                      <strong>Write New Blog Post</strong>.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={openNewBlogPost}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#C9A227] hover:bg-[#B8961F] text-[#121212] text-sm font-semibold shrink-0 shadow-sm"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>Write New Blog Post</span>
+                  </button>
+                </div>
 
-                  return (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {posts.map((post) => (
                     <div
-                      key={enq.id}
-                      className="rounded-2xl bg-zamra-surface border border-zamra-border p-6 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+                      key={post.id}
+                      className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm flex flex-col justify-between"
                     >
-                      <div className="space-y-2">
-                        <div className="flex flex-wrap items-center gap-2 text-xs">
-                          <span className="font-mono font-semibold text-zamra-gold-deep bg-zamra-subtle px-2.5 py-0.5 rounded-md border border-zamra-border">
-                            {enq.reference}
-                          </span>
-                          <span className="px-2.5 py-0.5 rounded-full bg-zamra-subtle text-zamra-muted font-medium">
-                            {enq.source === "chat-engine"
-                              ? `Chat Concierge (${
-                                  enq.language === "ml" ? "മലയാളം" : "EN"
-                                })`
-                              : "Contact Form"}
-                          </span>
-                          <span className="text-zamra-muted">
-                            {formatDateTime(enq.createdAt)}
-                          </span>
-                        </div>
-
-                        <div className="flex flex-wrap items-baseline gap-3">
-                          <h3 className="font-display text-xl font-medium text-zamra-text">
-                            {enq.fullName}
-                          </h3>
-                          <span className="text-sm font-semibold text-zamra-text">
-                            {enq.phone}
-                          </span>
-                          {enq.email ? (
-                            <span className="text-xs text-zamra-muted">
-                              {enq.email}
+                      <div>
+                        <div className="relative aspect-[16/9] bg-gray-900">
+                          <Image
+                            src={post.coverImage}
+                            alt={post.title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                            className="object-cover"
+                          />
+                          <div className="absolute top-3 left-3 flex gap-1.5">
+                            <span
+                              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${
+                                post.published
+                                  ? "bg-emerald-600 text-white"
+                                  : "bg-amber-500 text-black"
+                              }`}
+                            >
+                              {post.published ? "Live on Website" : "Draft"}
                             </span>
-                          ) : null}
+                            {post.featured ? (
+                              <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#121212] text-[#DFBD4B]">
+                                Top Featured
+                              </span>
+                            ) : null}
+                          </div>
                         </div>
 
-                        <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-zamra-muted">
-                          <span>
-                            Occasion:{" "}
-                            <strong className="text-zamra-text capitalize">
-                              {enq.occasion || "General"}
-                            </strong>
-                          </span>
-                          <span>
-                            Preferred Date:{" "}
-                            <strong className="text-zamra-text">
-                              {enq.eventDate || "Flexible"}
-                            </strong>
-                          </span>
-                          <span>
-                            Service:{" "}
-                            <strong className="text-zamra-text">
-                              {enq.requestedService}
-                            </strong>
-                          </span>
-                          {enq.guestCount > 0 ? (
+                        <div className="p-5 space-y-1.5">
+                          <div className="text-xs font-semibold text-[#8A6D12]">
+                            {post.category}
+                          </div>
+                          <h3 className="text-base sm:text-lg font-bold text-gray-900 leading-snug">
+                            {post.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-gray-500 line-clamp-2">
+                            {post.excerpt}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="px-5 py-3.5 bg-gray-50 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => openEditBlogPost(post)}
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#121212] hover:bg-[#262626] text-white text-xs font-semibold"
+                          >
+                            <PenSquare className="w-3.5 h-3.5" />
+                            <span>Edit Post</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => togglePostFlag(post, "published")}
+                            className="px-3 py-2 rounded-xl bg-white border border-gray-200 hover:border-gray-300 text-xs font-semibold text-gray-700"
+                          >
+                            {post.published ? "Hide" : "Publish"}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => togglePostFlag(post, "featured")}
+                            title="Make top featured post"
+                            className={`w-8 h-8 rounded-xl border inline-flex items-center justify-center ${
+                              post.featured
+                                ? "bg-amber-50 border-[#C9A227] text-[#8A6D12]"
+                                : "bg-white border-gray-200 text-gray-400 hover:text-gray-700"
+                            }`}
+                          >
+                            <Star className="w-4 h-4" />
+                          </button>
+                        </div>
+
+                        <div className="flex items-center gap-1.5">
+                          <Link
+                            href={`/blog/${post.slug}`}
+                            target="_blank"
+                            title="View live post"
+                            className="w-8 h-8 rounded-xl bg-white border border-gray-200 inline-flex items-center justify-center text-gray-700 hover:text-black"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => deleteBlogPost(post)}
+                            title="Delete post"
+                            className="w-8 h-8 rounded-xl bg-white border border-gray-200 inline-flex items-center justify-center text-red-600 hover:bg-red-50"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )
+          ) : null}
+
+          {/* =============================================================== */}
+          {/* SECTION 4: CUSTOMER ENQUIRIES                                   */}
+          {/* =============================================================== */}
+          {activeSection === "enquiries" ? (
+            <div className="space-y-5">
+              <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(
+                    [
+                      "all",
+                      "new",
+                      "contacted",
+                      "site-visit-scheduled",
+                      "confirmed"
+                    ] as const
+                  ).map((st) => (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() => setEnquiryFilter(st)}
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold ${
+                        enquiryFilter === st
+                          ? "bg-[#121212] text-white"
+                          : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      }`}
+                    >
+                      {st === "all" ? "All" : ENQUIRY_STATUS_LABELS[st]}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <div className="relative flex-1 sm:w-56">
+                    <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="search"
+                      value={enquirySearch}
+                      onChange={(e) => setEnquirySearch(e.target.value)}
+                      placeholder="Search name or phone..."
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227]"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={exportEnquiriesCsv}
+                    disabled={enquiries.length === 0}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800 disabled:opacity-45"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download CSV</span>
+                  </button>
+                </div>
+              </div>
+
+              {filteredEnquiries.length === 0 ? (
+                <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center space-y-2">
+                  <FileText className="w-8 h-8 text-gray-400 mx-auto" />
+                  <h3 className="text-base font-bold text-gray-900">
+                    No customer enquiries found
+                  </h3>
+                  <p className="text-xs text-gray-500">
+                    Enquiries submitted on the website will appear here.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3.5">
+                  {filteredEnquiries.map((enq) => {
+                    const cleanDigits = enq.phone.replace(/\D/g, "");
+                    const waDigits =
+                      cleanDigits.length === 10
+                        ? `91${cleanDigits}`
+                        : cleanDigits || ZAMRA_BRAND.contact.whatsappDigits;
+
+                    return (
+                      <div
+                        key={enq.id}
+                        className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                      >
+                        <div className="space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-2 text-xs">
+                            <span className="font-num font-bold text-gray-800 bg-gray-100 px-2.5 py-0.5 rounded-md">
+                              {enq.reference}
+                            </span>
+                            <span className="px-2 py-0.5 rounded-md bg-amber-50 text-[#8A6D12] font-medium">
+                              {enq.source === "chat-engine"
+                                ? "From Chatbot"
+                                : "Contact Form"}
+                            </span>
+                            <span className="text-gray-400 font-num">
+                              {formatDateTime(enq.createdAt)}
+                            </span>
+                          </div>
+
+                          <div className="flex flex-wrap items-baseline gap-3">
+                            <h3 className="text-base font-bold text-gray-900">
+                              {enq.fullName}
+                            </h3>
+                            <span className="font-num text-sm font-semibold text-gray-700">
+                              {enq.phone}
+                            </span>
+                          </div>
+
+                          <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-600">
                             <span>
-                              Guests:{" "}
-                              <strong className="text-zamra-text">
-                                {enq.guestCount}
+                              Occasion:{" "}
+                              <strong className="text-gray-900 capitalize">
+                                {enq.occasion || "General"}
                               </strong>
                             </span>
+                            <span>
+                              Preferred Date:{" "}
+                              <strong className="font-num text-gray-900">
+                                {enq.eventDate || "Flexible"}
+                              </strong>
+                            </span>
+                          </div>
+
+                          {enq.notes ? (
+                            <p className="text-xs text-gray-700 bg-gray-50 rounded-xl px-3 py-2 border border-gray-100">
+                              {enq.notes}
+                            </p>
                           ) : null}
                         </div>
 
-                        {enq.notes ? (
-                          <p className="text-xs sm:text-sm text-zamra-muted bg-zamra-bg rounded-xl px-3.5 py-2 border border-zamra-border">
-                            {enq.notes}
-                          </p>
-                        ) : null}
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          <a
+                            href={`tel:${enq.phone}`}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800"
+                          >
+                            <Phone className="w-3.5 h-3.5" />
+                            <span>Call</span>
+                          </a>
+
+                          <a
+                            href={`https://wa.me/${waDigits}?text=${encodeURIComponent(
+                              `Hello ${enq.fullName}, thank you for your enquiry at Zamra International (Ref: ${enq.reference}).`
+                            )}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Reply on WhatsApp"
+                            title="Reply on WhatsApp"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E8E4B] hover:bg-[#17733C] text-white text-xs font-semibold"
+                          >
+                            <WhatsAppIcon className="w-4 h-4" />
+                            <span>Reply</span>
+                          </a>
+
+                          <select
+                            value={enq.status || "new"}
+                            onChange={(e) =>
+                              handleEnquiryStatusChange(
+                                enq.id,
+                                e.target.value as EnquiryStatusType
+                              )
+                            }
+                            aria-label="Enquiry status"
+                            className="px-3 py-2 rounded-xl bg-white border border-gray-300 text-xs font-semibold text-gray-900 focus:outline-none focus:border-[#C9A227]"
+                          >
+                            {(
+                              Object.keys(
+                                ENQUIRY_STATUS_LABELS
+                              ) as EnquiryStatusType[]
+                            ).map((st) => (
+                              <option key={st} value={st}>
+                                {ENQUIRY_STATUS_LABELS[st]}
+                              </option>
+                            ))}
+                          </select>
+
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteEnquiry(enq)}
+                            title="Delete enquiry"
+                            className="w-8 h-8 rounded-xl border border-gray-200 hover:bg-red-50 text-gray-400 hover:text-red-600 inline-flex items-center justify-center"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
                       </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          ) : null}
 
-                      <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                        <a
-                          href={`tel:${enq.phone}`}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-xs font-semibold text-zamra-text"
-                        >
-                          <Phone className="w-3.5 h-3.5 text-zamra-gold-deep" />
-                          <span>Call</span>
-                        </a>
-
-                        <a
-                          href={`https://wa.me/${waDigits}?text=${encodeURIComponent(
-                            `Hello ${enq.fullName}, thank you for contacting Zamra International (Ref: ${enq.reference}).`
-                          )}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#156038] hover:bg-[#1B7746] text-white text-xs font-semibold"
-                        >
-                          <span>WhatsApp Reply</span>
-                        </a>
-
-                        <select
-                          value={enq.status || "new"}
-                          onChange={(e) =>
-                            handleEnquiryStatusChange(
-                              enq.id,
-                              e.target.value as EnquiryStatusType
-                            )
-                          }
-                          aria-label="Update enquiry status"
-                          className="px-3.5 py-2 rounded-full bg-zamra-bg border border-zamra-gold/50 text-xs font-semibold text-zamra-text focus:outline-none focus:border-zamra-gold"
-                        >
-                          {(
-                            Object.keys(
-                              ENQUIRY_STATUS_LABELS
-                            ) as EnquiryStatusType[]
-                          ).map((st) => (
-                            <option key={st} value={st}>
-                              {ENQUIRY_STATUS_LABELS[st]}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        ) : null}
-
-        {/* ================================================================= */}
-        {/* TAB 3: BILINGUAL CHAT CONCIERGE ACTIVITY                          */}
-        {/* ================================================================= */}
-        {activeTab === "chat" ? (
-          <div className="space-y-4">
-            {chatLogs.length === 0 ? (
-              <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-12 text-center space-y-2">
-                <MessageSquareText className="w-8 h-8 text-zamra-gold-deep mx-auto" />
-                <h3 className="font-display text-2xl text-zamra-text">
-                  No chat conversations logged yet
-                </h3>
-                <p className="text-sm text-zamra-muted">
-                  Questions asked in English or മലയാളം via the live Zamra
-                  Concierge appear here.
-                </p>
-              </div>
-            ) : (
-              chatLogs.map((log) => (
-                <div
-                  key={log.id}
-                  className="rounded-2xl bg-zamra-surface border border-zamra-border p-5 space-y-3"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zamra-muted">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full bg-zamra-gold/20 text-zamra-gold-deep font-semibold">
+          {/* =============================================================== */}
+          {/* SECTION 5: CHATBOT QUESTIONS                                    */}
+          {/* =============================================================== */}
+          {activeSection === "chat" ? (
+            <div className="space-y-4">
+              {chatLogs.length === 0 ? (
+                <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center space-y-2">
+                  <MessageSquareText className="w-8 h-8 text-gray-400 mx-auto" />
+                  <h3 className="text-base font-bold text-gray-900">
+                    No chatbot conversations yet
+                  </h3>
+                  <p className="text-xs text-gray-500">
+                    Visitor questions in English and Malayalam appear here.
+                  </p>
+                </div>
+              ) : (
+                chatLogs.map((log) => (
+                  <div
+                    key={log.id}
+                    className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm space-y-2.5"
+                  >
+                    <div className="flex items-center justify-between text-xs text-gray-500">
+                      <span className="px-2.5 py-0.5 rounded-md bg-gray-100 text-gray-800 font-semibold">
                         {log.language === "ml" ? "മലയാളം" : "English"}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-zamra-subtle border border-zamra-border">
-                        Intent: {log.intent}
+                      <span className="font-num">
+                        {formatDateTime(log.createdAt)}
                       </span>
                     </div>
-                    <span>{formatDateTime(log.createdAt)}</span>
+                    <div className="text-sm font-bold text-gray-900">
+                      Visitor asked: &ldquo;{log.userMessage}&rdquo;
+                    </div>
+                    <div className="text-xs sm:text-sm text-gray-600 bg-gray-50 rounded-xl p-3.5 border border-gray-100 whitespace-pre-line">
+                      {log.assistantReply}
+                    </div>
                   </div>
-                  <div className="text-sm font-semibold text-zamra-text">
-                    Guest: &ldquo;{log.userMessage}&rdquo;
-                  </div>
-                  <div className="text-xs sm:text-sm text-zamra-muted bg-zamra-bg rounded-xl p-3.5 border border-zamra-border whitespace-pre-line">
-                    {log.assistantReply}
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        ) : null}
+                ))
+              )}
+            </div>
+          ) : null}
+        </div>
       </div>
 
-      {/* Approved Zamra Event Photography Picker Modal */}
-      {photoModalMode ? (
+      {/* =================================================================== */}
+      {/* MODAL 1: ADD / EDIT GALLERY PHOTO (SIMPLE 3-STEP LAYMAN WINDOW)     */}
+      {/* =================================================================== */}
+      {galleryModalOpen ? (
         <div
           role="dialog"
-          aria-label="Choose Approved Zamra Event Photo"
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center"
+          aria-modal="true"
+          aria-label={
+            editingGalleryId ? "Edit Gallery Photo" : "Add Photo to Gallery"
+          }
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm p-4 flex items-center justify-center"
         >
-          <div className="w-full max-w-4xl max-h-[85vh] rounded-2xl bg-zamra-surface border border-zamra-border shadow-2xl flex flex-col overflow-hidden">
-            <div className="px-6 py-4 bg-[#121212] text-white flex items-center justify-between">
+          <div className="w-full max-w-xl max-h-[90vh] bg-white rounded-2xl border border-gray-200 shadow-2xl flex flex-col overflow-hidden">
+            <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+              <h3 className="text-base sm:text-lg font-bold text-gray-900">
+                {editingGalleryId
+                  ? "Edit Gallery Photo Details"
+                  : "Add New Photo to Website Gallery"}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setGalleryModalOpen(false)}
+                className="w-8 h-8 rounded-lg hover:bg-gray-100 inline-flex items-center justify-center text-gray-500"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form
+              onSubmit={handleSaveGalleryPhoto}
+              className="p-6 overflow-y-auto space-y-5"
+            >
+              {/* Step 1: Upload Photo */}
+              <div className="space-y-2">
+                <label className="block text-sm font-bold text-gray-900">
+                  1. Choose Photo <span className="text-red-500">*</span>
+                </label>
+
+                {galSrc ? (
+                  <div className="space-y-2.5">
+                    <div className="relative aspect-[3/2] rounded-xl overflow-hidden bg-gray-900 border border-gray-200">
+                      <Image
+                        src={galSrc}
+                        alt="Preview"
+                        fill
+                        sizes="520px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      disabled={galUploading}
+                      onClick={() => galleryFileRef.current?.click()}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800"
+                    >
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>
+                        {galUploading
+                          ? "Uploading..."
+                          : "Choose a Different Photo"}
+                      </span>
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={galUploading}
+                    onClick={() => galleryFileRef.current?.click()}
+                    className="w-full py-10 px-4 rounded-2xl border-2 border-dashed border-gray-300 hover:border-[#C9A227] bg-gray-50 hover:bg-amber-50/30 flex flex-col items-center justify-center gap-2 text-center transition-colors"
+                  >
+                    <span className="w-12 h-12 rounded-full bg-amber-100 text-[#8A6D12] inline-flex items-center justify-center">
+                      <Upload className="w-5 h-5" />
+                    </span>
+                    <span className="text-sm font-bold text-gray-900">
+                      {galUploading
+                        ? "Optimizing & uploading photo..."
+                        : "Click here to choose a photo from your computer or phone"}
+                    </span>
+                    <span className="text-xs text-gray-500">
+                      JPG, PNG, or WebP (automatically sized for fast loading)
+                    </span>
+                  </button>
+                )}
+
+                <input
+                  ref={galleryFileRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleGalleryFilePicked}
+                  className="hidden"
+                />
+              </div>
+
+              {/* Step 2: Category */}
+              <div className="space-y-2">
+                <label className="block text-sm font-bold text-gray-900">
+                  2. Select Occasion Category
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {GALLERY_CATEGORIES.map((cat) => {
+                    const active = galCategory === cat.key;
+                    return (
+                      <button
+                        key={cat.key}
+                        type="button"
+                        onClick={() => setGalCategory(cat.key)}
+                        className={`text-left p-3 rounded-xl border transition-all ${
+                          active
+                            ? "border-[#C9A227] bg-amber-50/70 ring-1 ring-[#C9A227]"
+                            : "border-gray-200 hover:border-gray-300 bg-white"
+                        }`}
+                      >
+                        <div className="text-xs font-bold text-gray-900">
+                          {cat.label}
+                        </div>
+                        <div className="text-[11px] text-gray-500 mt-0.5">
+                          {cat.helper}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Step 3: Title, Hall & Description */}
+              <div className="space-y-3.5">
+                <label className="block text-sm font-bold text-gray-900">
+                  3. Photo Title &amp; Space
+                </label>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">
+                      Photo Title <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={galTitle}
+                      onChange={(e) => setGalTitle(e.target.value)}
+                      placeholder="e.g. Floral Wedding Stage Setup"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-300 text-sm text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">
+                      Hall / Space
+                    </label>
+                    <select
+                      value={galHall}
+                      onChange={(e) => setGalHall(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-300 text-sm text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227]"
+                    >
+                      {HALL_CHOICES.map((h) => (
+                        <option key={h} value={h}>
+                          {h}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gray-600 mb-1">
+                    Short Description (optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={galCaption}
+                    onChange={(e) => setGalCaption(e.target.value)}
+                    placeholder="One short sentence describing what is shown in the photo..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-300 text-sm text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227]"
+                  />
+                </div>
+              </div>
+
+              {galError ? (
+                <p className="text-xs text-red-600 font-medium bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                  {galError}
+                </p>
+              ) : null}
+
+              <div className="pt-2 flex items-center justify-end gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setGalleryModalOpen(false)}
+                  className="px-4 py-2.5 rounded-xl border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={galSaving || galUploading}
+                  className="px-6 py-2.5 rounded-xl bg-[#C9A227] hover:bg-[#B8961F] text-[#121212] text-xs sm:text-sm font-bold shadow-sm disabled:opacity-50"
+                >
+                  {galSaving
+                    ? "Saving..."
+                    : editingGalleryId
+                    ? "Save Changes"
+                    : "Add to Website Gallery"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      ) : null}
+
+      {/* =================================================================== */}
+      {/* MODAL 2: PICK PHOTO FROM GALLERY FOR BLOG                           */}
+      {/* =================================================================== */}
+      {photoPickerTarget ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Choose a Photo from Gallery"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm p-4 flex items-center justify-center"
+        >
+          <div className="w-full max-w-4xl max-h-[85vh] bg-white rounded-2xl border border-gray-200 shadow-2xl flex flex-col overflow-hidden">
+            <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
               <div>
-                <h3 className="font-display text-xl font-medium">
-                  {photoModalMode === "cover"
-                    ? "Select Cover Photograph"
-                    : "Insert Approved Zamra Photograph"}
+                <h3 className="text-base font-bold text-gray-900">
+                  Choose a Photo from Gallery
                 </h3>
-                <p className="text-xs text-white/65">
-                  30 verified Zamra International event, hall, and campus
-                  photographs
+                <p className="text-xs text-gray-500">
+                  Click any photo below to use it in your blog post.
                 </p>
               </div>
               <button
                 type="button"
-                onClick={() => setPhotoModalMode(null)}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 inline-flex items-center justify-center"
+                onClick={() => setPhotoPickerTarget(null)}
+                className="w-8 h-8 rounded-lg hover:bg-gray-100 inline-flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="p-6 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-              {GALLERY_SEED.map((photo) => (
+              {galleryItems.map((photo) => (
                 <button
                   key={photo.id}
                   type="button"
                   onClick={() => {
-                    if (photoModalMode === "cover") {
-                      setForm((prev) => ({
+                    const chosenUrl = photo.webp || photo.src;
+                    if (photoPickerTarget.kind === "cover") {
+                      setBlogForm((prev) => ({
                         ...prev,
-                        coverImage: photo.webp,
+                        coverImage: chosenUrl,
                         coverAlt: photo.title
                       }));
                     } else {
-                      insertMarkdownSnippet(
-                        `\n![${photo.title}](${photo.webp})\n`,
-                        "",
-                        ""
+                      updateVisualBlock(photoPickerTarget.blockId, (b) =>
+                        b.type === "image"
+                          ? {
+                              ...b,
+                              src: chosenUrl,
+                              caption: b.caption || photo.title
+                            }
+                          : b
                       );
                     }
-                    setPhotoModalMode(null);
+                    setPhotoPickerTarget(null);
                   }}
-                  className="group text-left rounded-xl overflow-hidden border border-zamra-border hover:border-zamra-gold bg-zamra-bg transition-all"
+                  className="group text-left rounded-xl overflow-hidden border border-gray-200 hover:border-[#C9A227] bg-gray-50 transition-all"
                 >
-                  <div className="relative aspect-[4/3] bg-[#121212]">
+                  <div className="relative aspect-[4/3] bg-gray-900">
                     <Image
-                      src={photo.webp}
+                      src={photo.webp || photo.src}
                       alt={photo.title}
                       fill
                       sizes="220px"
@@ -1701,10 +2877,10 @@ export function AdminStudioClient({
                     />
                   </div>
                   <div className="p-2.5">
-                    <div className="text-[11px] font-semibold text-zamra-text line-clamp-1">
+                    <div className="text-xs font-semibold text-gray-900 line-clamp-1">
                       {photo.title}
                     </div>
-                    <div className="text-[10px] text-zamra-muted">
+                    <div className="text-[11px] text-gray-500">
                       {photo.hall}
                     </div>
                   </div>
@@ -1714,6 +2890,52 @@ export function AdminStudioClient({
           </div>
         </div>
       ) : null}
-    </section>
+
+      {/* =================================================================== */}
+      {/* MODAL 3: LIVE BLOG ARTICLE PREVIEW                                  */}
+      {/* =================================================================== */}
+      {blogPreviewOpen ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Article Live Preview"
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center"
+        >
+          <div className="w-full max-w-4xl max-h-[90vh] bg-[#F9F7F4] text-[#1A1A1A] rounded-2xl border border-gray-200 shadow-2xl flex flex-col overflow-hidden">
+            <div className="px-6 py-4 bg-[#121212] text-white flex items-center justify-between">
+              <span className="text-sm font-semibold">
+                Website Preview &bull; {blogForm.category}
+              </span>
+              <button
+                type="button"
+                onClick={() => setBlogPreviewOpen(false)}
+                className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold"
+              >
+                Close Preview
+              </button>
+            </div>
+
+            <div className="p-6 sm:p-10 overflow-y-auto space-y-6">
+              <h1 className="font-display text-3xl sm:text-5xl font-medium leading-tight">
+                {blogForm.title || "Untitled Blog Post"}
+              </h1>
+              <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-black">
+                <Image
+                  src={
+                    blogForm.coverImage ||
+                    "/img/celebrations/royal-gold-stage.webp"
+                  }
+                  alt={blogForm.title || "Cover"}
+                  fill
+                  sizes="800px"
+                  className="object-cover"
+                />
+              </div>
+              <ArticleBodyRenderer content={compiledPreviewMarkdown} />
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </div>
   );
 }

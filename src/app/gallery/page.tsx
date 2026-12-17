@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { GalleryClient } from "@/components/gallery/GalleryClient";
-import { GALLERY_SEED } from "@/data/zamra-data";
+import { listGalleryPhotos } from "@/lib/backend-store";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Event Gallery | Weddings, Conferences & Exhibitions",
@@ -16,7 +18,10 @@ export default async function GalleryPage({
 }: {
   searchParams: Promise<{ occasion?: string }>;
 }) {
-  const resolved = await searchParams;
+  const [resolved, { items }] = await Promise.all([
+    searchParams,
+    listGalleryPhotos()
+  ]);
 
   return (
     <>
@@ -40,7 +45,7 @@ export default async function GalleryPage({
       <section className="py-24 bg-zamra-bg transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <GalleryClient
-            items={GALLERY_SEED}
+            items={items}
             initialOccasion={resolved.occasion || "all"}
           />
         </div>

@@ -5,9 +5,9 @@ import {
   Camera,
   Check,
   Info,
-  MessageCircle,
   Phone
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/SocialIcons";
 import { PageHero } from "@/components/PageHero";
 import { ROOMS_SEED, ZAMRA_BRAND } from "@/data/zamra-data";
 
@@ -160,10 +160,11 @@ export default function RoomsPage() {
                 href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-full bg-[#156038] hover:bg-[#1B7746] text-white text-xs sm:text-sm font-semibold transition-colors"
+                aria-label="Chat on WhatsApp"
+                title="Chat on WhatsApp"
+                className="w-[46px] h-[46px] rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
               >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp Desk</span>
+                <WhatsAppIcon className="w-5 h-5" />
               </a>
               <a
                 href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}

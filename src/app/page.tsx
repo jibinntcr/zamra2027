@@ -5,11 +5,11 @@ import {
   ArrowUpRight,
   Building2,
   Car,
-  MessageCircle,
   ShieldCheck,
   Sparkles,
   Utensils
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/SocialIcons";
 import { CelebrativeHero } from "@/components/home/CelebrativeHero";
 import { OccasionTransformer } from "@/components/home/OccasionTransformer";
 import { SpaceFinderConcierge } from "@/components/home/SpaceFinderConcierge";
@@ -141,9 +141,11 @@ export default function HomePage() {
               </div>
 
               <div className="relative z-10 space-y-2 max-w-lg">
-                <div className="font-display text-5xl sm:text-6xl font-semibold tracking-[-0.03em] text-white">
-                  3,500{" "}
-                  <span className="text-xl sm:text-2xl font-normal italic text-zamra-gold-light">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-num text-5xl sm:text-6xl font-bold tracking-tight text-white">
+                    3,500
+                  </span>
+                  <span className="font-display text-xl sm:text-2xl font-normal italic text-zamra-gold-light">
                     seated
                   </span>
                 </div>
@@ -167,9 +169,11 @@ export default function HomePage() {
                     Step-Free
                   </span>
                 </div>
-                <div className="font-display text-5xl font-semibold tracking-[-0.03em] text-zamra-text pt-1">
-                  ~800{" "}
-                  <span className="text-xl font-normal italic text-zamra-muted">
+                <div className="flex items-baseline gap-2 pt-1">
+                  <span className="font-num text-5xl font-bold tracking-tight text-zamra-text">
+                    ~800
+                  </span>
+                  <span className="font-display text-xl font-normal italic text-zamra-muted">
                     / sitting
                   </span>
                 </div>
@@ -204,9 +208,11 @@ export default function HomePage() {
                     GS Business Park
                   </span>
                 </div>
-                <div className="font-display text-5xl font-semibold tracking-[-0.03em] text-zamra-text pt-1">
-                  500+{" "}
-                  <span className="text-xl font-normal italic text-zamra-muted">
+                <div className="flex items-baseline gap-2 pt-1">
+                  <span className="font-num text-5xl font-bold tracking-tight text-zamra-text">
+                    500+
+                  </span>
+                  <span className="font-display text-xl font-normal italic text-zamra-muted">
                     cars
                   </span>
                 </div>
@@ -241,10 +247,15 @@ export default function HomePage() {
                   </span>
                 </div>
 
-                <div className="font-display text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-white">
-                  3 Services{" "}
-                  <span className="text-xl sm:text-2xl font-normal italic text-zamra-gold-light">
-                    in one place
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-num text-4xl sm:text-5xl font-bold tracking-tight text-white">
+                    3
+                  </span>
+                  <span className="font-display text-3xl sm:text-4xl font-medium text-white">
+                    Services{" "}
+                    <span className="text-xl sm:text-2xl font-normal italic text-zamra-gold-light">
+                      in one place
+                    </span>
                   </span>
                 </div>
                 <p className="text-sm sm:text-[15px] text-white/75 max-w-xl leading-relaxed">
@@ -265,7 +276,7 @@ export default function HomePage() {
                       key={m.num}
                       className="rounded-xl bg-white/[0.05] border border-white/10 px-4 py-3"
                     >
-                      <span className="text-[11px] font-mono text-zamra-gold-light">
+                      <span className="text-[11px] font-num font-bold text-zamra-gold-light">
                         {m.num}
                       </span>
                       <div className="text-xs sm:text-[13px] font-semibold text-white mt-0.5">
@@ -447,7 +458,7 @@ export default function HomePage() {
                 <article key={item.step} className="group flex flex-col space-y-4">
                   {/* Timeline Step Pill Node */}
                   <div className="flex items-center gap-3">
-                    <span className="w-10 h-10 rounded-full bg-zamra-surface border-2 border-zamra-gold text-zamra-text font-mono text-xs font-bold inline-flex items-center justify-center shadow-sm">
+                    <span className="w-10 h-10 rounded-full bg-zamra-surface border-2 border-zamra-gold text-zamra-text font-num text-xs font-bold inline-flex items-center justify-center shadow-sm">
                       {item.step}
                     </span>
                     <span className="px-3 py-1 rounded-full bg-zamra-subtle border border-zamra-border text-xs font-semibold text-zamra-gold-deep">
@@ -510,7 +521,7 @@ export default function HomePage() {
                 href="/gallery"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs sm:text-sm font-semibold shadow-card transition-all shrink-0"
               >
-                <span>View All 30 Event Photos</span>
+                <span>View Event Gallery</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -576,7 +587,7 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 lg:justify-end">
+              <div className="lg:col-span-5 flex flex-wrap items-center gap-3 lg:justify-end">
                 <Link
                   href="/contact?service=site-visit#enquiry-form"
                   className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
@@ -588,10 +599,11 @@ export default function HomePage() {
                   href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 rounded-full bg-[#156038] hover:bg-[#1B7746] text-white text-sm font-semibold transition-colors"
+                  aria-label="Chat with Zamra International on WhatsApp"
+                  title="Chat on WhatsApp"
+                  className="w-[52px] h-[52px] rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white shadow-sm inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>WhatsApp Us</span>
+                  <WhatsAppIcon className="w-6 h-6" />
                 </a>
               </div>
             </div>

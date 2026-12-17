@@ -236,7 +236,7 @@ export function OccasionTransformer() {
                       <div className="text-[11px] text-zamra-muted font-medium">
                         {st.label}
                       </div>
-                      <div className="font-display text-lg sm:text-xl font-semibold text-zamra-text mt-0.5">
+                      <div className="font-num text-base sm:text-lg font-bold text-zamra-text mt-0.5 tracking-tight">
                         {st.value}
                       </div>
                     </div>
