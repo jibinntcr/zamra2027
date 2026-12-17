@@ -158,13 +158,190 @@
   transform: translateY(0) scale(0.98);
 }
 
+/* ========================================================================== */
+/* Zamra Brand Loading Screen & Kinetic Wordmark Animations                   */
+/* ========================================================================== */
+
+html.zamra-skip-loader #zamra-initial-loader {
+  display: none !important;
+}
+
+@keyframes zamraEmblemReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes zamraOrbitSpin {
+  0% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(270deg);
+  }
+}
+
+@keyframes zamraHaloPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes zamraLetterRise {
+  0% {
+    opacity: 0;
+    transform: translateY(108%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zamraWordmarkShimmer {
+  0% {
+    background-position: 120% 50%;
+  }
+  100% {
+    background-position: -120% 50%;
+  }
+}
+
+@keyframes zamraRuleExpand {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes zamraSubtextFade {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zamraProgressGlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes zamraInitialProgressFill {
+  0% {
+    transform: scaleX(0.06);
+  }
+  65% {
+    transform: scaleX(0.82);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Pure-CSS failsafe so non-JS browsers never stay covered */
+@keyframes zamraLoaderFailsafe {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.zamra-loader-emblem {
+  animation: zamraEmblemReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zamra-loader-orbit {
+  animation: zamraOrbitSpin 2.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.zamra-loader-halo {
+  animation: zamraHaloPulse 2.6s ease-in-out infinite;
+}
+
+.zamra-loader-letter {
+  display: inline-block;
+  background: linear-gradient(
+    110deg,
+    #C9A227 0%,
+    #E8CA64 26%,
+    #FFF6D6 48%,
+    #DFBD46 68%,
+    #B8860B 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation:
+    zamraLetterRise 0.46s cubic-bezier(0.22, 1, 0.36, 1) both,
+    zamraWordmarkShimmer 2.0s ease-in-out 0.16s infinite;
+}
+
+.zamra-loader-rule {
+  transform-origin: center;
+  animation: zamraRuleExpand 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.zamra-loader-sub {
+  animation: zamraSubtextFade 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+}
+
+.zamra-loader-bar-indeterminate {
+  animation: zamraProgressGlide 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.zamra-loader-bar-determinate {
+  transform-origin: left center;
+  animation: zamraInitialProgressFill 1.02s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.zamra-initial-failsafe {
+  animation: zamraLoaderFailsafe 0.38s ease 2.2s forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
   }
   .animate-ken-burns,
   .zamra-enquire-btn,
-  .zamra-enquire-btn::after {
+  .zamra-enquire-btn::after,
+  .zamra-loader-emblem,
+  .zamra-loader-orbit,
+  .zamra-loader-halo,
+  .zamra-loader-letter,
+  .zamra-loader-rule,
+  .zamra-loader-sub,
+  .zamra-loader-bar-indeterminate,
+  .zamra-loader-bar-determinate {
     animation: none !important;
   }
 }

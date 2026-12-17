@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AdminStudioClient } from "@/components/admin/AdminStudioClient";
+import { ZamraBrandLoader } from "@/components/ZamraBrandLoader";
 import { isServerAdminAuthenticated } from "@/lib/admin-auth";
 import { getBackendStorageInfo } from "@/lib/backend-store";
 
@@ -18,7 +19,9 @@ export default async function AdminPage() {
   ]);
 
   return (
-    <Suspense fallback={<div className="min-h-screen bg-zamra-bg" />}>
+    <Suspense
+      fallback={<ZamraBrandLoader statusText="Opening Zamra Website Manager" />}
+    >
       <AdminStudioClient
         initialAuthenticated={authenticated}
         initialStorageLabel={storage.label}

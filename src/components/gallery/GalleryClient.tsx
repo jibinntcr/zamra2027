@@ -10,6 +10,7 @@ import {
   X
 } from "lucide-react";
 import { SocialIconLinks } from "@/components/SocialIcons";
+import { ZamraBrandLoader } from "@/components/ZamraBrandLoader";
 import type { GalleryPhoto, OccasionCategory } from "@/data/zamra-data";
 
 const FILTERS: { key: "all" | OccasionCategory; label: string }[] = [
@@ -33,10 +34,18 @@ export function GalleryClient({
 
   const [filter, setFilter] = useState<"all" | OccasionCategory>(validInitial);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [lightboxImgLoaded, setLightboxImgLoaded] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   const visibleItems =
     filter === "all" ? items : items.filter((i) => i.category === filter);
+
+  const activePhotoSrc =
+    lightboxIndex !== null ? visibleItems[lightboxIndex]?.webp : null;
+
+  useEffect(() => {
+    setLightboxImgLoaded(false);
+  }, [activePhotoSrc]);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -222,13 +231,21 @@ export function GalleryClient({
                 }
               }}
             >
-              <div className="relative w-full h-full min-h-[280px] max-h-[68vh]">
+              <div className="relative w-full h-full min-h-[280px] max-h-[68vh] rounded-2xl overflow-hidden">
+                {!lightboxImgLoaded ? (
+                  <ZamraBrandLoader
+                    variant="overlay"
+                    statusText="Loading Photograph..."
+                  />
+                ) : null}
                 <Image
+                  key={activePhoto.webp}
                   src={activePhoto.webp}
                   unoptimized={!activePhoto.webp.startsWith("/img/")}
                   alt={activePhoto.title}
                   fill
                   sizes="95vw"
+                  onLoad={() => setLightboxImgLoaded(true)}
                   className="object-contain"
                 />
               </div>

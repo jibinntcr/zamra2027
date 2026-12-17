@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 import { ArticleBodyRenderer } from "@/components/blog/ArticleBodyRenderer";
 import { WhatsAppIcon } from "@/components/SocialIcons";
+import { ZamraBrandLoader } from "@/components/ZamraBrandLoader";
 import {
   ZAMRA_BRAND,
   type GalleryPhoto,
@@ -1397,6 +1398,13 @@ export function AdminStudioClient({
             </div>
           ) : null}
 
+          {loadingData && galleryItems.length === 0 && posts.length === 0 ? (
+            <ZamraBrandLoader
+              variant="section"
+              statusText="Syncing Gallery, Blog & Enquiries..."
+            />
+          ) : null}
+
           {/* =============================================================== */}
           {/* SECTION 1: OVERVIEW (SIMPLE LAYMAN HOME SCREEN)                 */}
           {/* =============================================================== */}
@@ -1867,6 +1875,12 @@ export function AdminStudioClient({
                         Main Cover Photo
                       </label>
                       <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-gray-900 border border-gray-200">
+                        {uploadingBlogImg ? (
+                          <ZamraBrandLoader
+                            variant="overlay"
+                            statusText="Optimizing & Uploading Photo..."
+                          />
+                        ) : null}
                         <Image
                           unoptimized
                           src={
@@ -2650,6 +2664,12 @@ export function AdminStudioClient({
                 {galSrc ? (
                   <div className="space-y-2.5">
                     <div className="relative aspect-[3/2] rounded-xl overflow-hidden bg-gray-900 border border-gray-200">
+                      {galUploading ? (
+                        <ZamraBrandLoader
+                          variant="overlay"
+                          statusText="Optimizing & Uploading Photo..."
+                        />
+                      ) : null}
                       <Image
                         unoptimized
                         src={galSrc}
@@ -2674,24 +2694,32 @@ export function AdminStudioClient({
                     </button>
                   </div>
                 ) : (
-                  <button
-                    type="button"
-                    disabled={galUploading}
-                    onClick={() => galleryFileRef.current?.click()}
-                    className="w-full py-10 px-4 rounded-2xl border-2 border-dashed border-gray-300 hover:border-[#C9A227] bg-gray-50 hover:bg-amber-50/30 flex flex-col items-center justify-center gap-2 text-center transition-colors"
-                  >
-                    <span className="w-12 h-12 rounded-full bg-amber-100 text-[#8A6D12] inline-flex items-center justify-center">
-                      <Upload className="w-5 h-5" />
-                    </span>
-                    <span className="text-sm font-bold text-gray-900">
-                      {galUploading
-                        ? "Optimizing & uploading photo..."
-                        : "Click here to choose a photo from your computer or phone"}
-                    </span>
-                    <span className="text-xs text-gray-500">
-                      JPG, PNG, or WebP (automatically sized for fast loading)
-                    </span>
-                  </button>
+                  <div className="relative rounded-2xl overflow-hidden">
+                    {galUploading ? (
+                      <ZamraBrandLoader
+                        variant="overlay"
+                        statusText="Optimizing & Uploading Photo..."
+                      />
+                    ) : null}
+                    <button
+                      type="button"
+                      disabled={galUploading}
+                      onClick={() => galleryFileRef.current?.click()}
+                      className="w-full py-10 px-4 rounded-2xl border-2 border-dashed border-gray-300 hover:border-[#C9A227] bg-gray-50 hover:bg-amber-50/30 flex flex-col items-center justify-center gap-2 text-center transition-colors"
+                    >
+                      <span className="w-12 h-12 rounded-full bg-amber-100 text-[#8A6D12] inline-flex items-center justify-center">
+                        <Upload className="w-5 h-5" />
+                      </span>
+                      <span className="text-sm font-bold text-gray-900">
+                        {galUploading
+                          ? "Optimizing & uploading photo..."
+                          : "Click here to choose a photo from your computer or phone"}
+                      </span>
+                      <span className="text-xs text-gray-500">
+                        JPG, PNG, or WebP (automatically sized for fast loading)
+                      </span>
+                    </button>
+                  </div>
                 )}
 
                 <input
