@@ -4,11 +4,13 @@ import { absoluteUrl, homeDescription } from "@/lib/seo";
 const { name, location, contact, socials } = ZAMRA_BRAND;
 const organizationId = absoluteUrl("/#organization");
 
-const profiles = [socials.facebook, socials.instagram];
+const profiles = [socials.facebook, socials.instagram, socials.linktree].filter(
+  Boolean
+);
 const address = {
   "@type": "PostalAddress",
   streetAddress: `${location.line1}, ${location.line2}`,
-  addressLocality: "North Kalamassery, Kochi",
+  addressLocality: "Kalamassery, Kochi",
   addressRegion: "Kerala",
   postalCode: "683503",
   addressCountry: "IN"
@@ -17,6 +19,22 @@ const businessDetails = {
   name,
   url: absoluteUrl("/"),
   telephone: contact.phonePrimary,
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: contact.phonePrimary,
+      contactType: "reservations",
+      areaServed: "IN",
+      availableLanguage: ["en", "ml"]
+    },
+    {
+      "@type": "ContactPoint",
+      telephone: contact.phoneSecondary,
+      contactType: "customer service",
+      areaServed: "IN",
+      availableLanguage: ["en", "ml"]
+    }
+  ],
   email: contact.email,
   address
 };

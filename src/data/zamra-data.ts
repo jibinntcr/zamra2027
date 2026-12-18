@@ -53,11 +53,11 @@ export const ZAMRA_BRAND = {
   brandGoldHex: "#D4AF36",
   location: {
     short: "Kalamassery, Kochi",
-    neighbourhood: "North Kalamassery, Kochi • Kerala",
-    line1: "Plot No. F, GS Business Park",
-    line2: "Near Government Medical College, HMT Colony P.O.",
-    cityPin: "North Kalamassery, Kochi, Kerala 683503, India",
-    full: "Plot No. F, GS Business Park, Near Government Medical College, HMT Colony P.O., North Kalamassery, Kochi, Kerala 683503, India",
+    neighbourhood: "Kalamassery, Kochi • Kerala",
+    line1: "12-3D, 12-3D2, GS Park, Kinfra",
+    line2: "Near Govt. Medical College, HMT Colony P.O.",
+    cityPin: "Kalamassery, Kochi, Kerala 683503, India",
+    full: "12-3D, 12-3D2, GS Park, Kinfra, Near Govt. Medical College, HMT Colony P.O., Kalamassery, Kochi, Kerala 683503, India",
     lat: 10.0587644,
     lng: 76.3594262,
     mapsShareUrl: "https://goo.gl/maps/3vGiw3vRcnv2FtWg8",
@@ -67,24 +67,25 @@ export const ZAMRA_BRAND = {
       "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15713.965460626907!2d76.3594262!3d10.0587644!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b080d4fad4708f9%3A0x9852d623b23fd18d!2sZamra%20International%20Convention%20%26%20Exhibition%20Centre!5e0!3m2!1sen!2sin!4v1673939912457!5m2!1sen!2sin"
   },
   contact: {
-    phonePrimary: "+91 98471 44445",
-    phonePrimaryTel: "+919847144445",
-    phoneSecondary: "+91 98471 33335",
-    phoneSecondaryTel: "+919847133335",
-    phoneSecondaryPendingConfirm: true,
-    whatsappDigits: "919847144445",
+    phonePrimary: "+91 98471 33335",
+    phonePrimaryTel: "+919847133335",
+    phoneSecondary: "+91 98471 44445",
+    phoneSecondaryTel: "+919847144445",
+    phoneSecondaryPendingConfirm: false,
+    whatsappDigits: "919847133335",
     whatsappDefaultUrl:
-      "https://wa.me/919847144445?text=Hello%20Zamra%20International%2C%20I%20would%20like%20to%20enquire%20about%20dates%2C%20venue%20spaces%2C%20and%20event%20services.",
-    email: "info@zamrainternational.com"
+      "https://wa.me/919847133335?text=Hello%20Zamra%20International%2C%20I%20would%20like%20to%20enquire%20about%20dates%2C%20venue%20spaces%2C%20and%20event%20services.",
+    email: "office.zamra@gmail.com"
   },
   /**
-   * Strictly confirmed official profiles (verified via https://linktr.ee/zamrainternational)
-   * Add official linkedin / youtube URLs below once confirmed to automatically show their symbols.
+   * Confirmed official profiles (verified via https://linktr.ee/zamrainternational & Google Maps).
+   * Paste official linkedin / youtube URLs below when created to activate their icons automatically.
    */
   socials: {
     instagram: "https://www.instagram.com/zamrainternational/",
     facebook: "https://www.facebook.com/zamrainternational",
     linktree: "https://linktr.ee/zamrainternational",
+    googleMaps: "https://goo.gl/maps/3vGiw3vRcnv2FtWg8",
     linkedin: "",
     youtube: ""
   }
@@ -94,57 +95,68 @@ export const HERO_SCENES = [
   {
     id: "royal-stage",
     tag: "Weddings & Receptions",
-    title: "Wedding Stage Styling & Twin LED Screens",
+    title: "Grand Wedding Stage & Twin LED Screens",
     caption:
-      "Spacious main stage flanked by twin LED screens inside our air-conditioned convention hall.",
+      "Warm chandelier-lit main stage flanked by twin high-definition LED screens inside our air-conditioned convention hall.",
     image: "/img/celebrations/royal-gold-stage.webp",
     alt: "Wedding stage and twin LED screens inside Zamra’s main convention hall",
     fallback: "/img/celebrations/royal-gold-stage.webp",
     accentMood: "from-[#140F07]/85 via-[#120E08]/45 to-transparent"
   },
   {
-    id: "crystal-aisle",
-    tag: "Main Convention Hall",
-    title: "Pillarless Seating for Up to 3,500 Guests",
+    id: "golden-chandeliers",
+    tag: "Stage Styling & Décor",
+    title: "Crystal Chandeliers & Custom Stage Styling",
     caption:
-      "Clear views across the hall, accommodating up to 3,500 seated guests or 5,250 floating guests*.",
-    image: "/img/celebrations/chandelier-aisle-arch.webp",
-    alt: "Pillarless main convention hall with a floral arch over the aisle",
-    fallback: "/img/webp/gallery-01.webp",
-    accentMood: "from-[#140F07]/85 via-[#120E08]/50 to-transparent"
-  },
-  {
-    id: "confetti-vows",
-    tag: "Family Celebrations",
-    title: "Stages Styled Around Your Occasion",
-    caption:
-      "High ceilings suited to custom stage decoration, lighting, and family celebrations.",
-    image: "/img/celebrations/wedding-confetti-moment.webp",
-    alt: "Wedding confetti and stage décor inside Zamra’s main convention hall",
-    fallback: "/img/celebrations/wedding-confetti-moment.webp",
+      "High acoustic ceilings suited to bespoke floral, lattice, and chandelier stage setups tailored to your occasion.",
+    image: "/img/celebrations/golden-lattice-chandeliers.webp",
+    alt: "Gold lattice wedding stage and crystal chandeliers inside Zamra’s convention hall",
+    fallback: "/img/celebrations/golden-lattice-chandeliers.webp",
     accentMood: "from-[#14100B]/85 via-[#120F0B]/45 to-transparent"
   },
   {
-    id: "arrival",
-    tag: "Covered Arrival",
-    title: "Covered Drop-Off & 500+ Car Parking",
+    id: "pillarless-auditorium",
+    tag: "Main Convention Hall",
+    title: "Pillarless Seating for Up to 3,500 Guests",
     caption:
-      "Convenient covered entrance at GS Business Park with paved on-site parking for 500+ cars.",
-    image: "/img/celebrations/twilight-porte-cochere.webp",
-    alt: "Covered drop-off entrance at Zamra’s convention centre",
-    fallback: "/img/webp/carousel-1.webp",
-    accentMood: "from-[#0E0C0A]/85 via-[#110E0B]/45 to-transparent"
+      "Unobstructed sightlines from every row across our air-conditioned auditorium, accommodating up to 3,500 seated or 5,250 floating guests*.",
+    image: "/img/webp/carousel-2.webp",
+    alt: "Wide view of Zamra’s pillarless main convention hall and elevated stage",
+    fallback: "/img/webp/carousel-2.webp",
+    accentMood: "from-[#140F07]/85 via-[#120E08]/50 to-transparent"
   },
   {
-    id: "exhibition",
-    tag: "Conferences & Expos",
-    title: "Pillarless Floor for Conferences & Exhibitions",
+    id: "step-free-dining",
+    tag: "Same-Level Dining",
+    title: "Step-Free Banquet Floor for ~800 per Sitting",
     caption:
-      "Open, air-conditioned exhibition and convention space for B2B expos, conferences, and launches.",
-    image: "/img/webp/gallery-16.webp",
-    alt: "Open convention hall arranged for an exhibition at Zamra",
-    fallback: "/img/webp/gallery-16.webp",
+      "Air-conditioned dining hall on the exact same ground floor as the main auditorium—no stairs for elders or families.",
+    image: "/img/celebrations/draped-banquet-pavilion.webp",
+    alt: "Chandelier-lit same-level banquet dining hall at Zamra International",
+    fallback: "/img/celebrations/draped-banquet-pavilion.webp",
+    accentMood: "from-[#140F07]/85 via-[#120E08]/45 to-transparent"
+  },
+  {
+    id: "vip-conferences",
+    tag: "Conferences & Conventions",
+    title: "VIP Front-Row Lounges & Plenary Layouts",
+    caption:
+      "Plush front-row lounge seating, clear hall acoustics, and stage-side speaker green rooms for conferences and convocations.",
+    image: "/img/webp/gallery-04.webp",
+    alt: "Front-row VIP lounge seating and auditorium chairs inside Zamra’s convention hall",
+    fallback: "/img/webp/gallery-04.webp",
     accentMood: "from-[#0D1015]/85 via-[#0F1318]/50 to-transparent"
+  },
+  {
+    id: "covered-arrival",
+    tag: "Arrival & 500+ Parking",
+    title: "Covered Drop-Off & 500+ Car Campus Parking",
+    caption:
+      "Wide covered porte-cochère entrance at GS Park, Kinfra, with paved on-site parking for 500+ cars and coach access.",
+    image: "/img/celebrations/twilight-porte-cochere.webp",
+    alt: "Covered drop-off entrance canopy at Zamra’s convention centre in Kalamassery",
+    fallback: "/img/webp/carousel-1.webp",
+    accentMood: "from-[#0E0C0A]/85 via-[#110E0B]/45 to-transparent"
   }
 ] as const;
 
@@ -156,7 +168,7 @@ export const HALLS_SEED: HallSpec[] = [
     subtitle: "Pillarless air-conditioned hall for large weddings and conferences.",
     description:
       "Built without interior pillars so guests have a clear view of the main stage from across the hall. High acoustic ceilings support custom stage decoration, twin LED screens, central air conditioning, and full generator power backup.",
-    image: "/img/celebrations/chandelier-aisle-arch.webp",
+    image: "/img/webp/carousel-2.webp",
     seatedCapacity: "Up to 3,500",
     floatingCapacity: "Up to 5,250*",
     footprintLabel: "Campus Area",
@@ -176,7 +188,7 @@ export const HALLS_SEED: HallSpec[] = [
     subtitle: "Open floor for trade fairs, exhibitions, and product launches.",
     description:
       "An open, pillarless floor that adapts easily for multi-stall B2B and public exhibitions. Supports custom booth layouts, overhead lighting, ground-level loading access, and reliable backup power.",
-    image: "/img/webp/gallery-16.webp",
+    image: "/img/webp/gallery-14.webp",
     seatedCapacity: "Custom Stalls",
     floatingCapacity: "5,000+ Visitors*",
     footprintLabel: "Power & AC",
@@ -216,7 +228,7 @@ export const HALLS_SEED: HallSpec[] = [
     subtitle: "Air-conditioned hall for smaller celebrations, meetings, and breakouts.",
     description:
       "Designed for smaller family events and business sessions, with central air conditioning, acoustic ceiling panels, generator backup, and access to the main 500+ car parking area.",
-    image: "/img/celebrations/mini-hall-boutique-stage.webp",
+    image: "/img/webp/gallery-01.webp",
     seatedCapacity: "~150–250*",
     floatingCapacity: "Compact*",
     footprintLabel: "Use",

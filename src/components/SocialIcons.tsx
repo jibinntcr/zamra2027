@@ -85,12 +85,32 @@ export function LinktreeIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function GoogleMapsPinIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M12 21s7-5.7 7-11.2A7 7 0 0 0 5 9.8C5 15.3 12 21 12 21Z" />
+      <circle cx="12" cy="9.8" r="2.5" />
+    </svg>
+  );
+}
+
 export function SocialIconLinks({
   variant = "dark",
-  includeWhatsApp = true
+  includeWhatsApp = true,
+  includeGoogleMaps = true
 }: {
   variant?: "dark" | "surface";
   includeWhatsApp?: boolean;
+  includeGoogleMaps?: boolean;
 }) {
   const socials = ZAMRA_BRAND.socials as {
     instagram?: string;
@@ -98,6 +118,7 @@ export function SocialIconLinks({
     linkedin?: string;
     youtube?: string;
     linktree?: string;
+    googleMaps?: string;
   };
 
   const items = [
@@ -149,10 +170,19 @@ export function SocialIconLinks({
     socials.linktree
       ? {
           key: "linktree",
-          label: "Zamra International Linktree",
-          title: "Linktree",
+          label: "Zamra International Official Linktree Hub",
+          title: "Official Linktree Hub",
           href: socials.linktree,
           icon: <LinktreeIcon className="w-[16px] h-[16px]" />
+        }
+      : null,
+    includeGoogleMaps && (socials.googleMaps || ZAMRA_BRAND.location.mapsShareUrl)
+      ? {
+          key: "google-maps",
+          label: "Zamra International on Google Maps",
+          title: "Google Maps Listing & Reviews",
+          href: socials.googleMaps || ZAMRA_BRAND.location.mapsShareUrl,
+          icon: <GoogleMapsPinIcon className="w-[18px] h-[18px]" />
         }
       : null
   ].filter(Boolean);

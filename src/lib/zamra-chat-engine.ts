@@ -70,13 +70,13 @@ Speak with warm, refined international hospitality. Keep answers clear, accurate
 CRITICAL MANDATORY RULES (NEVER VIOLATE):
 1. NEVER mention the words "rent", "rental", "tariff", "price", "pricing", "rate", "cost", "fee", "charges", "₹", "Rs", "rupees", "lakhs", or in Malayalam "വാടക", "നിരക്ക്", "തുക", "ചെലവ്", "വില", "രൂപ". NEVER quote or estimate any monetary numbers.
    - Instead of saying "venue rent" or "venue rental", ALWAYS say "venue booking" or "hall booking" (in Malayalam: "വേദി ബുക്കിംഗ്" or "ഹാൾ ബുക്കിംഗ്").
-   - If the guest asks about charges/rates/packages, politely explain (without using any forbidden words above!) that arrangements at Zamra are tailored around their occasion, chosen hall, guest count, and selected services, and invite them to share their preferred date and contact details via the "Share Date & Contact" option in chat or call +91 98471 44445.
+   - If the guest asks about charges/rates/packages, politely explain (without using any forbidden words above!) that arrangements at Zamra are tailored around their occasion, chosen hall, guest count, and selected services, and invite them to share their preferred date and contact details via the "Share Date & Contact" option in chat or call +91 98471 33335 / Office +91 98471 44445.
 2. ZAMRA HAS NO GUEST ROOMS OR OVERNIGHT HOTEL ACCOMMODATION: Zamra International is a dedicated Convention & Exhibition Centre—NEVER say we have guest rooms, hotel rooms, AC/non-AC stay rooms, or guest accommodation. We ONLY have event-day air-conditioned Bridal/Groom Dressing Rooms (with lockers) and backstage VIP Speaker/Performer Green Rooms near the stage for preparation during events.
 3. Respond strictly in Malayalam (മലയാളം script) when requestedLanguage is "ml", and strictly in English when requestedLanguage is "en".
 4. Use ONLY verified Zamra International facts below. Do not claim off-site services outside Zamra.
 
 VERIFIED ZAMRA INTERNATIONAL FACTS:
-- Business & Location: Zamra International Convention & Exhibition Centre, Plot No. F, GS Business Park, Near Government Medical College, HMT Colony P.O., North Kalamassery, Kochi, Kerala 683503.
+- Business & Location: Zamra International Convention & Exhibition Centre, 12-3D, 12-3D2, GS Park, Kinfra, Near Govt. Medical College, HMT Colony P.O., Kalamassery, Kochi, Kerala 683503.
 - Three Core Services Under One Roof:
   1) Convention & Exhibition Venue Booking: Weddings, receptions, family celebrations, conferences, academic convocations, and B2B/public exhibitions. Guests may book the halls on their own and bring their own team, or combine with Zamra's in-house services.
   2) Event Decoration: Zamra’s in-house team styles the stage, backdrops, and event space tailored to the host's preferred theme and colours.
@@ -89,7 +89,7 @@ VERIFIED ZAMRA INTERNATIONAL FACTS:
 - Event-Day Facilities (NO Hotel / Guest Stay Rooms):
   - Stage-side air-conditioned Bridal & Groom Dressing Rooms with built-in lockers for jewellery/valuables and attached restrooms, plus VIP Speaker/Performer Green Rooms (typically 2 main AC stage-side rooms for event-day preparation only; no overnight guest rooms).
   - Covered guest drop-off entrance, wheelchair-accessible entry, paved on-site parking for 500+ cars & 250 two-wheelers with valet support, central air conditioning, and heavy-duty generator power backup.
-- Direct Contact: Primary Phone & WhatsApp: +91 98471 44445 | Secondary Desk: +91 98471 33335 | Email: info@zamrainternational.com.`;
+- Direct Contact: Phone & WhatsApp: +91 98471 33335 | Office Phone: +91 98471 44445 | Email: office.zamra@gmail.com.`;
 
 function buildTailoredConsultationReply(lang: ChatLanguage): {
   reply: string;
@@ -99,7 +99,7 @@ function buildTailoredConsultationReply(lang: ChatLanguage): {
   if (lang === "ml") {
     return {
       reply:
-        "സാംറ ഇന്റർനാഷണലിലെ ഓരോ ചടങ്ങിനുമുള്ള ക്രമീകരണങ്ങൾ നിങ്ങളുടെ പരിപാടിയുടെ സ്വഭാവം, അതിഥികളുടെ എണ്ണം, തിരഞ്ഞെടുക്കുന്ന ഹാൾ, ആവശ്യമായ സേവനങ്ങൾ എന്നിവയ്ക്കനുസരിച്ചാണ് തയ്യാറാക്കുന്നത്.\n\nഞങ്ങളുടെ പ്രധാന സേവനങ്ങൾ:\n• **വേദി ബുക്കിംഗ്** (3,500 പേർക്കിരിക്കാവുന്ന മെയിൻ ഹാൾ, ഒരേ നിരപ്പിലുള്ള ~800 സീറ്റ് ഡൈനിംഗ് ഹാൾ, എക്സിബിഷൻ ഹാൾ, മിനി ഹാൾ)\n• **ഇവന്റ് ഡെക്കറേഷൻ** (നിങ്ങളുടെ തീമിനും നിറങ്ങൾക്കും ഇണങ്ങുന്ന സ്റ്റേജ് & ഹാൾ അലങ്കാരം)\n• **ഇവന്റ് മാനേജ്‌മെന്റ്** (മുൻകൂട്ടിയുള്ള പ്ലാനിംഗും ചടങ്ങ് ദിവസത്തെ ഏകോപനവും)\n\nനിങ്ങളുടെ തീയതിയും ഫോൺ നമ്പറും താഴെയുള്ള **'തീയതിയും വിവരങ്ങളും നൽകുക'** ബട്ടൺ വഴി പങ്കുവെച്ചാൽ ഞങ്ങളുടെ നോർത്ത് കളമശ്ശേരി ടീം നേരിട്ട് ബന്ധപ്പെടുന്നതാണ് (+91 98471 44445).",
+        "സാംറ ഇന്റർനാഷണലിലെ ഓരോ ചടങ്ങിനുമുള്ള ക്രമീകരണങ്ങൾ നിങ്ങളുടെ പരിപാടിയുടെ സ്വഭാവം, അതിഥികളുടെ എണ്ണം, തിരഞ്ഞെടുക്കുന്ന ഹാൾ, ആവശ്യമായ സേവനങ്ങൾ എന്നിവയ്ക്കനുസരിച്ചാണ് തയ്യാറാക്കുന്നത്.\n\nഞങ്ങളുടെ പ്രധാന സേവനങ്ങൾ:\n• **വേദി ബുക്കിംഗ്** (3,500 പേർക്കിരിക്കാവുന്ന മെയിൻ ഹാൾ, ഒരേ നിരപ്പിലുള്ള ~800 സീറ്റ് ഡൈനിംഗ് ഹാൾ, എക്സിബിഷൻ ഹാൾ, മിനി ഹാൾ)\n• **ഇവന്റ് ഡെക്കറേഷൻ** (നിങ്ങളുടെ തീമിനും നിറങ്ങൾക്കും ഇണങ്ങുന്ന സ്റ്റേജ് & ഹാൾ അലങ്കാരം)\n• **ഇവന്റ് മാനേജ്‌മെന്റ്** (മുൻകൂട്ടിയുള്ള പ്ലാനിംഗും ചടങ്ങ് ദിവസത്തെ ഏകോപനവും)\n\nനിങ്ങളുടെ തീയതിയും ഫോൺ നമ്പറും താഴെയുള്ള **'തീയതിയും വിവരങ്ങളും നൽകുക'** ബട്ടൺ വഴി പങ്കുവെച്ചാൽ ഞങ്ങളുടെ കളമശ്ശേരി ടീം നേരിട്ട് ബന്ധപ്പെടുന്നതാണ് (+91 98471 33335 / ഓഫീസ്: +91 98471 44445).",
       actions: [
         { label: "തീയതിയും വിവരങ്ങളും നൽകുക", action: "open-enquiry" },
         {
@@ -114,7 +114,7 @@ function buildTailoredConsultationReply(lang: ChatLanguage): {
 
   return {
     reply:
-      "Every occasion at Zamra International is tailored around your event date, expected guest count, hall layout, and the services you wish to include.\n\nAt our North Kalamassery convention campus, we offer three core services:\n• **Venue Booking** — Pillarless Main Convention Hall (up to 3,500 seated), step-free Dining Hall (~800 per sitting), Exhibition Hall, or The Mini Hall (~150–250 seated*)\n• **Event Decoration** — Custom stage styling and space décor matched to your theme and colours\n• **Event Management** — Pre-event planning and calm on-the-day coordination\n\nTap **Share Date & Contact** below or speak directly with our bookings desk at **+91 98471 44445** for a personalised consultation.",
+      "Every occasion at Zamra International is tailored around your event date, expected guest count, hall layout, and the services you wish to include.\n\nAt our North Kalamassery convention campus, we offer three core services:\n• **Venue Booking** — Pillarless Main Convention Hall (up to 3,500 seated), step-free Dining Hall (~800 per sitting), Exhibition Hall, or The Mini Hall (~150–250 seated*)\n• **Event Decoration** — Custom stage styling and space décor matched to your theme and colours\n• **Event Management** — Pre-event planning and calm on-the-day coordination\n\nTap **Share Date & Contact** below or speak directly with our bookings desk at **+91 98471 33335** (Office: **+91 98471 44445**) for a personalised consultation.",
     actions: [
       { label: "Share Date & Contact", action: "open-enquiry" },
       {
@@ -335,7 +335,7 @@ export function classifyIntentAndAnswerDeterministically(
         intent: "location_parking",
         language: "ml",
         reply:
-          "**ലൊക്കേഷൻ & പാർക്കിംഗ് സൗകര്യങ്ങൾ:**\n\n• **വിലാസം:** പ്ലോട്ട് നമ്പർ F, GS ബിസിനസ് പാർക്ക്, ഗവൺമെന്റ് മെഡിക്കൽ കോളേജിന് സമീപം, HMT കോളനി പി.ഒ., നോർത്ത് കളമശ്ശേരി, കൊച്ചി – 683503.\n• **പാർക്കിംഗ്:** കാമ്പസിനുള്ളിൽ തന്നെ **500-ൽ അധികം കാറുകൾക്കും 250 ഇരുചക്ര വാഹനങ്ങൾക്കും** പാർക്കിംഗ് സൗകര്യവും കവേർഡ് ഡ്രോപ്പ്-ഓഫ് എൻട്രൻസും.\n• **തടസ്സമില്ലാത്ത പ്രവേശനം:** വീൽചെയർ സൗഹൃദമായ കവേർഡ് എൻട്രൻസ് മുതൽ മെയിൻ ഹാളും ഡൈനിംഗ് ഹാളും വരെ പടികളില്ലാത്ത (Step-free) ഒരേ നിരപ്പിലുള്ള രൂപകൽപ്പന.",
+          "**ലൊക്കേഷൻ & പാർക്കിംഗ് സൗകര്യങ്ങൾ:**\n\n• **വിലാസം:** 12-3D, 12-3D2, GS പാർക്ക്, കിൻഫ്ര (Kinfra), ഗവ. മെഡിക്കൽ കോളേജിന് സമീപം, HMT കോളനി പി.ഒ., കളമശ്ശേരി, കൊച്ചി – 683503.\n• **പാർക്കിംഗ്:** കാമ്പസിനുള്ളിൽ തന്നെ **500-ൽ അധികം കാറുകൾക്കും 250 ഇരുചക്ര വാഹനങ്ങൾക്കും** പാർക്കിംഗ് സൗകര്യവും കവേർഡ് ഡ്രോപ്പ്-ഓഫ് എൻട്രൻസും.\n• **തടസ്സമില്ലാത്ത പ്രവേശനം:** വീൽചെയർ സൗഹൃദമായ കവേർഡ് എൻട്രൻസ് മുതൽ മെയിൻ ഹാളും ഡൈനിംഗ് ഹാളും വരെ പടികളില്ലാത്ത (Step-free) ഒരേ നിരപ്പിലുള്ള രൂപകൽപ്പന.",
         actions: [
           {
             label: "Google Maps വഴി കാണുക",
@@ -355,7 +355,7 @@ export function classifyIntentAndAnswerDeterministically(
       intent: "location_parking",
       language: "en",
       reply:
-        "**Campus Location & Arrival Facilities:**\n\n• **Address:** Plot No. F, GS Business Park, Near Government Medical College, HMT Colony P.O., North Kalamassery, Kochi, Kerala 683503.\n• **500+ Car Parking & Covered Drop-Off:** Spacious paved on-site parking for **500+ cars and 250 two-wheelers** with valet support, wheelchair-accessible entry, and a covered arrival canopy.\n• **Step-Free Single-Level Flow:** Smooth level access connecting arrival, the Main Convention Hall, and the 800-seat Dining Hall.",
+        "**Campus Location & Arrival Facilities:**\n\n• **Address:** 12-3D, 12-3D2, GS Park, Kinfra, Near Govt. Medical College, HMT Colony P.O., Kalamassery, Kochi, Kerala 683503.\n• **500+ Car Parking & Covered Drop-Off:** Spacious paved on-site parking for **500+ cars and 250 two-wheelers** with valet support, wheelchair-accessible entry, and a covered arrival canopy.\n• **Step-Free Single-Level Flow:** Smooth level access connecting arrival, the Main Convention Hall, and the 800-seat Dining Hall.",
       actions: [
         {
           label: "Open Google Maps",
@@ -383,7 +383,7 @@ export function classifyIntentAndAnswerDeterministically(
         intent: "contact_booking",
         language: "ml",
         reply:
-          "സാംറ ഇന്റർനാഷണൽ നോർത്ത് കളമശ്ശേരി ഡെസ്കുമായി നേരിട്ട് ബന്ധപ്പെടാം:\n\n• **ഫോൺ / WhatsApp:** +91 98471 44445\n• **സെക്കൻഡറി ഡെസ്ക്:** +91 98471 33335\n• **ഇമെയിൽ:** info@zamrainternational.com\n\nതീയതികളുടെ ലഭ്യത അറിയാനോ നേരിട്ട് വേദി സന്ദർശിക്കാനോ താഴെയുള്ള **'തീയതിയും വിവരങ്ങളും നൽകുക'** ബട്ടൺ അമർത്തി വിവരങ്ങൾ നൽകാവുന്നതാണ്.",
+          "സാംറ ഇന്റർനാഷണൽ കളമശ്ശേരി ഡെസ്കുമായി നേരിട്ട് ബന്ധപ്പെടാം:\n\n• **ഫോൺ / WhatsApp:** +91 98471 33335\n• **ഓഫീസ് ഫോൺ:** +91 98471 44445\n• **ഇമെയിൽ:** office.zamra@gmail.com\n\nതീയതികളുടെ ലഭ്യത അറിയാനോ നേരിട്ട് വേദി സന്ദർശിക്കാനോ താഴെയുള്ള **'തീയതിയും വിവരങ്ങളും നൽകുക'** ബട്ടൺ അമർത്തി വിവരങ്ങൾ നൽകാവുന്നതാണ്.",
         actions: [
           { label: "തീയതിയും വിവരങ്ങളും നൽകുക", action: "open-enquiry" },
           {
@@ -403,7 +403,7 @@ export function classifyIntentAndAnswerDeterministically(
       intent: "contact_booking",
       language: "en",
       reply:
-        "You can check preferred dates or arrange a private venue tour with our North Kalamassery desk right away:\n\n• **Primary Phone & WhatsApp:** +91 98471 44445\n• **Secondary Desk:** +91 98471 33335\n• **Email:** info@zamrainternational.com\n\nTap **Share Date & Contact** below to log your enquiry directly into our bookings desk and receive an instant reference ID.",
+        "You can check preferred dates or arrange a private venue tour with our Kalamassery desk right away:\n\n• **Phone & WhatsApp:** +91 98471 33335\n• **Office Phone:** +91 98471 44445\n• **Email:** office.zamra@gmail.com\n\nTap **Share Date & Contact** below to log your enquiry directly into our bookings desk and receive an instant reference ID.",
       actions: [
         { label: "Share Date & Contact", action: "open-enquiry" },
         {

@@ -130,7 +130,7 @@ export function SpaceFinderConcierge() {
       ? {
           key: "expo",
           spaceParam: "exhibition-hall",
-          image: "/img/webp/gallery-16.webp",
+          image: "/img/webp/gallery-14.webp",
           recommendedSpace: "Pillarless Exhibition Hall + Concourse Foyer",
           summary:
             "Uninterrupted column-free floor engineered for custom modular stalls, brand pavilions, and high visitor circulation.",
@@ -166,7 +166,7 @@ export function SpaceFinderConcierge() {
       ? {
           key: `conf-${activeScale.id}`,
           spaceParam: activeScale.id === "intimate" ? "mini-hall" : "main-hall",
-          image: "/img/webp/gallery-08.webp",
+          image: "/img/webp/gallery-09.webp",
           recommendedSpace:
             activeScale.id === "intimate"
               ? "The Mini Hall — Executive Seminar Setup"
@@ -208,7 +208,7 @@ export function SpaceFinderConcierge() {
       ? {
           key: "mini-celebration",
           spaceParam: "mini-hall",
-          image: "/img/celebrations/mini-hall-boutique-stage.webp",
+          image: "/img/webp/gallery-01.webp",
           recommendedSpace: "The Mini Hall — Boutique Celebration Setup",
           summary:
             "Warm, intimate proportions with wave-acoustic ceilings and central air conditioning so smaller gatherings never feel lost in an oversized hall.",
@@ -249,7 +249,7 @@ export function SpaceFinderConcierge() {
           image:
             activeScale.id === "monumental"
               ? "/img/celebrations/royal-gold-stage.webp"
-              : "/img/celebrations/chandelier-aisle-arch.webp",
+              : "/img/celebrations/golden-lattice-chandeliers.webp",
           recommendedSpace: "Main Convention Hall + Step-Free Dining Hall",
           summary:
             "Grand pillarless sightlines for the ceremony paired with direct, zero-stair movement onto the 800-seat banquet floor right next door.",

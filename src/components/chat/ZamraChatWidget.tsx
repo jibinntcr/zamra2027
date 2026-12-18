@@ -334,8 +334,8 @@ export function ZamraChatWidget() {
             role: "assistant",
             content:
               language === "ml"
-                ? "ക്ഷമിക്കണം, താൽക്കാലിക തടസ്സം നേരിട്ടു. ദയവായി +91 98471 44445 എന്ന നമ്പറിൽ ബന്ധപ്പെടുക."
-                : "Apologies, I experienced a momentary interruption. You may also reach our North Kalamassery desk directly at +91 98471 44445."
+                ? "ക്ഷമിക്കണം, താൽക്കാലിക തടസ്സം നേരിട്ടു. ദയവായി +91 98471 33335 എന്ന നമ്പറിൽ ബന്ധപ്പെടുക."
+                : "Apologies, I experienced a momentary interruption. You may also reach our Kalamassery desk directly at +91 98471 33335."
           }
         ]);
       }
@@ -347,8 +347,8 @@ export function ZamraChatWidget() {
           role: "assistant",
           content:
             language === "ml"
-              ? "നെറ്റ്‌വർക്ക് തകരാർ. ദയവായി വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ +91 98471 44445 എന്ന നമ്പറിൽ വിളിക്കുക."
-              : "Unable to connect right now. Please try again or call our desk at +91 98471 44445."
+              ? "നെറ്റ്‌വർക്ക് തകരാർ. ദയവായി വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ +91 98471 33335 എന്ന നമ്പറിൽ വിളിക്കുക."
+              : "Unable to connect right now. Please try again or call our desk at +91 98471 33335."
         }
       ]);
     } finally {
@@ -628,7 +628,7 @@ export function ZamraChatWidget() {
                         onChange={(e) => setGatePhone(e.target.value)}
                         placeholder={
                           language === "ml"
-                            ? "+91 98471 44445"
+                            ? "+91 98471 33335"
                             : "10-digit mobile / WhatsApp number"
                         }
                         className="font-num w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zamra-bg border border-zamra-border text-sm text-zamra-text placeholder:font-sans placeholder:text-zamra-muted/75 focus:outline-none focus:border-zamra-gold"

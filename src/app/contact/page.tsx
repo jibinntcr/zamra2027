@@ -1,18 +1,15 @@
 import { VenueStructuredData } from "@/components/VenueStructuredData";
 import { pageMetadata } from "@/lib/seo";
-import { ArrowUpRight, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { EnquiryFormClient } from "@/components/contact/EnquiryFormClient";
-import {
-  FacebookIcon,
-  InstagramIcon,
-  WhatsAppIcon
-} from "@/components/SocialIcons";
+import { CampusConnectivityMap } from "@/components/location/CampusConnectivityMap";
+import { SocialIconLinks, WhatsAppIcon } from "@/components/SocialIcons";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 export const metadata = pageMetadata(
   "/contact",
   "Contact Zamra | Venue Tours in Kalamassery, Kochi",
-  "Contact Zamra in North Kalamassery, Kochi to check hall availability, book a venue tour or enquire about event decoration and management."
+  "Contact Zamra at GS Park, Kinfra, Kalamassery, Kochi (+91 98471 33335 / +91 98471 44445) to check hall availability, book a venue tour or enquire about event decoration and management."
 );
 
 export default async function ContactPage({
@@ -36,7 +33,7 @@ export default async function ContactPage({
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="max-w-2xl space-y-5">
             <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-              Contact &amp; Enquiries &bull; North Kalamassery, Kochi
+              Contact &amp; Enquiries &bull; GS Park, Kinfra, Kalamassery
             </span>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text">
@@ -44,9 +41,9 @@ export default async function ContactPage({
             </h1>
 
             <p className="text-base sm:text-lg text-zamra-muted leading-relaxed">
-              Contact our North Kalamassery team to enquire about hall
+              Contact our Kalamassery bookings team to enquire about hall
               availability, event decoration, event management, or to book a
-              venue tour.
+              private venue tour.
             </p>
 
             {/* Prominent Row of Icon CTA Buttons (Phone, Green WhatsApp, Email, Map/Directions) */}
@@ -84,11 +81,9 @@ export default async function ContactPage({
               </a>
 
               <a
-                href={ZAMRA_BRAND.location.mapsDirectionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Get Google Maps Directions"
-                title="Google Maps Directions"
+                href="#campus-map"
+                aria-label="View Metro, Bus, Highway & Campus Map"
+                title="View Metro, Bus, Highway & Campus Map"
                 className="w-14 h-14 rounded-full bg-zamra-surface border border-zamra-border text-zamra-gold-deep hover:bg-zamra-gold hover:border-zamra-gold hover:text-[#121212] shadow-card inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
               >
                 <MapPin className="w-5 h-5" />
@@ -98,11 +93,11 @@ export default async function ContactPage({
         </div>
       </section>
 
-      {/* 2 & 3. Compact Contact Info + Simplified Form + Map Section */}
+      {/* 2 & 3. Compact Contact Info + Simplified Form + Transit & Landmarks Map */}
       <section className="py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-14 sm:space-y-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-16 sm:space-y-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left 5 Cols: Compact Contact Details with Icons + Social Symbols */}
+            {/* Left 5 Cols: Updated Contact Details + Official Social Symbols */}
             <div className="lg:col-span-5 rounded-2xl bg-zamra-surface border border-zamra-border p-6 sm:p-8 shadow-card space-y-6">
               <div className="space-y-1">
                 <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
@@ -114,7 +109,7 @@ export default async function ContactPage({
               </div>
 
               <div className="divide-y divide-zamra-border">
-                {/* Phone */}
+                {/* Phone & Office Phone */}
                 <div className="py-4 first:pt-1 flex items-start gap-3.5">
                   <a
                     href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
@@ -123,22 +118,29 @@ export default async function ContactPage({
                   >
                     <Phone className="w-4 h-4" />
                   </a>
-                  <div className="min-w-0">
-                    <span className="text-xs font-medium text-zamra-muted block">
-                      Phone
-                    </span>
-                    <a
-                      href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
-                      className="text-base font-semibold text-zamra-text hover:text-zamra-gold-deep transition-colors block"
-                    >
-                      {ZAMRA_BRAND.contact.phonePrimary}
-                    </a>
-                    <a
-                      href={`tel:${ZAMRA_BRAND.contact.phoneSecondaryTel}`}
-                      className="text-xs text-zamra-muted hover:text-zamra-text transition-colors block mt-0.5"
-                    >
-                      {ZAMRA_BRAND.contact.phoneSecondary}
-                    </a>
+                  <div className="min-w-0 space-y-1">
+                    <div>
+                      <span className="text-xs font-medium text-zamra-muted block">
+                        Phone
+                      </span>
+                      <a
+                        href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
+                        className="font-num text-base font-bold text-zamra-text hover:text-zamra-gold-deep transition-colors block"
+                      >
+                        {ZAMRA_BRAND.contact.phonePrimary}
+                      </a>
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-medium text-zamra-muted block">
+                        Office Phone
+                      </span>
+                      <a
+                        href={`tel:${ZAMRA_BRAND.contact.phoneSecondaryTel}`}
+                        className="font-num text-sm font-semibold text-zamra-text/85 hover:text-zamra-gold-deep transition-colors block"
+                      >
+                        {ZAMRA_BRAND.contact.phoneSecondary}
+                      </a>
+                    </div>
                   </div>
                 </div>
 
@@ -161,7 +163,7 @@ export default async function ContactPage({
                       href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-base font-semibold text-zamra-text hover:text-[#1E8E4B] transition-colors block"
+                      className="font-num text-base font-bold text-zamra-text hover:text-[#1E8E4B] transition-colors block"
                     >
                       {ZAMRA_BRAND.contact.phonePrimary}
                     </a>
@@ -203,7 +205,7 @@ export default async function ContactPage({
                   </a>
                   <div className="space-y-1.5 min-w-0">
                     <span className="text-xs font-medium text-zamra-muted block">
-                      Location
+                      Address
                     </span>
                     <address className="not-italic text-sm text-zamra-text leading-relaxed">
                       {ZAMRA_BRAND.location.line1},{" "}
@@ -223,46 +225,12 @@ export default async function ContactPage({
                 </div>
               </div>
 
-              {/* 5. Social Icons (Instagram, Facebook, WhatsApp) */}
-              <div className="pt-5 border-t border-zamra-border flex items-center justify-between gap-4">
+              {/* 5. Official Verified Social & Listing Channels (Instagram, Facebook, WhatsApp, Linktree, Google Maps) */}
+              <div className="pt-5 border-t border-zamra-border flex flex-wrap items-center justify-between gap-4">
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-zamra-muted">
                   Connect
                 </span>
-                <div
-                  className="flex items-center gap-2.5"
-                  aria-label="Social channels"
-                >
-                  <a
-                    href={ZAMRA_BRAND.socials.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Zamra International on Instagram"
-                    title="Instagram"
-                    className="w-10 h-10 rounded-full border border-zamra-border bg-zamra-subtle text-zamra-text hover:bg-zamra-gold hover:border-zamra-gold hover:text-[#121212] inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
-                  >
-                    <InstagramIcon className="w-[18px] h-[18px]" />
-                  </a>
-                  <a
-                    href={ZAMRA_BRAND.socials.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Zamra International on Facebook"
-                    title="Facebook"
-                    className="w-10 h-10 rounded-full border border-zamra-border bg-zamra-subtle text-zamra-text hover:bg-zamra-gold hover:border-zamra-gold hover:text-[#121212] inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
-                  >
-                    <FacebookIcon className="w-[18px] h-[18px]" />
-                  </a>
-                  <a
-                    href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Chat on WhatsApp"
-                    title="WhatsApp"
-                    className="w-10 h-10 rounded-full bg-[#1E8E4B]/15 text-[#1E8E4B] hover:bg-[#1E8E4B] hover:text-white inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
-                  >
-                    <WhatsAppIcon className="w-[18px] h-[18px]" />
-                  </a>
-                </div>
+                <SocialIconLinks variant="surface" />
               </div>
             </div>
 
@@ -278,48 +246,9 @@ export default async function ContactPage({
             </div>
           </div>
 
-          {/* 4. Map Section */}
-          <div
-            id="campus-map"
-            className="rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card"
-          >
-            <div className="p-5 sm:p-6 border-b border-zamra-border flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-full bg-zamra-gold/15 text-zamra-gold-deep flex items-center justify-center shrink-0">
-                  <MapPin className="w-4 h-4" />
-                </span>
-                <div>
-                  <h2 className="font-display text-xl sm:text-2xl font-medium text-zamra-text">
-                    North Kalamassery, Kochi
-                  </h2>
-                  <p className="text-xs sm:text-sm text-zamra-muted">
-                    GS Business Park, Near Government Medical College, HMT
-                    Colony
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href={ZAMRA_BRAND.location.mapsDirectionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-xs sm:text-sm font-semibold shadow-gold transition-all"
-              >
-                <Navigation className="w-3.5 h-3.5" />
-                <span>Get Directions</span>
-              </a>
-            </div>
-
-            <div className="h-[340px] sm:h-[400px] w-full">
-              <iframe
-                title="Google Map of Zamra International Convention & Exhibition Centre in Kalamassery, Kochi"
-                src={ZAMRA_BRAND.location.mapsEmbedUrl}
-                className="w-full h-full block border-0"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
+          {/* 4. Interactive Metro, Bus Stands, National Highways & Landmarks Map + Live Google Map */}
+          <div id="campus-map">
+            <CampusConnectivityMap />
           </div>
         </div>
       </section>

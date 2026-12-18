@@ -179,9 +179,9 @@ export function Footer() {
                 </a>
                 <a
                   href={`tel:${ZAMRA_BRAND.contact.phoneSecondaryTel}`}
-                  className="block font-num text-xs text-white/55 hover:text-white transition-colors"
+                  className="block font-num text-xs text-white/65 hover:text-white transition-colors"
                 >
-                  {ZAMRA_BRAND.contact.phoneSecondary} (secondary desk)
+                  Office: {ZAMRA_BRAND.contact.phoneSecondary}
                 </a>
                 <a
                   href={`mailto:${ZAMRA_BRAND.contact.email}`}
@@ -209,8 +209,8 @@ export function Footer() {
                   North Kalamassery, Kochi
                 </h3>
                 <p className="text-xs sm:text-sm text-white/65 leading-relaxed">
-                  Plot No. F, GS Business Park, Near Government Medical College,
-                  HMT Colony P.O. &mdash; with paved on-site parking for{" "}
+                  {ZAMRA_BRAND.location.line1}, {ZAMRA_BRAND.location.line2}{" "}
+                  &mdash; with paved on-site parking for{" "}
                   <span className="font-num font-semibold text-white/85">500+</span>{" "}
                   cars.
                 </p>

@@ -60,8 +60,8 @@ export function Navbar() {
       <div
         style={{
           backgroundColor: scrolled
-            ? "rgba(18, 18, 18, 0.86)"
-            : "rgba(18, 18, 18, 0.68)"
+            ? "rgba(18, 18, 18, 0.94)"
+            : "rgba(18, 18, 18, 0.90)"
         }}
         className={`pointer-events-auto max-w-7xl mx-auto rounded-full backdrop-blur-2xl border transition-all duration-300 px-4 sm:px-6 ${
           scrolled
