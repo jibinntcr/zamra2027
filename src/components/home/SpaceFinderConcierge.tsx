@@ -130,7 +130,7 @@ export function SpaceFinderConcierge() {
       ? {
           key: "expo",
           spaceParam: "exhibition-hall",
-          image: "/img/webp/gallery-14.webp",
+          image: "/img/webp/gallery-13.webp",
           recommendedSpace: "Pillarless Exhibition Hall + Concourse Foyer",
           summary:
             "Uninterrupted column-free floor engineered for custom modular stalls, brand pavilions, and high visitor circulation.",

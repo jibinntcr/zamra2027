@@ -2,46 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  Compass
-} from "lucide-react";
-import { WhatsAppIcon } from "@/components/SocialIcons";
-import { HERO_SCENES, ZAMRA_BRAND } from "@/data/zamra-data";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { HERO_SCENES } from "@/data/zamra-data";
 
-const SCENE_DURATION_MS = 5800;
-
-const DOCK_SPECS = [
-  {
-    eyebrow: "Main Auditorium",
-    value: "3,500",
-    sub: "Seated • 5,250 Floating*"
-  },
-  {
-    eyebrow: "Same-Level Banquet",
-    value: "~800",
-    sub: "Diners per Sitting (Step-Free)"
-  },
-  {
-    eyebrow: "Campus Forecourt",
-    value: "500+",
-    sub: "Car Spaces & Coach Bays"
-  },
-  {
-    eyebrow: "Stage Protocol",
-    value: "AC Suites",
-    sub: "Bridal Dressing & VIP Green Rooms"
-  }
-] as const;
+const SCENE_DURATION_MS = 6000;
 
 export function CelebrativeHero() {
   const [sceneIdx, setSceneIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     if (paused) return;
@@ -62,12 +33,29 @@ export function CelebrativeHero() {
     setSceneIdx((prev) => (prev + 1) % HERO_SCENES.length);
   }
 
+  function handleTouchStart(e: React.TouchEvent) {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  }
+
+  function handleTouchEnd(e: React.TouchEvent) {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) > 44) {
+      if (delta < 0) nextScene();
+      else prevScene();
+    }
+  }
+
   return (
     <section
       aria-labelledby="zamra-hero-heading"
-      className="relative bg-[#0E0D0B] text-white overflow-hidden flex flex-col justify-between min-h-[94svh]"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="relative bg-[#0B0907] text-white overflow-hidden flex flex-col justify-end h-[calc(100svh-56px)] md:h-[93svh] min-h-[540px] max-h-[980px]"
     >
-      {/* 1. Full-Bleed Architectural Widescreen Cinema Canvas (Upper 65% Unobstructed!) */}
+      {/* 1. Unobstructed Full-Bleed 4K UHD Cinema Canvas — Upper & Center 70% Pure Luminous Richness */}
       <div className="absolute inset-0 z-0">
         <AnimatePresence initial={false} mode="sync">
           <motion.div
@@ -75,7 +63,7 @@ export function CelebrativeHero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0"
           >
             <Image
@@ -86,12 +74,12 @@ export function CelebrativeHero() {
               priority={sceneIdx === 0}
               fetchPriority={sceneIdx === 0 ? "high" : undefined}
               sizes="(max-width: 768px) 100vw, 3840px"
-              className="object-cover object-center animate-ken-burns"
+              className="object-cover object-center animate-ken-burns contrast-[1.03] saturate-[1.06]"
             />
           </motion.div>
         </AnimatePresence>
 
-        {/* Invisible 4K Preloader for the Upcoming Slide — Zero Low-Res Flash on Transition */}
+        {/* Invisible 4K Preloader for Instant Next-Slide Transitions */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-0 -z-10 overflow-hidden"
@@ -106,187 +94,134 @@ export function CelebrativeHero() {
           />
         </div>
 
-        {/* Calibrated Grand Hyatt / JWCC Architectural Framing Scrims — Chandeliers & Ceiling Stay Crystal Clear */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#0B0A08]/80 via-[#0B0A08]/30 to-transparent" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E0D0B] via-[#0E0D0B]/40 to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[68%] bg-gradient-to-r from-[#0E0D0B]/90 via-[#0E0D0B]/40 to-transparent" />
+        {/* Restrained Cinema Vignettes — Chandeliers, Stage & Florals Glow at Full Richness */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 sm:h-32 bg-gradient-to-b from-black/70 via-black/20 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] sm:h-[48%] bg-gradient-to-t from-[#0A0806] via-[#0A0806]/75 to-transparent" />
       </div>
 
-      {/* Top Spacer for Fixed Architectural Header */}
-      <div className="h-28 sm:h-36 shrink-0" />
-
-      {/* 2. Editorial Spread Content (Anchored Cleanly in Lower-Left Quadrant) */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 pb-10 sm:pb-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div className="lg:col-span-8 space-y-5">
-            {/* Wide-Tracked Editorial Eyebrow */}
-            <div className="flex items-center gap-3">
-              <span className="h-[1px] w-8 sm:w-12 bg-zamra-gold shrink-0" />
-              <span className="zamra-eyebrow text-zamra-gold-light">
-                GS Park, Kinfra &bull; Kalamassery, Kochi
-              </span>
-            </div>
-
-            <div className="space-y-2">
-              <h1
-                id="zamra-hero-heading"
-                className="font-display text-[2.65rem] sm:text-6xl lg:text-[4.35rem] xl:text-[4.85rem] font-medium leading-[1.03] tracking-[-0.025em] text-white"
-              >
-                Convention &amp; Exhibition
-                <span className="block mt-0.5">
-                  Centre{" "}
-                  <span className="italic font-normal gold-text-gradient">
-                    in Kochi.
-                  </span>
-                </span>
-              </h1>
-              <p className="font-display italic text-lg sm:text-2xl text-white/90">
-                Stages for grand weddings, conventions, and trade exhibitions.
-              </p>
-            </div>
-
-            <p className="text-sm sm:text-base text-white/80 max-w-xl leading-relaxed">
-              Experience 100% pillarless air-conditioned halls seating up to
-              3,500 guests, connected step-free on one ground level to an
-              800-seat banquet hall, 500+ car parking, in-house stage
-              decoration, and event management.
-            </p>
-
-            {/* Architectural Conversion Bar */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                href="/contact#enquiry-form"
-                className="zamra-enquire-btn inline-flex items-center justify-center gap-2.5 min-h-[50px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.16em]"
-              >
-                <span className="relative z-10">Enquire Availability</span>
-                <ArrowUpRight className="w-4 h-4 relative z-10" />
-              </Link>
-
-              <Link
-                href="/venue#venue-walkthrough"
-                className="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-[4px] bg-black/45 hover:bg-white hover:text-[#11100E] backdrop-blur-md border border-white/30 text-white text-xs font-semibold uppercase tracking-[0.15em] transition-all"
-              >
-                <Compass className="w-4 h-4 text-zamra-gold-light group-hover:text-[#11100E]" />
-                <span>Floorplan Walkthrough</span>
-              </Link>
-
-              <Link
-                href="/venue"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-zamra-gold-light hover:text-white transition-colors"
-              >
-                <span>Explore Spaces</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-
-              <a
-                href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Chat with Zamra International on WhatsApp"
-                title="Chat on WhatsApp"
-                className="w-[50px] h-[50px] rounded-[4px] bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
-              >
-                <WhatsAppIcon className="w-5 h-5" />
-              </a>
-            </div>
+      {/* 2. Poised, Uncluttered Luxury Editorial Arrangement */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-6 lg:px-8 pb-7 sm:pb-12 pt-24">
+        <div className="max-w-2xl space-y-3.5 sm:space-y-4">
+          {/* Delicate Gold Overline */}
+          <div className="flex items-center gap-3">
+            <span className="h-[1px] w-7 sm:w-10 bg-zamra-gold shrink-0" />
+            <span className="zamra-eyebrow text-zamra-gold-light drop-shadow-sm">
+              Zamra International &bull; Kochi
+            </span>
           </div>
 
-          {/* Right 4 Cols: Active Architectural Scene Caption & Thumbnail Switcher */}
+          {/* Concise, Regal 2-Line Headline */}
+          <h1
+            id="zamra-hero-heading"
+            className="font-display text-[2.3rem] sm:text-6xl lg:text-[4.25rem] font-medium leading-[1.05] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
+          >
+            Where grand occasions
+            <span className="block mt-0.5 italic font-normal gold-text-gradient">
+              find their stage.
+            </span>
+          </h1>
+
+          {/* Single Concise Sentence — Effortless to Scan on Mobile & Desktop */}
+          <p className="text-[13.5px] sm:text-base text-white/85 max-w-lg leading-relaxed">
+            Pillarless convention halls, bespoke stage styling, and step-free
+            banquet dining in Kalamassery.
+          </p>
+        </div>
+
+        {/* Clean Horizon Baseline: Two Balanced Actions (Left) + Minimalist Gold Scene Switcher (Right) */}
+        <div className="mt-6 sm:mt-8 flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div className="flex items-center gap-2.5 sm:gap-3.5">
+            <Link
+              href="/contact#enquiry-form"
+              className="zamra-enquire-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[46px] sm:min-h-[50px] px-4 sm:px-7 rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.13em] sm:tracking-[0.15em] whitespace-nowrap"
+            >
+              <span className="relative z-10 sm:hidden">Enquire Now</span>
+              <span className="relative z-10 hidden sm:inline">Enquire Availability</span>
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 relative z-10 shrink-0" />
+            </Link>
+
+            <Link
+              href="/venue"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[46px] sm:min-h-[50px] px-4 sm:px-7 rounded-[4px] bg-white/[0.08] hover:bg-white hover:text-[#11100E] backdrop-blur-md border border-white/30 text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.13em] sm:tracking-[0.15em] whitespace-nowrap transition-all"
+            >
+              <span>Explore Spaces</span>
+            </Link>
+          </div>
+
+          {/* Whisper-Quiet Luxury Scene Progress & Caption */}
           <div
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
-            className="hidden sm:flex lg:col-span-4 flex-col items-start lg:items-end"
+            className="flex flex-col items-start md:items-end gap-2 pr-14 sm:pr-0 md:min-w-[270px]"
           >
-            <div className="w-full lg:max-w-[360px] rounded-[6px] bg-[#11100E]/85 backdrop-blur-xl border border-[#C9A227]/30 p-4 space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <div className="min-w-0">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zamra-gold-light block">
-                    {currentScene.tag}
-                  </span>
-                  <span className="text-xs sm:text-[13px] font-medium text-white truncate block mt-0.5">
-                    {currentScene.title}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1 shrink-0">
-                  <button
-                    type="button"
-                    onClick={prevScene}
-                    aria-label="Previous venue view"
-                    className="w-7 h-7 rounded-[4px] border border-white/15 bg-white/[0.05] hover:border-zamra-gold text-white inline-flex items-center justify-center transition-colors"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={nextScene}
-                    aria-label="Next venue view"
-                    className="w-7 h-7 rounded-[4px] border border-white/15 bg-white/[0.05] hover:border-zamra-gold text-white inline-flex items-center justify-center transition-colors"
-                  >
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+            <div className="w-full flex items-center justify-between md:justify-end gap-3">
+              <div className="text-[11px] uppercase tracking-[0.15em] text-white/80 truncate">
+                <span className="text-zamra-gold-light font-semibold">
+                  {currentScene.tag}
+                </span>
+                <span className="hidden sm:inline text-white/40 mx-2">&mdash;</span>
+                <span className="hidden sm:inline text-white/85">
+                  {currentScene.title}
+                </span>
               </div>
 
-              <div
-                role="tablist"
-                aria-label="Curated venue views"
-                className="grid grid-cols-6 gap-1.5"
-              >
-                {HERO_SCENES.map((scene, idx) => {
-                  const active = idx === sceneIdx;
-                  return (
-                    <button
-                      key={scene.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      aria-label={`Preview ${scene.title}`}
-                      onClick={() => setSceneIdx(idx)}
-                      className={`relative aspect-[4/3] rounded-[3px] overflow-hidden border transition-all focus:outline-none ${
-                        active
-                          ? "border-zamra-gold ring-1 ring-zamra-gold opacity-100"
-                          : "border-white/15 opacity-50 hover:opacity-85"
-                      }`}
-                    >
-                      <Image
-                        src={scene.image}
-                        alt=""
-                        fill
-                        sizes="64px"
-                        className="object-cover"
-                      />
-                    </button>
-                  );
-                })}
+              <div className="hidden sm:flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onClick={prevScene}
+                  aria-label="Previous venue photograph"
+                  className="w-7 h-7 rounded-[4px] border border-white/20 bg-black/35 hover:border-zamra-gold text-white inline-flex items-center justify-center transition-colors"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextScene}
+                  aria-label="Next venue photograph"
+                  className="w-7 h-7 rounded-[4px] border border-white/20 bg-black/35 hover:border-zamra-gold text-white inline-flex items-center justify-center transition-colors"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
 
-      {/* 3. Anchored Architectural Venue Specification Ledger Bar (JWCC / Grand Hyatt Signature) */}
-      <div className="relative z-10 bg-[#11100E]/95 backdrop-blur-xl border-t border-[#C9A227]/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
-            {DOCK_SPECS.map((spec, idx) => (
-              <div
-                key={spec.eyebrow}
-                className={`py-5 sm:py-6 px-3 sm:px-6 ${
-                  idx < 2 ? "border-t-0" : ""
-                }`}
-              >
-                <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zamra-gold-light">
-                  {spec.eyebrow}
-                </div>
-                <div className="font-display text-2xl sm:text-3xl font-medium text-white mt-1 tracking-tight">
-                  <span className={/\d/.test(spec.value) ? "font-num font-semibold" : ""}>
-                    {spec.value}
-                  </span>
-                </div>
-                <div className="text-xs text-white/65 mt-0.5">{spec.sub}</div>
-              </div>
-            ))}
+            {/* 6 Minimalist Gold Hairline Progress Bars */}
+            <div
+              className="w-full md:w-[270px] grid grid-cols-6 gap-1.5"
+              role="tablist"
+              aria-label="Hero showcase scenes"
+            >
+              {HERO_SCENES.map((scene, idx) => {
+                const active = idx === sceneIdx;
+                return (
+                  <button
+                    key={scene.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={`View ${scene.title}`}
+                    onClick={() => setSceneIdx(idx)}
+                    className="group py-1.5 focus:outline-none"
+                  >
+                    <span className="block relative h-[2px] w-full rounded-full bg-white/25 overflow-hidden">
+                      {active ? (
+                        <motion.span
+                          key={`${scene.id}-${paused ? "paused" : "play"}`}
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          transition={{
+                            duration: paused ? 0.25 : SCENE_DURATION_MS / 1000,
+                            ease: "linear"
+                          }}
+                          style={{ transformOrigin: "left center" }}
+                          className="absolute inset-0 bg-zamra-gold"
+                        />
+                      ) : null}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

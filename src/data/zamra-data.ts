@@ -95,7 +95,7 @@ export const HERO_SCENES = [
   {
     id: "royal-stage",
     tag: "Weddings & Receptions",
-    title: "Grand Wedding Stage & Twin LED Screens",
+    title: "Grand Chandelier Stage & Gold Risers",
     caption:
       "Warm chandelier-lit main stage flanked by twin high-definition LED screens inside our air-conditioned convention hall.",
     image: "/img/celebrations/royal-gold-stage.webp",
@@ -105,14 +105,25 @@ export const HERO_SCENES = [
   },
   {
     id: "golden-chandeliers",
-    tag: "Stage Styling & Décor",
-    title: "Crystal Chandeliers & Custom Stage Styling",
+    tag: "Bespoke Stage Styling",
+    title: "Golden Jaali Lattice & Crystal Chandeliers",
     caption:
       "High acoustic ceilings suited to bespoke floral, lattice, and chandelier stage setups tailored to your occasion.",
     image: "/img/celebrations/golden-lattice-chandeliers.webp",
     alt: "Gold lattice wedding stage and crystal chandeliers inside Zamra’s convention hall",
     fallback: "/img/celebrations/golden-lattice-chandeliers.webp",
     accentMood: "from-[#14100B]/85 via-[#120F0B]/45 to-transparent"
+  },
+  {
+    id: "step-free-dining",
+    tag: "Gala Banquet Pavilion",
+    title: "Step-Free Banquet Floor (~800 / Sitting)",
+    caption:
+      "Air-conditioned dining hall on the exact same ground floor as the main auditorium—no stairs for elders or families.",
+    image: "/img/celebrations/draped-banquet-pavilion.webp",
+    alt: "Chandelier-lit same-level banquet dining hall at Zamra International",
+    fallback: "/img/celebrations/draped-banquet-pavilion.webp",
+    accentMood: "from-[#140F07]/85 via-[#120E08]/45 to-transparent"
   },
   {
     id: "pillarless-auditorium",
@@ -126,15 +137,15 @@ export const HERO_SCENES = [
     accentMood: "from-[#140F07]/85 via-[#120E08]/50 to-transparent"
   },
   {
-    id: "step-free-dining",
-    tag: "Same-Level Dining",
-    title: "Step-Free Banquet Floor for ~800 per Sitting",
+    id: "covered-arrival",
+    tag: "Arrival & 500+ Parking",
+    title: "Twilight Porte-Cochère & Welcome Canopy",
     caption:
-      "Air-conditioned dining hall on the exact same ground floor as the main auditorium—no stairs for elders or families.",
-    image: "/img/celebrations/draped-banquet-pavilion.webp",
-    alt: "Chandelier-lit same-level banquet dining hall at Zamra International",
-    fallback: "/img/celebrations/draped-banquet-pavilion.webp",
-    accentMood: "from-[#140F07]/85 via-[#120E08]/45 to-transparent"
+      "Wide covered porte-cochère entrance at GS Park, Kinfra, with paved on-site parking for 500+ cars and coach access.",
+    image: "/img/celebrations/twilight-porte-cochere.webp",
+    alt: "Covered drop-off entrance canopy at Zamra’s convention centre in Kalamassery",
+    fallback: "/img/webp/carousel-1.webp",
+    accentMood: "from-[#0E0C0A]/85 via-[#110E0B]/45 to-transparent"
   },
   {
     id: "vip-conferences",
@@ -146,17 +157,6 @@ export const HERO_SCENES = [
     alt: "Front-row VIP lounge seating and auditorium chairs inside Zamra’s convention hall",
     fallback: "/img/webp/gallery-04.webp",
     accentMood: "from-[#0D1015]/85 via-[#0F1318]/50 to-transparent"
-  },
-  {
-    id: "covered-arrival",
-    tag: "Arrival & 500+ Parking",
-    title: "Covered Drop-Off & 500+ Car Campus Parking",
-    caption:
-      "Wide covered porte-cochère entrance at GS Park, Kinfra, with paved on-site parking for 500+ cars and coach access.",
-    image: "/img/celebrations/twilight-porte-cochere.webp",
-    alt: "Covered drop-off entrance canopy at Zamra’s convention centre in Kalamassery",
-    fallback: "/img/webp/carousel-1.webp",
-    accentMood: "from-[#0E0C0A]/85 via-[#110E0B]/45 to-transparent"
   }
 ] as const;
 
@@ -188,7 +188,7 @@ export const HALLS_SEED: HallSpec[] = [
     subtitle: "Open floor for trade fairs, exhibitions, and product launches.",
     description:
       "An open, pillarless floor that adapts easily for multi-stall B2B and public exhibitions. Supports custom booth layouts, overhead lighting, ground-level loading access, and reliable backup power.",
-    image: "/img/webp/gallery-14.webp",
+    image: "/img/webp/gallery-13.webp",
     seatedCapacity: "Custom Stalls",
     floatingCapacity: "5,000+ Visitors*",
     footprintLabel: "Power & AC",
@@ -445,10 +445,10 @@ export const GALLERY_SEED: GalleryPhoto[] = [
   },
   {
     id: "gal-02",
-    src: "/img/webp/gallery-02.webp",
-    webp: "/img/webp/gallery-02.webp",
-    width: 970,
-    height: 647,
+    src: "/img/webp/carousel-2.webp",
+    webp: "/img/webp/carousel-2.webp",
+    width: 3840,
+    height: 2160,
     category: "weddings",
     occasionLabel: "Weddings & Receptions",
     hall: "Main Convention Stage",
@@ -591,19 +591,6 @@ export const GALLERY_SEED: GalleryPhoto[] = [
     featured: true
   },
   {
-    id: "gal-14",
-    src: "/img/webp/gallery-14.webp",
-    webp: "/img/webp/gallery-14.webp",
-    width: 970,
-    height: 647,
-    category: "exhibitions",
-    occasionLabel: "Exhibitions & Trade Shows",
-    hall: "Exhibition Hall Floor",
-    title: "Track-Lit Commercial Merchandise Promenade",
-    caption:
-      "Dedicated overhead spotlighting rigs illuminating product aisles during a multi-day B2B apparel exhibition."
-  },
-  {
     id: "gal-13",
     src: "/img/webp/gallery-13.webp",
     webp: "/img/webp/gallery-13.webp",
@@ -628,19 +615,6 @@ export const GALLERY_SEED: GalleryPhoto[] = [
     title: "B2B Trade Consultation & Order Counters",
     caption:
       "Air-conditioned trade show booths equipped with buyer seating, laptops, and uninterrupted backup electricity."
-  },
-  {
-    id: "gal-17",
-    src: "/img/webp/gallery-17.webp",
-    webp: "/img/webp/gallery-17.webp",
-    width: 970,
-    height: 647,
-    category: "exhibitions",
-    occasionLabel: "Exhibitions & Trade Shows",
-    hall: "Exhibition Hall Floor",
-    title: "Centre-Aisle Product Tables & Perimeter Pavilions",
-    caption:
-      "Generous floor circulation accommodating simultaneous centre-aisle displays and perimeter exhibition stalls."
   },
   {
     id: "gal-ext-01",

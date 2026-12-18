@@ -469,7 +469,7 @@ export function ZamraChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-[76px] md:bottom-6 right-3 sm:right-6 z-40 flex flex-col items-end pointer-events-none">
+    <div className="fixed bottom-[72px] md:bottom-6 right-3 sm:right-6 z-40 flex flex-col items-end pointer-events-none">
       <AnimatePresence>
         {open ? (
           <motion.section
@@ -890,7 +890,7 @@ export function ZamraChatWidget() {
         ) : null}
       </AnimatePresence>
 
-      {/* Floating Concierge Launcher */}
+      {/* Floating Concierge Launcher — Compact circle on mobile, full bilingual pill on tablet/desktop */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -900,19 +900,19 @@ export function ZamraChatWidget() {
             ? "Close Zamra Chat Concierge"
             : "Open Zamra Chat Concierge (English & Malayalam)"
         }
-        className="pointer-events-auto group inline-flex items-center gap-2.5 pl-3.5 pr-4 sm:pr-5 min-h-[48px] sm:min-h-[52px] rounded-full bg-[#121212] text-white border border-zamra-gold/55 hover:border-zamra-gold shadow-2xl transition-all hover:-translate-y-0.5"
+        className="pointer-events-auto group inline-flex items-center gap-2.5 p-1.5 sm:pl-3.5 sm:pr-5 min-h-[44px] sm:min-h-[52px] rounded-full bg-[#11100E]/95 backdrop-blur-md text-white border border-zamra-gold/60 hover:border-zamra-gold shadow-2xl transition-all hover:-translate-y-0.5"
       >
-        <span className="relative w-8 h-8 rounded-full bg-zamra-gold text-[#121212] inline-flex items-center justify-center shrink-0">
+        <span className="relative w-8 h-8 rounded-full bg-zamra-gold text-[#11100E] inline-flex items-center justify-center shrink-0">
           {open ? (
             <X className="w-4 h-4" />
           ) : (
             <MessageSquareText className="w-4 h-4" />
           )}
           {!open ? (
-            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#121212]" />
+            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#11100E]" />
           ) : null}
         </span>
-        <span className="text-left">
+        <span className="hidden sm:block text-left">
           <span className="block text-xs sm:text-[13px] font-semibold leading-tight text-white">
             {open ? "Close Chat" : "Ask Zamra"}
           </span>

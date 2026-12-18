@@ -256,45 +256,13 @@ export function Footer() {
               &copy; <span className="font-num">{new Date().getFullYear()}</span>{" "}
               {ZAMRA_BRAND.name}.
             </p>
-            <p className="uppercase tracking-[0.14em] text-[10.5px]">
+            <p className="uppercase tracking-[0.14em] text-[10.5px] text-center sm:text-right">
               Kalamassery, Kochi &bull; Convention Halls &bull; Exhibitions
               &bull; Décor &bull; Event Management
             </p>
           </div>
         </div>
       </footer>
-
-      {/* Mobile Sticky Architectural Concierge Bar */}
-      <div
-        style={{ backgroundColor: "rgba(17, 16, 14, 0.95)" }}
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-2xl border-t border-[#C9A227]/30 px-3 pt-2.5 pb-safe-mobile flex items-center gap-2"
-        aria-label="Mobile quick actions"
-      >
-        <a
-          href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
-          aria-label="Call Zamra Bookings Desk"
-          title="Call Zamra"
-          className="w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-[4px] border border-white/15 bg-white/[0.06] text-zamra-gold-light"
-        >
-          <Phone className="w-4 h-4" />
-        </a>
-        <Link
-          href="/contact#enquiry-form"
-          className="zamra-enquire-btn flex-1 min-h-[44px] inline-flex items-center justify-center px-4 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.14em] leading-tight text-center"
-        >
-          <span className="relative z-10">Enquire Availability</span>
-        </Link>
-        <a
-          href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
-          title="WhatsApp"
-          className="w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-[4px] bg-[#1E8E4B] text-white"
-        >
-          <WhatsAppIcon className="w-5 h-5 shrink-0" />
-        </a>
-      </div>
     </>
   );
 }

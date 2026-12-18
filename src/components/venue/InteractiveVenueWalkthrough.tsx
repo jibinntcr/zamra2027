@@ -212,7 +212,7 @@ const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     enquirySpaceParam: "exhibition-hall",
     photos: [
       {
-        src: "/img/webp/gallery-14.webp",
+        src: "/img/webp/gallery-13.webp",
         label: "Exhibition Aisles",
         alt: "Clean multi-stall exhibition aisles inside Zamra Exhibition Hall"
       },

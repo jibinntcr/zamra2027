@@ -62,7 +62,7 @@ const EVENT_GALLERY_CARDS = [
     href: "/gallery?occasion=conferences"
   },
   {
-    src: "/img/webp/gallery-14.webp",
+    src: "/img/webp/gallery-13.webp",
     tag: "Exhibitions & Trade Fairs",
     title: "Pillarless B2B & Public Expos",
     href: "/gallery?occasion=exhibitions"

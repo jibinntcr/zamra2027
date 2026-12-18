@@ -123,7 +123,7 @@ Every host has different preferences. You may book **Venue Hire** on its own and
     excerpt:
       "From unobstructed auditorium plenaries to ground-level exhibition loading, backup power, and VIP speaker green rooms near Government Medical College.",
     category: "Conferences & Exhibitions",
-    coverImage: "/img/webp/gallery-14.webp",
+    coverImage: "/img/webp/gallery-13.webp",
     coverAlt:
       "Multi-stall B2B trade exhibition floor inside Zamra International",
     tags: [

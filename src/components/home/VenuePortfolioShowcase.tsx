@@ -67,7 +67,7 @@ const PORTFOLIO_SPACES: VenuePortfolioItem[] = [
     name: "Pillarless Exhibition Hall",
     summary:
       "An adaptable, column-free floor engineered for B2B trade shows, medical congresses, consumer expos, and product launches with ground-level loading access and generator backup.",
-    image: "/img/webp/gallery-14.webp",
+    image: "/img/webp/gallery-13.webp",
     alt: "Multi-stall exhibition aisles inside Zamra Pillarless Exhibition Hall",
     tags: ["all", "exhibitions", "conferences"],
     specs: [

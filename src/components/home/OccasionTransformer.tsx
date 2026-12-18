@@ -76,7 +76,7 @@ const WORLDS = [
       "Direct ground-level loading access for fast booth fabrication",
       "Book the exhibition floor standalone or with Zamra day-of coordination"
     ],
-    primaryImg: "/img/webp/gallery-14.webp",
+    primaryImg: "/img/webp/gallery-13.webp",
     primaryAlt: "Exhibition display aisles inside Zamra exhibition hall",
     secondaryImg: "/img/webp/gallery-15.webp",
     secondaryAlt: "Finished exhibition stalls at Zamra International",

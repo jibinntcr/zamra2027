@@ -49,35 +49,58 @@ const SIGNATURE_PILLARS = [
   }
 ] as const;
 
+const HERO_SIGNATURE_SPECS = [
+  {
+    value: "3,500",
+    label: "Pillarless Auditorium",
+    sub: "Seated • Up to 5,250 Floating*"
+  },
+  {
+    value: "~800",
+    label: "Same-Level Banquet",
+    sub: "Diners per Sitting • Zero Stairs"
+  },
+  {
+    value: "500+",
+    label: "Campus Forecourt",
+    sub: "On-Site Cars & Coach Bays"
+  },
+  {
+    value: "In-House",
+    label: "Décor & Management",
+    sub: "Stage Styling + AC Bridal Suites"
+  }
+] as const;
+
 const LOOKBOOK_GALLERY = [
   {
     src: "/img/celebrations/royal-gold-stage.webp",
-    tag: "Weddings & Galas",
-    title: "Grand Chandelier Stage & Twin LED Walls",
+    tag: "Royal Weddings & Receptions",
+    title: "Grand Chandelier Mandap & Illuminated Gold Risers",
     span: "md:col-span-7 aspect-[16/10]"
   },
   {
     src: "/img/celebrations/golden-lattice-chandeliers.webp",
-    tag: "In-House Stage Décor",
+    tag: "Bespoke Stage Styling",
     title: "Golden Jaali Lattice & Crystal Chandeliers",
     span: "md:col-span-5 aspect-[16/10] md:aspect-auto"
   },
   {
-    src: "/img/celebrations/draped-banquet-pavilion.webp",
-    tag: "Same-Level Culinary Floor",
-    title: "Step-Free Banquet Dining (~800 / Sitting)",
+    src: "/img/celebrations/chandelier-gala-banquet.webp",
+    tag: "Evening Gala Dining",
+    title: "Radial Draped Canopy & Crystal Chiavari Banquet",
     span: "md:col-span-4 aspect-[4/3]"
   },
   {
-    src: "/img/webp/gallery-09.webp",
-    tag: "Conferences & Congresses",
-    title: "Pillarless Plenary & Speaker Podium",
+    src: "/img/webp/carousel-2.webp",
+    tag: "Conferences & Plenaries",
+    title: "3,500-Seat Pillarless Main Convention Hall",
     span: "md:col-span-4 aspect-[4/3]"
   },
   {
-    src: "/img/webp/gallery-14.webp",
-    tag: "Trade & Consumer Expos",
-    title: "Column-Free Multi-Stall Exhibition Floor",
+    src: "/img/celebrations/twilight-porte-cochere.webp",
+    tag: "Five-Star Arrival",
+    title: "Twilight Porte-Cochère & Welcome Promenade",
     span: "md:col-span-4 aspect-[4/3]"
   }
 ] as const;
@@ -87,13 +110,48 @@ export default function HomePage() {
     <>
       <VenueStructuredData />
 
-      {/* CHAPTER I: Full-Bleed Architectural Cinema Hero + Anchored Specification Dock */}
+      {/* CHAPTER I: Uncluttered Full-Bleed 4K Cinema Hero */}
       <CelebrativeHero />
+
+      {/* Signature Architectural Metrics Ribbon (Cleanly Separated Below Hero Fold) */}
+      <section
+        aria-label="Zamra Signature Venue Capacities"
+        className="bg-[#11100E] zamra-jaali-pattern text-white border-y border-[#C9A227]/30"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-white/10">
+            {HERO_SIGNATURE_SPECS.map((item, idx) => (
+              <div
+                key={item.label}
+                className={`py-5 sm:py-7 ${
+                  idx === 0
+                    ? "pr-4 sm:pr-6"
+                    : idx === 1
+                    ? "pl-4 sm:px-6"
+                    : idx === 2
+                    ? "pr-4 sm:px-6"
+                    : "pl-4 sm:pl-6"
+                }`}
+              >
+                <div className="font-display text-2xl sm:text-3xl font-medium text-zamra-gold-light leading-none">
+                  {item.value}
+                </div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-white mt-2">
+                  {item.label}
+                </div>
+                <div className="text-[11.5px] text-white/60 mt-0.5 leading-snug">
+                  {item.sub}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* CHAPTER II: Asymmetric Editorial Destination Narrative & 3 Signature Services */}
       <section
         aria-labelledby="destination-narrative-heading"
-        className="py-24 sm:py-32 bg-zamra-bg transition-colors"
+        className="py-16 sm:py-28 lg:py-32 bg-zamra-bg transition-colors"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
           {/* Asymmetric Magazine Spread (Grand Hyatt / JWCC Editorial Pattern) */}

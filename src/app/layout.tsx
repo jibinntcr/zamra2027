@@ -3,6 +3,7 @@ import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { ZamraInitialLoader } from "@/components/ZamraInitialLoader";
 import { ZamraChatWidget } from "@/components/chat/ZamraChatWidget";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
@@ -66,6 +67,7 @@ export default function RootLayout({
           <Navbar />
           <main id="main-content">{children}</main>
           <Footer />
+          <MobileBottomNav />
           <ZamraChatWidget />
         </MotionProvider>
       </body>

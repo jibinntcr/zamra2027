@@ -112,8 +112,8 @@ export function Navbar() {
       >
         <nav
           aria-label="Primary navigation"
-          className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-all duration-300 ${
-            scrolled ? "h-16 sm:h-[70px]" : "h-[72px] sm:h-20"
+          className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 transition-all duration-300 ${
+            scrolled ? "h-14 sm:h-[68px]" : "h-[60px] sm:h-20"
           }`}
         >
           {/* Left: Untouched Original Gold Zamra Logo */}
@@ -127,9 +127,9 @@ export function Navbar() {
               alt="Zamra International"
               width={608}
               height={367}
-              sizes="(min-width: 640px) 78px, 68px"
+              sizes="(min-width: 640px) 78px, 64px"
               loading="eager"
-              className="h-10 sm:h-12 w-auto object-contain"
+              className="h-9 sm:h-12 w-auto object-contain"
             />
           </Link>
 
@@ -188,7 +188,17 @@ export function Navbar() {
           </div>
 
           {/* Mobile & Tablet Controls */}
-          <div className="flex xl:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-1.5 sm:gap-2">
+            <a
+              href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              className="md:hidden w-9 h-9 rounded-[4px] bg-[#1E8E4B]/90 hover:bg-[#1E8E4B] text-white inline-flex items-center justify-center transition-colors"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+            </a>
+
             <button
               type="button"
               onClick={toggleTheme}
@@ -200,7 +210,7 @@ export function Navbar() {
 
             <Link
               href="/contact#enquiry-form"
-              className="zamra-enquire-btn hidden sm:inline-flex lg:hidden items-center justify-center px-4 py-2 min-h-[38px] rounded-[4px] text-[#11100E] text-[11px] font-bold uppercase tracking-[0.13em]"
+              className="zamra-enquire-btn hidden md:inline-flex lg:hidden items-center justify-center px-4 py-2 min-h-[38px] rounded-[4px] text-[#11100E] text-[11px] font-bold uppercase tracking-[0.13em]"
             >
               <span className="relative z-10">Enquire</span>
             </Link>
@@ -211,9 +221,9 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="zamra-mobile-drawer"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex items-center justify-center w-10 h-10 rounded-[4px] border border-white/20 bg-white/[0.05] text-white hover:border-zamra-gold transition-colors"
+              className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-[4px] border border-white/20 bg-white/[0.05] text-white hover:border-zamra-gold transition-colors"
             >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>
           </div>
         </nav>
@@ -228,7 +238,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="xl:hidden bg-[#11100E] border-b border-[#C9A227]/30 shadow-2xl text-white"
+            className="xl:hidden max-h-[calc(100dvh-118px)] overflow-y-auto bg-[#11100E] border-b border-[#C9A227]/30 shadow-2xl text-white"
           >
             <div className="max-w-7xl mx-auto px-5 py-6 space-y-6">
               <ul className="divide-y divide-white/10">
