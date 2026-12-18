@@ -87,15 +87,16 @@
 
 @keyframes kenBurnsSlow {
   0% {
-    transform: scale(1);
+    transform: scale3d(1.035, 1.035, 1);
   }
   100% {
-    transform: scale(1.05);
+    transform: scale(1);
   }
 }
 
 .animate-ken-burns {
-  animation: kenBurnsSlow 12s ease-out forwards;
+  animation: kenBurnsSlow 9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  backface-visibility: hidden;
 }
 
 .no-scrollbar::-webkit-scrollbar {

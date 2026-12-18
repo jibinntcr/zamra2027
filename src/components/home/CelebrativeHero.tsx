@@ -52,6 +52,7 @@ export function CelebrativeHero() {
   }, [sceneIdx, paused]);
 
   const currentScene = HERO_SCENES[sceneIdx];
+  const nextPreloadScene = HERO_SCENES[(sceneIdx + 1) % HERO_SCENES.length];
 
   function prevScene() {
     setSceneIdx((prev) => (prev - 1 + HERO_SCENES.length) % HERO_SCENES.length);
@@ -81,13 +82,29 @@ export function CelebrativeHero() {
               src={currentScene.image}
               alt={currentScene.alt}
               fill
+              quality={95}
               priority={sceneIdx === 0}
               fetchPriority={sceneIdx === 0 ? "high" : undefined}
-              sizes="100vw"
+              sizes="(max-width: 768px) 100vw, 3840px"
               className="object-cover object-center animate-ken-burns"
             />
           </motion.div>
         </AnimatePresence>
+
+        {/* Invisible 4K Preloader for the Upcoming Slide — Zero Low-Res Flash on Transition */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-0 -z-10 overflow-hidden"
+        >
+          <Image
+            src={nextPreloadScene.image}
+            alt=""
+            fill
+            quality={95}
+            sizes="(max-width: 768px) 100vw, 3840px"
+            className="object-cover object-center"
+          />
+        </div>
 
         {/* Calibrated Grand Hyatt / JWCC Architectural Framing Scrims — Chandeliers & Ceiling Stay Crystal Clear */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#0B0A08]/80 via-[#0B0A08]/30 to-transparent" />
