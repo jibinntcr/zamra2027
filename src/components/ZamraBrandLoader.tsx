@@ -33,10 +33,10 @@ export function ZamraBrandLoader({
 
   const wrapperClasses =
     variant === "fullscreen"
-      ? "fixed inset-0 z-[90] bg-[#121212] text-white flex flex-col items-center justify-center px-6 select-none overflow-hidden"
+      ? "fixed inset-0 z-[90] bg-[#11100E] text-white flex flex-col items-center justify-center px-6 select-none overflow-hidden"
       : variant === "overlay"
-      ? "absolute inset-0 z-30 bg-[#121212]/82 backdrop-blur-md text-white flex flex-col items-center justify-center px-6 rounded-[inherit] select-none overflow-hidden"
-      : "relative w-full min-h-[320px] rounded-2xl bg-[#121212] border border-zamra-gold/25 text-white flex flex-col items-center justify-center px-6 py-12 select-none overflow-hidden shadow-card";
+      ? "absolute inset-0 z-30 bg-[#11100E]/85 backdrop-blur-md text-white flex flex-col items-center justify-center px-6 rounded-[inherit] select-none overflow-hidden"
+      : "relative w-full min-h-[320px] rounded-[8px] bg-[#11100E] border border-zamra-gold/25 text-white flex flex-col items-center justify-center px-6 py-12 select-none overflow-hidden shadow-card";
 
   return (
     <div

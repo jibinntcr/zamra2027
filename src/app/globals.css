@@ -4,15 +4,15 @@
 
 @layer base {
   :root {
-    --zamra-bg: #F9F7F4;
+    --zamra-bg: #F8F5EF;
     --zamra-surface: #FFFFFF;
-    --zamra-surface-subtle: #F3F0EB;
-    --zamra-on-surface: #1A1A1A;
-    --zamra-muted: #5C5C5C;
-    --zamra-border: #E6E1D8;
+    --zamra-surface-subtle: #F1ECE2;
+    --zamra-on-surface: #171614;
+    --zamra-muted: #5A564F;
+    --zamra-border: #E2DBD0;
     --zamra-accent: #C9A227;
-    --zamra-accent-hover: #B8961F;
-    --zamra-accent-deep: #8A6D12;
+    --zamra-accent-hover: #B8921D;
+    --zamra-accent-deep: #8A6B10;
 
     --font-playfair: "Playfair Display", Georgia, serif;
     --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -20,15 +20,15 @@
   }
 
   html.dark {
-    --zamra-bg: #121212;
-    --zamra-surface: #1B1B1A;
-    --zamra-surface-subtle: #161615;
-    --zamra-on-surface: #F5F3EF;
-    --zamra-muted: #A6A199;
-    --zamra-border: #2D2B28;
+    --zamra-bg: #11100E;
+    --zamra-surface: #181613;
+    --zamra-surface-subtle: #141310;
+    --zamra-on-surface: #F6F3EC;
+    --zamra-muted: #A8A298;
+    --zamra-border: #2C2924;
     --zamra-accent: #C9A227;
     --zamra-accent-hover: #D8B338;
-    --zamra-accent-deep: #DFBD4B;
+    --zamra-accent-deep: #E2C15A;
   }
 
   html {
@@ -68,6 +68,21 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* Subtle architectural Indian jaali geometric pattern for luxury dark chapters */
+.zamra-jaali-pattern {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(201, 162, 39, 0.14) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.zamra-eyebrow {
+  font-family: var(--font-jakarta);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
 }
 
 @keyframes kenBurnsSlow {

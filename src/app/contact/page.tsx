@@ -29,15 +29,21 @@ export default async function ContactPage({
     <div className="bg-zamra-bg text-zamra-text transition-colors">
       <VenueStructuredData />
       {/* 1. Hero Section: Heading + Short Text + Prominent Row of Icon Buttons */}
-      <section className="pt-32 sm:pt-36 pb-10 sm:pb-14 border-b border-zamra-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+      <section className="pt-32 lg:pt-44 pb-10 sm:pb-14 border-b border-zamra-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-5">
-            <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-              Contact &amp; Enquiries &bull; GS Park, Kinfra, Kalamassery
-            </span>
+            <div className="flex items-center gap-3">
+              <span className="h-[1px] w-8 bg-zamra-gold shrink-0" />
+              <span className="zamra-eyebrow text-zamra-gold-deep">
+                Contact &amp; Enquiries &bull; GS Park, Kinfra, Kalamassery
+              </span>
+            </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text">
-              Get in touch with Zamra.
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.06] tracking-[-0.02em] text-zamra-text">
+              Get in touch with{" "}
+              <span className="italic font-normal text-zamra-gold-deep">
+                Zamra.
+              </span>
             </h1>
 
             <p className="text-base sm:text-lg text-zamra-muted leading-relaxed">
@@ -98,9 +104,9 @@ export default async function ContactPage({
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-16 sm:space-y-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left 5 Cols: Updated Contact Details + Official Social Symbols */}
-            <div className="lg:col-span-5 rounded-2xl bg-zamra-surface border border-zamra-border p-6 sm:p-8 shadow-card space-y-6">
-              <div className="space-y-1">
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
+            <div className="lg:col-span-5 rounded-[8px] bg-zamra-surface border border-zamra-border p-6 sm:p-8 shadow-card space-y-6">
+              <div className="space-y-1.5">
+                <span className="zamra-eyebrow text-zamra-gold-deep">
                   Direct Desk
                 </span>
                 <h2 className="font-display text-2xl sm:text-3xl font-medium text-zamra-text">

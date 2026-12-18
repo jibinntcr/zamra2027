@@ -148,7 +148,7 @@ export function EnquiryFormClient({
         id="enquiry-confirmation-card"
         role="region"
         aria-live="polite"
-        className="rounded-2xl bg-zamra-surface border border-zamra-gold p-7 sm:p-9 shadow-card space-y-6"
+        className="rounded-[8px] bg-zamra-surface border border-zamra-gold p-7 sm:p-9 shadow-card space-y-6"
       >
         <div className="w-12 h-12 rounded-full bg-[#1E8E4B]/15 text-[#1E8E4B] flex items-center justify-center">
           <CheckCircle2 className="w-6 h-6" />
@@ -216,7 +216,7 @@ export function EnquiryFormClient({
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white text-sm font-semibold transition-colors"
+            className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-[4px] bg-[#1E8E4B] hover:bg-[#17733C] text-white text-xs font-bold uppercase tracking-[0.14em] transition-colors"
           >
             <WhatsAppIcon className="w-4 h-4" />
             <span>Continue on WhatsApp</span>
@@ -227,7 +227,7 @@ export function EnquiryFormClient({
               setConfirmed(null);
               setNotes("");
             }}
-            className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full border border-zamra-border text-zamra-text hover:border-zamra-gold text-sm font-medium transition-colors"
+            className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-[4px] border border-zamra-border text-zamra-text hover:border-zamra-gold text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
           >
             <span>Send Another Enquiry</span>
           </button>
@@ -237,7 +237,7 @@ export function EnquiryFormClient({
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-zamra-surface border border-zamra-border p-6 sm:p-9 shadow-card space-y-6">
+    <div className="relative overflow-hidden rounded-[8px] bg-zamra-surface border border-zamra-border p-6 sm:p-9 shadow-card space-y-6">
       {submitting ? (
         <ZamraBrandLoader
           variant="overlay"
@@ -245,7 +245,7 @@ export function EnquiryFormClient({
         />
       ) : null}
       <div className="space-y-1.5 pb-4 border-b border-zamra-border">
-        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
+        <span className="zamra-eyebrow text-zamra-gold-deep">
           Enquiries &amp; Venue Tours
         </span>
         <h2 className="font-display text-3xl sm:text-[2.15rem] font-medium text-zamra-text">
@@ -289,7 +289,7 @@ export function EnquiryFormClient({
                 setFullName(e.target.value);
                 setErrors((p) => ({ ...p, fullName: "" }));
               }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text placeholder:text-zamra-muted/65 focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
+              className="w-full min-h-[48px] rounded-[6px] bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text placeholder:text-zamra-muted/65 focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
             />
             {errors.fullName ? (
               <p role="alert" className="text-xs text-red-600 mt-1 font-medium">
@@ -319,7 +319,7 @@ export function EnquiryFormClient({
                 setPhone(e.target.value);
                 setErrors((p) => ({ ...p, phone: "" }));
               }}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text placeholder:text-zamra-muted/65 focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
+              className="w-full min-h-[48px] rounded-[6px] bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text placeholder:text-zamra-muted/65 focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
             />
             {errors.phone ? (
               <p role="alert" className="text-xs text-red-600 mt-1 font-medium">
@@ -340,7 +340,7 @@ export function EnquiryFormClient({
               id="occasion"
               value={occasion}
               onChange={(e) => setOccasion(e.target.value)}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
+              className="w-full min-h-[48px] rounded-[6px] bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
             >
               <option value="">Select occasion type</option>
               {OCCASION_OPTIONS.map((opt) => (
@@ -365,7 +365,7 @@ export function EnquiryFormClient({
               min={minDate || undefined}
               value={eventDate}
               onChange={(e) => setEventDate(e.target.value)}
-              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
+              className="w-full min-h-[48px] rounded-[6px] bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
             />
           </div>
         </div>
@@ -387,7 +387,7 @@ export function EnquiryFormClient({
             placeholder="Let us know if you are enquiring about hall hire, event decoration, event management, or a venue tour..."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="w-full rounded-xl bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text placeholder:text-zamra-muted/65 focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
+            className="w-full rounded-[6px] bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text placeholder:text-zamra-muted/65 focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
           />
         </div>
 
@@ -395,17 +395,17 @@ export function EnquiryFormClient({
           type="submit"
           id="enquiry-submit-btn"
           disabled={submitting}
-          className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-8 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover disabled:opacity-60 text-[#121212] text-sm font-semibold shadow-gold transition-all hover:-translate-y-0.5"
+          className="zamra-enquire-btn w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-8 rounded-[4px] disabled:opacity-60 text-[#11100E] text-xs font-bold uppercase tracking-[0.16em]"
         >
           {submitting ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" />
-              <span>Sending...</span>
+              <Loader2 className="w-4 h-4 animate-spin relative z-10" />
+              <span className="relative z-10">Sending...</span>
             </>
           ) : (
             <>
-              <Send className="w-4 h-4" />
-              <span>Enquire About Availability</span>
+              <Send className="w-4 h-4 relative z-10" />
+              <span className="relative z-10">Enquire About Availability</span>
             </>
           )}
         </button>

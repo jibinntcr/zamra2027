@@ -37,8 +37,8 @@ const CORE_SERVICES = [
     title: "Event Management",
     description:
       "Zamra can help plan your event and coordinate the arrangements on the day.",
-    image: "/img/celebrations/chandelier-aisle-arch.webp",
-    alt: "Coordinated hall seating and ceremonial aisle setup at Zamra International",
+    image: "/img/webp/carousel-2.webp",
+    alt: "Coordinated hall seating and ceremonial stage setup at Zamra International",
     points: [
       "Planning support from initial layout discussions through event day",
       "On-the-day schedule, hall readiness, and guest flow coordination",
@@ -50,7 +50,7 @@ const CORE_SERVICES = [
 
 const EVENT_GALLERY_CARDS = [
   {
-    src: "/img/celebrations/wedding-confetti-moment.webp",
+    src: "/img/webp/gallery-01.webp",
     tag: "Weddings & Celebrations",
     title: "Weddings, Receptions & Family Events",
     href: "/gallery?occasion=weddings"
@@ -62,7 +62,7 @@ const EVENT_GALLERY_CARDS = [
     href: "/gallery?occasion=conferences"
   },
   {
-    src: "/img/webp/gallery-16.webp",
+    src: "/img/webp/gallery-14.webp",
     tag: "Exhibitions & Trade Fairs",
     title: "Pillarless B2B & Public Expos",
     href: "/gallery?occasion=exhibitions"
@@ -84,14 +84,14 @@ export default function EventsPage() {
           <>
             <Link
               href="/contact#enquiry-form"
-              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
+              className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
             >
-              <span>Enquire About Availability</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <span className="relative z-10">Enquire About Availability</span>
+              <ArrowUpRight className="w-4 h-4 relative z-10" />
             </Link>
             <Link
               href="/contact?service=site-visit#enquiry-form"
-              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full border border-white/25 hover:border-zamra-gold text-white text-sm font-medium transition-colors"
+              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
             >
               <span>Book a Venue Tour</span>
             </Link>
@@ -126,10 +126,10 @@ export default function EventsPage() {
             {CORE_SERVICES.map((service) => (
               <article
                 key={service.title}
-                className="group rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card hover:shadow-card-hover transition-shadow flex flex-col justify-between"
+                className="group rounded-[8px] bg-zamra-surface border border-zamra-border overflow-hidden shadow-card hover:shadow-card-hover transition-shadow flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative aspect-[16/10] bg-[#121212] overflow-hidden">
+                  <div className="relative aspect-[16/10] bg-[#11100E] overflow-hidden">
                     <Image
                       src={service.image}
                       alt={service.alt}
@@ -137,7 +137,7 @@ export default function EventsPage() {
                       sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#121212]/75 backdrop-blur-md border border-white/15 text-xs font-medium text-zamra-gold-light">
+                    <span className="absolute top-4 left-4 px-3 py-1 rounded-[4px] bg-[#11100E]/85 backdrop-blur-md border border-[#C9A227]/40 text-[10.5px] font-semibold uppercase tracking-[0.15em] text-zamra-gold-light">
                       {service.badge}
                     </span>
                   </div>
@@ -168,10 +168,10 @@ export default function EventsPage() {
                 <div className="px-7 sm:px-9 pb-7 sm:pb-9">
                   <Link
                     href={service.href}
-                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
+                    className="zamra-enquire-btn inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
                   >
-                    <span>Enquire About Availability</span>
-                    <ArrowUpRight className="w-4 h-4" />
+                    <span className="relative z-10">Enquire About Availability</span>
+                    <ArrowUpRight className="w-4 h-4 relative z-10" />
                   </Link>
                 </div>
               </article>
@@ -206,10 +206,10 @@ export default function EventsPage() {
             </div>
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs sm:text-sm font-semibold shadow-card transition-all shrink-0"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-[4px] bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.15em] shadow-card transition-all shrink-0"
             >
               <span>View Event Gallery</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 text-zamra-gold-deep" />
             </Link>
           </div>
 
@@ -218,7 +218,7 @@ export default function EventsPage() {
               <Link
                 key={card.src}
                 href={card.href}
-                className="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#121212] shadow-card"
+                className="group relative aspect-[4/3] rounded-[6px] overflow-hidden bg-[#11100E] border border-zamra-border shadow-card"
               >
                 <Image
                   src={card.src}
@@ -230,14 +230,14 @@ export default function EventsPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2 text-white">
                   <div>
-                    <span className="text-[11px] font-medium text-zamra-gold-light block">
+                    <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-zamra-gold-light block">
                       {card.tag}
                     </span>
                     <span className="font-display text-lg sm:text-xl font-medium leading-snug">
                       {card.title}
                     </span>
                   </div>
-                  <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md inline-flex items-center justify-center shrink-0 group-hover:bg-zamra-gold group-hover:text-[#121212] transition-colors">
+                  <span className="w-8 h-8 rounded-[4px] bg-white/15 backdrop-blur-md inline-flex items-center justify-center shrink-0 group-hover:bg-zamra-gold group-hover:text-[#11100E] transition-colors">
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
                 </div>
@@ -254,9 +254,9 @@ export default function EventsPage() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-20">
           {/* Compact Venue Hire Card */}
-          <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-7 sm:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="rounded-[8px] bg-zamra-surface border border-zamra-border p-7 sm:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
+              <span className="zamra-eyebrow text-zamra-gold-deep">
                 Space &amp; Facilities
               </span>
               <h2
@@ -277,54 +277,57 @@ export default function EventsPage() {
             <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
               <Link
                 href="/contact?service=venue-only#enquiry-form"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
+                className="zamra-enquire-btn inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
               >
-                <span>Enquire About Availability</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <span className="relative z-10">Enquire About Availability</span>
+                <ArrowUpRight className="w-4 h-4 relative z-10" />
               </Link>
               <Link
                 href="/venue"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-zamra-text text-sm font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[4px] bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
               >
                 <span>Explore Halls &amp; Capacities</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 text-zamra-gold-deep" />
               </Link>
             </div>
           </div>
 
           {/* Final Enquiry Banner (Matched 1:1 to Homepage Final Banner) */}
-          <div className="relative rounded-3xl overflow-hidden bg-[#121212] text-white p-8 sm:p-12 lg:p-16 shadow-card-hover">
+          <div className="relative rounded-[8px] overflow-hidden bg-[#11100E] zamra-jaali-pattern text-white border border-[#C9A227]/35 p-8 sm:p-12 lg:p-14 shadow-card-hover">
             <Image
               src="/img/webp/carousel-1.webp"
               alt="Zamra International illuminated evening facade in Kalamassery"
               fill
               sizes="100vw"
-              className="object-cover opacity-35"
+              className="object-cover opacity-25"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#121212]/95 via-[#121212]/80 to-[#121212]/45" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#11100E]/95 via-[#11100E]/80 to-[#11100E]/50" />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-zamra-gold-light">
-                  Events &amp; Venue Tours &bull; North Kalamassery
-                </span>
+                <div className="flex items-center gap-3">
+                  <span className="h-[1px] w-8 bg-zamra-gold shrink-0" />
+                  <span className="zamra-eyebrow text-zamra-gold-light">
+                    Events &amp; Venue Tours &bull; North Kalamassery
+                  </span>
+                </div>
                 <h2 className="font-display text-3xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em]">
                   Check dates or visit Zamra in person.
                 </h2>
                 <p className="text-sm sm:text-base text-white/75 max-w-xl leading-relaxed">
-                  Ask our North Kalamassery team about hall availability, event
+                  Ask our Kalamassery team about hall availability, event
                   decoration, or event management—or book a venue tour at GS
-                  Business Park.
+                  Park, Kinfra.
                 </p>
               </div>
 
               <div className="lg:col-span-5 flex flex-wrap items-center gap-3 lg:justify-end">
                 <Link
                   href="/contact#enquiry-form"
-                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
+                  className="zamra-enquire-btn inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
                 >
-                  <span>Enquire About Availability</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <span className="relative z-10">Enquire About Availability</span>
+                  <ArrowUpRight className="w-4 h-4 relative z-10" />
                 </Link>
                 <a
                   href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
@@ -332,7 +335,7 @@ export default function EventsPage() {
                   rel="noopener noreferrer"
                   aria-label="Chat with Zamra International on WhatsApp"
                   title="Chat on WhatsApp"
-                  className="w-[52px] h-[52px] rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
+                  className="w-[52px] h-[52px] rounded-[4px] bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
                 >
                   <WhatsAppIcon className="w-6 h-6" />
                 </a>

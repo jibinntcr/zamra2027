@@ -351,15 +351,15 @@ export function InteractiveVenueWalkthrough() {
             <button
               type="button"
               onClick={() => stepWalkthrough(-1)}
-              className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-full bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-xs font-semibold text-zamra-text transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-[4px] bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-xs font-semibold uppercase tracking-[0.1em] text-zamra-text transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Previous Space</span>
+              <span>Previous</span>
             </button>
             <button
               type="button"
               onClick={() => stepWalkthrough(1)}
-              className="inline-flex items-center gap-1.5 min-h-[42px] px-5 rounded-full bg-[#121212] text-zamra-gold-light hover:bg-[#222220] text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-[42px] px-5 rounded-[4px] bg-[#11100E] text-zamra-gold-light hover:bg-[#22201C] text-xs font-semibold uppercase tracking-[0.1em] transition-colors"
             >
               <span>Next Space</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -382,9 +382,9 @@ export function InteractiveVenueWalkthrough() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => selectStop(stop.id)}
-                className={`shrink-0 px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold border transition-all ${
+                className={`shrink-0 px-4 py-2 rounded-[4px] text-xs font-semibold uppercase tracking-[0.1em] border transition-all ${
                   active
-                    ? "bg-zamra-gold border-zamra-gold text-[#121212] shadow-sm"
+                    ? "bg-zamra-gold border-zamra-gold text-[#11100E] shadow-sm"
                     : "bg-zamra-surface border-zamra-border text-zamra-muted hover:text-zamra-text hover:border-zamra-gold/70"
                 }`}
               >
@@ -400,7 +400,7 @@ export function InteractiveVenueWalkthrough() {
         {/* Main 12-Col Split: Interactive Floorplan Map (Left 5) + Live Multi-Angle Space Viewport (Right 7) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left 5 Cols: Interactive Single-Level Architectural Floorplan */}
-          <div className="lg:col-span-5 rounded-2xl bg-[#121212] text-white border border-zamra-border p-5 sm:p-6 shadow-card flex flex-col gap-5">
+          <div className="lg:col-span-5 rounded-[8px] bg-[#11100E] text-white border border-zamra-border p-5 sm:p-6 shadow-card flex flex-col gap-5">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zamra-gold-light block">
@@ -571,7 +571,7 @@ export function InteractiveVenueWalkthrough() {
           </div>
 
           {/* Right 7 Cols: Synchronized Photo Viewport + Spatial Details */}
-          <div className="lg:col-span-7 rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card flex flex-col justify-between">
+          <div className="lg:col-span-7 rounded-[8px] bg-zamra-surface border border-zamra-border overflow-hidden shadow-card flex flex-col justify-between">
             <div>
               {/* Active Photograph + Multi-Angle Switcher */}
               <div className="relative aspect-[16/9.5] bg-[#141413] overflow-hidden">
@@ -662,14 +662,14 @@ export function InteractiveVenueWalkthrough() {
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   href={`/contact?service=site-visit&space=${current.enquirySpaceParam}#enquiry-form`}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-xs sm:text-[13px] font-semibold shadow-gold transition-all"
+                  className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[44px] px-6 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.14em]"
                 >
-                  <span>Book a Tour of This Space</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <span className="relative z-10">Book a Tour of This Space</span>
+                  <ArrowUpRight className="w-4 h-4 relative z-10" />
                 </Link>
                 <Link
                   href={`/contact?service=venue-and-events&space=${current.enquirySpaceParam}#enquiry-form`}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs sm:text-[13px] font-medium transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-[4px] bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.13em] transition-colors"
                 >
                   <span>Check Dates</span>
                 </Link>

@@ -346,34 +346,6 @@ export const GALLERY_SEED: GalleryPhoto[] = [
     featured: true
   },
   {
-    id: "gal-cel-08",
-    src: "/img/celebrations/chandelier-aisle-arch.webp",
-    webp: "/img/celebrations/chandelier-aisle-arch.webp",
-    width: 1440,
-    height: 842,
-    category: "weddings",
-    occasionLabel: "Weddings & Receptions",
-    hall: "Main Convention Hall",
-    title: "Crystal Chandelier Floral Arch & Ceremonial Aisle",
-    caption:
-      "Sweeping pillarless view across white-draped ceremony seating and suspended crystal floral archway toward the illuminated main stage.",
-    featured: true
-  },
-  {
-    id: "gal-cel-02",
-    src: "/img/celebrations/wedding-confetti-moment.webp",
-    webp: "/img/celebrations/wedding-confetti-moment.webp",
-    width: 1439,
-    height: 959,
-    category: "weddings",
-    occasionLabel: "Weddings & Receptions",
-    hall: "Main Stage Celebration",
-    title: "Confetti Shower & Floral Chandelier Vows",
-    caption:
-      "Joyous wedding celebration beneath a suspended floral chandelier canopy with confetti and low-lying cloud effects.",
-    featured: true
-  },
-  {
     id: "gal-cel-03",
     src: "/img/celebrations/golden-lattice-chandeliers.webp",
     webp: "/img/celebrations/golden-lattice-chandeliers.webp",
@@ -399,20 +371,6 @@ export const GALLERY_SEED: GalleryPhoto[] = [
     title: "Chandelier-Draped Gala Pavilion & Live Buffet",
     caption:
       "Pleated ivory ceiling canopy, luminous crystal chandelier rig, live culinary counters, and round-table celebration dining.",
-    featured: true
-  },
-  {
-    id: "gal-cel-11",
-    src: "/img/celebrations/mini-hall-boutique-stage.webp",
-    webp: "/img/celebrations/mini-hall-boutique-stage.webp",
-    width: 1440,
-    height: 810,
-    category: "weddings",
-    occasionLabel: "Weddings & Receptions",
-    hall: "The Mini Hall",
-    title: "Boutique Floral Arch & Intimate Celebration Stage",
-    caption:
-      "Intimate engagement and pre-wedding stage inside The Mini Hall featuring wave acoustic ceiling baffles, stone columns, and pastel florals.",
     featured: true
   },
   {
@@ -456,19 +414,6 @@ export const GALLERY_SEED: GalleryPhoto[] = [
     title: "Grand Couple Entrance Beneath Falling Petals",
     caption:
       "Bride and groom welcomed down an illuminated celebration walkway beneath falling petals inside Zamra’s main hall."
-  },
-  {
-    id: "gal-cel-06",
-    src: "/img/celebrations/blossom-welcome-promenade.webp",
-    webp: "/img/celebrations/blossom-welcome-promenade.webp",
-    width: 1439,
-    height: 959,
-    category: "weddings",
-    occasionLabel: "Weddings & Receptions",
-    hall: "Covered Arrival Promenade",
-    title: "Blossom-Canopied Welcome Drink & Mocktail Bar",
-    caption:
-      "Outdoor covered welcome hospitality promenade dressed with pink blossom trees and uniformed beverage attendants."
   },
   {
     id: "gal-cel-07",
@@ -630,20 +575,6 @@ export const GALLERY_SEED: GalleryPhoto[] = [
     title: "Official Inaugural Ribbon-Cutting Ceremony",
     caption:
       "Dignitaries officiating an inauguration with the custom Zamra International Convention & Exhibition Centre ribbon."
-  },
-  {
-    id: "gal-16",
-    src: "/img/webp/gallery-16.webp",
-    webp: "/img/webp/gallery-16.webp",
-    width: 970,
-    height: 647,
-    category: "exhibitions",
-    occasionLabel: "Exhibitions & Trade Shows",
-    hall: "Exhibition Hall Floor",
-    title: "Elevated Panorama of Multi-Stall B2B Trade Expo",
-    caption:
-      "The entire pillarless hall transformed into a bright, multi-aisle commercial trade exhibition with custom brand booths and buyer desks.",
-    featured: true
   },
   {
     id: "gal-12",

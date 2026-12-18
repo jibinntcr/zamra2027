@@ -6,14 +6,15 @@ import {
   ArrowRight,
   ArrowUpRight,
   Building2,
-  Car,
-  Check,
-  Compass,
-  Sparkles,
-  Utensils
+  CalendarCheck,
+  Mail,
+  Phone,
+  ShieldCheck,
+  Sparkles
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/SocialIcons";
 import { CelebrativeHero } from "@/components/home/CelebrativeHero";
+import { VenuePortfolioShowcase } from "@/components/home/VenuePortfolioShowcase";
 import { OccasionTransformer } from "@/components/home/OccasionTransformer";
 import { SpaceFinderConcierge } from "@/components/home/SpaceFinderConcierge";
 import { CampusConnectivityMap } from "@/components/location/CampusConnectivityMap";
@@ -21,375 +22,373 @@ import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 export const metadata = homeMetadata;
 
-const GALLERY_PREVIEW = [
+const SIGNATURE_PILLARS = [
+  {
+    icon: Building2,
+    eyebrow: "Venue Booking",
+    title: "Pillarless Halls & Step-Free Dining",
+    desc: "Book our air-conditioned convention and exhibition halls with same-floor banquet dining (~800 per sitting), 500+ car parking, and full generator power backup—either standalone with your preferred team or paired with Zamra’s in-house services.",
+    href: "/venue",
+    cta: "Explore Halls & Floorplan"
+  },
+  {
+    icon: Sparkles,
+    eyebrow: "In-House Styling",
+    title: "Bespoke Stage & Space Decoration",
+    desc: "Zamra’s in-house design team crafts wedding stages, floral & chandelier backdrops, reception lounges, and conference podiums tailored to your occasion’s palette and scale.",
+    href: "/events",
+    cta: "Decoration Services"
+  },
+  {
+    icon: CalendarCheck,
+    eyebrow: "End-to-End Orchestration",
+    title: "Event Planning & Day-Of Management",
+    desc: "From pre-event layout planning to calm on-the-day vendor coordination, delegate flow, and backstage stage-side AC bridal dressing & VIP green rooms with lockers.",
+    href: "/events",
+    cta: "Event Management"
+  }
+] as const;
+
+const LOOKBOOK_GALLERY = [
   {
     src: "/img/celebrations/royal-gold-stage.webp",
-    tag: "Weddings & Receptions",
+    tag: "Weddings & Galas",
     title: "Grand Chandelier Stage & Twin LED Walls",
-    span: "md:col-span-2 md:row-span-2 aspect-[16/11] md:aspect-auto md:min-h-[420px]"
+    span: "md:col-span-7 aspect-[16/10]"
   },
   {
     src: "/img/celebrations/golden-lattice-chandeliers.webp",
-    tag: "Stage Decoration",
-    title: "Golden Lattice & Crystal Chandeliers",
-    span: "aspect-[4/3]"
+    tag: "In-House Stage Décor",
+    title: "Golden Jaali Lattice & Crystal Chandeliers",
+    span: "md:col-span-5 aspect-[16/10] md:aspect-auto"
   },
   {
     src: "/img/celebrations/draped-banquet-pavilion.webp",
-    tag: "Same-Level Banquet",
-    title: "Step-Free Dining Floor (~800 / Sitting)",
-    span: "aspect-[4/3]"
+    tag: "Same-Level Culinary Floor",
+    title: "Step-Free Banquet Dining (~800 / Sitting)",
+    span: "md:col-span-4 aspect-[4/3]"
   },
   {
     src: "/img/webp/gallery-09.webp",
-    tag: "Conferences",
-    title: "Pillarless Convention & Plenary Seating",
-    span: "aspect-[4/3]"
+    tag: "Conferences & Congresses",
+    title: "Pillarless Plenary & Speaker Podium",
+    span: "md:col-span-4 aspect-[4/3]"
   },
   {
     src: "/img/webp/gallery-14.webp",
-    tag: "Exhibitions",
-    title: "Multi-Stall Trade & Expo Floor",
-    span: "aspect-[4/3]"
+    tag: "Trade & Consumer Expos",
+    title: "Column-Free Multi-Stall Exhibition Floor",
+    span: "md:col-span-4 aspect-[4/3]"
   }
-];
+] as const;
 
 export default function HomePage() {
   return (
     <>
       <VenueStructuredData />
 
-      {/* 1. Split Editorial Hero with Curated Venue Photo Collection + Key Capacities Ribbon */}
+      {/* CHAPTER I: Full-Bleed Architectural Cinema Hero + Anchored Specification Dock */}
       <CelebrativeHero />
 
-      {/* 2. Spaces & Services Bento Showcase (Curated High-Appeal Photography) */}
+      {/* CHAPTER II: Asymmetric Editorial Destination Narrative & 3 Signature Services */}
       <section
+        aria-labelledby="destination-narrative-heading"
         className="py-24 sm:py-32 bg-zamra-bg transition-colors"
-        aria-labelledby="capacity-bento-heading"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
-            <div className="space-y-3 max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-                Halls, Dining &amp; Event Services
-              </span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+          {/* Asymmetric Magazine Spread (Grand Hyatt / JWCC Editorial Pattern) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="flex items-center gap-3">
+                <span className="h-[1px] w-8 bg-zamra-gold shrink-0" />
+                <span className="zamra-eyebrow text-zamra-gold-deep">
+                  The Destination &bull; Kalamassery, Kochi
+                </span>
+              </div>
+
               <h2
-                id="capacity-bento-heading"
-                className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
+                id="destination-narrative-heading"
+                className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-medium leading-[1.06] tracking-[-0.02em] text-zamra-text"
               >
-                Spaces for celebrations, conferences and exhibitions
+                Where monumental scale meets{" "}
+                <span className="italic font-normal text-zamra-gold-deep">
+                  effortless single-level flow.
+                </span>
               </h2>
-            </div>
-            <Link
-              href="/venue#venue-walkthrough"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-zamra-gold-deep hover:underline shrink-0"
-            >
-              <Compass className="w-4 h-4" />
-              <span>Take the interactive venue walkthrough</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
 
-          {/* 12-Column Modular Bento Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Bento 1 (7 Cols): Main Auditorium 3,500 */}
-            <article className="lg:col-span-7 group relative rounded-2xl overflow-hidden bg-[#121212] text-white min-h-[340px] sm:min-h-[380px] p-7 sm:p-9 flex flex-col justify-between shadow-card hover:shadow-card-hover transition-shadow">
-              <Image
-                src="/img/webp/carousel-2.webp"
-                alt="Wide view of Zamra International’s pillarless main convention hall and elevated stage"
-                fill
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/60 to-[#121212]/15" />
+              <p className="text-base sm:text-[17px] text-zamra-muted leading-relaxed">
+                Set inside GS Park, Kinfra near Government Medical College in
+                Kalamassery, Zamra International brings grand architecture and
+                thoughtful guest comfort together on one continuous ground
+                floor—away from downtown congestion yet minutes from Kochi
+                Metro, NH 544, and Seaport–Airport Road.
+              </p>
 
-              <div className="relative z-10 flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-xs font-medium text-zamra-gold-light">
-                  <Building2 className="w-3.5 h-3.5" />
-                  <span>Main Convention Hall</span>
-                </span>
-                <span className="px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/10 text-xs text-white/90">
-                  100% Pillarless
-                </span>
-              </div>
-
-              <div className="relative z-10 space-y-2 max-w-lg">
-                <div className="flex items-baseline gap-2.5">
-                  <span className="font-num text-5xl sm:text-6xl font-bold tracking-tight text-white">
-                    3,500
-                  </span>
-                  <span className="font-display text-xl sm:text-2xl font-normal italic text-zamra-gold-light">
-                    seated
-                  </span>
+              <div className="grid grid-cols-2 gap-6 pt-3 border-t border-zamra-border">
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
+                    Zero Stairs for Guests
+                  </div>
+                  <p className="text-xs sm:text-sm text-zamra-muted mt-1 leading-relaxed">
+                    Covered drop-off, Main Auditorium, Exhibition Hall, and the
+                    800-seat Dining Hall connect step-free on one floor.
+                  </p>
                 </div>
-                <p className="text-sm sm:text-[15px] text-white/85 leading-relaxed">
-                  Accommodates up to <strong>5,250 floating guests*</strong>{" "}
-                  with an unobstructed view of the elevated stage, twin LED
-                  screens, VIP lounge row, and central air conditioning.
-                </p>
-              </div>
-            </article>
-
-            {/* Bento 2 (5 Cols): Same-Level Banquet ~800 */}
-            <article className="lg:col-span-5 rounded-2xl bg-zamra-surface border border-zamra-border p-7 sm:p-8 shadow-card hover:shadow-card-hover transition-shadow flex flex-col justify-between gap-6">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zamra-subtle text-xs font-semibold text-zamra-gold-deep">
-                    <Utensils className="w-3.5 h-3.5" />
-                    <span>Same-Level Dining</span>
-                  </span>
-                  <span className="text-xs font-medium text-zamra-muted">
-                    Step-Free
-                  </span>
-                </div>
-                <div className="flex items-baseline gap-2 pt-1">
-                  <span className="font-num text-5xl font-bold tracking-tight text-zamra-text">
-                    ~800
-                  </span>
-                  <span className="font-display text-xl font-normal italic text-zamra-muted">
-                    / sitting
-                  </span>
-                </div>
-                <p className="text-sm text-zamra-muted leading-relaxed">
-                  Step-free dining on the same ground floor as the main hall,
-                  seating about 800 guests per sitting for wedding feasts and
-                  delegate meals.
-                </p>
-              </div>
-
-              <div className="relative aspect-[16/8.5] rounded-xl overflow-hidden bg-[#121212]">
-                <Image
-                  src="/img/celebrations/draped-banquet-pavilion.webp"
-                  alt="Same-level banquet dining pavilion at Zamra"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 38vw"
-                  className="object-cover"
-                />
-              </div>
-            </article>
-
-            {/* Bento 3 (5 Cols): Campus Forecourt 500+ */}
-            <article className="lg:col-span-5 rounded-2xl bg-zamra-subtle border border-zamra-border p-7 sm:p-8 shadow-card hover:shadow-card-hover transition-shadow flex flex-col justify-between gap-6">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zamra-surface text-xs font-semibold text-zamra-gold-deep">
-                    <Car className="w-3.5 h-3.5" />
-                    <span>Parking &amp; Arrival</span>
-                  </span>
-                  <span className="text-xs font-medium text-zamra-muted">
-                    GS Park, Kinfra
-                  </span>
-                </div>
-                <div className="flex items-baseline gap-2 pt-1">
-                  <span className="font-num text-5xl font-bold tracking-tight text-zamra-text">
-                    500+
-                  </span>
-                  <span className="font-display text-xl font-normal italic text-zamra-muted">
-                    cars
-                  </span>
-                </div>
-                <p className="text-sm text-zamra-muted leading-relaxed">
-                  Paved on-site parking for 500+ cars and 250 two-wheelers near
-                  Govt. Medical College, with coach turning bays and a covered
-                  drop-off entrance.
-                </p>
-              </div>
-
-              <div className="relative aspect-[16/8.5] rounded-xl overflow-hidden bg-[#121212]">
-                <Image
-                  src="/img/celebrations/twilight-porte-cochere.webp"
-                  alt="Covered drop-off entrance at Zamra International"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 38vw"
-                  className="object-cover"
-                />
-              </div>
-            </article>
-
-            {/* Bento 4 (7 Cols): Flexibility 3 Services */}
-            <article className="lg:col-span-7 rounded-2xl bg-[#161615] text-white p-7 sm:p-9 border border-white/10 shadow-card hover:shadow-card-hover transition-shadow flex flex-col justify-between gap-8">
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zamra-gold/15 border border-zamra-gold/35 text-xs font-semibold text-zamra-gold-light">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Venue, Décor &amp; Coordination</span>
-                  </span>
-                  <span className="text-xs text-white/55">
-                    Stage-side AC dressing &amp; green rooms included
-                  </span>
-                </div>
-
-                <div className="flex items-baseline gap-2.5">
-                  <span className="font-num text-4xl sm:text-5xl font-bold tracking-tight text-white">
-                    3
-                  </span>
-                  <span className="font-display text-3xl sm:text-4xl font-medium text-white">
-                    Services{" "}
-                    <span className="text-xl sm:text-2xl font-normal italic text-zamra-gold-light">
-                      under one roof
-                    </span>
-                  </span>
-                </div>
-                <p className="text-sm sm:text-[15px] text-white/75 max-w-xl leading-relaxed">
-                  Hire our air-conditioned convention and exhibition halls on
-                  their own, or ask Zamra’s in-house team to handle stage
-                  decoration, event planning, and day-of coordination.
-                </p>
-              </div>
-
-              <div className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {[
-                    { title: "Venue Hire" },
-                    { title: "Event Decoration" },
-                    { title: "Event Management" }
-                  ].map((m) => (
-                    <div
-                      key={m.title}
-                      className="rounded-xl bg-white/[0.05] border border-white/10 px-4 py-3 flex items-center gap-2.5"
-                    >
-                      <span className="w-5 h-5 rounded-full bg-zamra-gold/20 text-zamra-gold-light inline-flex items-center justify-center shrink-0">
-                        <Check className="w-3 h-3" />
-                      </span>
-                      <div className="text-xs sm:text-[13px] font-semibold text-white">
-                        {m.title}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <Link
-                    href="/events#engagement-modes"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-xs font-semibold transition-colors"
-                  >
-                    <span>Explore Event Services</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                  <Link
-                    href="/venue#venue-walkthrough"
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/20 hover:border-zamra-gold text-white text-xs font-medium transition-colors"
-                  >
-                    <span>Interactive Venue Walkthrough</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
+                    Backstage Protocol Suites
+                  </div>
+                  <p className="text-xs sm:text-sm text-zamra-muted mt-1 leading-relaxed">
+                    Event-day air-conditioned bridal dressing rooms with
+                    lockers and VIP speaker green rooms right beside the stage.
+                  </p>
                 </div>
               </div>
-            </article>
-          </div>
-        </div>
-      </section>
 
-      {/* 3. “One Venue, Many Occasions” Interactive Switcher */}
-      <OccasionTransformer />
-
-      {/* 4. Interactive 3-Step Setup Finder */}
-      <SpaceFinderConcierge />
-
-      {/* 5. Kalamassery Metro, Bus Stands, Highways & Landmarks Connectivity Map */}
-      <section
-        className="py-24 sm:py-28 bg-zamra-bg border-b border-zamra-border transition-colors"
-        aria-label="Kalamassery Transit and Landmarks Map"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <CampusConnectivityMap />
-        </div>
-      </section>
-
-      {/* 6. Curated Venue Photo Strip + Private Walkthrough CTA */}
-      <section
-        className="py-24 sm:py-32 bg-zamra-bg transition-colors"
-        aria-labelledby="gallery-preview-heading"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-20">
-          <div className="space-y-10">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-              <div className="space-y-2.5 max-w-xl">
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-                  Real Events at Zamra
-                </span>
-                <h2
-                  id="gallery-preview-heading"
-                  className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
-                >
-                  See how our spaces look across occasions
-                </h2>
-              </div>
-              <Link
-                href="/gallery"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs sm:text-sm font-semibold shadow-card transition-all shrink-0"
-              >
-                <span>View Event Gallery</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-              {GALLERY_PREVIEW.map((photo) => (
+              <div className="pt-2 flex flex-wrap items-center gap-5">
                 <Link
-                  key={photo.src}
-                  href="/gallery"
-                  className={`group relative rounded-2xl overflow-hidden bg-[#121212] shadow-card ${photo.span}`}
+                  href="/rooms"
+                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-zamra-text hover:text-zamra-gold-deep transition-colors"
                 >
+                  <ShieldCheck className="w-4 h-4 text-zamra-gold-deep" />
+                  <span>Bridal Dressing &amp; VIP Green Rooms</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-zamra-gold-deep" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Layered Editorial Architectural Imagery */}
+            <div className="lg:col-span-6 relative">
+              <div className="p-2 rounded-[8px] border border-zamra-border bg-zamra-surface shadow-card-hover">
+                <div className="relative aspect-[4/3] rounded-[4px] overflow-hidden bg-[#141310]">
                   <Image
-                    src={photo.src}
-                    alt={photo.title}
+                    src="/img/celebrations/golden-lattice-chandeliers.webp"
+                    alt="Golden jaali lattice stage and crystal chandeliers inside Zamra International"
                     fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2 text-white">
-                    <div>
-                      <span className="text-[11px] font-medium text-zamra-gold-light block">
-                        {photo.tag}
-                      </span>
-                      <span className="font-display text-lg sm:text-xl font-medium leading-snug">
-                        {photo.title}
-                      </span>
-                    </div>
-                    <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md inline-flex items-center justify-center shrink-0 group-hover:bg-zamra-gold group-hover:text-[#121212] transition-colors">
-                      <ArrowUpRight className="w-4 h-4" />
+                </div>
+              </div>
+
+              {/* Overlapping Exterior Canopy Architectural Detail */}
+              <div className="hidden sm:block w-60 lg:w-64 p-1.5 rounded-[8px] bg-zamra-surface border border-zamra-gold/40 shadow-card-hover relative -mt-24 ml-auto mr-5 z-10">
+                <div className="relative aspect-[16/10] rounded-[4px] overflow-hidden bg-[#141310]">
+                  <Image
+                    src="/img/celebrations/twilight-porte-cochere.webp"
+                    alt="Covered porte-cochère arrival canopy at Zamra International"
+                    fill
+                    sizes="260px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="px-2.5 pt-2 pb-1 flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-[0.12em] text-zamra-muted">
+                  <span>Covered Arrival</span>
+                  <span className="font-num text-zamra-gold-deep">500+ Cars</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Three Signature In-House Services — Architectural Hairline Columns */}
+          <div className="rounded-[8px] bg-zamra-surface border border-zamra-border shadow-card divide-y lg:divide-y-0 lg:divide-x divide-zamra-border grid grid-cols-1 lg:grid-cols-3">
+            {SIGNATURE_PILLARS.map((item) => (
+              <div
+                key={item.title}
+                className="p-7 sm:p-9 flex flex-col justify-between space-y-6"
+              >
+                <div className="space-y-3.5">
+                  <div className="flex items-center justify-between">
+                    <span className="zamra-eyebrow text-zamra-gold-deep">
+                      {item.eyebrow}
+                    </span>
+                    <span className="w-9 h-9 rounded-[4px] bg-zamra-subtle border border-zamra-border text-zamra-gold-deep inline-flex items-center justify-center">
+                      <item.icon className="w-4 h-4" />
                     </span>
                   </div>
+                  <h3 className="font-display text-2xl font-medium text-zamra-text leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-zamra-muted leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+
+                <Link
+                  href={item.href}
+                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-zamra-text hover:text-zamra-gold-deep transition-colors pt-2"
+                >
+                  <span>{item.cta}</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-zamra-gold-deep" />
                 </Link>
-              ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CHAPTER III: Filterable Venue Spaces & Capacity Ledger (Grand Hyatt / JWCC Benchmark) */}
+      <VenuePortfolioShowcase />
+
+      {/* CHAPTER IV: Dark Obsidian Curated Event Worlds */}
+      <OccasionTransformer />
+
+      {/* CHAPTER V: 3-Step Digital Event Planner & Proposal Configurator */}
+      <SpaceFinderConcierge />
+
+      {/* CHAPTER VI: Editorial Lookbook Gallery */}
+      <section
+        aria-labelledby="gallery-preview-heading"
+        className="py-24 sm:py-32 bg-zamra-bg border-b border-zamra-border transition-colors"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-xl">
+              <div className="flex items-center gap-3">
+                <span className="h-[1px] w-8 bg-zamra-gold shrink-0" />
+                <span className="zamra-eyebrow text-zamra-gold-deep">
+                  Event Lookbook
+                </span>
+              </div>
+              <h2
+                id="gallery-preview-heading"
+                className="font-display text-4xl sm:text-5xl font-medium leading-[1.06] tracking-[-0.02em] text-zamra-text"
+              >
+                Real occasions hosted{" "}
+                <span className="italic font-normal text-zamra-gold-deep">
+                  at Zamra.
+                </span>
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                href="/gallery"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#11100E] hover:bg-zamra-gold text-zamra-gold-light hover:text-[#11100E] text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+              >
+                <span>Explore Full Gallery</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+              >
+                <span>Planning Guides</span>
+              </Link>
             </div>
           </div>
 
-          {/* Dedicated Private Campus Walkthrough Invitation Card */}
-          <div className="relative rounded-3xl overflow-hidden bg-[#121212] text-white p-8 sm:p-12 lg:p-16 shadow-card-hover">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+            {LOOKBOOK_GALLERY.map((photo) => (
+              <Link
+                key={photo.src}
+                href="/gallery"
+                className={`group relative rounded-[6px] overflow-hidden bg-[#141310] border border-zamra-border shadow-card ${photo.span}`}
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+                <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3 text-white">
+                  <div>
+                    <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-zamra-gold-light block">
+                      {photo.tag}
+                    </span>
+                    <span className="font-display text-xl sm:text-2xl font-medium leading-snug mt-0.5 block">
+                      {photo.title}
+                    </span>
+                  </div>
+                  <span className="w-8 h-8 rounded-[4px] bg-white/15 backdrop-blur-md inline-flex items-center justify-center shrink-0 group-hover:bg-zamra-gold group-hover:text-[#11100E] transition-colors">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CHAPTER VII: Kalamassery Transit, Metro & Highways Wayfinding + Direct Event Desk Banner */}
+      <section
+        aria-label="Kalamassery Transit Wayfinding and Direct Bookings Desk"
+        className="py-24 sm:py-32 bg-zamra-bg transition-colors"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+          <CampusConnectivityMap />
+
+          {/* Grand Hyatt-Style Direct Event Specialists & Private Tour Desk */}
+          <div className="relative rounded-[8px] overflow-hidden bg-[#11100E] zamra-jaali-pattern text-white border border-[#C9A227]/35 p-8 sm:p-12 lg:p-14 shadow-card-hover">
             <Image
               src="/img/webp/carousel-1.webp"
               alt="Zamra International illuminated evening facade in Kalamassery"
               fill
               sizes="100vw"
-              className="object-cover opacity-35"
+              className="object-cover opacity-25"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#121212]/95 via-[#121212]/80 to-[#121212]/45" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#11100E]/95 via-[#11100E]/85 to-[#11100E]/65" />
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-7 space-y-4">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-zamra-gold-light">
-                  Venue Tours &bull; GS Park, Kinfra, Kalamassery
-                </span>
-                <h2 className="font-display text-3xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em]">
-                  Visit Zamra in person before you book.
+                <div className="flex items-center gap-3">
+                  <span className="h-[1px] w-8 bg-zamra-gold shrink-0" />
+                  <span className="zamra-eyebrow text-zamra-gold-light">
+                    Begin Planning Your Event
+                  </span>
+                </div>
+                <h2 className="font-display text-3xl sm:text-5xl font-medium leading-[1.06] tracking-[-0.02em]">
+                  Schedule a private venue walkthrough with our Kalamassery
+                  desk.
                 </h2>
                 <p className="text-sm sm:text-base text-white/75 max-w-xl leading-relaxed">
-                  Walk through the Main Convention Hall, the step-free dining
-                  area, Pillarless Exhibition Hall, and The Mini Hall with our
-                  Kalamassery team.
+                  Inspect the Main Convention Hall, same-level 800-seat dining
+                  floor, Exhibition Hall, and The Mini Hall in person, or speak
+                  directly with our event planning and decoration team.
                 </p>
+
+                {/* Direct Human Contact Strip */}
+                <div className="pt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-white/85">
+                  <a
+                    href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
+                    className="font-num inline-flex items-center gap-2 hover:text-zamra-gold-light transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-zamra-gold-light" />
+                    <span>
+                      Bookings: <strong>{ZAMRA_BRAND.contact.phonePrimary}</strong>
+                    </span>
+                  </a>
+                  <a
+                    href={`tel:${ZAMRA_BRAND.contact.phoneSecondaryTel}`}
+                    className="font-num inline-flex items-center gap-2 text-white/70 hover:text-zamra-gold-light transition-colors"
+                  >
+                    <span>Office: {ZAMRA_BRAND.contact.phoneSecondary}</span>
+                  </a>
+                  <a
+                    href={`mailto:${ZAMRA_BRAND.contact.email}`}
+                    className="inline-flex items-center gap-2 text-white/75 hover:text-zamra-gold-light transition-colors"
+                  >
+                    <Mail className="w-4 h-4 text-zamra-gold-light" />
+                    <span>{ZAMRA_BRAND.contact.email}</span>
+                  </a>
+                </div>
               </div>
 
               <div className="lg:col-span-5 flex flex-wrap items-center gap-3 lg:justify-end">
                 <Link
-                  href="/contact?service=site-visit#enquiry-form"
-                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
+                  href="/contact#enquiry-form"
+                  className="zamra-enquire-btn inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
                 >
-                  <span>Book a Venue Tour</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <span className="relative z-10">Enquire Availability</span>
+                  <ArrowUpRight className="w-4 h-4 relative z-10" />
+                </Link>
+                <Link
+                  href="/contact?service=site-visit#enquiry-form"
+                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+                >
+                  <span>Book Venue Tour</span>
                 </Link>
                 <a
                   href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
@@ -397,9 +396,9 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   aria-label="Chat with Zamra International on WhatsApp"
                   title="Chat on WhatsApp"
-                  className="w-[52px] h-[52px] rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
+                  className="w-[52px] h-[52px] rounded-[4px] bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
                 >
-                  <WhatsAppIcon className="w-6 h-6" />
+                  <WhatsAppIcon className="w-5 h-5" />
                 </a>
               </div>
             </div>

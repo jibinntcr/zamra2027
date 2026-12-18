@@ -32,14 +32,14 @@ export default function RoomsPage() {
           <>
             <Link
               href="/contact?service=site-visit#enquiry-form"
-              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
+              className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
             >
-              <span>Book a Venue Tour</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <span className="relative z-10">Book a Venue Tour</span>
+              <ArrowUpRight className="w-4 h-4 relative z-10" />
             </Link>
             <Link
               href="/contact#enquiry-form"
-              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full border border-white/25 hover:border-zamra-gold text-white text-sm font-medium transition-colors"
+              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
             >
               <span>Enquire About Availability</span>
             </Link>
@@ -76,12 +76,12 @@ export default function RoomsPage() {
             {ROOMS_SEED.map((room) => (
               <article
                 key={room.slug}
-                className="rounded-2xl bg-zamra-surface border border-zamra-border shadow-card flex flex-col justify-between overflow-hidden"
+                className="rounded-[8px] bg-zamra-surface border border-zamra-border shadow-card flex flex-col justify-between overflow-hidden"
               >
                 <div className="p-5 pb-0">
-                  <div className="rounded-xl bg-[#161615] text-white p-6 min-h-[190px] flex flex-col justify-between border border-white/10">
+                  <div className="rounded-[6px] bg-[#11100E] zamra-jaali-pattern text-white p-6 min-h-[190px] flex flex-col justify-between border border-[#C9A227]/30">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zamra-gold/15 text-zamra-gold-light font-medium">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] bg-zamra-gold/15 border border-zamra-gold/35 text-zamra-gold-light text-[10.5px] font-semibold uppercase tracking-[0.14em]">
                         <Camera className="w-3.5 h-3.5" />
                         <span>Approved Interior Photo Queued</span>
                       </span>
@@ -124,10 +124,10 @@ export default function RoomsPage() {
 
                     <Link
                       href={`/contact?occasion=${room.defaultOccasion}#enquiry-form`}
-                      className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
+                      className="zamra-enquire-btn w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
                     >
-                      <span>Enquire About Availability</span>
-                      <ArrowUpRight className="w-4 h-4" />
+                      <span className="relative z-10">Enquire About Availability</span>
+                      <ArrowUpRight className="w-4 h-4 relative z-10" />
                     </Link>
                   </div>
                 </div>
@@ -136,7 +136,7 @@ export default function RoomsPage() {
           </div>
 
           {/* Convention Centre Clarification Card */}
-          <div className="rounded-2xl bg-zamra-subtle border border-zamra-border p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="rounded-[8px] bg-zamra-subtle border border-zamra-border p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex items-start gap-3.5 max-w-3xl">
               <span className="w-10 h-10 rounded-full bg-zamra-gold/15 text-zamra-gold-deep inline-flex items-center justify-center shrink-0 mt-0.5">
                 <Info className="w-5 h-5" />

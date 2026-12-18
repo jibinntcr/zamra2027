@@ -22,55 +22,55 @@ export function PageHero({
   actions
 }: PageHeroProps) {
   return (
-    <section className="relative bg-[#121212] text-white pt-32 sm:pt-36 pb-16 sm:pb-24 border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div className="lg:col-span-7 space-y-5">
-          <nav
-            aria-label="Breadcrumb"
-            className="text-xs text-white/55"
-          >
-            <ol className="flex items-center gap-2">
-              <li>
-                <Link href="/" className="hover:text-zamra-gold-light transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="text-zamra-gold-light font-medium" aria-current="page">
-                {breadcrumb}
-              </li>
-            </ol>
-          </nav>
+    <section className="relative bg-[#11100E] zamra-jaali-pattern text-white pt-32 sm:pt-40 pb-16 sm:pb-24 border-b border-[#C9A227]/25 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0A08]/65 via-transparent to-[#11100E]/85" />
 
-          <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
-            {eyebrow}
-          </span>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-white/55 mb-7"
+        >
+          <Link href="/" className="hover:text-zamra-gold-light transition-colors">
+            Home
+          </Link>
+          <span>/</span>
+          <span className="text-zamra-gold-light">{breadcrumb}</span>
+        </nav>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.65rem] font-medium leading-[1.06] tracking-[-0.02em] text-white">
-            {title}
-          </h1>
-
-          <p className="text-base sm:text-lg text-white/75 max-w-xl leading-relaxed">
-            {subtitle}
-          </p>
-
-          {actions ? (
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              {actions}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="flex items-center gap-3">
+              <span className="h-[1px] w-8 bg-zamra-gold shrink-0" />
+              <span className="zamra-eyebrow text-zamra-gold-light">
+                {eyebrow}
+              </span>
             </div>
-          ) : null}
-        </div>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.06] tracking-[-0.02em] text-white">
+              {title}
+            </h1>
+            <p className="text-base sm:text-lg text-white/75 max-w-2xl leading-relaxed">
+              {subtitle}
+            </p>
+            {actions ? (
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                {actions}
+              </div>
+            ) : null}
+          </div>
 
-        <div className="lg:col-span-5">
-          <div className="relative aspect-[16/11] rounded-2xl overflow-hidden border border-white/15 bg-[#181817] shadow-glass">
-            <Image
-              src={image}
-              alt={imageAlt}
-              fill
-              priority
-              sizes="(max-width: 1023px) 100vw, 42vw"
-              className="object-cover"
-            />
+          <div className="lg:col-span-5">
+            <div className="p-2 rounded-[8px] border border-[#C9A227]/35 bg-[#181613] shadow-glass">
+              <div className="relative aspect-[16/10.5] rounded-[4px] overflow-hidden bg-[#11100E]">
+                <Image
+                  src={image}
+                  alt={imageAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1023px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>

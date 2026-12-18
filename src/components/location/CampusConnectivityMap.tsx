@@ -249,10 +249,13 @@ export function CampusConnectivityMap({
       {/* Header Row */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="space-y-2.5 max-w-2xl">
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-            {eyebrow}
-          </span>
-          <h2 className="font-display text-3xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text">
+          <div className="flex items-center gap-3">
+            <span className="h-[1px] w-8 bg-zamra-gold shrink-0" />
+            <span className="zamra-eyebrow text-zamra-gold-deep">
+              {eyebrow}
+            </span>
+          </div>
+          <h2 className="font-display text-3xl sm:text-5xl font-medium leading-[1.06] tracking-[-0.02em] text-zamra-text">
             {heading}
           </h2>
           <p className="text-sm sm:text-base text-zamra-muted leading-relaxed">
@@ -267,30 +270,30 @@ export function CampusConnectivityMap({
         <div
           role="tablist"
           aria-label="Map view mode"
-          className="inline-flex items-center p-1 rounded-full bg-zamra-surface border border-zamra-border shadow-sm self-start"
+          className="inline-flex items-center p-1 rounded-[4px] bg-zamra-surface border border-zamra-border shadow-sm self-start"
         >
           <button
             type="button"
             role="tab"
             aria-selected={mapMode === "schematic"}
             onClick={() => setMapMode("schematic")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-[4px] text-xs font-semibold uppercase tracking-[0.1em] transition-all ${
               mapMode === "schematic"
-                ? "bg-[#121212] text-zamra-gold-light shadow-sm"
+                ? "bg-[#11100E] text-zamra-gold-light shadow-sm"
                 : "text-zamra-muted hover:text-zamra-text"
             }`}
           >
             <Route className="w-3.5 h-3.5" />
-            <span>Transit &amp; Landmarks Map</span>
+            <span>Transit &amp; Landmarks</span>
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={mapMode === "google"}
             onClick={() => setMapMode("google")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-[4px] text-xs font-semibold uppercase tracking-[0.1em] transition-all ${
               mapMode === "google"
-                ? "bg-[#121212] text-zamra-gold-light shadow-sm"
+                ? "bg-[#11100E] text-zamra-gold-light shadow-sm"
                 : "text-zamra-muted hover:text-zamra-text"
             }`}
           >
@@ -303,7 +306,7 @@ export function CampusConnectivityMap({
       {/* Main 12-Col Interactive Map + Landmark Directory */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left 7 Cols: Visual Schematic Transit Map OR Live Google Map */}
-        <div className="lg:col-span-7 rounded-2xl bg-[#121212] text-white border border-zamra-border overflow-hidden shadow-card flex flex-col justify-between">
+        <div className="lg:col-span-7 rounded-[8px] bg-[#11100E] text-white border border-zamra-border overflow-hidden shadow-card flex flex-col justify-between">
           {mapMode === "schematic" ? (
             <>
               {/* Legend Bar */}
@@ -609,7 +612,7 @@ export function CampusConnectivityMap({
                   href={buildRouteFromOriginUrl(activeStop.originQuery)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[42px] px-5 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-xs font-semibold transition-colors"
+                  className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[42px] px-5 rounded-[4px] bg-zamra-gold hover:bg-zamra-gold-hover text-[#11100E] text-xs font-bold uppercase tracking-[0.12em] transition-colors"
                 >
                   <Navigation className="w-3.5 h-3.5" />
                   <span>Route on Google Maps</span>
@@ -650,7 +653,7 @@ export function CampusConnectivityMap({
         </div>
 
         {/* Right 5 Cols: Interactive Filterable Transit & Landmark Cards */}
-        <div className="lg:col-span-5 rounded-2xl bg-zamra-surface border border-zamra-border p-5 sm:p-6 shadow-card flex flex-col justify-between gap-4">
+        <div className="lg:col-span-5 rounded-[8px] bg-zamra-surface border border-zamra-border p-5 sm:p-6 shadow-card flex flex-col justify-between gap-4">
           <div className="space-y-4">
             {/* Category Filter Pills */}
             <div className="flex flex-wrap gap-1.5">
@@ -669,9 +672,9 @@ export function CampusConnectivityMap({
                     key={tab.id}
                     type="button"
                     onClick={() => setCategoryFilter(tab.id)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                    className={`px-3 py-1.5 rounded-[4px] text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors ${
                       active
-                        ? "bg-[#121212] text-zamra-gold-light"
+                        ? "bg-[#11100E] text-zamra-gold-light"
                         : "bg-zamra-subtle text-zamra-muted hover:text-zamra-text border border-zamra-border"
                     }`}
                   >
@@ -704,7 +707,7 @@ export function CampusConnectivityMap({
                         setSelectedId(stop.id);
                       }
                     }}
-                    className={`rounded-xl border p-3.5 transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                    className={`rounded-[6px] border p-3.5 transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       isSelected
                         ? "bg-zamra-gold/15 border-zamra-gold ring-1 ring-zamra-gold/60"
                         : "bg-zamra-bg/70 hover:bg-zamra-subtle border-zamra-border"
@@ -712,9 +715,9 @@ export function CampusConnectivityMap({
                   >
                     <div className="flex items-start gap-3 min-w-0">
                       <span
-                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
+                        className={`w-9 h-9 rounded-[4px] flex items-center justify-center shrink-0 mt-0.5 ${
                           isSelected
-                            ? "bg-zamra-gold text-[#121212]"
+                            ? "bg-zamra-gold text-[#11100E]"
                             : "bg-zamra-surface border border-zamra-border text-zamra-gold-deep"
                         }`}
                       >
@@ -737,7 +740,7 @@ export function CampusConnectivityMap({
                       onClick={(e) => e.stopPropagation()}
                       aria-label={`Directions from ${stop.name} to Zamra International`}
                       title="Open route in Google Maps"
-                      className="shrink-0 w-8 h-8 rounded-full bg-zamra-surface border border-zamra-border hover:border-zamra-gold hover:bg-zamra-gold hover:text-[#121212] text-zamra-text inline-flex items-center justify-center transition-colors"
+                      className="shrink-0 w-8 h-8 rounded-[4px] bg-zamra-surface border border-zamra-border hover:border-zamra-gold hover:bg-zamra-gold hover:text-[#11100E] text-zamra-text inline-flex items-center justify-center transition-colors"
                     >
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>

@@ -349,16 +349,22 @@ export function SpaceFinderConcierge() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Section Heading */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-zamra-border">
           <div className="max-w-2xl space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-              Interactive Venue Configurator
-            </span>
+            <div className="flex items-center gap-3">
+              <span className="h-[1px] w-8 bg-zamra-gold shrink-0" />
+              <span className="zamra-eyebrow text-zamra-gold-deep">
+                Digital Event Brief &amp; Configurator
+              </span>
+            </div>
             <h2
               id="bespoke-planner-heading"
-              className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
+              className="font-display text-4xl sm:text-5xl font-medium leading-[1.06] tracking-[-0.02em] text-zamra-text"
             >
-              Find the right setup in three steps
+              Find the right setup in{" "}
+              <span className="italic font-normal text-zamra-gold-deep">
+                three steps.
+              </span>
             </h2>
           </div>
           <p className="text-sm sm:text-base text-zamra-muted max-w-md leading-relaxed">
@@ -369,11 +375,11 @@ export function SpaceFinderConcierge() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left 7 Cols: Intuitive 3-Step Interactive Selector */}
-          <div className="lg:col-span-7 rounded-3xl bg-zamra-surface border border-zamra-border p-6 sm:p-9 shadow-card flex flex-col justify-between space-y-8">
+          <div className="lg:col-span-7 rounded-[8px] bg-zamra-surface border border-zamra-border p-6 sm:p-9 shadow-card flex flex-col justify-between space-y-8">
             {/* Choice 1: Occasion */}
             <div className="space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-[0.14em] text-zamra-gold-deep">
+                <span className="zamra-eyebrow text-zamra-gold-deep">
                   Step One &bull; Choose Your Occasion
                 </span>
                 <span className="text-xs text-zamra-muted hidden sm:inline">
@@ -391,16 +397,16 @@ export function SpaceFinderConcierge() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setOccasion(item.id)}
-                      className={`group relative text-left p-4 rounded-2xl border transition-all flex items-start gap-3.5 ${
+                      className={`group relative text-left p-4 rounded-[6px] border transition-all flex items-start gap-3.5 ${
                         active
-                          ? "bg-[#121212] text-white border-[#121212] shadow-md"
+                          ? "bg-[#11100E] text-white border-[#C9A227]/60 shadow-md"
                           : "bg-zamra-bg/70 hover:bg-zamra-surface border-zamra-border hover:border-zamra-gold/70 text-zamra-text"
                       }`}
                     >
                       <span
-                        className={`w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 transition-colors ${
+                        className={`w-10 h-10 rounded-[4px] inline-flex items-center justify-center shrink-0 transition-colors ${
                           active
-                            ? "bg-zamra-gold text-[#121212]"
+                            ? "bg-zamra-gold text-[#11100E]"
                             : "bg-zamra-gold/15 text-zamra-gold-deep group-hover:bg-zamra-gold/25"
                         }`}
                       >
@@ -435,7 +441,7 @@ export function SpaceFinderConcierge() {
             {/* Choice 2: Guest Scale (Spacious 2x2 Grid — Zero Wrapping!) */}
             <div className="space-y-3.5 pt-2 border-t border-zamra-border/70">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-[0.14em] text-zamra-gold-deep">
+                <span className="zamra-eyebrow text-zamra-gold-deep">
                   Step Two &bull; Expected Guest Count
                 </span>
                 <span className="font-num text-xs font-semibold text-zamra-muted hidden sm:inline">
@@ -452,7 +458,7 @@ export function SpaceFinderConcierge() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setScaleId(sc.id)}
-                      className={`text-left px-4 py-3.5 rounded-2xl border transition-all flex flex-col gap-1.5 ${
+                      className={`text-left px-4 py-3.5 rounded-[6px] border transition-all flex flex-col gap-1.5 ${
                         active
                           ? "bg-zamra-gold/15 border-zamra-gold ring-1 ring-zamra-gold shadow-sm"
                           : "bg-zamra-bg/70 hover:bg-zamra-surface border-zamra-border hover:border-zamra-gold/70"
@@ -463,9 +469,9 @@ export function SpaceFinderConcierge() {
                           {sc.label}
                         </span>
                         <span
-                          className={`shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                          className={`shrink-0 px-2 py-0.5 rounded-[4px] text-[10.5px] font-semibold uppercase tracking-[0.08em] ${
                             active
-                              ? "bg-zamra-gold text-[#121212]"
+                              ? "bg-zamra-gold text-[#11100E]"
                               : "bg-zamra-subtle text-zamra-muted border border-zamra-border"
                           }`}
                         >
@@ -484,7 +490,7 @@ export function SpaceFinderConcierge() {
 
             {/* Choice 3: Hosting & Event Support */}
             <div className="space-y-3.5 pt-2 border-t border-zamra-border/70">
-              <span className="block text-xs font-bold uppercase tracking-[0.14em] text-zamra-gold-deep">
+              <span className="block zamra-eyebrow text-zamra-gold-deep">
                 Step Three &bull; Select Support Level
               </span>
 
@@ -497,16 +503,16 @@ export function SpaceFinderConcierge() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setModeId(m.id)}
-                      className={`w-full text-left px-4 py-3.5 rounded-2xl border transition-all flex items-start gap-3.5 ${
+                      className={`w-full text-left px-4 py-3.5 rounded-[6px] border transition-all flex items-start gap-3.5 ${
                         active
                           ? "bg-zamra-gold/15 border-zamra-gold ring-1 ring-zamra-gold shadow-sm"
                           : "bg-zamra-bg/70 hover:bg-zamra-surface border-zamra-border hover:border-zamra-gold/70"
                       }`}
                     >
                       <span
-                        className={`mt-0.5 w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                        className={`mt-0.5 w-5 h-5 rounded-[4px] border flex items-center justify-center shrink-0 transition-colors ${
                           active
-                            ? "bg-zamra-gold border-zamra-gold text-[#121212]"
+                            ? "bg-zamra-gold border-zamra-gold text-[#11100E]"
                             : "border-zamra-muted/45"
                         }`}
                       >
@@ -521,8 +527,8 @@ export function SpaceFinderConcierge() {
                             {m.label}
                           </span>
                           {m.popular ? (
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#121212] text-zamra-gold-light text-[10px] font-semibold uppercase tracking-wider">
-                              Most Popular
+                            <span className="px-2 py-0.5 rounded-[4px] bg-[#11100E] text-zamra-gold-light text-[10px] font-semibold uppercase tracking-[0.12em]">
+                              Recommended
                             </span>
                           ) : null}
                         </div>
@@ -538,7 +544,7 @@ export function SpaceFinderConcierge() {
           </div>
 
           {/* Right 5 Cols: High-Conviction Live Venue Recommendation Card */}
-          <div className="lg:col-span-5 rounded-3xl bg-[#121212] text-white border border-white/10 shadow-card-hover overflow-hidden flex flex-col justify-between">
+          <div className="lg:col-span-5 rounded-[8px] bg-[#11100E] zamra-jaali-pattern text-white border border-[#C9A227]/35 shadow-card-hover overflow-hidden flex flex-col justify-between">
             <div>
               {/* Animated Space Photography Header */}
               <div className="relative aspect-[16/10] w-full bg-[#181817] overflow-hidden">
@@ -564,10 +570,10 @@ export function SpaceFinderConcierge() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/30 to-black/25" />
 
                 <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
-                  <span className="px-3.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-zamra-gold/40 text-[11px] font-semibold text-zamra-gold-light">
+                  <span className="px-3 py-1 rounded-[4px] bg-[#11100E]/85 backdrop-blur-md border border-[#C9A227]/40 text-[10.5px] font-semibold uppercase tracking-[0.15em] text-zamra-gold-light">
                     Recommended Setup
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 font-num text-[11px] font-semibold text-white">
+                  <span className="px-3 py-1 rounded-[4px] bg-[#11100E]/85 backdrop-blur-md border border-white/15 font-num text-[11px] font-semibold text-white">
                     {activeScale.label} Guests
                   </span>
                 </div>
@@ -595,7 +601,7 @@ export function SpaceFinderConcierge() {
                     return (
                       <div
                         key={st.label}
-                        className="rounded-xl bg-white/[0.05] border border-white/10 px-3.5 py-2.5"
+                        className="rounded-[6px] bg-white/[0.04] border border-white/10 px-3.5 py-2.5"
                       >
                         <div className="flex items-center gap-1.5 text-[11px] text-white/55">
                           <StatIcon className="w-3.5 h-3.5 text-zamra-gold-light shrink-0" />
@@ -625,7 +631,7 @@ export function SpaceFinderConcierge() {
                 </ul>
 
                 {/* Optional Instant Date Availability Checker */}
-                <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 space-y-2">
+                <div className="rounded-[6px] bg-white/[0.04] border border-white/10 p-3.5 space-y-2">
                   <div className="flex items-center justify-between gap-3">
                     <label
                       htmlFor="planner-quick-date"
@@ -651,7 +657,7 @@ export function SpaceFinderConcierge() {
                     value={checkDate}
                     onChange={(e) => setCheckDate(e.target.value)}
                     style={{ colorScheme: "dark" }}
-                    className="w-full px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 font-num text-xs text-white focus:outline-none focus:border-zamra-gold"
+                    className="w-full px-3.5 py-2 rounded-[4px] bg-black/50 border border-white/15 font-num text-xs text-white focus:outline-none focus:border-zamra-gold"
                   />
                   {dateFeedback.loading ? (
                     <p className="text-[11px] text-white/60">
@@ -667,10 +673,10 @@ export function SpaceFinderConcierge() {
             </div>
 
             {/* Conversion Action Footer */}
-            <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-2 space-y-2.5 border-t border-white/10">
+            <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-3 space-y-2.5 border-t border-white/10">
               <Link
                 href={enquiryHref}
-                className="zamra-enquire-btn w-full min-h-[50px] inline-flex items-center justify-center gap-2 px-6 rounded-full text-[#121212] text-sm font-semibold"
+                className="zamra-enquire-btn w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
               >
                 <span className="relative z-10">Enquire About Availability</span>
                 <ArrowUpRight className="w-4 h-4 relative z-10" />
@@ -679,7 +685,7 @@ export function SpaceFinderConcierge() {
               <div className="flex items-center gap-2.5">
                 <Link
                   href={tourHref}
-                  className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-1.5 px-4 text-center leading-tight rounded-full border border-white/20 hover:border-zamra-gold text-white text-xs font-semibold transition-colors"
+                  className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-1.5 px-4 text-center leading-tight rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-xs font-semibold uppercase tracking-[0.13em] transition-colors"
                 >
                   <span>Book a Venue Tour</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-zamra-gold-light" />
@@ -690,7 +696,7 @@ export function SpaceFinderConcierge() {
                   rel="noopener noreferrer"
                   aria-label="Chat with Zamra International on WhatsApp"
                   title="Chat on WhatsApp"
-                  className="w-[46px] h-[46px] rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
+                  className="w-[46px] h-[46px] rounded-[4px] bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
                 >
                   <WhatsAppIcon className="w-5 h-5" />
                 </a>

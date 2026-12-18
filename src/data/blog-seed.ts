@@ -38,7 +38,7 @@ Large celebrations often lose intimacy when interior structural columns block vi
 
 > "True hospitality is felt when three generations—from grandparents to young children—can move from arrival to ceremony to feast on a single step-free floor."
 
-![Crystal chandelier floral arch and ceremonial aisle](/img/celebrations/chandelier-aisle-arch.webp)
+![Wide view of Zamra’s pillarless main convention hall and stage](/img/webp/carousel-2.webp)
 
 ## Step-Free Movement Into the 800-Seat Dining Hall
 
@@ -99,7 +99,7 @@ High ceilings and wide stage proportions inside Zamra’s Main Convention Hall a
 - Theme and colour palette coordination across welcome walkways and dining spaces
 - Clean, composed stage backdrops for academic convocations and corporate plenaries
 
-![Boutique floral arch inside The Mini Hall](/img/celebrations/mini-hall-boutique-stage.webp)
+![Gold and ivory reception banquet setting with floral stage](/img/webp/gallery-01.webp)
 
 ## 2. Event Management: Planning & On-the-Day Coordination
 
@@ -123,9 +123,9 @@ Every host has different preferences. You may book **Venue Hire** on its own and
     excerpt:
       "From unobstructed auditorium plenaries to ground-level exhibition loading, backup power, and VIP speaker green rooms near Government Medical College.",
     category: "Conferences & Exhibitions",
-    coverImage: "/img/webp/gallery-16.webp",
+    coverImage: "/img/webp/gallery-14.webp",
     coverAlt:
-      "Elevated panorama of a multi-stall B2B trade exhibition inside Zamra International",
+      "Multi-stall B2B trade exhibition floor inside Zamra International",
     tags: [
       "Exhibitions",
       "Conferences",

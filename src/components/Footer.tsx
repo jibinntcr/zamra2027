@@ -16,9 +16,9 @@ export function Footer() {
 
   return (
     <>
-      <footer className="bg-[#121212] text-white/75 border-t border-white/10 pb-24 md:pb-0">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-20 pb-14">
-          {/* Top Brand & Tour Invitation */}
+      <footer className="bg-[#11100E] text-white/75 border-t border-[#C9A227]/25 pb-24 md:pb-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-14">
+          {/* Top Brand Monogram & Architectural Proposal Bar */}
           <div className="pb-14 mb-14 border-b border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="space-y-4 max-w-xl">
               <Link href="/" className="inline-block">
@@ -42,25 +42,25 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/contact#enquiry-form"
-                className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
+                className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-6 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
               >
-                <span>Enquire About Availability</span>
+                <span className="relative z-10">Enquire Availability</span>
               </Link>
               <Link
                 href="/contact?service=site-visit#enquiry-form"
-                className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full border border-white/20 hover:border-zamra-gold text-white text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-[4px] border border-white/20 hover:border-zamra-gold text-white text-xs font-bold uppercase tracking-[0.14em] transition-colors"
               >
                 <span>Book a Venue Tour</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4 text-zamra-gold-light" />
               </Link>
             </div>
           </div>
 
-          {/* 4-Column Hospitality Directory */}
+          {/* 4-Column Landmark Venue Directory */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 text-sm">
             <div className="lg:col-span-3 space-y-4">
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
-                Explore
+              <div className="zamra-eyebrow text-zamra-gold-light">
+                Destinations
               </div>
               <ul className="space-y-2.5 text-white/75">
                 <li>
@@ -70,17 +70,17 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/venue" className="hover:text-white transition-colors">
-                    Venue &amp; Capacities
+                    The Venue &amp; Capacities
                   </Link>
                 </li>
                 <li>
                   <Link href="/events" className="hover:text-white transition-colors">
-                    Events, Décor &amp; Management
+                    Weddings, Décor &amp; Management
                   </Link>
                 </li>
                 <li>
                   <Link href="/rooms" className="hover:text-white transition-colors">
-                    Dressing &amp; Green Rooms
+                    Bridal Dressing &amp; Green Rooms
                   </Link>
                 </li>
                 <li>
@@ -90,12 +90,12 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/blog" className="hover:text-white transition-colors">
-                    Blog &amp; Guides
+                    Editorial &amp; Guides
                   </Link>
                 </li>
                 <li>
                   <Link href="/contact" className="hover:text-white transition-colors">
-                    Contact &amp; Directions
+                    Contact &amp; Wayfinding
                   </Link>
                 </li>
                 <li>
@@ -112,8 +112,8 @@ export function Footer() {
             </div>
 
             <div className="lg:col-span-3 space-y-4">
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
-                Spaces &amp; Services
+              <div className="zamra-eyebrow text-zamra-gold-light">
+                Spaces &amp; Floorplans
               </div>
               <ul className="space-y-2.5 text-white/75">
                 <li>
@@ -137,15 +137,15 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/events#engagement-modes" className="hover:text-white transition-colors">
-                    Event Decoration &amp; Management
+                  <Link href="/venue#green-rooms" className="hover:text-white transition-colors">
+                    AC Bridal &amp; VIP Green Rooms
                   </Link>
                 </li>
               </ul>
             </div>
 
             <div className="lg:col-span-3 space-y-4">
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
+              <div className="zamra-eyebrow text-zamra-gold-light">
                 Kalamassery Campus
               </div>
               <address className="not-italic text-white/75 leading-relaxed">
@@ -159,7 +159,7 @@ export function Footer() {
                 href={ZAMRA_BRAND.location.mapsDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-zamra-gold-light hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-zamra-gold-light hover:underline"
               >
                 <span>Open in Google Maps</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -167,8 +167,8 @@ export function Footer() {
             </div>
 
             <div className="lg:col-span-3 space-y-4">
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-light">
-                Direct Concierge
+              <div className="zamra-eyebrow text-zamra-gold-light">
+                Bookings &amp; Enquiries
               </div>
               <div className="space-y-1.5">
                 <a
@@ -185,7 +185,7 @@ export function Footer() {
                 </a>
                 <a
                   href={`mailto:${ZAMRA_BRAND.contact.email}`}
-                  className="block text-xs text-white/75 hover:text-zamra-gold-light transition-colors pt-1"
+                  className="block text-xs text-white/80 hover:text-zamra-gold-light transition-colors pt-1"
                 >
                   {ZAMRA_BRAND.contact.email}
                 </a>
@@ -198,15 +198,15 @@ export function Footer() {
           </div>
 
           {/* Embedded Campus Location Map Strip in Footer */}
-          <div className="mt-14 rounded-2xl bg-white/[0.04] border border-white/10 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div className="mt-14 rounded-[8px] bg-white/[0.03] border border-white/15 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-4 p-6 sm:p-7 flex flex-col justify-between gap-5 border-b lg:border-b-0 lg:border-r border-white/10">
               <div className="space-y-2.5">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-zamra-gold-light">
+                <div className="inline-flex items-center gap-2 zamra-eyebrow text-zamra-gold-light">
                   <MapPin className="w-3.5 h-3.5" />
                   <span>Campus Map &amp; Directions</span>
                 </div>
                 <h3 className="font-display text-xl sm:text-2xl text-white font-medium leading-snug">
-                  North Kalamassery, Kochi
+                  GS Park, Kinfra, Kalamassery
                 </h3>
                 <p className="text-xs sm:text-sm text-white/65 leading-relaxed">
                   {ZAMRA_BRAND.location.line1}, {ZAMRA_BRAND.location.line2}{" "}
@@ -221,7 +221,7 @@ export function Footer() {
                   href={ZAMRA_BRAND.location.mapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[42px] px-5 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-xs font-semibold shadow-gold transition-all"
+                  className="inline-flex items-center gap-2 min-h-[42px] px-5 rounded-[4px] bg-zamra-gold hover:bg-zamra-gold-hover text-[#11100E] text-xs font-bold uppercase tracking-[0.13em] transition-all"
                 >
                   <Navigation className="w-3.5 h-3.5" />
                   <span>Get Directions</span>
@@ -232,14 +232,14 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label="Chat on WhatsApp"
                   title="Chat on WhatsApp"
-                  className="w-[42px] h-[42px] rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
+                  className="w-[42px] h-[42px] rounded-[4px] bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
                 >
                   <WhatsAppIcon className="w-[18px] h-[18px]" />
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-8 h-[220px] sm:h-[250px] w-full bg-[#181817]">
+            <div className="lg:col-span-8 h-[220px] sm:h-[250px] w-full bg-[#181613]">
               <iframe
                 title="Zamra International Convention & Exhibition Centre Location Map"
                 src={ZAMRA_BRAND.location.mapsEmbedUrl}
@@ -256,33 +256,33 @@ export function Footer() {
               &copy; <span className="font-num">{new Date().getFullYear()}</span>{" "}
               {ZAMRA_BRAND.name}.
             </p>
-            <p>
-              North Kalamassery, Kochi &bull; Convention Halls &bull; Exhibitions
+            <p className="uppercase tracking-[0.14em] text-[10.5px]">
+              Kalamassery, Kochi &bull; Convention Halls &bull; Exhibitions
               &bull; Décor &bull; Event Management
             </p>
           </div>
         </div>
       </footer>
 
-      {/* Mobile Sticky Glass Concierge Bar */}
+      {/* Mobile Sticky Architectural Concierge Bar */}
       <div
-        style={{ backgroundColor: "rgba(18, 18, 18, 0.92)" }}
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-2xl border-t border-white/15 px-3 pt-2.5 pb-safe-mobile flex items-center gap-2"
+        style={{ backgroundColor: "rgba(17, 16, 14, 0.95)" }}
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-2xl border-t border-[#C9A227]/30 px-3 pt-2.5 pb-safe-mobile flex items-center gap-2"
         aria-label="Mobile quick actions"
       >
         <a
           href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
           aria-label="Call Zamra Bookings Desk"
           title="Call Zamra"
-          className="w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-zamra-gold-light"
+          className="w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-[4px] border border-white/15 bg-white/[0.06] text-zamra-gold-light"
         >
           <Phone className="w-4 h-4" />
         </a>
         <Link
           href="/contact#enquiry-form"
-          className="zamra-enquire-btn flex-1 min-h-[44px] inline-flex items-center justify-center px-4 rounded-full text-[#121212] text-xs leading-tight text-center font-semibold"
+          className="zamra-enquire-btn flex-1 min-h-[44px] inline-flex items-center justify-center px-4 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.14em] leading-tight text-center"
         >
-          <span className="relative z-10">Enquire About Availability</span>
+          <span className="relative z-10">Enquire Availability</span>
         </Link>
         <a
           href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
@@ -290,7 +290,7 @@ export function Footer() {
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
           title="WhatsApp"
-          className="w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-full bg-[#1E8E4B] text-white"
+          className="w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-[4px] bg-[#1E8E4B] text-white"
         >
           <WhatsAppIcon className="w-5 h-5 shrink-0" />
         </a>

@@ -5,15 +5,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, Moon, Phone, Sun, X } from "lucide-react";
+import { ArrowUpRight, Compass, MapPin, Menu, Moon, Phone, Sun, X } from "lucide-react";
 import { SocialIconLinks, WhatsAppIcon } from "@/components/SocialIcons";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 const NAV_LINKS = [
-  { href: "/venue", label: "Venue" },
-  { href: "/events", label: "Events" },
+  { href: "/venue", label: "The Venue" },
+  { href: "/events", label: "Weddings & Events" },
+  { href: "/rooms", label: "Green Rooms" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/blog", label: "Blog" },
+  { href: "/blog", label: "Editorial" },
   { href: "/contact", label: "Contact" }
 ];
 
@@ -24,7 +25,7 @@ export function Navbar() {
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     setIsDark(document.documentElement.classList.contains("dark"));
@@ -55,28 +56,70 @@ export function Navbar() {
     return null;
   }
 
+  // Contact page opens on light alabaster; all other pages open on dark obsidian heroes
+  const lightTopHero = pathname === "/contact";
+  const solidHeader = scrolled || mobileOpen || lightTopHero;
+
   return (
-    <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+    <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+      {/* Top Architectural Concierge Utility Ribbon (Collapses on Scroll) */}
       <div
-        style={{
-          backgroundColor: scrolled
-            ? "rgba(18, 18, 18, 0.94)"
-            : "rgba(18, 18, 18, 0.90)"
-        }}
-        className={`pointer-events-auto max-w-7xl mx-auto rounded-full backdrop-blur-2xl border transition-all duration-300 px-4 sm:px-6 ${
-          scrolled
-            ? "border-white/20 shadow-glass py-2.5"
-            : "border-white/15 py-3"
+        className={`hidden lg:block bg-[#0B0A08] text-white/70 border-b border-white/10 transition-all duration-300 overflow-hidden ${
+          scrolled ? "max-h-0 opacity-0 border-b-0" : "max-h-10 opacity-100"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 h-9 flex items-center justify-between text-[11px] tracking-[0.14em] uppercase">
+          <div className="flex items-center gap-4">
+            <span className="inline-flex items-center gap-1.5 text-zamra-gold-light">
+              <MapPin className="w-3 h-3" />
+              <span>GS Park, Kinfra &bull; Kalamassery, Kochi</span>
+            </span>
+            <span className="text-white/25">|</span>
+            <Link
+              href="/venue#venue-walkthrough"
+              className="inline-flex items-center gap-1.5 text-white/75 hover:text-zamra-gold-light transition-colors"
+            >
+              <Compass className="w-3 h-3 text-zamra-gold" />
+              <span>3D Floorplan Walkthrough</span>
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-5 font-num tracking-[0.06em]">
+            <a
+              href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
+              className="hover:text-zamra-gold-light transition-colors"
+            >
+              Bookings: <strong className="text-white font-semibold">{ZAMRA_BRAND.contact.phonePrimary}</strong>
+            </a>
+            <span className="text-white/25">|</span>
+            <a
+              href={`tel:${ZAMRA_BRAND.contact.phoneSecondaryTel}`}
+              className="hover:text-zamra-gold-light transition-colors"
+            >
+              Office: {ZAMRA_BRAND.contact.phoneSecondary}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Architectural Navigation Bar */}
+      <div
+        className={`transition-all duration-300 ${
+          solidHeader
+            ? "bg-[#11100E]/95 backdrop-blur-xl border-b border-[#C9A227]/25 shadow-[0_10px_30px_rgba(0,0,0,0.28)]"
+            : "bg-gradient-to-b from-[#0B0A08]/90 via-[#0B0A08]/55 to-transparent border-b border-white/15"
         }`}
       >
         <nav
-          className="flex items-center justify-between gap-4"
           aria-label="Primary navigation"
+          className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-all duration-300 ${
+            scrolled ? "h-16 sm:h-[70px]" : "h-[72px] sm:h-20"
+          }`}
         >
           {/* Left: Untouched Original Gold Zamra Logo */}
           <Link
             href="/"
-            className="inline-flex items-center gap-3 shrink-0 focus:outline-none pl-1"
+            className="inline-flex items-center gap-3 shrink-0 focus:outline-none"
             aria-label="Zamra International Home"
           >
             <Image
@@ -84,77 +127,82 @@ export function Navbar() {
               alt="Zamra International"
               width={608}
               height={367}
-              sizes="(min-width: 640px) 73px, 66px"
+              sizes="(min-width: 640px) 78px, 68px"
               loading="eager"
-              className="h-10 sm:h-11 w-auto object-contain"
+              className="h-10 sm:h-12 w-auto object-contain"
             />
           </Link>
 
-          {/* Center: Clean Pill Navigation Links (Venue, Suites, Events, Gallery, Contact) */}
-          <ul className="hidden lg:flex items-center gap-1 bg-white/[0.04] border border-white/[0.07] rounded-full p-1">
+          {/* Center: Wide-Tracked Architectural Links (JWCC / Grand Hyatt Convention) */}
+          <ul className="hidden xl:flex items-center gap-7">
             {NAV_LINKS.map((item) => {
-              const isActive = pathname?.startsWith(item.href);
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname?.startsWith(item.href);
               return (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`relative inline-flex items-center px-4 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
+                    className={`relative py-2 text-[11.5px] font-semibold uppercase tracking-[0.17em] transition-colors ${
                       isActive
-                        ? "text-[#121212]"
-                        : "text-white/80 hover:text-white"
+                        ? "text-zamra-gold-light"
+                        : "text-white/85 hover:text-white"
                     }`}
                   >
+                    <span>{item.label}</span>
                     {isActive ? (
                       <motion.span
-                        layoutId="zamra-glass-nav-pill"
-                        className="absolute inset-0 rounded-full bg-zamra-gold"
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        layoutId="zamra-arch-nav-underline"
+                        className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-zamra-gold"
+                        transition={{ type: "spring", stiffness: 400, damping: 32 }}
                       />
                     ) : null}
-                    <span className="relative z-10">{item.label}</span>
                   </Link>
                 </li>
               );
             })}
           </ul>
 
-          {/* Right: Light/Dark Toggle + Prominent "Enquire Now" Pill CTA */}
-          <div className="hidden lg:flex items-center gap-2.5">
+          {/* Right: Theme Control + Architectural Gold RFP CTA */}
+          <div className="hidden lg:flex items-center gap-3">
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={isDark ? "Switch to warm light mode" : "Switch to evening dark mode"}
+              aria-label={
+                isDark ? "Switch to warm ivory mode" : "Switch to evening obsidian mode"
+              }
               title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              className="w-10 h-10 rounded-full border border-white/15 bg-white/[0.05] hover:bg-white/10 text-white/85 hover:text-zamra-gold-light inline-flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-[4px] border border-white/15 bg-white/[0.04] hover:border-zamra-gold/60 text-white/85 hover:text-zamra-gold-light inline-flex items-center justify-center transition-colors"
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
             <Link
               href="/contact#enquiry-form"
-              className="zamra-enquire-btn inline-flex items-center justify-center px-6 py-2.5 rounded-full text-[#121212] text-[13px] font-semibold tracking-[0.01em]"
+              className="zamra-enquire-btn inline-flex items-center justify-center px-5 py-2.5 rounded-[4px] text-[#11100E] text-[11.5px] font-bold uppercase tracking-[0.15em]"
             >
-              <span className="relative z-10">Enquire About Availability</span>
+              <span className="relative z-10">Enquire Availability</span>
             </Link>
           </div>
 
           {/* Mobile & Tablet Controls */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-2">
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              className="w-10 h-10 rounded-full border border-white/15 bg-white/[0.06] text-white/85 inline-flex items-center justify-center"
+              className="lg:hidden w-9 h-9 rounded-[4px] border border-white/15 bg-white/[0.05] text-white/85 inline-flex items-center justify-center"
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
             <Link
               href="/contact#enquiry-form"
-              className="zamra-enquire-btn hidden sm:inline-flex items-center justify-center px-4 py-2 min-h-[40px] rounded-full text-[#121212] text-xs font-semibold"
+              className="zamra-enquire-btn hidden sm:inline-flex lg:hidden items-center justify-center px-4 py-2 min-h-[38px] rounded-[4px] text-[#11100E] text-[11px] font-bold uppercase tracking-[0.13em]"
             >
-              <span className="relative z-10">Enquire About Availability</span>
+              <span className="relative z-10">Enquire</span>
             </Link>
 
             <button
@@ -163,7 +211,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="zamra-mobile-drawer"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/15 bg-white/[0.06] text-white hover:text-zamra-gold-light transition-colors"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-[4px] border border-white/20 bg-white/[0.05] text-white hover:border-zamra-gold transition-colors"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -171,28 +219,27 @@ export function Navbar() {
         </nav>
       </div>
 
-      {/* Floating Glass Mobile & Tablet Menu Card */}
+      {/* Architectural Full-Width Mobile & Tablet Menu */}
       <AnimatePresence>
         {mobileOpen ? (
           <motion.div
             id="zamra-mobile-drawer"
-            initial={{ opacity: 0, y: -10, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            style={{ backgroundColor: "rgba(18, 18, 18, 0.95)" }}
-            className="pointer-events-auto lg:hidden max-w-7xl mx-auto mt-2.5 rounded-3xl backdrop-blur-2xl border border-white/15 shadow-glass overflow-hidden text-white"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="xl:hidden bg-[#11100E] border-b border-[#C9A227]/30 shadow-2xl text-white"
           >
-            <div className="p-6 space-y-5">
-              <ul className="space-y-1">
+            <div className="max-w-7xl mx-auto px-5 py-6 space-y-6">
+              <ul className="divide-y divide-white/10">
                 <li>
                   <Link
                     href="/"
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between px-4 py-3 rounded-2xl text-base font-medium ${
+                    className={`flex items-center justify-between py-3.5 text-xs font-semibold uppercase tracking-[0.18em] ${
                       pathname === "/"
-                        ? "bg-zamra-gold/15 text-zamra-gold-light"
-                        : "text-white/90 hover:bg-white/5"
+                        ? "text-zamra-gold-light"
+                        : "text-white/90 hover:text-zamra-gold-light"
                     }`}
                   >
                     <span>Home</span>
@@ -206,10 +253,10 @@ export function Navbar() {
                       <Link
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
-                        className={`flex items-center justify-between px-4 py-3 rounded-2xl text-base font-medium ${
+                        className={`flex items-center justify-between py-3.5 text-xs font-semibold uppercase tracking-[0.18em] ${
                           isActive
-                            ? "bg-zamra-gold/15 text-zamra-gold-light"
-                            : "text-white/90 hover:bg-white/5"
+                            ? "text-zamra-gold-light"
+                            : "text-white/90 hover:text-zamra-gold-light"
                         }`}
                       >
                         <span>{item.label}</span>
@@ -220,31 +267,31 @@ export function Navbar() {
                 })}
               </ul>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-white/10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <Link
                   href="/contact#enquiry-form"
                   onClick={() => setMobileOpen(false)}
-                  className="zamra-enquire-btn inline-flex items-center justify-center min-h-[46px] px-5 rounded-full text-[#121212] text-sm font-semibold"
+                  className="zamra-enquire-btn inline-flex items-center justify-center min-h-[46px] px-5 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
                 >
-                  <span className="relative z-10">Enquire About Availability</span>
+                  <span className="relative z-10">Enquire Availability</span>
                 </Link>
                 <a
                   href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full bg-[#156038] text-white text-sm font-semibold"
+                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-[4px] bg-[#1E8E4B] text-white text-xs font-semibold uppercase tracking-[0.14em]"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
-                  <span>WhatsApp Us</span>
+                  <span>WhatsApp Desk</span>
                 </a>
               </div>
 
-              <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-white/60">
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-white/65">
                 <SocialIconLinks variant="dark" />
                 <a
                   href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
-                  className="inline-flex items-center gap-1.5 text-zamra-gold-light font-semibold"
+                  className="font-num inline-flex items-center gap-1.5 text-zamra-gold-light font-semibold"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>{ZAMRA_BRAND.contact.phonePrimary}</span>

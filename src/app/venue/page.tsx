@@ -34,14 +34,14 @@ export default function VenuePage() {
           <>
             <Link
               href="/contact?service=site-visit#enquiry-form"
-              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-sm font-semibold shadow-gold transition-all"
+              className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
             >
-              <span>Book a Venue Tour</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <span className="relative z-10">Book a Venue Tour</span>
+              <ArrowUpRight className="w-4 h-4 relative z-10" />
             </Link>
             <a
               href="#venue-walkthrough"
-              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full border border-white/25 hover:border-zamra-gold text-white text-sm font-medium transition-colors"
+              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
             >
               <span>Start Interactive Walkthrough</span>
             </a>
@@ -83,11 +83,11 @@ export default function VenuePage() {
                 <article
                   key={hall.slug}
                   id={`spec-${hall.slug}`}
-                  className="rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card hover:shadow-card-hover transition-shadow"
+                  className="rounded-[8px] bg-zamra-surface border border-zamra-border overflow-hidden shadow-card hover:shadow-card-hover transition-shadow"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12">
                     <div
-                      className={`lg:col-span-6 relative min-h-[280px] sm:min-h-[380px] bg-[#121212] ${
+                      className={`lg:col-span-6 relative min-h-[280px] sm:min-h-[380px] bg-[#11100E] ${
                         reversed ? "lg:order-2" : ""
                       }`}
                     >
@@ -98,7 +98,7 @@ export default function VenuePage() {
                         sizes="(max-width: 1024px) 100vw, 50vw"
                         className="object-cover"
                       />
-                      <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-xs font-medium text-zamra-gold-light">
+                      <span className="absolute top-4 left-4 px-3 py-1 rounded-[4px] bg-[#11100E]/85 backdrop-blur-md border border-[#C9A227]/40 text-[10.5px] font-semibold uppercase tracking-[0.15em] text-zamra-gold-light">
                         {hall.badge}
                       </span>
                     </div>
@@ -120,25 +120,25 @@ export default function VenuePage() {
                         </p>
                       </div>
 
-                      <div className="grid grid-cols-3 gap-3">
-                        <div className="rounded-xl bg-zamra-subtle border border-zamra-border p-3.5">
-                          <div className="text-[11px] text-zamra-muted font-medium">
+                      <div className="grid grid-cols-3 divide-x divide-zamra-border border-y border-zamra-border py-4">
+                        <div className="pr-3">
+                          <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-zamra-muted">
                             Seated
                           </div>
                           <div className="font-num text-lg sm:text-xl font-bold text-zamra-text mt-0.5 tracking-tight">
                             {hall.seatedCapacity}
                           </div>
                         </div>
-                        <div className="rounded-xl bg-zamra-subtle border border-zamra-border p-3.5">
-                          <div className="text-[11px] text-zamra-muted font-medium">
+                        <div className="px-3">
+                          <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-zamra-muted">
                             Floating
                           </div>
                           <div className="font-num text-lg sm:text-xl font-bold text-zamra-text mt-0.5 tracking-tight">
                             {hall.floatingCapacity}
                           </div>
                         </div>
-                        <div className="rounded-xl bg-zamra-subtle border border-zamra-border p-3.5">
-                          <div className="text-[11px] text-zamra-muted font-medium">
+                        <div className="pl-3">
+                          <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-zamra-muted">
                             {hall.footprintLabel}
                           </div>
                           <div className="font-num text-lg sm:text-xl font-bold text-zamra-text mt-0.5 tracking-tight">
@@ -169,16 +169,16 @@ export default function VenuePage() {
                           href={`/contact?service=site-visit&space=${
                             hall.slug === "dining-hall" ? "main-hall" : hall.slug
                           }#enquiry-form`}
-                          className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] text-[13px] font-semibold shadow-gold transition-all"
+                          className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[46px] px-6 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.14em]"
                         >
-                          <span>Book a Venue Tour</span>
-                          <ArrowUpRight className="w-4 h-4" />
+                          <span className="relative z-10">Book a Venue Tour</span>
+                          <ArrowUpRight className="w-4 h-4 relative z-10" />
                         </Link>
                         <Link
                           href={`/contact?service=venue-and-events&space=${
                             hall.slug === "dining-hall" ? "main-hall" : hall.slug
                           }#enquiry-form`}
-                          className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-full border border-zamra-border hover:border-zamra-gold text-zamra-text text-[13px] font-medium transition-colors"
+                          className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-[4px] border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
                         >
                           <span>Enquire About Availability</span>
                         </Link>
@@ -210,10 +210,10 @@ export default function VenuePage() {
             <span>Compare all hall columns</span>
             <span>Swipe table &rarr;</span>
           </p>
-          <div className="rounded-2xl bg-zamra-surface border border-zamra-border overflow-x-auto shadow-card">
+          <div className="rounded-[8px] bg-zamra-surface border border-zamra-border overflow-x-auto shadow-card">
             <table className="w-full min-w-[680px] text-left border-collapse">
               <thead>
-                <tr className="bg-[#121212] text-zamra-gold-light text-xs uppercase tracking-wider">
+                <tr className="bg-[#11100E] text-zamra-gold-light text-[11px] uppercase tracking-[0.16em]">
                   <th className="py-4 px-5">Space</th>
                   <th className="py-4 px-5">Seated Capacity</th>
                   <th className="py-4 px-5">Floating Capacity</th>
