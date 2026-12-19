@@ -616,7 +616,7 @@ export function MobileHomeExperience() {
         </div>
 
         <div className="space-y-2.5">
-          {/* Featured Full-Width 4K Moment */}
+          {/* Featured Full-Width 4K Moment with Fine Inner Architectural Hairline */}
           <Link
             href="/gallery"
             className="block relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#141310] border border-zamra-border shadow-card"
@@ -630,6 +630,7 @@ export function MobileHomeExperience() {
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+            <div className="pointer-events-none absolute inset-2.5 rounded-xl border border-white/30" />
             <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2 text-white">
               <div>
                 <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#F5DC84] block">
@@ -676,33 +677,56 @@ export function MobileHomeExperience() {
         </div>
       </section>
 
-      {/* 6. Luxury Campus & Direct Connect Card — Pure Circular Symbols for Phone, WhatsApp, Email & Map */}
+      {/* 6. Chakolas-Inspired Atmospheric Location & Direct Connect Card — 4K Arrival Header + Pure Circular Symbols */}
       <section aria-label="Location and quick contact symbols" className="px-4">
         <div className="rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card">
+          <div className="relative aspect-[16/8.5] bg-[#11100E] overflow-hidden">
+            <Image
+              src="/img/celebrations/twilight-porte-cochere.webp"
+              alt="Zamra International twilight porte-cochère entrance in Kalamassery, Kochi"
+              fill
+              quality={95}
+              sizes="(max-width: 768px) 96vw, 600px"
+              className="object-cover"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15" />
+            <div className="pointer-events-none absolute inset-2.5 rounded-xl border border-white/35" />
+            <span className="absolute bottom-2.5 left-3.5 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-md border border-[#E5C558]/45 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F5DC84]">
+              Location &bull; Kalamassery, Kochi
+            </span>
+          </div>
+
           <div className="p-5 space-y-4">
             <div className="space-y-1.5">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zamra-gold-deep block">
-                Visit &amp; Connect &bull; Kalamassery, Kochi
-              </span>
               <h2 className="font-display text-xl font-medium text-zamra-text">
                 GS Park, Kinfra, Kalamassery
               </h2>
               <p className="text-xs text-zamra-muted leading-relaxed">
-                Near Govt. Medical College, HMT Colony P.O. &bull; 500+ on-site
-                car parking
+                Near Govt. Medical College, HMT Colony P.O. &mdash; 10 mins from
+                Kalamassery Metro, 16 mins from Edappally &amp; ~30 mins from
+                Cochin Airport, with 500+ car parks.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 text-[11px] font-medium text-zamra-muted">
-              <span className="px-2.5 py-1 rounded-full bg-zamra-subtle border border-zamra-border">
-                Medical College &bull; 2m
-              </span>
-              <span className="px-2.5 py-1 rounded-full bg-zamra-subtle border border-zamra-border">
-                Metro &bull; 10m
-              </span>
-              <span className="px-2.5 py-1 rounded-full bg-zamra-subtle border border-zamra-border">
-                NH 544 &bull; 10m
-              </span>
+            <div className="grid grid-cols-3 gap-1.5 text-center">
+              <div className="py-2 px-1 rounded-xl bg-zamra-subtle border border-zamra-border">
+                <div className="font-num text-xs font-bold text-zamra-gold-deep">
+                  10 Mins
+                </div>
+                <div className="text-[10px] text-zamra-muted">Metro &amp; NH</div>
+              </div>
+              <div className="py-2 px-1 rounded-xl bg-zamra-subtle border border-zamra-border">
+                <div className="font-num text-xs font-bold text-zamra-gold-deep">
+                  16 Mins
+                </div>
+                <div className="text-[10px] text-zamra-muted">Edappally</div>
+              </div>
+              <div className="py-2 px-1 rounded-xl bg-zamra-subtle border border-zamra-border">
+                <div className="font-num text-xs font-bold text-zamra-gold-deep">
+                  ~30 Mins
+                </div>
+                <div className="text-[10px] text-zamra-muted">COK Airport</div>
+              </div>
             </div>
 
             {/* Symbol-Only Circular Action Dock (Phone, Green WhatsApp, Email, Google Maps Pin) */}
