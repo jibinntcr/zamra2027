@@ -29,24 +29,24 @@ export default async function ContactPage({
     <div className="bg-zamra-bg text-zamra-text transition-colors">
       <VenueStructuredData />
       {/* 1. Hero Section: Heading + Short Text + Prominent Row of Icon Buttons */}
-      <section className="pt-32 lg:pt-44 pb-10 sm:pb-14 border-b border-zamra-border">
+      <section className="pt-20 md:pt-32 lg:pt-44 pb-7 sm:pb-14 border-b border-zamra-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-5">
+          <div className="max-w-2xl space-y-3.5 sm:space-y-5">
             <div className="flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-zamra-gold shrink-0" />
+              <span className="h-[1px] w-6 sm:w-8 bg-zamra-gold shrink-0" />
               <span className="zamra-eyebrow text-zamra-gold-deep">
                 Contact &amp; Enquiries &bull; GS Park, Kinfra, Kalamassery
               </span>
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.06] tracking-[-0.02em] text-zamra-text">
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.06] tracking-[-0.02em] text-zamra-text">
               Get in touch with{" "}
               <span className="italic font-normal text-zamra-gold-deep">
                 Zamra.
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-zamra-muted leading-relaxed">
+            <p className="text-sm sm:text-lg text-zamra-muted leading-relaxed">
               Contact our Kalamassery bookings team to enquire about hall
               availability, event decoration, event management, or to book a
               private venue tour.
@@ -54,14 +54,14 @@ export default async function ContactPage({
 
             {/* Prominent Row of Icon CTA Buttons (Phone, Green WhatsApp, Email, Map/Directions) */}
             <div
-              className="pt-2 flex flex-wrap items-center gap-3.5"
+              className="pt-1 sm:pt-2 flex flex-wrap items-center gap-3 sm:gap-3.5"
               aria-label="Quick contact actions"
             >
               <a
                 href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
                 aria-label={`Call ${ZAMRA_BRAND.contact.phonePrimary}`}
                 title={`Call ${ZAMRA_BRAND.contact.phonePrimary}`}
-                className="w-14 h-14 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] shadow-gold inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] shadow-gold inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
               >
                 <Phone className="w-5 h-5" />
               </a>
@@ -72,16 +72,16 @@ export default async function ContactPage({
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
                 title={`WhatsApp ${ZAMRA_BRAND.contact.phonePrimary}`}
-                className="w-14 h-14 rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white shadow-sm inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white shadow-sm inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
               >
-                <WhatsAppIcon className="w-6 h-6" />
+                <WhatsAppIcon className="w-5 h-5 sm:w-6 sm:h-6" />
               </a>
 
               <a
                 href={`mailto:${ZAMRA_BRAND.contact.email}`}
                 aria-label={`Email ${ZAMRA_BRAND.contact.email}`}
                 title={`Email ${ZAMRA_BRAND.contact.email}`}
-                className="w-14 h-14 rounded-full bg-zamra-surface border border-zamra-border text-zamra-gold-deep hover:bg-zamra-gold hover:border-zamra-gold hover:text-[#121212] shadow-card inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-zamra-surface border border-zamra-border text-zamra-gold-deep hover:bg-zamra-gold hover:border-zamra-gold hover:text-[#121212] shadow-card inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
               >
                 <Mail className="w-5 h-5" />
               </a>
@@ -90,7 +90,7 @@ export default async function ContactPage({
                 href="#campus-map"
                 aria-label="View Metro, Bus, Highway & Campus Map"
                 title="View Metro, Bus, Highway & Campus Map"
-                className="w-14 h-14 rounded-full bg-zamra-surface border border-zamra-border text-zamra-gold-deep hover:bg-zamra-gold hover:border-zamra-gold hover:text-[#121212] shadow-card inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-zamra-surface border border-zamra-border text-zamra-gold-deep hover:bg-zamra-gold hover:border-zamra-gold hover:text-[#121212] shadow-card inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
               >
                 <MapPin className="w-5 h-5" />
               </a>
@@ -100,11 +100,11 @@ export default async function ContactPage({
       </section>
 
       {/* 2 & 3. Compact Contact Info + Simplified Form + Transit & Landmarks Map */}
-      <section className="py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-16 sm:space-y-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left 5 Cols: Updated Contact Details + Official Social Symbols */}
-            <div className="lg:col-span-5 rounded-[8px] bg-zamra-surface border border-zamra-border p-6 sm:p-8 shadow-card space-y-6">
+      <section className="py-8 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10 sm:space-y-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+            {/* Left 5 Cols (Order 2 on Mobile so Form sits immediately in reach!): Updated Contact Details */}
+            <div className="order-2 lg:order-1 lg:col-span-5 rounded-[8px] bg-zamra-surface border border-zamra-border p-5 sm:p-8 shadow-card space-y-5 sm:space-y-6">
               <div className="space-y-1.5">
                 <span className="zamra-eyebrow text-zamra-gold-deep">
                   Direct Desk
@@ -240,8 +240,8 @@ export default async function ContactPage({
               </div>
             </div>
 
-            {/* Right 7 Cols: Simplified 5-Field Form in a Clean Card */}
-            <div id="enquiry-form" className="lg:col-span-7">
+            {/* Right 7 Cols (Order 1 on Mobile!): Simplified 5-Field Form in a Clean Card */}
+            <div id="enquiry-form" className="order-1 lg:order-2 lg:col-span-7">
               <EnquiryFormClient
                 initialService={resolvedParams.service || ""}
                 initialOccasion={resolvedParams.occasion || ""}
@@ -252,9 +252,43 @@ export default async function ContactPage({
             </div>
           </div>
 
-          {/* 4. Interactive Metro, Bus Stands, National Highways & Landmarks Map + Live Google Map */}
+          {/* 4. Mobile: Simple Live Google Map Card | Desktop: Full Interactive Transit & Landmarks Map */}
           <div id="campus-map">
-            <CampusConnectivityMap />
+            <div className="md:hidden rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card">
+              <div className="p-4 flex items-center justify-between gap-3 border-b border-zamra-border">
+                <div className="min-w-0">
+                  <div className="font-display text-lg font-medium text-zamra-text truncate">
+                    GS Park, Kinfra, Kalamassery
+                  </div>
+                  <div className="text-xs text-zamra-muted">
+                    Near Govt. Medical College &bull; 500+ Parking
+                  </div>
+                </div>
+                <a
+                  href={ZAMRA_BRAND.location.mapsDirectionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-[#11100E] text-zamra-gold-light text-xs font-semibold"
+                >
+                  <span>Open Map</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+              <div className="h-[210px] w-full bg-[#181613]">
+                <iframe
+                  title="Google Map of Zamra International Convention & Exhibition Centre in Kalamassery, Kochi"
+                  src={ZAMRA_BRAND.location.mapsEmbedUrl}
+                  className="w-full h-full block border-0"
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+            </div>
+
+            <div className="hidden md:block">
+              <CampusConnectivityMap />
+            </div>
           </div>
         </div>
       </section>

@@ -15,9 +15,66 @@ export function Footer() {
   }
 
   return (
-    <>
-      <footer className="bg-[#11100E] text-white/75 border-t border-[#C9A227]/25 pb-24 md:pb-0">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-14">
+    <footer className="bg-[#11100E] text-white/75 border-t border-[#C9A227]/25 pb-20 md:pb-0">
+      {/* MOBILE (< md): Slim, Elegant Native-App Footer */}
+      <div className="md:hidden px-5 pt-9 pb-6 space-y-6 text-center">
+        <div className="flex flex-col items-center space-y-2.5">
+          <Link href="/" className="inline-block">
+            <Image
+              src="/img/logo.png"
+              alt="Zamra International"
+              width={608}
+              height={367}
+              className="h-10 w-auto object-contain"
+            />
+          </Link>
+          <p className="text-xs text-white/60">
+            GS Park, Kinfra &bull; Kalamassery, Kochi
+          </p>
+          <a
+            href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
+            className="font-num text-base font-bold text-zamra-gold-light tracking-tight"
+          >
+            {ZAMRA_BRAND.contact.phonePrimary}
+          </a>
+        </div>
+
+        {/* Secondary Quick Links (Suites, Editorial, Directions, Brand) */}
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium uppercase tracking-[0.12em] text-white/70">
+          <Link href="/rooms" className="hover:text-zamra-gold-light">
+            Green Rooms
+          </Link>
+          <span className="text-white/20">&bull;</span>
+          <Link href="/blog" className="hover:text-zamra-gold-light">
+            Editorial
+          </Link>
+          <span className="text-white/20">&bull;</span>
+          <a
+            href={ZAMRA_BRAND.location.mapsDirectionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-zamra-gold-light"
+          >
+            Directions
+          </a>
+          <span className="text-white/20">&bull;</span>
+          <a href="/brand" className="text-zamra-gold-light/90">
+            Brand
+          </a>
+        </div>
+
+        <div className="flex justify-center">
+          <SocialIconLinks variant="dark" />
+        </div>
+
+        <p className="text-[11px] text-white/40 pt-2 border-t border-white/10">
+          &copy; <span className="font-num">{new Date().getFullYear()}</span>{" "}
+          {ZAMRA_BRAND.shortName}, Kochi.
+        </p>
+      </div>
+
+      {/* DESKTOP & TABLET (>= md): Full 4-Column Landmark Architectural Footer */}
+      <div className="hidden md:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-14">
           {/* Top Brand Monogram & Architectural Proposal Bar */}
           <div className="pb-14 mb-14 border-b border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="space-y-4 max-w-xl">
@@ -261,8 +318,7 @@ export function Footer() {
               &bull; Décor &bull; Event Management
             </p>
           </div>
-        </div>
-      </footer>
-    </>
+      </div>
+    </footer>
   );
 }

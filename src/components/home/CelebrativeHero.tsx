@@ -53,7 +53,7 @@ export function CelebrativeHero() {
       aria-labelledby="zamra-hero-heading"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative bg-[#0B0907] text-white overflow-hidden flex flex-col justify-end h-[calc(100svh-56px)] md:h-[93svh] min-h-[540px] max-h-[980px]"
+      className="relative bg-[#0B0907] text-white overflow-hidden flex flex-col justify-end h-[64svh] min-h-[430px] max-h-[560px] md:h-[93svh] md:min-h-[540px] md:max-h-[980px]"
     >
       {/* 1. Unobstructed Full-Bleed 4K UHD Cinema Canvas — Upper & Center 70% Pure Luminous Richness */}
       <div className="absolute inset-0 z-0">
@@ -100,11 +100,11 @@ export function CelebrativeHero() {
       </div>
 
       {/* 2. Poised, Uncluttered Luxury Editorial Arrangement */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-6 lg:px-8 pb-7 sm:pb-12 pt-24">
-        <div className="max-w-2xl space-y-3.5 sm:space-y-4">
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-5 sm:pb-12 pt-20">
+        <div className="max-w-2xl space-y-2.5 sm:space-y-4">
           {/* Delicate Gold Overline */}
-          <div className="flex items-center gap-3">
-            <span className="h-[1px] w-7 sm:w-10 bg-zamra-gold shrink-0" />
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <span className="h-[1px] w-6 sm:w-10 bg-zamra-gold shrink-0" />
             <span className="zamra-eyebrow text-zamra-gold-light drop-shadow-sm">
               Zamra International &bull; Kochi
             </span>
@@ -113,7 +113,7 @@ export function CelebrativeHero() {
           {/* Concise, Regal 2-Line Headline */}
           <h1
             id="zamra-hero-heading"
-            className="font-display text-[2.3rem] sm:text-6xl lg:text-[4.25rem] font-medium leading-[1.05] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
+            className="font-display text-[2.05rem] sm:text-6xl lg:text-[4.25rem] font-medium leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
           >
             Where grand occasions
             <span className="block mt-0.5 italic font-normal gold-text-gradient">
@@ -121,15 +121,15 @@ export function CelebrativeHero() {
             </span>
           </h1>
 
-          {/* Single Concise Sentence — Effortless to Scan on Mobile & Desktop */}
-          <p className="text-[13.5px] sm:text-base text-white/85 max-w-lg leading-relaxed">
+          {/* Supporting Sentence — Shown on Tablet/Desktop; Hidden on Mobile for Pure Visual Calm */}
+          <p className="hidden md:block text-base text-white/85 max-w-lg leading-relaxed">
             Pillarless convention halls, bespoke stage styling, and step-free
             banquet dining in Kalamassery.
           </p>
         </div>
 
         {/* Clean Horizon Baseline: Two Balanced Actions (Left) + Minimalist Gold Scene Switcher (Right) */}
-        <div className="mt-6 sm:mt-8 flex flex-col md:flex-row md:items-end justify-between gap-5">
+        <div className="mt-4 sm:mt-8 flex flex-col md:flex-row md:items-end justify-between gap-3.5 sm:gap-5">
           <div className="flex items-center gap-2.5 sm:gap-3.5">
             <Link
               href="/contact#enquiry-form"

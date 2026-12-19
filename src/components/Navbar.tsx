@@ -113,7 +113,7 @@ export function Navbar() {
         <nav
           aria-label="Primary navigation"
           className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 transition-all duration-300 ${
-            scrolled ? "h-14 sm:h-[68px]" : "h-[60px] sm:h-20"
+            scrolled ? "h-[52px] md:h-[68px]" : "h-[56px] md:h-20"
           }`}
         >
           {/* Left: Untouched Original Gold Zamra Logo */}
@@ -127,9 +127,9 @@ export function Navbar() {
               alt="Zamra International"
               width={608}
               height={367}
-              sizes="(min-width: 640px) 78px, 64px"
+              sizes="(min-width: 768px) 78px, 60px"
               loading="eager"
-              className="h-9 sm:h-12 w-auto object-contain"
+              className="h-8 md:h-12 w-auto object-contain"
             />
           </Link>
 
@@ -187,18 +187,40 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile & Tablet Controls */}
-          <div className="flex xl:hidden items-center gap-1.5 sm:gap-2">
+          {/* Mobile (< md): Clean Instagram-Style Minimal Top Action Icons (No Hamburger Clutter!) */}
+          <div className="flex md:hidden items-center gap-1">
+            <a
+              href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
+              aria-label={`Call ${ZAMRA_BRAND.contact.phonePrimary}`}
+              className="w-9 h-9 rounded-full text-white/90 hover:text-zamra-gold-light inline-flex items-center justify-center active:scale-95 transition-transform"
+            >
+              <Phone className="w-[18px] h-[18px] stroke-[1.8]" />
+            </a>
             <a
               href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat on WhatsApp"
-              className="md:hidden w-9 h-9 rounded-[4px] bg-[#1E8E4B]/90 hover:bg-[#1E8E4B] text-white inline-flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-full text-white/90 hover:text-[#25D366] inline-flex items-center justify-center active:scale-95 transition-transform"
             >
-              <WhatsAppIcon className="w-4 h-4" />
+              <WhatsAppIcon className="w-[18px] h-[18px]" />
             </a>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              className="w-9 h-9 rounded-full text-white/85 hover:text-zamra-gold-light inline-flex items-center justify-center active:scale-95 transition-transform"
+            >
+              {isDark ? (
+                <Sun className="w-[18px] h-[18px] stroke-[1.8]" />
+              ) : (
+                <Moon className="w-[18px] h-[18px] stroke-[1.8]" />
+              )}
+            </button>
+          </div>
 
+          {/* Tablet Controls (md to xl) */}
+          <div className="hidden md:flex xl:hidden items-center gap-2">
             <button
               type="button"
               onClick={toggleTheme}
@@ -221,15 +243,15 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="zamra-mobile-drawer"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-[4px] border border-white/20 bg-white/[0.05] text-white hover:border-zamra-gold transition-colors"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-[4px] border border-white/20 bg-white/[0.05] text-white hover:border-zamra-gold transition-colors"
             >
-              {mobileOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </nav>
       </div>
 
-      {/* Architectural Full-Width Mobile & Tablet Menu */}
+      {/* Tablet Drawer Menu (md to xl) */}
       <AnimatePresence>
         {mobileOpen ? (
           <motion.div
@@ -238,7 +260,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="xl:hidden max-h-[calc(100dvh-118px)] overflow-y-auto bg-[#11100E] border-b border-[#C9A227]/30 shadow-2xl text-white"
+            className="hidden md:block xl:hidden max-h-[calc(100dvh-118px)] overflow-y-auto bg-[#11100E] border-b border-[#C9A227]/30 shadow-2xl text-white"
           >
             <div className="max-w-7xl mx-auto px-5 py-6 space-y-6">
               <ul className="divide-y divide-white/10">

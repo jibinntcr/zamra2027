@@ -323,23 +323,23 @@ export function InteractiveVenueWalkthrough() {
     <section
       id="venue-walkthrough"
       aria-labelledby="walkthrough-heading"
-      className="py-20 sm:py-28 bg-zamra-bg border-b border-zamra-border transition-colors"
+      className="py-10 sm:py-28 bg-zamra-bg border-b border-zamra-border transition-colors"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6 sm:space-y-10">
         {/* Header + Quick Space Pills */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
+          <div className="space-y-2 sm:space-y-3 max-w-2xl">
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
               <Compass className="w-4 h-4" />
               <span>Interactive Campus Walkthrough</span>
             </span>
             <h2
               id="walkthrough-heading"
-              className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
+              className="font-display text-3xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
             >
               Walk through Zamra space by space
             </h2>
-            <p className="text-sm sm:text-base text-zamra-muted leading-relaxed">
+            <p className="hidden md:block text-sm sm:text-base text-zamra-muted leading-relaxed">
               Click any room on the ground-level campus map—or step from the
               covered entrance through the Main Hall, Green Rooms, Dining Floor,
               Exhibition Hall, and The Mini Hall.
@@ -628,15 +628,15 @@ export function InteractiveVenueWalkthrough() {
               </div>
 
               {/* Space Description & Highlights */}
-              <div className="p-6 sm:p-8 space-y-5">
+              <div className="p-5 sm:p-8 space-y-4 sm:space-y-5">
                 <div className="space-y-1.5">
-                  <h3 className="font-display text-3xl sm:text-4xl font-medium text-zamra-text leading-tight">
+                  <h3 className="font-display text-2xl sm:text-4xl font-medium text-zamra-text leading-tight">
                     {current.name}
                   </h3>
-                  <p className="text-sm font-medium text-zamra-gold-deep">
+                  <p className="text-xs sm:text-sm font-medium text-zamra-gold-deep">
                     {current.tagline}
                   </p>
-                  <p className="text-sm sm:text-[15px] text-zamra-muted leading-relaxed pt-1">
+                  <p className="text-xs sm:text-[15px] text-zamra-muted leading-relaxed pt-1 line-clamp-2 md:line-clamp-none">
                     {current.description}
                   </p>
                 </div>

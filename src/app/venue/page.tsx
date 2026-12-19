@@ -54,29 +54,29 @@ export default function VenuePage() {
 
       {/* 2. Detailed Hall Specifications */}
       <section
-        className="py-24 sm:py-32 bg-zamra-bg transition-colors"
+        className="py-10 sm:py-24 lg:py-32 bg-zamra-bg transition-colors"
         aria-labelledby="spaces-heading"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-14">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-7 sm:space-y-14">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-6">
+            <div className="space-y-2 sm:space-y-3 max-w-2xl">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
                 Our Four Spaces
               </span>
               <h2
                 id="spaces-heading"
-                className="font-display text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-zamra-text"
+                className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-zamra-text"
               >
                 Spaces for large and smaller occasions
               </h2>
             </div>
-            <p className="text-sm text-zamra-muted max-w-md">
+            <p className="hidden md:block text-sm text-zamra-muted max-w-md">
               All main spaces connect on a single step-free ground floor with
               central air conditioning and generator power backup.
             </p>
           </div>
 
-          <div className="space-y-10">
+          <div className="space-y-5 sm:space-y-10">
             {HALLS_SEED.map((hall, index) => {
               const reversed = index % 2 === 1;
               return (
@@ -87,7 +87,7 @@ export default function VenuePage() {
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12">
                     <div
-                      className={`lg:col-span-6 relative min-h-[280px] sm:min-h-[380px] bg-[#11100E] ${
+                      className={`lg:col-span-6 relative min-h-[210px] sm:min-h-[380px] bg-[#11100E] ${
                         reversed ? "lg:order-2" : ""
                       }`}
                     >
@@ -104,18 +104,18 @@ export default function VenuePage() {
                     </div>
 
                     <div
-                      className={`lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-6 ${
+                      className={`lg:col-span-6 p-5 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4 sm:space-y-6 ${
                         reversed ? "lg:order-1" : ""
                       }`}
                     >
-                      <div className="space-y-2">
-                        <h3 className="font-display text-3xl sm:text-4xl font-medium text-zamra-text">
+                      <div className="space-y-1.5 sm:space-y-2">
+                        <h3 className="font-display text-2xl sm:text-4xl font-medium text-zamra-text">
                           {hall.name}
                         </h3>
-                        <p className="text-sm font-medium text-zamra-gold-deep">
+                        <p className="text-xs sm:text-sm font-medium text-zamra-gold-deep">
                           {hall.subtitle}
                         </p>
-                        <p className="text-sm sm:text-[15px] text-zamra-muted leading-relaxed pt-1">
+                        <p className="hidden md:block text-sm sm:text-[15px] text-zamra-muted leading-relaxed pt-1">
                           {hall.description}
                         </p>
                       </div>
@@ -147,9 +147,14 @@ export default function VenuePage() {
                         </div>
                       </div>
 
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-zamra-text">
-                        {hall.highlights.map((h) => (
-                          <li key={h} className="flex items-start gap-2">
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 text-xs sm:text-sm text-zamra-text">
+                        {hall.highlights.map((h, hIdx) => (
+                          <li
+                            key={h}
+                            className={`${
+                              hIdx >= 2 ? "hidden sm:flex" : "flex"
+                            } items-start gap-2`}
+                          >
                             <span className="w-5 h-5 rounded-full bg-zamra-gold/15 text-zamra-gold-deep inline-flex items-center justify-center shrink-0 mt-0.5">
                               <Check className="w-3 h-3" />
                             </span>
@@ -192,8 +197,8 @@ export default function VenuePage() {
         </div>
       </section>
 
-      {/* 3. Interactive Seating Layout Explorer & Matrix */}
-      <section className="py-24 bg-zamra-subtle border-y border-zamra-border transition-colors">
+      {/* 3. Interactive Seating Layout Explorer & Matrix (Desktop/Tablet — Hidden on Mobile to Prevent Spreadsheet Clutter) */}
+      <section className="hidden md:block py-24 bg-zamra-subtle border-y border-zamra-border transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
           <div className="max-w-2xl space-y-2">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
@@ -259,8 +264,8 @@ export default function VenuePage() {
         </div>
       </section>
 
-      {/* 4. Metro, Bus Stands, National Highways & Landmarks Map */}
-      <section className="py-24 sm:py-28 bg-zamra-bg transition-colors">
+      {/* 4. Metro, Bus Stands, National Highways & Landmarks Map (Desktop/Tablet) */}
+      <section className="hidden md:block py-24 sm:py-28 bg-zamra-bg transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <CampusConnectivityMap
             eyebrow="Parking, Highways & Transit"

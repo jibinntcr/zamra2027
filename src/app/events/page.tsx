@@ -102,21 +102,21 @@ export default function EventsPage() {
       {/* 2. Two Equal Service Panels: Event Decoration & Event Management */}
       <section
         id="engagement-modes"
-        className="py-24 sm:py-32 bg-zamra-bg transition-colors"
+        className="py-10 sm:py-24 lg:py-32 bg-zamra-bg transition-colors"
         aria-labelledby="event-services-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="max-w-2xl space-y-3 mb-14">
+          <div className="max-w-2xl space-y-2 sm:space-y-3 mb-7 sm:mb-14">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
               In-House Event Services
             </span>
             <h2
               id="event-services-heading"
-              className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
+              className="font-display text-3xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
             >
               Event decoration and event management
             </h2>
-            <p className="text-sm sm:text-base text-zamra-muted leading-relaxed">
+            <p className="hidden md:block text-sm sm:text-base text-zamra-muted leading-relaxed">
               Ask Zamra for stage decoration, event management, or both
               alongside your venue booking in North Kalamassery.
             </p>
@@ -186,39 +186,39 @@ export default function EventsPage() {
         </div>
       </section>
 
-      {/* 3. Three Event Gallery Cards (Matched to Homepage Gallery Card Design) */}
+      {/* 3. Three Event Gallery Cards (Swipeable Carousel on Mobile, 3-Col Grid on Desktop) */}
       <section
-        className="py-24 sm:py-32 bg-zamra-subtle border-y border-zamra-border transition-colors"
+        className="py-10 sm:py-24 lg:py-32 bg-zamra-subtle border-y border-zamra-border transition-colors"
         aria-labelledby="events-gallery-heading"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <div className="space-y-2.5 max-w-xl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6 sm:space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-6">
+            <div className="space-y-1.5 sm:space-y-2.5 max-w-xl">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
                 Occasions at Zamra
               </span>
               <h2
                 id="events-gallery-heading"
-                className="font-display text-4xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
+                className="font-display text-3xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
               >
                 Spaces for celebrations, conferences and expos
               </h2>
             </div>
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-[4px] bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.15em] shadow-card transition-all shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-[4px] bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.15em] shadow-card transition-all shrink-0 self-start sm:self-auto"
             >
               <span>View Event Gallery</span>
               <ArrowRight className="w-4 h-4 text-zamra-gold-deep" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-3.5 md:gap-5 -mx-4 px-4 md:mx-0 md:px-0">
             {EVENT_GALLERY_CARDS.map((card) => (
               <Link
                 key={card.src}
                 href={card.href}
-                className="group relative aspect-[4/3] rounded-[6px] overflow-hidden bg-[#11100E] border border-zamra-border shadow-card"
+                className="group relative w-[78vw] md:w-auto shrink-0 snap-start aspect-[4/3] rounded-xl md:rounded-[6px] overflow-hidden bg-[#11100E] border border-zamra-border shadow-card"
               >
                 <Image
                   src={card.src}
@@ -249,10 +249,10 @@ export default function EventsPage() {
 
       {/* 4. Compact Venue Hire Section + 5. Final Enquiry Banner (Matched to Homepage) */}
       <section
-        className="py-24 sm:py-32 bg-zamra-bg transition-colors"
+        className="py-10 sm:py-24 lg:py-32 bg-zamra-bg transition-colors"
         aria-labelledby="venue-hire-heading"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10 sm:space-y-20">
           {/* Compact Venue Hire Card */}
           <div className="rounded-[8px] bg-zamra-surface border border-zamra-border p-7 sm:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-3">

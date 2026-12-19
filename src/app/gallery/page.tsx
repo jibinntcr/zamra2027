@@ -44,7 +44,7 @@ export default async function GalleryPage({
         }
       />
 
-      <section className="py-24 bg-zamra-bg transition-colors">
+      <section className="py-8 md:py-24 bg-zamra-bg transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <GalleryClient
             items={items}

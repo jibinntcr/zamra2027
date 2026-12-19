@@ -13,12 +13,12 @@ import { SocialIconLinks } from "@/components/SocialIcons";
 import { ZamraBrandLoader } from "@/components/ZamraBrandLoader";
 import type { GalleryPhoto, OccasionCategory } from "@/data/zamra-data";
 
-const FILTERS: { key: "all" | OccasionCategory; label: string }[] = [
-  { key: "all", label: "All Occasions" },
-  { key: "weddings", label: "Weddings & Receptions" },
-  { key: "conferences", label: "Conferences & Summits" },
-  { key: "exhibitions", label: "Exhibitions & Expos" },
-  { key: "venue", label: "Architecture & Arrival" }
+const FILTERS: { key: "all" | OccasionCategory; label: string; shortLabel: string }[] = [
+  { key: "all", label: "All Occasions", shortLabel: "All" },
+  { key: "weddings", label: "Weddings & Receptions", shortLabel: "Weddings" },
+  { key: "conferences", label: "Conferences & Summits", shortLabel: "Conferences" },
+  { key: "exhibitions", label: "Exhibitions & Expos", shortLabel: "Exhibitions" },
+  { key: "venue", label: "Architecture & Arrival", shortLabel: "Campus" }
 ];
 
 export function GalleryClient({
@@ -72,11 +72,11 @@ export function GalleryClient({
     lightboxIndex !== null ? visibleItems[lightboxIndex] : null;
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-5 md:space-y-10">
       {/* Soft Pill Filter Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div
-          className="flex overflow-x-auto no-scrollbar gap-2 py-1"
+          className="flex overflow-x-auto no-scrollbar gap-1.5 sm:gap-2 py-1"
           role="group"
           aria-label="Filter gallery photos by occasion"
         >
@@ -95,42 +95,43 @@ export function GalleryClient({
                   setFilter(f.key);
                   setLightboxIndex(null);
                 }}
-                className={`shrink-0 min-h-[42px] px-5 rounded-full text-xs sm:text-[13px] font-semibold transition-all ${
+                className={`shrink-0 min-h-[36px] sm:min-h-[42px] px-3.5 sm:px-5 rounded-full text-xs sm:text-[13px] font-semibold transition-all ${
                   active
                     ? "bg-[#121212] text-zamra-gold-light shadow-sm"
                     : "bg-zamra-surface text-zamra-text border border-zamra-border hover:border-zamra-gold"
                 }`}
               >
-                {f.label} ({count})
+                <span className="md:hidden">{f.shortLabel}</span>
+                <span className="hidden md:inline">{f.label}</span> ({count})
               </button>
             );
           })}
         </div>
 
-        <p className="text-xs text-zamra-muted shrink-0" aria-live="polite">
+        <p className="hidden md:block text-xs text-zamra-muted shrink-0" aria-live="polite">
           Showing {visibleItems.length} authentic photographs
         </p>
       </div>
 
-      {/* Photography-Forward Card Grid (16px Radius) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Mobile: Instagram 2-Column Pure Visual Grid | Desktop: 3-Column Editorial Cards */}
+      <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-6">
         {visibleItems.map((photo, idx) => (
           <article
             key={photo.id}
-            className="group rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card hover:shadow-card-hover transition-shadow flex flex-col"
+            className="group rounded-xl md:rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card hover:shadow-card-hover transition-shadow flex flex-col"
           >
             <button
               type="button"
               onClick={() => setLightboxIndex(idx)}
               aria-label={`Open full-screen photo: ${photo.title}`}
-              className="relative aspect-[3/2] w-full overflow-hidden bg-[#121212] text-left focus:outline-none"
+              className="relative aspect-square md:aspect-[3/2] w-full overflow-hidden bg-[#121212] text-left focus:outline-none"
             >
               <Image
                 src={photo.webp}
                 unoptimized={!photo.webp.startsWith("/img/")}
                 alt={`${photo.title} at Zamra International Kalamassery`}
                 fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                sizes="(max-width: 768px) 50vw, (max-width: 1200px) 50vw, 33vw"
                 style={
                   photo.objectPosition
                     ? { objectPosition: photo.objectPosition }
@@ -138,12 +139,17 @@ export function GalleryClient({
                 }
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <span className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-zamra-gold-light group-hover:bg-zamra-gold group-hover:text-[#121212] flex items-center justify-center transition-colors">
+              <div className="md:hidden absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/75 via-black/20 to-transparent">
+                <span className="text-[10.5px] font-medium text-white line-clamp-1">
+                  {photo.title}
+                </span>
+              </div>
+              <span className="hidden md:flex absolute bottom-3 right-3 w-9 h-9 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-zamra-gold-light group-hover:bg-zamra-gold group-hover:text-[#121212] items-center justify-center transition-colors">
                 <Expand className="w-4 h-4" />
               </span>
             </button>
 
-            <div className="p-5 flex-1 flex flex-col space-y-1.5">
+            <div className="hidden md:flex p-5 flex-1 flex-col space-y-1.5">
               <div className="text-xs font-medium text-zamra-gold-deep">
                 {photo.occasionLabel} &bull; {photo.hall}
               </div>
@@ -158,8 +164,8 @@ export function GalleryClient({
         ))}
       </div>
 
-      {/* Editorial Curation Note */}
-      <div className="rounded-2xl bg-zamra-subtle border border-zamra-border p-7 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      {/* Editorial Curation Note (Desktop Only — Keeps Mobile Gallery Pure Visual!) */}
+      <div className="hidden md:flex rounded-2xl bg-zamra-subtle border border-zamra-border p-7 sm:p-9 flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-1.5 max-w-2xl">
           <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
             Authentic Photography Policy

@@ -49,10 +49,10 @@ export default async function BlogPage() {
       />
 
       <section
-        className="py-24 sm:py-32 bg-zamra-bg transition-colors"
+        className="py-10 sm:py-24 lg:py-32 bg-zamra-bg transition-colors"
         aria-label="Zamra Blog Articles"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-12 sm:space-y-24">
           <BlogIndexClient posts={posts} />
 
           {/* Final Enquiry Banner (Matched 1:1 to Homepage & Events) */}

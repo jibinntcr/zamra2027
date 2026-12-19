@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/SocialIcons";
 import { CelebrativeHero } from "@/components/home/CelebrativeHero";
+import { MobileHomeExperience } from "@/components/home/MobileHomeExperience";
 import { VenuePortfolioShowcase } from "@/components/home/VenuePortfolioShowcase";
 import { OccasionTransformer } from "@/components/home/OccasionTransformer";
 import { SpaceFinderConcierge } from "@/components/home/SpaceFinderConcierge";
@@ -110,9 +111,14 @@ export default function HomePage() {
     <>
       <VenueStructuredData />
 
-      {/* CHAPTER I: Uncluttered Full-Bleed 4K Cinema Hero */}
+      {/* CHAPTER I: Uncluttered Full-Bleed 4K Cinema Hero (Shared Single H1 for SEO) */}
       <CelebrativeHero />
 
+      {/* MOBILE (< md): Purpose-Built Instagram / Airbnb-Caliber Visual App Experience */}
+      <MobileHomeExperience />
+
+      {/* DESKTOP & TABLET (>= md): Full 7-Chapter Architectural Editorial Experience (100% Preserved) */}
+      <div className="hidden md:block">
       {/* Signature Architectural Metrics Ribbon (Cleanly Separated Below Hero Fold) */}
       <section
         aria-label="Zamra Signature Venue Capacities"
@@ -463,6 +469,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </div>
     </>
   );
 }

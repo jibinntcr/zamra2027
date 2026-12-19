@@ -48,23 +48,23 @@ export default function RoomsPage() {
       />
 
       <section
-        className="py-24 sm:py-32 bg-zamra-bg transition-colors"
+        className="py-10 sm:py-24 lg:py-32 bg-zamra-bg transition-colors"
         aria-labelledby="rooms-grid-heading"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-12">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-7 sm:space-y-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
+            <div className="max-w-2xl space-y-2 sm:space-y-3">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
                 Event-Day Preparation &amp; Backstage Hospitality
               </span>
               <h2
                 id="rooms-grid-heading"
-                className="font-display text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-zamra-text"
+                className="font-display text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-zamra-text"
               >
                 Air-conditioned dressing and green rooms beside the stage
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-zamra-muted max-w-md">
+            <p className="hidden md:block text-xs sm:text-sm text-zamra-muted max-w-md">
               Zamra International is a dedicated convention and exhibition
               centre. Dressing and green rooms are provided for event-day
               preparation alongside hall bookings (no hotel or overnight guest
