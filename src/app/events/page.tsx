@@ -213,12 +213,12 @@ export default function EventsPage() {
             </Link>
           </div>
 
-          <div className="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-3.5 md:gap-5 -mx-4 px-4 md:mx-0 md:px-0">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-5">
             {EVENT_GALLERY_CARDS.map((card) => (
               <Link
                 key={card.src}
                 href={card.href}
-                className="group relative w-[78vw] md:w-auto shrink-0 snap-start aspect-[4/3] rounded-xl md:rounded-[6px] overflow-hidden bg-[#11100E] border border-zamra-border shadow-card"
+                className="group relative aspect-[16/9] md:aspect-[4/3] rounded-xl md:rounded-[6px] overflow-hidden bg-[#11100E] border border-zamra-border shadow-card"
               >
                 <Image
                   src={card.src}

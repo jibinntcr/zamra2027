@@ -73,7 +73,7 @@ export function CelebrativeHero() {
               quality={95}
               priority={sceneIdx === 0}
               fetchPriority={sceneIdx === 0 ? "high" : undefined}
-              sizes="(max-width: 768px) 100vw, 3840px"
+              sizes="(max-width: 768px) 220vw, 3840px"
               className="object-cover object-center animate-ken-burns contrast-[1.03] saturate-[1.06]"
             />
           </motion.div>
@@ -89,40 +89,46 @@ export function CelebrativeHero() {
             alt=""
             fill
             quality={95}
-            sizes="(max-width: 768px) 100vw, 3840px"
+            sizes="(max-width: 768px) 220vw, 3840px"
             className="object-cover object-center"
           />
         </div>
 
-        {/* Restrained Cinema Vignettes — Chandeliers, Stage & Florals Glow at Full Richness */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 sm:h-32 bg-gradient-to-b from-black/70 via-black/20 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] sm:h-[48%] bg-gradient-to-t from-[#0A0806] via-[#0A0806]/75 to-transparent" />
+        {/* Calibrated Cinema Vignettes — Chandeliers Glow Above, High-Contrast Velvet Scrim Protects All Hero Text Below */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 sm:h-32 bg-gradient-to-b from-black/75 via-black/25 to-transparent" />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[66%] sm:h-[58%]"
+          style={{
+            background:
+              "linear-gradient(to top, rgba(10,8,6,0.97) 0%, rgba(10,8,6,0.88) 38%, rgba(10,8,6,0.56) 68%, rgba(10,8,6,0) 100%)"
+          }}
+        />
       </div>
 
-      {/* 2. Poised, Uncluttered Luxury Editorial Arrangement */}
+      {/* 2. Poised, High-Contrast Luxury Editorial Arrangement */}
       <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-5 sm:pb-12 pt-20">
         <div className="max-w-2xl space-y-2.5 sm:space-y-4">
-          {/* Delicate Gold Overline */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <span className="h-[1px] w-6 sm:w-10 bg-zamra-gold shrink-0" />
-            <span className="zamra-eyebrow text-zamra-gold-light drop-shadow-sm">
-              Zamra International &bull; Kochi
+          {/* High-Contrast Translucent Obsidian & Gold Overline Pill — 100% Legible on Bright Gold Stages */}
+          <div>
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-[#E5C558]/45 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F7E7A9] shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E5C558]" />
+              <span>Zamra International &bull; Kochi</span>
             </span>
           </div>
 
           {/* Concise, Regal 2-Line Headline */}
           <h1
             id="zamra-hero-heading"
-            className="font-display text-[2.05rem] sm:text-6xl lg:text-[4.25rem] font-medium leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
+            className="font-display text-[2.1rem] sm:text-6xl lg:text-[4.25rem] font-medium leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_22px_rgba(0,0,0,0.8)]"
           >
             Where grand occasions
-            <span className="block mt-0.5 italic font-normal gold-text-gradient">
+            <span className="block mt-0.5 italic font-normal text-[#F3D778] drop-shadow-[0_2px_16px_rgba(0,0,0,0.85)]">
               find their stage.
             </span>
           </h1>
 
           {/* Supporting Sentence — Shown on Tablet/Desktop; Hidden on Mobile for Pure Visual Calm */}
-          <p className="hidden md:block text-base text-white/85 max-w-lg leading-relaxed">
+          <p className="hidden md:block text-base text-white/90 max-w-lg leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
             Pillarless convention halls, bespoke stage styling, and step-free
             banquet dining in Kalamassery.
           </p>
@@ -142,7 +148,7 @@ export function CelebrativeHero() {
 
             <Link
               href="/venue"
-              className="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[46px] sm:min-h-[50px] px-4 sm:px-7 rounded-[4px] bg-white/[0.08] hover:bg-white hover:text-[#11100E] backdrop-blur-md border border-white/30 text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.13em] sm:tracking-[0.15em] whitespace-nowrap transition-all"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[46px] sm:min-h-[50px] px-4 sm:px-7 rounded-[4px] bg-black/55 hover:bg-white hover:text-[#11100E] backdrop-blur-md border border-white/45 text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.13em] sm:tracking-[0.15em] whitespace-nowrap shadow-sm transition-all"
             >
               <span>Explore Spaces</span>
             </Link>
@@ -155,12 +161,12 @@ export function CelebrativeHero() {
             className="flex flex-col items-start md:items-end gap-2 pr-14 sm:pr-0 md:min-w-[270px]"
           >
             <div className="w-full flex items-center justify-between md:justify-end gap-3">
-              <div className="text-[11px] uppercase tracking-[0.15em] text-white/80 truncate">
-                <span className="text-zamra-gold-light font-semibold">
+              <div className="text-[11px] uppercase tracking-[0.15em] text-white/90 truncate drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
+                <span className="text-[#F5DC84] font-semibold">
                   {currentScene.tag}
                 </span>
-                <span className="hidden sm:inline text-white/40 mx-2">&mdash;</span>
-                <span className="hidden sm:inline text-white/85">
+                <span className="hidden sm:inline text-white/45 mx-2">&mdash;</span>
+                <span className="hidden sm:inline text-white/90">
                   {currentScene.title}
                 </span>
               </div>

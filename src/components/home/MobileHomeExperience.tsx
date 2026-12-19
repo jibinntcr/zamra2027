@@ -2,16 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
   Building2,
   CalendarCheck,
+  ChevronLeft,
   ChevronRight,
   Compass,
+  Mail,
   MapPin,
-  Navigation,
   Phone,
   ShieldCheck,
   Sparkles
@@ -19,6 +21,10 @@ import {
 import { WhatsAppIcon } from "@/components/SocialIcons";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
+/**
+ * 5 symmetrically aligned Instagram-style Gold-Ringed Highlights (Gallery is already in the bottom dock!)
+ * Zero horizontal edge clipping on any mobile screen.
+ */
 const HIGHLIGHTS = [
   {
     label: "Weddings",
@@ -36,7 +42,7 @@ const HIGHLIGHTS = [
     img: "/img/celebrations/draped-banquet-pavilion.webp"
   },
   {
-    label: "Stage Décor",
+    label: "Décor",
     href: "/events#engagement-modes",
     img: "/img/celebrations/golden-lattice-chandeliers.webp"
   },
@@ -44,44 +50,47 @@ const HIGHLIGHTS = [
     label: "Suites",
     href: "/rooms",
     img: "/img/celebrations/twilight-porte-cochere.webp"
-  },
-  {
-    label: "Gallery",
-    href: "/gallery",
-    img: "/img/celebrations/chandelier-gala-banquet.webp"
   }
 ] as const;
 
 const MOBILE_SPACES = [
   {
     slug: "main-hall",
+    tab: "Main Hall",
     name: "Main Convention Hall",
     badge: "Up to 3,500 Seated",
-    sub: "100% pillarless AC hall with twin LED walls",
+    meta: "5,250 Floating* • Twin HD LED Walls",
+    sub: "100% pillarless air-conditioned auditorium with wide elevated stage and VIP front-row lounges.",
     img: "/img/celebrations/royal-gold-stage.webp",
     href: "/venue#main-hall"
   },
   {
     slug: "dining-hall",
+    tab: "Banquet",
     name: "Step-Free Dining Hall",
     badge: "~800 / Sitting",
-    sub: "Same-floor sadhya & banquet dining—zero stairs",
+    meta: "Same Ground Level • Zero Stairs",
+    sub: "Air-conditioned banquet pavilion right beside the main auditorium for effortless sadhya and buffet dining.",
     img: "/img/celebrations/draped-banquet-pavilion.webp",
     href: "/venue#dining-hall"
   },
   {
     slug: "mini-hall",
+    tab: "Mini Hall",
     name: "The Mini Hall",
     badge: "~150–250 Guests*",
-    sub: "Intimate engagements, pre-weddings & seminars",
+    meta: "Acoustic Ceiling • Central AC",
+    sub: "Warm, boutique proportions tailored for engagements, pre-wedding ceremonies, and executive seminars.",
     img: "/img/webp/gallery-01.webp",
     href: "/venue#mini-hall"
   },
   {
     slug: "exhibition-hall",
+    tab: "Expo Floor",
     name: "Pillarless Exhibition Hall",
     badge: "5,000+ Visitors*",
-    sub: "Open B2B & trade expo floor with ground loading",
+    meta: "Ground Loading • Full Backup",
+    sub: "Open column-free floor engineered for multi-stall B2B trade shows, consumer expos, and launches.",
     img: "/img/webp/gallery-13.webp",
     href: "/venue#exhibition-hall"
   }
@@ -128,12 +137,13 @@ const QUICK_SCALES = [
   { id: "monumental", label: "2.5K+", guests: 3500 }
 ] as const;
 
-const MOBILE_MOMENTS = [
-  {
-    src: "/img/celebrations/royal-gold-stage.webp",
-    tag: "Royal Weddings",
-    title: "Grand Chandelier Mandap"
-  },
+const FEATURED_MOMENT = {
+  src: "/img/celebrations/royal-gold-stage.webp",
+  tag: "Royal Weddings & Receptions",
+  title: "Grand Chandelier Mandap & Illuminated Gold Risers"
+} as const;
+
+const GRID_MOMENTS = [
   {
     src: "/img/celebrations/golden-lattice-chandeliers.webp",
     tag: "Stage Styling",
@@ -147,7 +157,7 @@ const MOBILE_MOMENTS = [
   {
     src: "/img/webp/carousel-2.webp",
     tag: "Conventions",
-    title: "3,500-Seat Pillarless Hall"
+    title: "3,500-Seat Auditorium"
   },
   {
     src: "/img/celebrations/twilight-porte-cochere.webp",
@@ -157,8 +167,21 @@ const MOBILE_MOMENTS = [
 ] as const;
 
 export function MobileHomeExperience() {
+  const [spaceIdx, setSpaceIdx] = useState(0);
+  const spaceTouchX = useRef<number | null>(null);
+
   const [occ, setOcc] = useState<string>("wedding");
   const [scale, setScale] = useState<string>("grand");
+
+  const activeSpace = MOBILE_SPACES[spaceIdx] ?? MOBILE_SPACES[0];
+
+  function prevSpace() {
+    setSpaceIdx((p) => (p - 1 + MOBILE_SPACES.length) % MOBILE_SPACES.length);
+  }
+
+  function nextSpace() {
+    setSpaceIdx((p) => (p + 1) % MOBILE_SPACES.length);
+  }
 
   const activeScale =
     QUICK_SCALES.find((s) => s.id === scale) ?? QUICK_SCALES[2];
@@ -207,29 +230,30 @@ export function MobileHomeExperience() {
 
   return (
     <div className="md:hidden bg-zamra-bg text-zamra-text pb-6 space-y-7">
-      {/* 1. Instagram-Style Gold-Ringed Story Highlights + Compact 4-Metric Bar */}
-      <section aria-label="Quick explore highlights" className="pt-4 space-y-4">
-        <div className="flex items-center gap-3.5 overflow-x-auto no-scrollbar px-4">
+      {/* 1. Symmetrical 5-Circle Gold-Ringed Highlights + Glanceable 4-Metric Bar */}
+      <section aria-label="Quick explore highlights" className="pt-4 px-4 space-y-4">
+        <div className="grid grid-cols-5 gap-2">
           {HIGHLIGHTS.map((item) => (
             <Link
               key={item.label}
               href={item.href}
-              className="flex flex-col items-center gap-1.5 shrink-0 active:scale-95 transition-transform"
+              className="flex flex-col items-center gap-1.5 active:scale-95 transition-transform"
             >
               <span className="p-[2px] rounded-full bg-gradient-to-tr from-[#B8860B] via-[#E5C558] to-[#F4E29E] shadow-sm">
                 <span className="block p-[2px] rounded-full bg-zamra-bg">
-                  <span className="relative block w-[56px] h-[56px] rounded-full overflow-hidden bg-[#141310]">
+                  <span className="relative block w-[52px] h-[52px] rounded-full overflow-hidden bg-[#141310]">
                     <Image
                       src={item.img}
                       alt={item.label}
                       fill
-                      sizes="64px"
+                      quality={90}
+                      sizes="180px"
                       className="object-cover"
                     />
                   </span>
                 </span>
               </span>
-              <span className="text-[11px] font-medium text-zamra-text tracking-tight">
+              <span className="text-[10.5px] font-medium text-zamra-text tracking-tight text-center truncate w-full">
                 {item.label}
               </span>
             </Link>
@@ -237,39 +261,37 @@ export function MobileHomeExperience() {
         </div>
 
         {/* Glanceable 4-Metric Pill Card */}
-        <div className="px-4">
-          <div className="rounded-2xl bg-zamra-surface border border-zamra-border py-3 px-2 shadow-card grid grid-cols-4 divide-x divide-zamra-border text-center">
-            <div>
-              <div className="font-num text-sm font-bold text-zamra-text">
-                3,500
-              </div>
-              <div className="text-[10px] text-zamra-muted mt-0.5">Seated</div>
+        <div className="rounded-2xl bg-zamra-surface border border-zamra-border py-3 px-2 shadow-card grid grid-cols-4 divide-x divide-zamra-border text-center">
+          <div>
+            <div className="font-num text-sm font-bold text-zamra-text">
+              3,500
             </div>
-            <div>
-              <div className="font-num text-sm font-bold text-zamra-text">
-                ~800
-              </div>
-              <div className="text-[10px] text-zamra-muted mt-0.5">Dining</div>
+            <div className="text-[10px] text-zamra-muted mt-0.5">Seated</div>
+          </div>
+          <div>
+            <div className="font-num text-sm font-bold text-zamra-text">
+              ~800
             </div>
-            <div>
-              <div className="font-num text-sm font-bold text-zamra-text">
-                500+
-              </div>
-              <div className="text-[10px] text-zamra-muted mt-0.5">Parking</div>
+            <div className="text-[10px] text-zamra-muted mt-0.5">Dining</div>
+          </div>
+          <div>
+            <div className="font-num text-sm font-bold text-zamra-text">
+              500+
             </div>
-            <div>
-              <div className="font-num text-sm font-bold text-zamra-gold-deep">
-                AC
-              </div>
-              <div className="text-[10px] text-zamra-muted mt-0.5">Suites</div>
+            <div className="text-[10px] text-zamra-muted mt-0.5">Parking</div>
+          </div>
+          <div>
+            <div className="font-num text-sm font-bold text-zamra-gold-deep">
+              AC
             </div>
+            <div className="text-[10px] text-zamra-muted mt-0.5">Suites</div>
           </div>
         </div>
       </section>
 
-      {/* 2. Swipeable Spaces Deck (Airbnb / Instagram Carousel Style) */}
-      <section aria-labelledby="mobile-spaces-heading" className="space-y-3">
-        <div className="px-4 flex items-center justify-between">
+      {/* 2. Contained Full-Width Interactive Space Viewer (Zero Half-Cut Overlapping Cards!) */}
+      <section aria-labelledby="mobile-spaces-heading" className="px-4 space-y-3">
+        <div className="flex items-center justify-between">
           <h2
             id="mobile-spaces-heading"
             className="font-display text-2xl font-medium text-zamra-text"
@@ -281,50 +303,160 @@ export function MobileHomeExperience() {
             className="inline-flex items-center gap-1 text-xs font-semibold text-zamra-gold-deep"
           >
             <Compass className="w-3.5 h-3.5" />
-            <span>3D Map</span>
+            <span>3D Floorplan</span>
             <ArrowRight className="w-3 h-3" />
           </Link>
         </div>
 
-        <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3.5 px-4 pb-1">
-          {MOBILE_SPACES.map((sp) => (
-            <Link
-              key={sp.slug}
-              href={sp.href}
-              className="w-[78vw] max-w-[300px] shrink-0 snap-start rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card active:scale-[0.99] transition-transform"
-            >
-              <div className="relative aspect-[4/3] bg-[#141310]">
+        {/* 4 Symmetrical Space Tabs */}
+        <div
+          role="tablist"
+          aria-label="Select a Zamra space"
+          className="grid grid-cols-4 gap-1.5"
+        >
+          {MOBILE_SPACES.map((sp, idx) => {
+            const active = idx === spaceIdx;
+            return (
+              <button
+                key={sp.slug}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSpaceIdx(idx)}
+                className={`py-2 px-1 rounded-xl text-[11px] font-semibold text-center truncate border transition-all ${
+                  active
+                    ? "bg-[#11100E] border-[#11100E] text-zamra-gold-light shadow-sm"
+                    : "bg-zamra-surface border-zamra-border text-zamra-muted"
+                }`}
+              >
+                {sp.tab}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Single Contained Full-Width High-Res Space Card (Supports Touch Swipe + Arrows + Dots) */}
+        <div
+          onTouchStart={(e) => {
+            spaceTouchX.current = e.touches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(e) => {
+            if (spaceTouchX.current === null) return;
+            const delta =
+              (e.changedTouches[0]?.clientX ?? spaceTouchX.current) -
+              spaceTouchX.current;
+            spaceTouchX.current = null;
+            if (Math.abs(delta) > 40) {
+              if (delta < 0) nextSpace();
+              else prevSpace();
+            }
+          }}
+          className="rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card"
+        >
+          <div className="relative aspect-[16/10] bg-[#141310] overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeSpace.slug}
+                initial={{ opacity: 0.25, scale: 1.02 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0.25 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-0"
+              >
                 <Image
-                  src={sp.img}
-                  alt={sp.name}
+                  src={activeSpace.img}
+                  alt={activeSpace.name}
                   fill
-                  sizes="300px"
+                  quality={95}
+                  sizes="(max-width: 768px) 96vw, 600px"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#11100E]/80 backdrop-blur-md border border-white/15 font-num text-[10.5px] font-semibold text-zamra-gold-light">
-                  {sp.badge}
-                </span>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20" />
+
+            <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#11100E]/85 backdrop-blur-md border border-[#C9A227]/40 font-num text-[11px] font-semibold text-zamra-gold-light">
+              {activeSpace.badge}
+            </span>
+
+            {/* Prev / Next Controls Inside Frame */}
+            <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={prevSpace}
+                aria-label="Previous space"
+                className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/25 text-white inline-flex items-center justify-center active:scale-95"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={nextSpace}
+                aria-label="Next space"
+                className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/25 text-white inline-flex items-center justify-center active:scale-95"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Clean Pagination Dots */}
+            <div className="absolute bottom-4 left-3.5 flex items-center gap-1.5">
+              {MOBILE_SPACES.map((s, i) => (
+                <button
+                  key={s.slug}
+                  type="button"
+                  aria-label={`Show ${s.name}`}
+                  onClick={() => setSpaceIdx(i)}
+                  className={`h-1.5 rounded-full transition-all ${
+                    i === spaceIdx
+                      ? "w-5 bg-zamra-gold"
+                      : "w-1.5 bg-white/50"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="p-4 space-y-3">
+            <div>
+              <div className="text-[11px] font-semibold text-zamra-gold-deep">
+                {activeSpace.meta}
               </div>
-              <div className="p-3.5 flex items-center justify-between gap-2">
-                <div className="min-w-0">
-                  <h3 className="font-display text-lg font-medium text-zamra-text truncate">
-                    {sp.name}
-                  </h3>
-                  <p className="text-xs text-zamra-muted truncate mt-0.5">
-                    {sp.sub}
-                  </p>
-                </div>
-                <span className="w-7 h-7 rounded-full bg-zamra-subtle border border-zamra-border text-zamra-gold-deep inline-flex items-center justify-center shrink-0">
-                  <ChevronRight className="w-4 h-4" />
-                </span>
-              </div>
-            </Link>
-          ))}
+              <h3 className="font-display text-xl font-medium text-zamra-text mt-0.5">
+                {activeSpace.name}
+              </h3>
+              <p className="text-xs text-zamra-muted leading-relaxed mt-1">
+                {activeSpace.sub}
+              </p>
+            </div>
+
+            <div className="pt-2.5 border-t border-zamra-border flex items-center justify-between">
+              <Link
+                href={activeSpace.href}
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-zamra-text"
+              >
+                <span>Explore Space</span>
+                <ArrowRight className="w-3.5 h-3.5 text-zamra-gold-deep" />
+              </Link>
+
+              <Link
+                href={`/contact?service=venue-and-events&space=${
+                  activeSpace.slug === "dining-hall"
+                    ? "main-hall"
+                    : activeSpace.slug
+                }#enquiry-form`}
+                className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-[#11100E] text-zamra-gold-light text-[11px] font-semibold"
+              >
+                <span>Check Dates</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 3. Clean, Minimal 4-Row Services Card (Zero Walls of Text) */}
+      {/* 3. Clean, Minimal 4-Row Services Card */}
       <section aria-labelledby="mobile-services-heading" className="px-4 space-y-3">
         <h2
           id="mobile-services-heading"
@@ -365,18 +497,16 @@ export function MobileHomeExperience() {
       {/* 4. One-Screen Compact Setup Finder */}
       <section aria-labelledby="mobile-quick-finder-heading" className="px-4">
         <div className="rounded-2xl bg-[#11100E] zamra-jaali-pattern text-white border border-[#C9A227]/35 p-4 space-y-4 shadow-card-hover">
-          <div className="flex items-center justify-between">
-            <div>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zamra-gold-light block">
-                Quick Setup Match
-              </span>
-              <h2
-                id="mobile-quick-finder-heading"
-                className="font-display text-xl font-medium text-white mt-0.5"
-              >
-                Find your ideal hall
-              </h2>
-            </div>
+          <div>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zamra-gold-light block">
+              Quick Setup Match
+            </span>
+            <h2
+              id="mobile-quick-finder-heading"
+              className="font-display text-xl font-medium text-white mt-0.5"
+            >
+              Find your ideal hall
+            </h2>
           </div>
 
           {/* Occasion Chips (4-Column Full-Width Grid — Zero Clipping) */}
@@ -428,7 +558,8 @@ export function MobileHomeExperience() {
                 src={match.img}
                 alt={match.title}
                 fill
-                sizes="64px"
+                quality={90}
+                sizes="160px"
                 className="object-cover"
               />
             </div>
@@ -466,9 +597,9 @@ export function MobileHomeExperience() {
         </div>
       </section>
 
-      {/* 5. Swipeable Event Moments Lookbook (Instagram Portrait Cards) */}
-      <section aria-labelledby="mobile-moments-heading" className="space-y-3">
-        <div className="px-4 flex items-center justify-between">
+      {/* 5. Symmetrical Contained Event Moments Lookbook (1 Featured + 2x2 Grid — Zero Half-Cut Bleed!) */}
+      <section aria-labelledby="mobile-moments-heading" className="px-4 space-y-3">
+        <div className="flex items-center justify-between">
           <h2
             id="mobile-moments-heading"
             className="font-display text-2xl font-medium text-zamra-text"
@@ -484,90 +615,155 @@ export function MobileHomeExperience() {
           </Link>
         </div>
 
-        <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 px-4 pb-1">
-          {MOBILE_MOMENTS.map((photo) => (
-            <Link
-              key={photo.src}
-              href="/gallery"
-              className="relative w-[64vw] max-w-[240px] aspect-[4/5] shrink-0 snap-start rounded-2xl overflow-hidden bg-[#141310] border border-zamra-border shadow-card"
-            >
-              <Image
-                src={photo.src}
-                alt={photo.title}
-                fill
-                sizes="240px"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-              <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zamra-gold-light block">
-                  {photo.tag}
+        <div className="space-y-2.5">
+          {/* Featured Full-Width 4K Moment */}
+          <Link
+            href="/gallery"
+            className="block relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#141310] border border-zamra-border shadow-card"
+          >
+            <Image
+              src={FEATURED_MOMENT.src}
+              alt={FEATURED_MOMENT.title}
+              fill
+              quality={95}
+              sizes="(max-width: 768px) 96vw, 600px"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+            <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2 text-white">
+              <div>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#F5DC84] block">
+                  {FEATURED_MOMENT.tag}
                 </span>
-                <span className="font-display text-base font-medium leading-snug block mt-0.5">
-                  {photo.title}
+                <span className="font-display text-lg font-medium leading-snug block mt-0.5">
+                  {FEATURED_MOMENT.title}
                 </span>
               </div>
-            </Link>
-          ))}
+              <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md inline-flex items-center justify-center shrink-0">
+                <ArrowUpRight className="w-4 h-4" />
+              </span>
+            </div>
+          </Link>
+
+          {/* 2x2 Crisp High-Res Square Grid */}
+          <div className="grid grid-cols-2 gap-2.5">
+            {GRID_MOMENTS.map((photo) => (
+              <Link
+                key={photo.src}
+                href="/gallery"
+                className="relative aspect-square rounded-2xl overflow-hidden bg-[#141310] border border-zamra-border shadow-card"
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.title}
+                  fill
+                  quality={95}
+                  sizes="(max-width: 768px) 50vw, 320px"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                <div className="absolute bottom-2.5 left-3 right-3 text-white">
+                  <span className="text-[9.5px] font-semibold uppercase tracking-[0.13em] text-[#F5DC84] block">
+                    {photo.tag}
+                  </span>
+                  <span className="font-display text-sm font-medium leading-tight block mt-0.5">
+                    {photo.title}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 6. Simple, Clean Location & Direct Contact Card */}
-      <section aria-label="Location and quick contact" className="px-4">
-        <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-4 space-y-3.5 shadow-card">
-          <div className="flex items-start gap-3">
-            <span className="w-9 h-9 rounded-xl bg-zamra-gold/15 text-zamra-gold-deep inline-flex items-center justify-center shrink-0 mt-0.5">
-              <MapPin className="w-4 h-4" />
-            </span>
-            <div className="min-w-0">
-              <h2 className="font-display text-lg font-medium text-zamra-text">
+      {/* 6. Luxury Campus & Direct Connect Card — Pure Circular Symbols for Phone, WhatsApp, Email & Map */}
+      <section aria-label="Location and quick contact symbols" className="px-4">
+        <div className="rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card">
+          <div className="p-5 space-y-4">
+            <div className="space-y-1.5">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zamra-gold-deep block">
+                Visit &amp; Connect &bull; Kalamassery, Kochi
+              </span>
+              <h2 className="font-display text-xl font-medium text-zamra-text">
                 GS Park, Kinfra, Kalamassery
               </h2>
-              <p className="text-xs text-zamra-muted leading-relaxed mt-0.5">
-                Near Govt. Medical College, Kochi &bull; 500+ on-site car
-                parking
+              <p className="text-xs text-zamra-muted leading-relaxed">
+                Near Govt. Medical College, HMT Colony P.O. &bull; 500+ on-site
+                car parking
               </p>
             </div>
-          </div>
 
-          <div className="flex flex-wrap gap-1.5 text-[11px] font-medium text-zamra-muted">
-            <span className="px-2.5 py-1 rounded-full bg-zamra-subtle border border-zamra-border">
-              Medical College &bull; 2m
-            </span>
-            <span className="px-2.5 py-1 rounded-full bg-zamra-subtle border border-zamra-border">
-              Metro &bull; 10m
-            </span>
-            <span className="px-2.5 py-1 rounded-full bg-zamra-subtle border border-zamra-border">
-              NH 544 &bull; 10m
-            </span>
-          </div>
+            <div className="flex flex-wrap gap-1.5 text-[11px] font-medium text-zamra-muted">
+              <span className="px-2.5 py-1 rounded-full bg-zamra-subtle border border-zamra-border">
+                Medical College &bull; 2m
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-zamra-subtle border border-zamra-border">
+                Metro &bull; 10m
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-zamra-subtle border border-zamra-border">
+                NH 544 &bull; 10m
+              </span>
+            </div>
 
-          <div className="grid grid-cols-3 gap-2 pt-0.5">
-            <a
-              href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
-              className="min-h-[42px] rounded-xl bg-zamra-subtle border border-zamra-border text-zamra-text text-xs font-semibold inline-flex items-center justify-center gap-1.5"
-            >
-              <Phone className="w-3.5 h-3.5 text-zamra-gold-deep" />
-              <span>Call</span>
-            </a>
-            <a
-              href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[42px] rounded-xl bg-[#1E8E4B] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5"
-            >
-              <WhatsAppIcon className="w-3.5 h-3.5" />
-              <span>WhatsApp</span>
-            </a>
-            <a
-              href={ZAMRA_BRAND.location.mapsDirectionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[42px] rounded-xl bg-[#11100E] text-zamra-gold-light text-xs font-semibold inline-flex items-center justify-center gap-1.5"
-            >
-              <Navigation className="w-3.5 h-3.5" />
-              <span>Map</span>
-            </a>
+            {/* Symbol-Only Circular Action Dock (Phone, Green WhatsApp, Email, Google Maps Pin) */}
+            <div className="pt-3.5 border-t border-zamra-border space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zamra-muted">
+                  Bookings Desk
+                </span>
+                <a
+                  href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
+                  className="font-num text-sm font-bold text-zamra-text tracking-tight whitespace-nowrap"
+                >
+                  {ZAMRA_BRAND.contact.phonePrimary}
+                </a>
+              </div>
+
+              <div
+                className="grid grid-cols-4 gap-3 pt-0.5"
+                aria-label="Direct contact symbols"
+              >
+                <a
+                  href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
+                  aria-label={`Call ${ZAMRA_BRAND.contact.phonePrimary}`}
+                  title={`Call ${ZAMRA_BRAND.contact.phonePrimary}`}
+                  className="h-12 rounded-2xl bg-zamra-gold text-[#11100E] shadow-gold inline-flex items-center justify-center active:scale-95 transition-transform"
+                >
+                  <Phone className="w-5 h-5" />
+                </a>
+
+                <a
+                  href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp"
+                  title="WhatsApp"
+                  className="h-12 rounded-2xl bg-[#1E8E4B] text-white shadow-sm inline-flex items-center justify-center active:scale-95 transition-transform"
+                >
+                  <WhatsAppIcon className="w-[21px] h-[21px]" />
+                </a>
+
+                <a
+                  href={`mailto:${ZAMRA_BRAND.contact.email}`}
+                  aria-label={`Email ${ZAMRA_BRAND.contact.email}`}
+                  title={`Email ${ZAMRA_BRAND.contact.email}`}
+                  className="h-12 rounded-2xl bg-zamra-subtle border border-zamra-border text-zamra-gold-deep inline-flex items-center justify-center active:scale-95 transition-transform"
+                >
+                  <Mail className="w-5 h-5" />
+                </a>
+
+                <a
+                  href={ZAMRA_BRAND.location.mapsDirectionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open Google Maps Directions"
+                  title="Google Maps Directions"
+                  className="h-12 rounded-2xl bg-[#11100E] text-zamra-gold-light border border-[#C9A227]/40 inline-flex items-center justify-center active:scale-95 transition-transform"
+                >
+                  <MapPin className="w-5 h-5" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>

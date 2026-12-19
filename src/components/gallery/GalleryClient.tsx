@@ -131,7 +131,8 @@ export function GalleryClient({
                 unoptimized={!photo.webp.startsWith("/img/")}
                 alt={`${photo.title} at Zamra International Kalamassery`}
                 fill
-                sizes="(max-width: 768px) 50vw, (max-width: 1200px) 50vw, 33vw"
+                quality={90}
+                sizes="(max-width: 768px) 60vw, (max-width: 1200px) 50vw, 33vw"
                 style={
                   photo.objectPosition
                     ? { objectPosition: photo.objectPosition }
