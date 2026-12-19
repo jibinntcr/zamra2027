@@ -40,19 +40,19 @@ export function PageHero({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-3 sm:space-y-5">
             <div className="flex items-center gap-2.5 sm:gap-3">
-              <span className="h-[1px] w-6 sm:w-8 bg-zamra-gold shrink-0" />
-              <span className="zamra-eyebrow text-zamra-gold-light">
+              <span className="h-[1px] w-5 sm:w-8 bg-zamra-gold shrink-0" />
+              <span className="zamra-eyebrow text-[10px] sm:text-[11px] leading-snug text-zamra-gold-light">
                 {eyebrow}
               </span>
             </div>
-            <h1 className="font-display text-[1.95rem] sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.08] tracking-[-0.02em] text-white">
+            <h1 className="font-display text-[1.85rem] sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.08] tracking-[-0.02em] text-white">
               {title}
             </h1>
             <p className="text-xs sm:text-lg text-white/75 max-w-2xl leading-relaxed line-clamp-2 md:line-clamp-none">
               {subtitle}
             </p>
             {actions ? (
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-1 sm:pt-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5 pt-1 sm:pt-2 [&>*]:justify-center">
                 {actions}
               </div>
             ) : null}

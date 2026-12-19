@@ -74,7 +74,7 @@ export default async function BlogArticlePage(context: {
   return (
     <>
       {/* Obsidian Top Article Header */}
-      <section className="relative bg-[#11100E] zamra-jaali-pattern text-white pt-32 lg:pt-44 pb-16 sm:pb-20 border-b border-[#C9A227]/25">
+      <section className="relative bg-[#11100E] zamra-jaali-pattern text-white pt-20 sm:pt-32 lg:pt-44 pb-10 sm:pb-20 border-b border-[#C9A227]/25">
         <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <nav
@@ -181,7 +181,7 @@ export default async function BlogArticlePage(context: {
             </div>
 
             {/* End-of-Article Hospitality Invitation Card */}
-            <div className="mt-12 rounded-[8px] bg-[#11100E] zamra-jaali-pattern border border-[#C9A227]/35 text-white p-7 sm:p-10 space-y-5 shadow-card-hover">
+            <div className="mt-12 rounded-[8px] bg-[#11100E] zamra-jaali-pattern border border-[#C9A227]/35 text-white p-6 sm:p-10 space-y-5 shadow-card-hover">
               <span className="zamra-eyebrow text-zamra-gold-light">
                 {ZAMRA_BRAND.shortName} &bull; Kalamassery, Kochi
               </span>
@@ -193,17 +193,17 @@ export default async function BlogArticlePage(context: {
                 exhibition—or ask our team about stage decoration, event
                 management, and a guided campus walkthrough.
               </p>
-              <div className="flex flex-wrap gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 pt-1">
                 <Link
                   href="/contact#enquiry-form"
-                  className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-6 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
+                  className="zamra-enquire-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.15em]"
                 >
                   <span className="relative z-10">Enquire About Availability</span>
                   <ArrowUpRight className="w-4 h-4 relative z-10" />
                 </Link>
                 <Link
                   href="/venue"
-                  className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.15em] transition-colors"
                 >
                   <span>Explore Venue &amp; Halls</span>
                 </Link>

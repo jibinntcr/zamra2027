@@ -241,7 +241,7 @@ export function MobileHomeExperience() {
             >
               <span className="p-[2px] rounded-full bg-gradient-to-tr from-[#B8860B] via-[#E5C558] to-[#F4E29E] shadow-sm">
                 <span className="block p-[2px] rounded-full bg-zamra-bg">
-                  <span className="relative block w-[52px] h-[52px] rounded-full overflow-hidden bg-[#141310]">
+                  <span className="relative block w-[48px] h-[48px] min-[390px]:w-[52px] min-[390px]:h-[52px] rounded-full overflow-hidden bg-[#141310]">
                     <Image
                       src={item.img}
                       alt={item.label}

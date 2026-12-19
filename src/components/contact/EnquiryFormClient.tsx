@@ -211,12 +211,12 @@ export function EnquiryFormClient({
           ) : null}
         </div>
 
-        <div className="flex flex-wrap gap-3 pt-1">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 pt-1">
           <a
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-[4px] bg-[#1E8E4B] hover:bg-[#17733C] text-white text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[4px] bg-[#1E8E4B] hover:bg-[#17733C] text-white text-xs font-bold uppercase tracking-[0.14em] transition-colors"
           >
             <WhatsAppIcon className="w-4 h-4" />
             <span>Continue on WhatsApp</span>
@@ -227,7 +227,7 @@ export function EnquiryFormClient({
               setConfirmed(null);
               setNotes("");
             }}
-            className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-[4px] border border-zamra-border text-zamra-text hover:border-zamra-gold text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[4px] border border-zamra-border text-zamra-text hover:border-zamra-gold text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
           >
             <span>Send Another Enquiry</span>
           </button>
@@ -237,7 +237,7 @@ export function EnquiryFormClient({
   }
 
   return (
-    <div className="relative overflow-hidden rounded-[8px] bg-zamra-surface border border-zamra-border p-6 sm:p-9 shadow-card space-y-6">
+    <div className="relative overflow-hidden rounded-[8px] bg-zamra-surface border border-zamra-border p-5 sm:p-9 shadow-card space-y-5 sm:space-y-6">
       {submitting ? (
         <ZamraBrandLoader
           variant="overlay"
@@ -395,7 +395,7 @@ export function EnquiryFormClient({
           type="submit"
           id="enquiry-submit-btn"
           disabled={submitting}
-          className="zamra-enquire-btn w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-8 rounded-[4px] disabled:opacity-60 text-[#11100E] text-xs font-bold uppercase tracking-[0.16em]"
+          className="zamra-enquire-btn w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-5 sm:px-8 rounded-[4px] disabled:opacity-60 text-[#11100E] text-xs font-bold uppercase tracking-[0.13em] sm:tracking-[0.16em]"
         >
           {submitting ? (
             <>

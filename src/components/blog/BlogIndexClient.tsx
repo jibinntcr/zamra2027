@@ -58,11 +58,11 @@ export function BlogIndexClient({ posts }: { posts: IBlogPostRecord[] }) {
     : filtered;
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-8 sm:space-y-14">
       {/* Filter Pills + Search + Editorial Studio Link */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 border-b border-zamra-border">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-5 pb-5 sm:pb-6 border-b border-zamra-border">
         <div
-          className="flex flex-wrap items-center gap-2"
+          className="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 pb-1 sm:pb-0"
           role="tablist"
           aria-label="Filter blog categories"
         >
@@ -75,7 +75,7 @@ export function BlogIndexClient({ posts }: { posts: IBlogPostRecord[] }) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                className={`shrink-0 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
                   active
                     ? "bg-zamra-gold text-[#121212] font-semibold shadow-gold"
                     : "bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-muted hover:text-zamra-text"
@@ -87,7 +87,7 @@ export function BlogIndexClient({ posts }: { posts: IBlogPostRecord[] }) {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex items-center gap-3">
           <div className="relative flex-1 sm:w-64">
             <Search className="w-4 h-4 text-zamra-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -102,7 +102,7 @@ export function BlogIndexClient({ posts }: { posts: IBlogPostRecord[] }) {
 
           <Link
             href="/admin"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-xs font-semibold text-zamra-text transition-colors shrink-0"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-xs font-semibold text-zamra-text transition-colors shrink-0"
           >
             <PenSquare className="w-3.5 h-3.5 text-zamra-gold-deep" />
             <span>Manage Blog</span>
@@ -131,7 +131,7 @@ export function BlogIndexClient({ posts }: { posts: IBlogPostRecord[] }) {
             </span>
           </div>
 
-          <div className="lg:col-span-5 p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-5 p-5 sm:p-10 lg:p-12 flex flex-col justify-between gap-5 sm:gap-6">
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-xs text-zamra-muted font-medium">
                 <span>{formatEditorialDate(featuredPost.publishedAt)}</span>

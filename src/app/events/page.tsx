@@ -84,14 +84,14 @@ export default function EventsPage() {
           <>
             <Link
               href="/contact#enquiry-form"
-              className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
+              className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-4 sm:px-7 rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
             >
               <span className="relative z-10">Enquire About Availability</span>
-              <ArrowUpRight className="w-4 h-4 relative z-10" />
+              <ArrowUpRight className="w-4 h-4 relative z-10 shrink-0" />
             </Link>
             <Link
               href="/contact?service=site-visit#enquiry-form"
-              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
+              className="inline-flex items-center gap-2 min-h-[48px] px-4 sm:px-7 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap transition-colors"
             >
               <span>Book a Venue Tour</span>
             </Link>
@@ -142,9 +142,9 @@ export default function EventsPage() {
                     </span>
                   </div>
 
-                  <div className="p-7 sm:p-9 space-y-5">
+                  <div className="p-5 sm:p-9 space-y-5">
                     <div className="space-y-2.5">
-                      <h3 className="font-display text-3xl sm:text-4xl font-medium text-zamra-text leading-[1.12] tracking-[-0.015em]">
+                      <h3 className="font-display text-2xl sm:text-4xl font-medium text-zamra-text leading-[1.12] tracking-[-0.015em]">
                         {service.title}
                       </h3>
                       <p className="text-sm sm:text-[15px] text-zamra-muted leading-relaxed">
@@ -152,7 +152,7 @@ export default function EventsPage() {
                       </p>
                     </div>
 
-                    <ul className="space-y-2.5 pt-4 border-t border-zamra-border text-sm text-zamra-text">
+                    <ul className="space-y-2.5 pt-4 border-t border-zamra-border text-xs sm:text-sm text-zamra-text">
                       {service.points.map((point) => (
                         <li key={point} className="flex items-start gap-2.5">
                           <span className="w-5 h-5 rounded-full bg-zamra-gold/15 text-zamra-gold-deep inline-flex items-center justify-center shrink-0 mt-0.5">
@@ -165,13 +165,13 @@ export default function EventsPage() {
                   </div>
                 </div>
 
-                <div className="px-7 sm:px-9 pb-7 sm:pb-9">
+                <div className="px-5 sm:px-9 pb-6 sm:pb-9">
                   <Link
                     href={service.href}
-                    className="zamra-enquire-btn inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
+                    className="zamra-enquire-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-4 sm:px-7 rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
                   >
                     <span className="relative z-10">Enquire About Availability</span>
-                    <ArrowUpRight className="w-4 h-4 relative z-10" />
+                    <ArrowUpRight className="w-4 h-4 relative z-10 shrink-0" />
                   </Link>
                 </div>
               </article>
@@ -254,7 +254,7 @@ export default function EventsPage() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10 sm:space-y-20">
           {/* Compact Venue Hire Card */}
-          <div className="rounded-[8px] bg-zamra-surface border border-zamra-border p-7 sm:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="rounded-[8px] bg-zamra-surface border border-zamra-border p-5 sm:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div className="lg:col-span-7 space-y-3">
               <span className="zamra-eyebrow text-zamra-gold-deep">
                 Space &amp; Facilities
@@ -274,26 +274,26 @@ export default function EventsPage() {
               </p>
             </div>
 
-            <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
+            <div className="lg:col-span-5 flex flex-col sm:flex-row sm:flex-wrap lg:justify-end gap-2.5 sm:gap-3">
               <Link
                 href="/contact?service=venue-only#enquiry-form"
-                className="zamra-enquire-btn inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
+                className="zamra-enquire-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-4 sm:px-7 rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
               >
                 <span className="relative z-10">Enquire About Availability</span>
-                <ArrowUpRight className="w-4 h-4 relative z-10" />
+                <ArrowUpRight className="w-4 h-4 relative z-10 shrink-0" />
               </Link>
               <Link
                 href="/venue"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[4px] bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-4 sm:px-6 rounded-[4px] bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-zamra-text text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] whitespace-nowrap transition-colors"
               >
                 <span>Explore Halls &amp; Capacities</span>
-                <ArrowRight className="w-4 h-4 text-zamra-gold-deep" />
+                <ArrowRight className="w-4 h-4 text-zamra-gold-deep shrink-0" />
               </Link>
             </div>
           </div>
 
           {/* Final Enquiry Banner (Matched 1:1 to Homepage Final Banner) */}
-          <div className="relative rounded-[8px] overflow-hidden bg-[#11100E] zamra-jaali-pattern text-white border border-[#C9A227]/35 p-8 sm:p-12 lg:p-14 shadow-card-hover">
+          <div className="relative rounded-[8px] overflow-hidden bg-[#11100E] zamra-jaali-pattern text-white border border-[#C9A227]/35 p-6 sm:p-12 lg:p-14 shadow-card-hover">
             <Image
               src="/img/webp/carousel-1.webp"
               alt="Zamra International illuminated evening facade in Kalamassery"
@@ -303,11 +303,11 @@ export default function EventsPage() {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#11100E]/95 via-[#11100E]/80 to-[#11100E]/50" />
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7 space-y-4">
-                <div className="flex items-center gap-3">
-                  <span className="h-[1px] w-8 bg-zamra-gold shrink-0" />
-                  <span className="zamra-eyebrow text-zamra-gold-light">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              <div className="lg:col-span-7 space-y-3 sm:space-y-4">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <span className="h-[1px] w-6 sm:w-8 bg-zamra-gold shrink-0" />
+                  <span className="zamra-eyebrow text-[10px] sm:text-[11px] leading-snug text-zamra-gold-light">
                     Events &amp; Venue Tours &bull; North Kalamassery
                   </span>
                 </div>
@@ -321,13 +321,13 @@ export default function EventsPage() {
                 </p>
               </div>
 
-              <div className="lg:col-span-5 flex flex-wrap items-center gap-3 lg:justify-end">
+              <div className="lg:col-span-5 flex items-center gap-2.5 sm:gap-3 lg:justify-end">
                 <Link
                   href="/contact#enquiry-form"
-                  className="zamra-enquire-btn inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
+                  className="zamra-enquire-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 min-h-[50px] sm:min-h-[52px] px-4 sm:px-7 rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
                 >
-                  <span className="relative z-10">Enquire About Availability</span>
-                  <ArrowUpRight className="w-4 h-4 relative z-10" />
+                  <span className="relative z-10">Enquire Availability</span>
+                  <ArrowUpRight className="w-4 h-4 relative z-10 shrink-0" />
                 </Link>
                 <a
                   href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
@@ -335,9 +335,9 @@ export default function EventsPage() {
                   rel="noopener noreferrer"
                   aria-label="Chat with Zamra International on WhatsApp"
                   title="Chat on WhatsApp"
-                  className="w-[52px] h-[52px] rounded-[4px] bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
+                  className="w-[50px] h-[50px] sm:w-[52px] sm:h-[52px] rounded-[4px] bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
                 >
-                  <WhatsAppIcon className="w-6 h-6" />
+                  <WhatsAppIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                 </a>
               </div>
             </div>

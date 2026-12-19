@@ -158,7 +158,7 @@ export function CelebrativeHero() {
           <div
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
-            className="flex flex-col items-start md:items-end gap-2 pr-14 sm:pr-0 md:min-w-[270px]"
+            className="flex flex-col items-start md:items-end gap-2 md:min-w-[270px]"
           >
             <div className="w-full flex items-center justify-between md:justify-end gap-3">
               <div className="text-[11px] uppercase tracking-[0.15em] text-white/90 truncate drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">

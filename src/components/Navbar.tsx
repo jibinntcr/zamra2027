@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Compass, MapPin, Menu, Moon, Phone, Sun, X } from "lucide-react";
+import { ArrowUpRight, Compass, MapPin, Menu, MessageSquareText, Moon, Phone, Sun, X } from "lucide-react";
 import { SocialIconLinks, WhatsAppIcon } from "@/components/SocialIcons";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
@@ -187,8 +187,8 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile (< md): Clean Instagram-Style Minimal Top Action Icons (No Hamburger Clutter!) */}
-          <div className="flex md:hidden items-center gap-1">
+          {/* Mobile (< md): Clean Instagram-Style Minimal Top Action Icons (Call, WhatsApp, Live Chat, Theme) */}
+          <div className="flex md:hidden items-center gap-0.5">
             <a
               href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
               aria-label={`Call ${ZAMRA_BRAND.contact.phonePrimary}`}
@@ -205,6 +205,17 @@ export function Navbar() {
             >
               <WhatsAppIcon className="w-[18px] h-[18px]" />
             </a>
+            <button
+              type="button"
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent("zamra:toggle-chat"))
+              }
+              aria-label="Open Zamra Live Chat (English & Malayalam)"
+              className="relative w-9 h-9 rounded-full text-white/90 hover:text-zamra-gold-light inline-flex items-center justify-center active:scale-95 transition-transform"
+            >
+              <MessageSquareText className="w-[18px] h-[18px] stroke-[1.8]" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-400 ring-1 ring-[#11100E]" />
+            </button>
             <button
               type="button"
               onClick={toggleTheme}

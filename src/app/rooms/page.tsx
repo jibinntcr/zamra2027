@@ -97,7 +97,7 @@ export default function RoomsPage() {
                   </div>
                 </div>
 
-                <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+                <div className="p-5 sm:p-8 flex-1 flex flex-col justify-between space-y-5 sm:space-y-6">
                   <div className="space-y-2.5">
                     <span className="text-xs font-semibold uppercase tracking-[0.14em] text-zamra-gold-deep">
                       {room.eyebrow}
@@ -124,10 +124,10 @@ export default function RoomsPage() {
 
                     <Link
                       href={`/contact?occasion=${room.defaultOccasion}#enquiry-form`}
-                      className="zamra-enquire-btn w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
+                      className="zamra-enquire-btn w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 sm:px-6 rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
                     >
                       <span className="relative z-10">Enquire About Availability</span>
-                      <ArrowUpRight className="w-4 h-4 relative z-10" />
+                      <ArrowUpRight className="w-4 h-4 relative z-10 shrink-0" />
                     </Link>
                   </div>
                 </div>
@@ -156,23 +156,23 @@ export default function RoomsPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex items-center gap-2.5 sm:gap-3 w-full sm:w-auto shrink-0">
               <a
                 href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
                 title="Chat on WhatsApp"
-                className="w-[46px] h-[46px] rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
+                className="w-[46px] h-[46px] rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
               >
                 <WhatsAppIcon className="w-5 h-5" />
               </a>
               <a
                 href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
-                className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-full bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs sm:text-sm font-semibold transition-colors"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs sm:text-sm font-semibold transition-colors"
               >
                 <Phone className="w-4 h-4 text-zamra-gold-deep" />
-                <span>{ZAMRA_BRAND.contact.phonePrimary}</span>
+                <span className="font-num">{ZAMRA_BRAND.contact.phonePrimary}</span>
               </a>
             </div>
           </div>

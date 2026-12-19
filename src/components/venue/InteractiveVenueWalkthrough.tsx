@@ -16,11 +16,13 @@ import {
 interface WalkthroughPhoto {
   src: string;
   label: string;
+  shortLabel?: string;
   alt: string;
 }
 
 interface WalkthroughStop {
   id: string;
+  shortTab: string;
   zoneLabel: string;
   name: string;
   tagline: string;
@@ -37,6 +39,7 @@ interface WalkthroughStop {
 const WALKTHROUGH_STOPS: WalkthroughStop[] = [
   {
     id: "arrival",
+    shortTab: "Arrival & Parking",
     zoneLabel: "Arrival & Parking",
     name: "Covered Porte-Cochère & 500+ Parking",
     tagline: "Weather-protected guest drop-off off GS Park, Kinfra road.",
@@ -66,6 +69,7 @@ const WALKTHROUGH_STOPS: WalkthroughStop[] = [
   },
   {
     id: "foyer",
+    shortTab: "Welcome Foyer",
     zoneLabel: "Reception Concourse",
     name: "Grand Welcome Foyer",
     tagline: "Air-conditioned central hub linking auditorium, dining & expo.",
@@ -95,6 +99,7 @@ const WALKTHROUGH_STOPS: WalkthroughStop[] = [
   },
   {
     id: "main-hall",
+    shortTab: "Main Hall",
     zoneLabel: "Primary Auditorium",
     name: "Main Convention Hall",
     tagline: "100% pillarless sightlines for grand weddings & plenaries.",
@@ -112,21 +117,25 @@ const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         src: "/img/celebrations/royal-gold-stage.webp",
         label: "Wedding Stage",
+        shortLabel: "Stage",
         alt: "Grand wedding stage and twin LED walls in Zamra Main Convention Hall"
       },
       {
         src: "/img/webp/carousel-2.webp",
         label: "Full Auditorium",
+        shortLabel: "Auditorium",
         alt: "Wide pillarless seating view across Zamra Main Convention Hall"
       },
       {
         src: "/img/celebrations/golden-lattice-chandeliers.webp",
         label: "Chandelier Décor",
+        shortLabel: "Chandeliers",
         alt: "Golden lattice stage styling and crystal chandeliers"
       },
       {
         src: "/img/webp/gallery-04.webp",
         label: "VIP Front Row",
+        shortLabel: "VIP Row",
         alt: "Front-row VIP lounge sofas and auditorium seating"
       }
     ],
@@ -134,6 +143,7 @@ const WALKTHROUGH_STOPS: WalkthroughStop[] = [
   },
   {
     id: "green-rooms",
+    shortTab: "Green Rooms",
     zoneLabel: "Stage Backstage",
     name: "Bridal Dressing & VIP Green Rooms",
     tagline: "Private air-conditioned suites with lockers beside the stage.",
@@ -163,6 +173,7 @@ const WALKTHROUGH_STOPS: WalkthroughStop[] = [
   },
   {
     id: "dining-hall",
+    shortTab: "Dining (~800)",
     zoneLabel: "Same-Level Banquet",
     name: "Step-Free Banquet & Dining Hall",
     tagline: "Walk straight from the ceremony to dining on the same floor.",
@@ -197,6 +208,7 @@ const WALKTHROUGH_STOPS: WalkthroughStop[] = [
   },
   {
     id: "exhibition-hall",
+    shortTab: "Expo Hall",
     zoneLabel: "Trade & Expo Floor",
     name: "Pillarless Exhibition Hall",
     tagline: "Column-free floor with ground-level loading for multi-stall expos.",
@@ -231,6 +243,7 @@ const WALKTHROUGH_STOPS: WalkthroughStop[] = [
   },
   {
     id: "mini-hall",
+    shortTab: "Mini Hall",
     zoneLabel: "Boutique Wing",
     name: "The Mini Hall",
     tagline: "Intimate air-conditioned space for smaller celebrations & breakouts.",
@@ -277,6 +290,7 @@ const HASH_ALIASES: Record<string, string> = {
 export function InteractiveVenueWalkthrough() {
   const [activeId, setActiveId] = useState<string>("main-hall");
   const [photoIdx, setPhotoIdx] = useState<number>(0);
+  const [mobileMapOpen, setMobileMapOpen] = useState<boolean>(false);
 
   // Sync with URL hash (e.g. /venue#mini-hall) on load & hashchange
   useEffect(() => {
@@ -347,11 +361,11 @@ export function InteractiveVenueWalkthrough() {
           </div>
 
           {/* Guided Tour Prev / Next Stepper */}
-          <div className="flex items-center gap-2 self-start">
+          <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto sm:self-start">
             <button
               type="button"
               onClick={() => stepWalkthrough(-1)}
-              className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-[4px] bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-xs font-semibold uppercase tracking-[0.1em] text-zamra-text transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-[4px] bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-xs font-semibold uppercase tracking-[0.1em] text-zamra-text transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Previous</span>
@@ -359,7 +373,7 @@ export function InteractiveVenueWalkthrough() {
             <button
               type="button"
               onClick={() => stepWalkthrough(1)}
-              className="inline-flex items-center gap-1.5 min-h-[42px] px-5 rounded-[4px] bg-[#11100E] text-zamra-gold-light hover:bg-[#22201C] text-xs font-semibold uppercase tracking-[0.1em] transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-5 rounded-[4px] bg-[#11100E] text-zamra-gold-light hover:bg-[#22201C] text-xs font-semibold uppercase tracking-[0.1em] transition-colors"
             >
               <span>Next Space</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -367,11 +381,11 @@ export function InteractiveVenueWalkthrough() {
           </div>
         </div>
 
-        {/* Space Selector Pill Bar (Supports direct hash navigation like #mini-hall) */}
+        {/* Space Selector Pill Bar (Contained Wrap on Mobile — Zero Half-Cut Tabs!) */}
         <div
           role="tablist"
           aria-label="Campus spaces"
-          className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
+          className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 sm:overflow-x-auto no-scrollbar pb-1"
         >
           {WALKTHROUGH_STOPS.map((stop) => {
             const active = stop.id === current.id;
@@ -382,25 +396,52 @@ export function InteractiveVenueWalkthrough() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => selectStop(stop.id)}
-                className={`shrink-0 px-4 py-2 rounded-[4px] text-xs font-semibold uppercase tracking-[0.1em] border transition-all ${
+                className={`shrink-0 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[4px] text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.1em] border transition-all ${
                   active
                     ? "bg-zamra-gold border-zamra-gold text-[#11100E] shadow-sm"
                     : "bg-zamra-surface border-zamra-border text-zamra-muted hover:text-zamra-text hover:border-zamra-gold/70"
                 }`}
               >
-                {stop.name
-                  .replace("Covered Porte-Cochère & 500+ Parking", "Arrival & Parking")
-                  .replace("Step-Free Banquet & Dining Hall", "Dining Hall (~800)")
-                  .replace("Bridal Dressing & VIP Green Rooms", "Dressing & Green Rooms")}
+                <span className="sm:hidden">{stop.shortTab}</span>
+                <span className="hidden sm:inline">
+                  {stop.name
+                    .replace("Covered Porte-Cochère & 500+ Parking", "Arrival & Parking")
+                    .replace("Step-Free Banquet & Dining Hall", "Dining Hall (~800)")
+                    .replace("Bridal Dressing & VIP Green Rooms", "Dressing & Green Rooms")}
+                </span>
               </button>
             );
           })}
         </div>
 
+        {/* Mobile Floorplan Toggle Button (Single-Line Sleek Bar!) */}
+        <div className="lg:hidden">
+          <button
+            type="button"
+            aria-expanded={mobileMapOpen}
+            onClick={() => setMobileMapOpen((v) => !v)}
+            className="w-full min-h-[42px] px-3.5 rounded-[6px] bg-[#11100E] text-zamra-gold-light border border-[#C9A227]/35 text-[11px] font-semibold uppercase tracking-[0.1em] flex items-center justify-between gap-2"
+          >
+            <span className="inline-flex items-center gap-2 whitespace-nowrap">
+              <Compass className="w-3.5 h-3.5 shrink-0" />
+              <span>
+                {mobileMapOpen ? "Hide Floorplan Map" : "View Floorplan Map"}
+              </span>
+            </span>
+            <span className="text-[10.5px] text-emerald-300 font-medium normal-case tracking-normal whitespace-nowrap">
+              100% Step-Free
+            </span>
+          </button>
+        </div>
+
         {/* Main 12-Col Split: Interactive Floorplan Map (Left 5) + Live Multi-Angle Space Viewport (Right 7) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-stretch">
           {/* Left 5 Cols: Interactive Single-Level Architectural Floorplan */}
-          <div className="lg:col-span-5 rounded-[8px] bg-[#11100E] text-white border border-zamra-border p-5 sm:p-6 shadow-card flex flex-col gap-5">
+          <div
+            className={`${
+              mobileMapOpen ? "flex" : "hidden lg:flex"
+            } lg:col-span-5 rounded-[8px] bg-[#11100E] text-white border border-zamra-border p-4 sm:p-6 shadow-card flex-col gap-5`}
+          >
             <div className="flex items-center justify-between gap-2">
               <div>
                 <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zamra-gold-light block">
@@ -574,7 +615,7 @@ export function InteractiveVenueWalkthrough() {
           <div className="lg:col-span-7 rounded-[8px] bg-zamra-surface border border-zamra-border overflow-hidden shadow-card flex flex-col justify-between">
             <div>
               {/* Active Photograph + Multi-Angle Switcher */}
-              <div className="relative aspect-[16/9.5] bg-[#141413] overflow-hidden">
+              <div className="relative aspect-[16/10.5] sm:aspect-[16/9.5] bg-[#141413] overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`${current.id}-${activePhoto.src}`}
@@ -594,18 +635,18 @@ export function InteractiveVenueWalkthrough() {
                   </motion.div>
                 </AnimatePresence>
 
-                <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
-                  <span className="px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-xs font-semibold text-zamra-gold-light">
+                <div className="absolute top-3 sm:top-4 left-3 sm:left-4 right-3 sm:right-4 flex items-center justify-between gap-2">
+                  <span className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-xs font-semibold text-zamra-gold-light">
                     {current.zoneLabel}
                   </span>
-                  <span className="font-num px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-xs font-semibold text-white">
+                  <span className="font-num px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-semibold text-white truncate max-w-full">
                     {current.capacityBadge}
                   </span>
                 </div>
 
-                {/* Camera Angle Pills when multiple photos exist */}
+                {/* Camera Angle Pills — Contained Single Row on 360px Mobile! */}
                 {current.photos.length > 1 ? (
-                  <div className="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-center gap-1.5">
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar">
                     {current.photos.map((ph, idx) => {
                       const active = idx === photoIdx;
                       return (
@@ -613,13 +654,16 @@ export function InteractiveVenueWalkthrough() {
                           key={ph.label}
                           type="button"
                           onClick={() => setPhotoIdx(idx)}
-                          className={`px-3 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md border transition-colors ${
+                          className={`shrink-0 px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold backdrop-blur-md border transition-colors ${
                             active
                               ? "bg-zamra-gold border-zamra-gold text-[#121212]"
-                              : "bg-black/60 border-white/20 text-white hover:bg-black/80"
+                              : "bg-black/65 border-white/20 text-white hover:bg-black/80"
                           }`}
                         >
-                          {ph.label}
+                          <span className="sm:hidden">
+                            {ph.shortLabel || ph.label}
+                          </span>
+                          <span className="hidden sm:inline">{ph.label}</span>
                         </button>
                       );
                     })}
@@ -658,18 +702,18 @@ export function InteractiveVenueWalkthrough() {
             </div>
 
             {/* Bottom Actions */}
-            <div className="px-6 sm:px-8 py-4 bg-zamra-subtle/70 border-t border-zamra-border flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2.5">
+            <div className="px-5 sm:px-8 py-4 bg-zamra-subtle/70 border-t border-zamra-border flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full sm:w-auto">
                 <Link
                   href={`/contact?service=site-visit&space=${current.enquirySpaceParam}#enquiry-form`}
-                  className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[44px] px-6 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.14em]"
+                  className="zamra-enquire-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 sm:px-6 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.13em] sm:tracking-[0.14em]"
                 >
                   <span className="relative z-10">Book a Tour of This Space</span>
                   <ArrowUpRight className="w-4 h-4 relative z-10" />
                 </Link>
                 <Link
                   href={`/contact?service=venue-and-events&space=${current.enquirySpaceParam}#enquiry-form`}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-[4px] bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.13em] transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[4px] bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.13em] transition-colors"
                 >
                   <span>Check Dates</span>
                 </Link>
@@ -678,7 +722,7 @@ export function InteractiveVenueWalkthrough() {
               <button
                 type="button"
                 onClick={() => stepWalkthrough(1)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-zamra-gold-deep hover:underline"
+                className="inline-flex items-center justify-center sm:justify-start gap-1.5 text-xs font-semibold text-zamra-gold-deep hover:underline pt-1 sm:pt-0"
               >
                 <span>Continue Walkthrough</span>
                 <ArrowRight className="w-3.5 h-3.5" />

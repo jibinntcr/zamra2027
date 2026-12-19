@@ -170,6 +170,12 @@ export function ZamraChatWidget() {
   }, [messages, sending, showEnquiryForm, open, chatVisitor]);
 
   useEffect(() => {
+    const onToggle = () => setOpen((v) => !v);
+    window.addEventListener("zamra:toggle-chat", onToggle);
+    return () => window.removeEventListener("zamra:toggle-chat", onToggle);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
@@ -890,7 +896,7 @@ export function ZamraChatWidget() {
         ) : null}
       </AnimatePresence>
 
-      {/* Floating Concierge Launcher — Compact circle on mobile, full bilingual pill on tablet/desktop */}
+      {/* Floating Concierge Launcher — Shown on tablet/desktop (mobile launches cleanly from top navbar icon so zero floating bubble blocks cards/buttons!) */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -900,7 +906,7 @@ export function ZamraChatWidget() {
             ? "Close Zamra Chat Concierge"
             : "Open Zamra Chat Concierge (English & Malayalam)"
         }
-        className="pointer-events-auto group inline-flex items-center gap-2.5 p-1.5 sm:pl-3.5 sm:pr-5 min-h-[44px] sm:min-h-[52px] rounded-full bg-[#11100E]/95 backdrop-blur-md text-white border border-zamra-gold/60 hover:border-zamra-gold shadow-2xl transition-all hover:-translate-y-0.5"
+        className="hidden md:inline-flex pointer-events-auto group items-center gap-2.5 pl-3.5 pr-5 min-h-[52px] rounded-full bg-[#11100E]/95 backdrop-blur-md text-white border border-zamra-gold/60 hover:border-zamra-gold shadow-2xl transition-all hover:-translate-y-0.5"
       >
         <span className="relative w-8 h-8 rounded-full bg-zamra-gold text-[#11100E] inline-flex items-center justify-center shrink-0">
           {open ? (

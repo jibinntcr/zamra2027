@@ -241,7 +241,7 @@ export const HALLS_SEED: HallSpec[] = [
     ],
     idealFor: ["Engagements & Pre-Wedding", "Family Gatherings", "Workshops & Meetings"],
     assetFlag:
-      "Confirmation Note: Public venue directories list ~150–250 attendees for The Mini Hall; exact seated count per layout is confirmed directly by the bookings desk."
+      "*Exact seated count depends on your stage and table layout; confirmed directly by our bookings office."
   }
 ];
 

@@ -34,14 +34,14 @@ export default function VenuePage() {
           <>
             <Link
               href="/contact?service=site-visit#enquiry-form"
-              className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
+              className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-4 sm:px-7 rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
             >
               <span className="relative z-10">Book a Venue Tour</span>
-              <ArrowUpRight className="w-4 h-4 relative z-10" />
+              <ArrowUpRight className="w-4 h-4 relative z-10 shrink-0" />
             </Link>
             <a
               href="#venue-walkthrough"
-              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
+              className="inline-flex items-center gap-2 min-h-[48px] px-4 sm:px-7 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap transition-colors"
             >
               <span>Start Interactive Walkthrough</span>
             </a>
@@ -120,28 +120,31 @@ export default function VenuePage() {
                         </p>
                       </div>
 
-                      <div className="grid grid-cols-3 divide-x divide-zamra-border border-y border-zamra-border py-4">
-                        <div className="pr-3">
-                          <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-zamra-muted">
+                      {/* Mobile (< sm): Clean 2+1 Bento Tiles (Zero Text Bleed or Wrap on 360px Phones!) | Desktop (>= sm): 3-Col Architectural Bar */}
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-0 sm:divide-x sm:divide-zamra-border sm:border-y sm:border-zamra-border sm:py-4">
+                        <div className="min-w-0 rounded-lg sm:rounded-none bg-zamra-subtle sm:bg-transparent border sm:border-0 border-zamra-border px-3 py-2.5 sm:p-0 sm:pr-3">
+                          <div className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.13em] text-zamra-muted">
                             Seated
                           </div>
-                          <div className="font-num text-lg sm:text-xl font-bold text-zamra-text mt-0.5 tracking-tight">
+                          <div className="font-num text-sm min-[390px]:text-base sm:text-xl font-bold text-zamra-text mt-0.5 tracking-tight">
                             {hall.seatedCapacity}
                           </div>
                         </div>
-                        <div className="px-3">
-                          <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-zamra-muted">
+
+                        <div className="min-w-0 rounded-lg sm:rounded-none bg-zamra-subtle sm:bg-transparent border sm:border-0 border-zamra-border px-3 py-2.5 sm:p-0 sm:px-3">
+                          <div className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.13em] text-zamra-muted">
                             Floating
                           </div>
-                          <div className="font-num text-lg sm:text-xl font-bold text-zamra-text mt-0.5 tracking-tight">
+                          <div className="font-num text-sm min-[390px]:text-base sm:text-xl font-bold text-zamra-text mt-0.5 tracking-tight">
                             {hall.floatingCapacity}
                           </div>
                         </div>
-                        <div className="pl-3">
-                          <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-zamra-muted">
+
+                        <div className="col-span-2 sm:col-span-1 min-w-0 rounded-lg sm:rounded-none bg-zamra-subtle sm:bg-transparent border sm:border-0 border-zamra-border px-3 py-2 sm:p-0 sm:pl-3 flex sm:block items-center justify-between gap-2">
+                          <div className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.13em] text-zamra-muted">
                             {hall.footprintLabel}
                           </div>
-                          <div className="font-num text-lg sm:text-xl font-bold text-zamra-text mt-0.5 tracking-tight">
+                          <div className="font-num text-sm sm:text-xl font-bold text-zamra-text sm:mt-0.5 tracking-tight text-right sm:text-left">
                             {hall.footprintOrDining}
                           </div>
                         </div>
@@ -164,17 +167,17 @@ export default function VenuePage() {
                       </ul>
 
                       {hall.assetFlag ? (
-                        <p className="text-xs text-zamra-muted rounded-xl bg-zamra-subtle border border-zamra-border p-3.5">
+                        <p className="text-[11.5px] text-zamra-muted leading-relaxed">
                           {hall.assetFlag}
                         </p>
                       ) : null}
 
-                      <div className="pt-1 flex flex-wrap gap-3">
+                      <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3">
                         <Link
                           href={`/contact?service=site-visit&space=${
                             hall.slug === "dining-hall" ? "main-hall" : hall.slug
                           }#enquiry-form`}
-                          className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[46px] px-6 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.14em]"
+                          className="zamra-enquire-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.14em]"
                         >
                           <span className="relative z-10">Book a Venue Tour</span>
                           <ArrowUpRight className="w-4 h-4 relative z-10" />
@@ -183,7 +186,7 @@ export default function VenuePage() {
                           href={`/contact?service=venue-and-events&space=${
                             hall.slug === "dining-hall" ? "main-hall" : hall.slug
                           }#enquiry-form`}
-                          className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-[4px] border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-[4px] border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
                         >
                           <span>Enquire About Availability</span>
                         </Link>
