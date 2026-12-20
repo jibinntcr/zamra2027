@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  Compass,
   MapPin,
   Navigation
 } from "lucide-react";
@@ -380,11 +379,10 @@ export default function HomePage() {
 
               <div className="flex items-center gap-6">
                 <Link
-                  href="/venue#venue-walkthrough"
+                  href="/venue"
                   className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-zamra-gold-deep hover:text-zamra-text transition-colors"
                 >
-                  <Compass className="w-4 h-4" />
-                  <span>Interactive Floorplan</span>
+                  <span>All Halls &amp; Capacities</span>
                 </Link>
                 <Link
                   href="/gallery"

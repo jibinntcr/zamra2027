@@ -170,7 +170,7 @@ export function Footer() {
 
             <div className="lg:col-span-3 space-y-4">
               <div className="zamra-eyebrow text-zamra-gold-light">
-                Spaces &amp; Floorplans
+                Our Spaces
               </div>
               <ul className="space-y-2.5 text-white/75">
                 <li>
@@ -194,7 +194,7 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/venue#green-rooms" className="hover:text-white transition-colors">
+                  <Link href="/rooms" className="hover:text-white transition-colors">
                     AC Bridal &amp; VIP Green Rooms
                   </Link>
                 </li>

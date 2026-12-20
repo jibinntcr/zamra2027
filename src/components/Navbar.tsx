@@ -57,8 +57,8 @@ const NAV_ITEMS: NavItemConfig[] = [
     label: "The Venue",
     deckEyebrow: "Single-Level Pillarless Campus",
     deckHeading: "Explore our four interconnected spaces",
-    deckFooterLabel: "Launch Interactive 3D Floorplan Walkthrough",
-    deckFooterHref: "/venue#venue-walkthrough",
+    deckFooterLabel: "Book a Guided Venue Tour at Kalamassery",
+    deckFooterHref: "/contact?service=site-visit#enquiry-form",
     subItems: [
       {
         title: "Main Convention Hall",
@@ -367,14 +367,6 @@ export function Navbar() {
               <MapPin className="w-3 h-3 text-zamra-gold" />
               <span>GS Park, Kinfra &bull; Kalamassery, Kochi</span>
             </a>
-            <span className="text-white/20">|</span>
-            <Link
-              href="/venue#venue-walkthrough"
-              className="group inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.05] hover:bg-zamra-gold/20 border border-white/10 hover:border-zamra-gold/45 text-white/85 hover:text-zamra-gold-light transition-all"
-            >
-              <Compass className="w-3 h-3 text-zamra-gold transition-transform duration-500 group-hover:rotate-45" />
-              <span>3D Floorplan Walkthrough</span>
-            </Link>
           </div>
 
           <div className="flex items-center gap-4 font-num tracking-[0.05em]">

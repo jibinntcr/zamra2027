@@ -466,7 +466,7 @@ export function SpaceFinderConcierge() {
                 href={`/venue#${currentHall.venueHash}`}
                 className="inline-flex items-center gap-1.5 font-bold uppercase tracking-[0.13em] text-zamra-gold-deep hover:text-zamra-text transition-colors"
               >
-                <span>See Hall &amp; Floorplan</span>
+                <span>See Hall Details</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

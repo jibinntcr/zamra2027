@@ -11,7 +11,6 @@ import {
   CalendarCheck,
   ChevronLeft,
   ChevronRight,
-  Compass,
   Mail,
   MapPin,
   Phone,
@@ -299,11 +298,10 @@ export function MobileHomeExperience() {
             Our Spaces
           </h2>
           <Link
-            href="/venue#venue-walkthrough"
+            href="/venue"
             className="inline-flex items-center gap-1 text-xs font-semibold text-zamra-gold-deep"
           >
-            <Compass className="w-3.5 h-3.5" />
-            <span>3D Floorplan</span>
+            <span>All Spaces</span>
             <ArrowRight className="w-3 h-3" />
           </Link>
         </div>

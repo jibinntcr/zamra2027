@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { CampusConnectivityMap } from "@/components/location/CampusConnectivityMap";
-import { InteractiveVenueWalkthrough } from "@/components/venue/InteractiveVenueWalkthrough";
 import { LayoutExplorer } from "@/components/venue/LayoutExplorer";
 import { HALLS_SEED } from "@/data/zamra-data";
 
@@ -38,7 +37,7 @@ export default function VenuePage() {
       />
       <PageHero
         breadcrumb="Venue"
-        eyebrow="Halls, Capacities & Interactive Walkthrough"
+        eyebrow="Halls, Capacities & Facilities"
         title="Spacious, air-conditioned halls on one ground level."
         subtitle="Four adaptable spaces at GS Park, Kinfra, Kalamassery—with pillarless views, step-free dining, generator power backup, and on-site parking for 500+ cars."
         image="/img/webp/carousel-2.webp"
@@ -53,19 +52,16 @@ export default function VenuePage() {
               <ArrowUpRight className="w-4 h-4 relative z-10 shrink-0" />
             </Link>
             <a
-              href="#venue-walkthrough"
+              href="#spaces-heading"
               className="inline-flex items-center gap-2 min-h-[48px] px-4 sm:px-7 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap transition-colors"
             >
-              <span>Start Interactive Walkthrough</span>
+              <span>Explore Our Four Spaces</span>
             </a>
           </>
         }
       />
 
-      {/* 1. Interactive Spatial Campus Walkthrough (Supports /venue#mini-hall, #main-hall, #dining-hall, #exhibition-hall, #green-rooms) */}
-      <InteractiveVenueWalkthrough />
-
-      {/* 2. Detailed Hall Specifications */}
+      {/* 1. Detailed Hall Specifications */}
       <section
         className="py-10 sm:py-24 lg:py-32 bg-zamra-bg transition-colors"
         aria-labelledby="spaces-heading"
@@ -101,7 +97,7 @@ export default function VenuePage() {
               return (
                 <article
                   key={hall.slug}
-                  id={`spec-${hall.slug}`}
+                  id={hall.slug}
                   className="py-8 sm:py-14 first:pt-2 last:pb-2"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-14 items-center">
@@ -245,7 +241,7 @@ export default function VenuePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
           <div className="max-w-2xl space-y-2">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zamra-gold-deep">
-              Seating &amp; Floorplans
+              Seating &amp; Hall Setups
             </span>
             <h2 className="font-display text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-zamra-text">
               Compare configurations side by side.
