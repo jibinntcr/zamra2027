@@ -5,26 +5,40 @@
 @layer base {
   :root {
     --zamra-bg: #F8F5EF;
+    --zamra-bg-rgb: 248 245 239;
     --zamra-surface: #FFFFFF;
+    --zamra-surface-rgb: 255 255 255;
     --zamra-surface-subtle: #F1ECE2;
+    --zamra-surface-subtle-rgb: 241 236 226;
     --zamra-on-surface: #171614;
+    --zamra-on-surface-rgb: 23 22 20;
     --zamra-muted: #5A564F;
+    --zamra-muted-rgb: 90 86 79;
     --zamra-border: #E2DBD0;
+    --zamra-border-rgb: 226 219 208;
     --zamra-accent: #C9A227;
     --zamra-accent-hover: #B8921D;
     --zamra-accent-deep: #8A6B10;
+    --zamra-accent-deep-rgb: 138 107 16;
   }
 
   html.dark {
     --zamra-bg: #11100E;
+    --zamra-bg-rgb: 17 16 14;
     --zamra-surface: #181613;
+    --zamra-surface-rgb: 24 22 19;
     --zamra-surface-subtle: #141310;
+    --zamra-surface-subtle-rgb: 20 19 16;
     --zamra-on-surface: #F6F3EC;
+    --zamra-on-surface-rgb: 246 243 236;
     --zamra-muted: #A8A298;
+    --zamra-muted-rgb: 168 162 152;
     --zamra-border: #2C2924;
+    --zamra-border-rgb: 44 41 36;
     --zamra-accent: #C9A227;
     --zamra-accent-hover: #D8B338;
     --zamra-accent-deep: #E2C15A;
+    --zamra-accent-deep-rgb: 226 193 90;
   }
 
   html {

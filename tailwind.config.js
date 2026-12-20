@@ -11,28 +11,28 @@ module.exports = {
     extend: {
       colors: {
         zamra: {
-          // Adaptive DESIGN.md semantic tokens (auto-adapt to Light #F9F7F4 / Dark #121212)
-          bg: "var(--zamra-bg)",
-          surface: "var(--zamra-surface)",
-          subtle: "var(--zamra-surface-subtle)",
-          text: "var(--zamra-on-surface)",
-          muted: "var(--zamra-muted)",
-          border: "var(--zamra-border)",
+          // Adaptive DESIGN.md semantic tokens (support Tailwind /alpha modifiers cleanly)
+          bg: "rgb(var(--zamra-bg-rgb) / <alpha-value>)",
+          surface: "rgb(var(--zamra-surface-rgb) / <alpha-value>)",
+          subtle: "rgb(var(--zamra-surface-subtle-rgb) / <alpha-value>)",
+          text: "rgb(var(--zamra-on-surface-rgb) / <alpha-value>)",
+          muted: "rgb(var(--zamra-muted-rgb) / <alpha-value>)",
+          border: "rgb(var(--zamra-border-rgb) / <alpha-value>)",
           // Brand Gold & Fixed Architectural Anchors
           gold: "#C9A227",
           "gold-hover": "#B8961F",
           "gold-light": "#DFBD4B",
           "gold-pale": "#F3E5B5",
-          "gold-deep": "var(--zamra-accent-deep)",
+          "gold-deep": "rgb(var(--zamra-accent-deep-rgb) / <alpha-value>)",
           obsidian: "#121212",
           noir: "#181817",
           charcoal: "#1F1E1C",
           walnut: "#282520",
           slate: "#14181F",
-          ivory: "var(--zamra-bg)",
-          parchment: "var(--zamra-surface-subtle)",
-          sand: "var(--zamra-border)",
-          ink: "var(--zamra-on-surface)"
+          ivory: "rgb(var(--zamra-bg-rgb) / <alpha-value>)",
+          parchment: "rgb(var(--zamra-surface-subtle-rgb) / <alpha-value>)",
+          sand: "rgb(var(--zamra-border-rgb) / <alpha-value>)",
+          ink: "rgb(var(--zamra-on-surface-rgb) / <alpha-value>)"
         }
       },
       fontFamily: {
