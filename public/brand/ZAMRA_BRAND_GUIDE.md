@@ -128,12 +128,12 @@ All 6 high-resolution campaign templates (`posters/poster-templates.html`) are r
 
 | # | Poster Title & Format | Resolution | Theme Surface | File Path |
 | :--- | :--- | :--- | :--- | :--- |
-| **01** | **Flagship Launch Poster (A2 Portrait)** | `2000 × 2828 px` | Evening Charcoal (`#121212` + Gold Arch) | `posters/01-flagship-launch-a2.png` |
-| **02** | **Sunlit Weddings, Suites & Production (A2 Portrait)** | `2000 × 2828 px` | Warm Off-White (`#F9F7F4` + `#FFFFFF` Bento) | `posters/02-royal-weddings-editorial-a2.png` |
-| **03** | **MICE, Summits & B2B Trade Expos (A2 Portrait)** | `2000 × 2828 px` | Executive Slate (`#14171C` Swiss Bento) | `posters/03-mice-trade-expo-b2b-a2.png` |
-| **04** | **NH 544 / Cochin Airport Highway Hoarding (2:1)** | `2800 × 1400 px` | 3-Second Velocity Readability | `posters/04-highway-billboard-nh544.png` |
-| **05** | **Instagram Story / Digital Lobby Totem (9:16)** | `1440 × 2560 px` | Mobile Safe-Zone Vertical Hospitality | `posters/05-social-story-vertical-totem.png` |
-| **06** | **Campus Architectural Wayfinding Monolith** | `1720 × 2720 px` | Matte Charcoal Aluminium + PVD Brass | `posters/06-campus-wayfinding-monolith.png` |
+| **01** | **Flagship Launch Poster (A2 Portrait)** | `2000 × 2828 px` | Evening Charcoal (`#121212` + Gold Arch) | `posters/01-flagship-launch-a2.webp` |
+| **02** | **Sunlit Weddings, Suites & Production (A2 Portrait)** | `2000 × 2828 px` | Warm Off-White (`#F9F7F4` + `#FFFFFF` Bento) | `posters/02-royal-weddings-editorial-a2.webp` |
+| **03** | **MICE, Summits & B2B Trade Expos (A2 Portrait)** | `2000 × 2828 px` | Executive Slate (`#14171C` Swiss Bento) | `posters/03-mice-trade-expo-b2b-a2.webp` |
+| **04** | **NH 544 / Cochin Airport Highway Hoarding (2:1)** | `2800 × 1400 px` | 3-Second Velocity Readability | `posters/04-highway-billboard-nh544.webp` |
+| **05** | **Instagram Story / Digital Lobby Totem (9:16)** | `1440 × 2560 px` | Mobile Safe-Zone Vertical Hospitality | `posters/05-social-story-vertical-totem.webp` |
+| **06** | **Campus Architectural Wayfinding Monolith** | `1720 × 2720 px` | Matte Charcoal Aluminium + PVD Brass | `posters/06-campus-wayfinding-monolith.webp` |
 
 ---
 

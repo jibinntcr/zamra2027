@@ -1,9 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  poweredByHeader: false,
+  compress: true,
+  reactStrictMode: true,
   images: {
     localPatterns: [{ pathname: "/img/**", search: "" }],
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 2560, 3840],
+    imageSizes: [64, 128, 256, 384],
     qualities: [75, 85, 90, 92, 95, 100],
     minimumCacheTTL: 31536000
   },
@@ -11,6 +15,28 @@ const nextConfig = {
     optimizePackageImports: ["lucide-react", "framer-motion"]
   },
   htmlLimitedBots: /.*/,
+  async headers() {
+    return [
+      {
+        source: "/img/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        source: "/brand/posters/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable"
+          }
+        ]
+      }
+    ];
+  },
   async redirects() {
     return [
       { source: "/brand/index.html", destination: "/brand", permanent: true },

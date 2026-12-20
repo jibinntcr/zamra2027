@@ -781,7 +781,7 @@ export function AdminStudioClient({
       newBlock = {
         id,
         type: "image",
-        src: "/img/celebrations/chandelier-aisle-arch.webp",
+        src: "/img/zamra-stages/champagne-mughlai-arches.webp",
         caption: ""
       };
     } else if (type === "list") {

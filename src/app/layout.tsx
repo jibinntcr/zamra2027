@@ -1,4 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import {
+  Inter,
+  Noto_Sans_Malayalam,
+  Playfair_Display,
+  Plus_Jakarta_Sans
+} from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
@@ -8,6 +14,36 @@ import { ZamraInitialLoader } from "@/components/ZamraInitialLoader";
 import { ZamraChatWidget } from "@/components/chat/ZamraChatWidget";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 import { homeMetadata, homeTitle, siteUrl } from "@/lib/seo";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-inter"
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-playfair"
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  variable: "--font-jakarta"
+});
+
+const malayalam = Noto_Sans_Malayalam({
+  subsets: ["malayalam"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  preload: false,
+  variable: "--font-malayalam"
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -42,18 +78,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" suppressHydrationWarning>
+    <html
+      lang="en-IN"
+      className={`${inter.variable} ${playfair.variable} ${jakarta.variable} ${malayalam.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('zamra-theme');if(t==='dark'){document.documentElement.classList.add('dark');}var ua=navigator.userAgent||'';var isBot=/Googlebot|bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Lighthouse|Chrome-Lighthouse|PTST|PageSpeed/i.test(ua);if(isBot){document.documentElement.classList.add('zamra-skip-loader');}}catch(e){}})();`
