@@ -13,6 +13,7 @@ import {
   PenSquare
 } from "lucide-react";
 import { ArticleBodyRenderer } from "@/components/blog/ArticleBodyRenderer";
+import { ArticleShareBar } from "@/components/blog/ArticleShareBar";
 import { isServerAdminAuthenticated } from "@/lib/admin-auth";
 import { getBlogPostBySlug, listBlogPosts } from "@/lib/backend-store";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
@@ -199,8 +200,12 @@ export default async function BlogArticlePage(context: {
           </div>
 
           {/* Formatted Article Content */}
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-3xl mx-auto space-y-8">
+            <ArticleShareBar title={post.title} url={articleUrl} />
+
             <ArticleBodyRenderer content={post.content} />
+
+            <ArticleShareBar title={post.title} url={articleUrl} />
 
             {/* Tags & Back Link */}
             <div className="mt-12 pt-8 border-t border-zamra-border flex flex-wrap items-center justify-between gap-4">

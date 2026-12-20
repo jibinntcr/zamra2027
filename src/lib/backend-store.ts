@@ -26,6 +26,7 @@ export type ActiveStorageBackend = "mongodb" | "vercel-blob" | "local-json";
 const BLOB_KEYS = {
   enquiries: "db/enquiries.json",
   blogPosts: "db/blog-posts.json",
+  blogMeta: "db/blog-meta.json",
   gallery: "db/gallery-items.json"
 } as const;
 
@@ -455,9 +456,9 @@ export async function countStoredEnquiriesByDate(
 import mongoose from "mongoose";
 
 function buildSeedBlogRecords(): IBlogPostRecord[] {
-  return BLOG_POSTS_SEED.map((seed, index) => ({
+  return BLOG_POSTS_SEED.map((seed) => ({
     ...seed,
-    id: `post_seed_${index + 1}`,
+    id: `post_seed_${seed.slug}`,
     createdAt: seed.publishedAt,
     updatedAt: seed.publishedAt
   }));
@@ -518,11 +519,31 @@ async function loadAllBlogPostsRaw(): Promise<{
   posts: IBlogPostRecord[];
   backend: ActiveStorageBackend;
 }> {
+  const seedRecords = buildSeedBlogRecords();
+
   const mongo = await connectToDatabase();
   if (mongo.connected) {
     const count = await BlogPostModel.countDocuments();
     if (count === 0) {
       await BlogPostModel.insertMany(BLOG_POSTS_SEED);
+    } else {
+      const existingDocs = await BlogPostModel.find({}, { slug: 1 }).lean();
+      const existingSlugs = new Set(
+        existingDocs.map((d) => String(d.slug || "").toLowerCase())
+      );
+      const missingSeeds = BLOG_POSTS_SEED.filter(
+        (s) => !existingSlugs.has(s.slug.toLowerCase())
+      );
+      if (missingSeeds.length > 0) {
+        // Only unset existing featured flag if no article is featured yet
+        const toInsert = missingSeeds.map((s) => ({
+          ...s,
+          featured: existingSlugs.size === 0 ? s.featured : false
+        }));
+        await BlogPostModel.insertMany(toInsert, { ordered: false }).catch(
+          () => null
+        );
+      }
     }
     const docs = await BlogPostModel.find({})
       .sort({ featured: -1, publishedAt: -1 })
@@ -544,15 +565,58 @@ async function loadAllBlogPostsRaw(): Promise<{
   );
   if (blobRead.ok) {
     if (!blobRead.value) {
-      const seeded = buildSeedBlogRecords();
-      const wrote = await writePrivateBlobJson(BLOB_KEYS.blogPosts, seeded);
+      const wrote = await writePrivateBlobJson(BLOB_KEYS.blogPosts, seedRecords);
+      await writePrivateBlobJson(BLOB_KEYS.blogMeta, {
+        seededSlugs: seedRecords.map((s) => s.slug)
+      });
       if (wrote) {
-        return { backend: "vercel-blob", posts: seeded };
+        return { backend: "vercel-blob", posts: seedRecords };
       }
     } else {
+      const current = blobRead.value.map((p) => normalizeBlogRecord(p));
+      const metaRead = await readPrivateBlobJson<{ seededSlugs?: string[] }>(
+        BLOB_KEYS.blogMeta,
+        {}
+      );
+      const knownSeeded = new Set(
+        (metaRead.value?.seededSlugs || []).map((s) => s.toLowerCase())
+      );
+      const currentSlugs = new Set(current.map((p) => p.slug.toLowerCase()));
+      const newHasFeatured = seedRecords.some(
+        (s) =>
+          s.featured &&
+          !currentSlugs.has(s.slug.toLowerCase()) &&
+          !knownSeeded.has(s.slug.toLowerCase())
+      );
+
+      const newSeedRecords = seedRecords.filter(
+        (s) =>
+          !currentSlugs.has(s.slug.toLowerCase()) &&
+          !knownSeeded.has(s.slug.toLowerCase())
+      );
+
+      if (newSeedRecords.length > 0) {
+        const updatedCurrent = newHasFeatured
+          ? current.map((p) =>
+              p.id === "post_seed_1" ? { ...p, featured: false } : p
+            )
+          : current;
+        const merged = [...newSeedRecords, ...updatedCurrent];
+        await writePrivateBlobJson(BLOB_KEYS.blogPosts, merged);
+        await writePrivateBlobJson(BLOB_KEYS.blogMeta, {
+          seededSlugs: Array.from(
+            new Set([
+              ...Array.from(knownSeeded),
+              ...seedRecords.map((s) => s.slug.toLowerCase())
+            ])
+          )
+        });
+        return { backend: "vercel-blob", posts: merged };
+      }
+
       return {
         backend: "vercel-blob",
-        posts: blobRead.value.map((p) => normalizeBlogRecord(p))
+        posts: current
       };
     }
   }
@@ -562,13 +626,52 @@ async function loadAllBlogPostsRaw(): Promise<{
     null
   );
   if (!local) {
-    const seeded = buildSeedBlogRecords();
-    await writeLocalJson("blog-posts.json", seeded);
-    return { backend: "local-json", posts: seeded };
+    await writeLocalJson("blog-posts.json", seedRecords);
+    await writeLocalJson("blog-meta.json", {
+      seededSlugs: seedRecords.map((s) => s.slug)
+    });
+    return { backend: "local-json", posts: seedRecords };
   }
+
+  const currentLocal = local.map((p) => normalizeBlogRecord(p));
+  const localMeta = await readLocalJson<{ seededSlugs?: string[] }>(
+    "blog-meta.json",
+    {}
+  );
+  const knownLocalSeeded = new Set(
+    (localMeta.seededSlugs || []).map((s) => s.toLowerCase())
+  );
+  const currentLocalSlugs = new Set(
+    currentLocal.map((p) => p.slug.toLowerCase())
+  );
+  const hasLocalFeatured = currentLocal.some((p) => p.featured);
+  const missingLocal = seedRecords
+    .filter(
+      (s) =>
+        !currentLocalSlugs.has(s.slug.toLowerCase()) &&
+        !knownLocalSeeded.has(s.slug.toLowerCase())
+    )
+    .map((s) =>
+      hasLocalFeatured && s.featured ? { ...s, featured: false } : s
+    );
+
+  if (missingLocal.length > 0) {
+    const mergedLocal = [...missingLocal, ...currentLocal];
+    await writeLocalJson("blog-posts.json", mergedLocal);
+    await writeLocalJson("blog-meta.json", {
+      seededSlugs: Array.from(
+        new Set([
+          ...Array.from(knownLocalSeeded),
+          ...seedRecords.map((s) => s.slug.toLowerCase())
+        ])
+      )
+    });
+    return { backend: "local-json", posts: mergedLocal };
+  }
+
   return {
     backend: "local-json",
-    posts: local.map((p) => normalizeBlogRecord(p))
+    posts: currentLocal
   };
 }
 

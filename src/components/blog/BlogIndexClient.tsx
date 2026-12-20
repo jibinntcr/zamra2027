@@ -68,6 +68,10 @@ export function BlogIndexClient({ posts }: { posts: IBlogPostRecord[] }) {
         >
           {CATEGORIES.map((cat) => {
             const active = activeCategory === cat;
+            const count =
+              cat === "All"
+                ? posts.length
+                : posts.filter((p) => p.category === cat).length;
             return (
               <button
                 key={cat}
@@ -75,13 +79,22 @@ export function BlogIndexClient({ posts }: { posts: IBlogPostRecord[] }) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveCategory(cat)}
-                className={`shrink-0 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                className={`shrink-0 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all inline-flex items-center gap-1.5 ${
                   active
                     ? "bg-zamra-gold text-[#121212] font-semibold shadow-gold"
                     : "bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-muted hover:text-zamra-text"
                 }`}
               >
-                {cat === "All" ? "All Articles" : cat}
+                <span>{cat === "All" ? "All Articles" : cat}</span>
+                <span
+                  className={`font-num text-[11px] px-1.5 py-0.5 rounded-full ${
+                    active
+                      ? "bg-black/15 text-[#121212]"
+                      : "bg-zamra-subtle text-zamra-muted"
+                  }`}
+                >
+                  {count}
+                </span>
               </button>
             );
           })}
