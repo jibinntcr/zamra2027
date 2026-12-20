@@ -20,6 +20,11 @@ import {
   type GalleryPhoto,
   type OccasionCategory
 } from "@/data/zamra-data";
+import {
+  SOCIAL_PLAN_SEED,
+  type SocialCampaignItem,
+  type SocialPostStatus
+} from "@/data/social-plan-seed";
 
 export type ActiveStorageBackend = "mongodb" | "vercel-blob" | "local-json";
 
@@ -27,7 +32,8 @@ const BLOB_KEYS = {
   enquiries: "db/enquiries.json",
   blogPosts: "db/blog-posts.json",
   blogMeta: "db/blog-meta.json",
-  gallery: "db/gallery-items.json"
+  gallery: "db/gallery-items.json",
+  socialPlan: "db/social-plan.json"
 } as const;
 
 function hasVercelBlobConfig(): boolean {
@@ -1175,5 +1181,88 @@ export async function deleteGalleryPhotoRecord(id: string): Promise<boolean> {
   }
 
   await writeLocalJson("gallery-items.json", next);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// Social Media Campaign Plan Repository (Persisted in Cloud / Local Store)
+// ---------------------------------------------------------------------------
+
+export async function listSocialPlanItems(): Promise<{
+  items: SocialCampaignItem[];
+  backend: ActiveStorageBackend;
+}> {
+  const blobRead = await readPrivateBlobJson<SocialCampaignItem[] | null>(
+    BLOB_KEYS.socialPlan,
+    null
+  );
+  if (blobRead.ok) {
+    if (!blobRead.value) {
+      await writePrivateBlobJson(BLOB_KEYS.socialPlan, SOCIAL_PLAN_SEED);
+      return { backend: "vercel-blob", items: SOCIAL_PLAN_SEED };
+    }
+    return { backend: "vercel-blob", items: blobRead.value };
+  }
+
+  const local = await readLocalJson<SocialCampaignItem[] | null>(
+    "social-plan.json",
+    null
+  );
+  if (!local) {
+    await writeLocalJson("social-plan.json", SOCIAL_PLAN_SEED);
+    return { backend: "local-json", items: SOCIAL_PLAN_SEED };
+  }
+  return { backend: "local-json", items: local };
+}
+
+export async function updateSocialPlanStatusRecord(
+  id: string,
+  status: SocialPostStatus
+): Promise<SocialCampaignItem | null> {
+  const { items, backend } = await listSocialPlanItems();
+  let updated: SocialCampaignItem | null = null;
+  const next = items.map((item) => {
+    if (item.id === id) {
+      updated = { ...item, status };
+      return updated;
+    }
+    return item;
+  });
+  if (!updated) return null;
+
+  if (backend === "vercel-blob") {
+    await writePrivateBlobJson(BLOB_KEYS.socialPlan, next);
+    return updated;
+  }
+  await writeLocalJson("social-plan.json", next);
+  return updated;
+}
+
+export async function createSocialPlanItemRecord(
+  input: Omit<SocialCampaignItem, "id">
+): Promise<SocialCampaignItem> {
+  const { items, backend } = await listSocialPlanItems();
+  const created: SocialCampaignItem = {
+    ...input,
+    id: `soc_custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
+  };
+  const next = [created, ...items];
+  if (backend === "vercel-blob") {
+    await writePrivateBlobJson(BLOB_KEYS.socialPlan, next);
+    return created;
+  }
+  await writeLocalJson("social-plan.json", next);
+  return created;
+}
+
+export async function deleteSocialPlanItemRecord(id: string): Promise<boolean> {
+  const { items, backend } = await listSocialPlanItems();
+  const next = items.filter((i) => i.id !== id);
+  if (next.length === items.length) return false;
+  if (backend === "vercel-blob") {
+    await writePrivateBlobJson(BLOB_KEYS.socialPlan, next);
+    return true;
+  }
+  await writeLocalJson("social-plan.json", next);
   return true;
 }

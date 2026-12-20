@@ -333,7 +333,7 @@ export function Navbar() {
     } catch {}
   }
 
-  if (pathname?.startsWith("/admin")) {
+  if (pathname?.startsWith("/zadmin")) {
     return null;
   }
 

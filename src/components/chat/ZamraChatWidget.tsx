@@ -36,7 +36,7 @@ export function ZamraChatWidget() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  if (pathname?.startsWith("/admin")) {
+  if (pathname?.startsWith("/zadmin")) {
     return null;
   }
 

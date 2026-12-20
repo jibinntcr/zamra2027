@@ -65,7 +65,7 @@ export function Footer() {
     };
   }, []);
 
-  if (pathname?.startsWith("/admin")) {
+  if (pathname?.startsWith("/zadmin")) {
     return null;
   }
 
@@ -193,6 +193,10 @@ export function Footer() {
         </a>
 
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium uppercase tracking-[0.12em] text-white/70">
+          <Link href="/venue" className="hover:text-zamra-gold-light">
+            The Venue
+          </Link>
+          <span className="text-white/20">&bull;</span>
           <Link href="/rooms" className="hover:text-zamra-gold-light">
             Green Rooms
           </Link>
@@ -200,10 +204,6 @@ export function Footer() {
           <Link href="/blog" className="hover:text-zamra-gold-light">
             Editorial
           </Link>
-          <span className="text-white/20">&bull;</span>
-          <a href="/brand" className="text-zamra-gold-light/90">
-            Brand
-          </a>
         </div>
 
         <div className="flex justify-center">
@@ -308,21 +308,6 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              <li className="pt-1 flex items-center gap-3 text-xs">
-                <a
-                  href="/brand"
-                  className="text-[#E8CF7A]/90 hover:text-[#F5DC84] transition-colors"
-                >
-                  Brand Guide
-                </a>
-                <span className="text-white/20">&bull;</span>
-                <Link
-                  href="/admin"
-                  className="text-white/45 hover:text-[#E8CF7A] transition-colors"
-                >
-                  Studio
-                </Link>
-              </li>
             </ul>
           </div>
 

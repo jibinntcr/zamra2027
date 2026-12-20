@@ -15,24 +15,43 @@ function getSessionSecret(): string {
   return crypto.createHash("sha256").update(fallbackSeed).digest("hex");
 }
 
+export function getExpectedAdminLoginId(): string {
+  const configured = process.env.ZAMRA_ADMIN_ID?.trim();
+  if (configured) return configured;
+  return "zamra.admin";
+}
+
 export function getExpectedAdminPasscode(): string {
   const configured = process.env.ZAMRA_ADMIN_PASSCODE?.trim();
   if (configured) return configured;
-  // Local preview convenience fallback only when env is unset
   return "Zamra@2027";
 }
 
-export function verifyPasscodeInput(candidate: string): boolean {
-  const expected = getExpectedAdminPasscode();
-  const a = Buffer.from(candidate.trim());
+function safeEqualStrings(candidate: string, expected: string): boolean {
+  const a = Buffer.from(candidate);
   const b = Buffer.from(expected);
   if (a.length !== b.length) return false;
   return crypto.timingSafeEqual(a, b);
 }
 
+export function verifyPasscodeInput(candidate: string): boolean {
+  return safeEqualStrings(candidate.trim(), getExpectedAdminPasscode());
+}
+
+export function verifyAdminCredentials(
+  loginIdCandidate: string,
+  passwordCandidate: string
+): boolean {
+  const normalizedInputId = loginIdCandidate.trim().toLowerCase();
+  const expectedId = getExpectedAdminLoginId().toLowerCase();
+  const idMatches = safeEqualStrings(normalizedInputId, expectedId);
+  const passMatches = verifyPasscodeInput(passwordCandidate);
+  return idMatches && passMatches;
+}
+
 export function createAdminSessionToken(): string {
   const exp = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
-  const payload = `admin.${exp}`;
+  const payload = `zadmin.${exp}`;
   const sig = crypto
     .createHmac("sha256", getSessionSecret())
     .update(payload)
@@ -45,7 +64,7 @@ export function verifyAdminSessionToken(token?: string | null): boolean {
   const parts = token.split(".");
   if (parts.length !== 3) return false;
   const [role, expRaw, sig] = parts;
-  if (role !== "admin") return false;
+  if (role !== "zadmin" && role !== "admin") return false;
   const exp = Number(expRaw);
   if (!Number.isFinite(exp) || exp < Math.floor(Date.now() / 1000)) {
     return false;
@@ -54,18 +73,22 @@ export function verifyAdminSessionToken(token?: string | null): boolean {
     .createHmac("sha256", getSessionSecret())
     .update(`${role}.${expRaw}`)
     .digest("hex");
-  const a = Buffer.from(sig);
-  const b = Buffer.from(expectedSig);
-  if (a.length !== b.length) return false;
-  return crypto.timingSafeEqual(a, b);
+  return safeEqualStrings(sig, expectedSig);
 }
 
 export function isRequestAdminAuthenticated(req: NextRequest): boolean {
   const cookieToken = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
   if (verifyAdminSessionToken(cookieToken)) return true;
 
+  const headerId = req.headers.get("x-zamra-admin-id");
   const headerKey = req.headers.get("x-zamra-admin-key");
-  if (headerKey && verifyPasscodeInput(headerKey)) return true;
+  if (
+    headerId &&
+    headerKey &&
+    verifyAdminCredentials(headerId, headerKey)
+  ) {
+    return true;
+  }
 
   return false;
 }

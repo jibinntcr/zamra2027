@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowRight, ArrowUpRight, Clock, PenSquare, Search } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock, Search } from "lucide-react";
 import type { BlogCategory, IBlogPostRecord } from "@/models/BlogPost";
 
 const CATEGORIES: Array<"All" | BlogCategory> = [
@@ -112,14 +112,6 @@ export function BlogIndexClient({ posts }: { posts: IBlogPostRecord[] }) {
               className="w-full pl-10 pr-4 py-2 rounded-full bg-zamra-surface border border-zamra-border text-sm text-zamra-text placeholder:text-zamra-muted focus:outline-none focus:border-zamra-gold"
             />
           </div>
-
-          <Link
-            href="/admin"
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-xs font-semibold text-zamra-text transition-colors shrink-0"
-          >
-            <PenSquare className="w-3.5 h-3.5 text-zamra-gold-deep" />
-            <span>Manage Blog</span>
-          </Link>
         </div>
       </div>
 

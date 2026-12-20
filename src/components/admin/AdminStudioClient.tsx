@@ -8,10 +8,13 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowUp,
+  BookOpen,
+  CalendarRange,
   CheckCircle2,
   Download,
   ExternalLink,
   Eye,
+  EyeOff,
   FileText,
   FolderOpen,
   Heading2,
@@ -34,11 +37,18 @@ import {
   Trash2,
   Type,
   Upload,
+  User,
   X
 } from "lucide-react";
+import { BrandGuideView } from "@/components/admin/BrandGuideView";
+import { SocialMediaPlanView } from "@/components/admin/SocialMediaPlanView";
 import { ArticleBodyRenderer } from "@/components/blog/ArticleBodyRenderer";
 import { WhatsAppIcon } from "@/components/SocialIcons";
 import { ZamraBrandLoader } from "@/components/ZamraBrandLoader";
+import type {
+  SocialCampaignItem,
+  SocialPostStatus
+} from "@/data/social-plan-seed";
 import {
   ZAMRA_BRAND,
   type GalleryPhoto,
@@ -429,26 +439,39 @@ function createDefaultBlogState(): BlogEditorState {
 
 export function AdminStudioClient({
   initialAuthenticated,
-  initialStorageLabel
+  initialStorageLabel,
+  adminId = "zamra.admin"
 }: {
   initialAuthenticated: boolean;
   initialStorageLabel: string;
+  adminId?: string;
 }) {
   const searchParams = useSearchParams();
 
-  // Auth
+  // Auth (Login ID + Password)
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
   const [storageLabel, setStorageLabel] = useState(initialStorageLabel);
+  const [currentAdminId, setCurrentAdminId] = useState(adminId);
+  const [loginId, setLoginId] = useState("");
   const [passcode, setPasscode] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState("");
 
   // Navigation
   const [activeSection, setActiveSection] = useState<
-    "overview" | "gallery" | "blog" | "enquiries"
+    | "overview"
+    | "enquiries"
+    | "social-plan"
+    | "brand-guide"
+    | "blog"
+    | "gallery"
   >("overview");
   const [loadingData, setLoadingData] = useState(false);
   const [toast, setToast] = useState("");
+
+  // Social Media Plan State
+  const [socialItems, setSocialItems] = useState<SocialCampaignItem[]>([]);
 
   // Gallery Photos State
   const [galleryItems, setGalleryItems] = useState<GalleryPhoto[]>([]);
@@ -509,21 +532,27 @@ export function AdminStudioClient({
   const loadWorkspaceData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [galRes, blogRes, enqRes] = await Promise.all([
+      const [galRes, blogRes, enqRes, socRes] = await Promise.all([
         fetch("/api/gallery"),
         fetch("/api/blog?all=1"),
-        fetch("/api/enquiries")
+        fetch("/api/enquiries"),
+        fetch("/api/admin/social-plan")
       ]);
 
-      if (blogRes.status === 401 || enqRes.status === 401) {
+      if (
+        blogRes.status === 401 ||
+        enqRes.status === 401 ||
+        socRes.status === 401
+      ) {
         setAuthenticated(false);
         return;
       }
 
-      const [galJson, blogJson, enqJson] = await Promise.all([
+      const [galJson, blogJson, enqJson, socJson] = await Promise.all([
         galRes.json(),
         blogRes.json(),
-        enqRes.json()
+        enqRes.json(),
+        socRes.json()
       ]);
 
       if (galJson.ok && Array.isArray(galJson.items)) {
@@ -534,6 +563,9 @@ export function AdminStudioClient({
       }
       if (enqJson.ok && Array.isArray(enqJson.enquiries)) {
         setEnquiries(enqJson.enquiries);
+      }
+      if (socJson.ok && Array.isArray(socJson.items)) {
+        setSocialItems(socJson.items);
       }
     } catch {
       // ignore transient errors
@@ -547,6 +579,21 @@ export function AdminStudioClient({
       loadWorkspaceData();
     }
   }, [authenticated, loadWorkspaceData]);
+
+  // Support deep link ?tab=social-plan | brand-guide | enquiries | blog | gallery
+  useEffect(() => {
+    const tab = searchParams?.get("tab");
+    if (
+      tab === "overview" ||
+      tab === "enquiries" ||
+      tab === "social-plan" ||
+      tab === "brand-guide" ||
+      tab === "blog" ||
+      tab === "gallery"
+    ) {
+      setActiveSection(tab);
+    }
+  }, [searchParams]);
 
   // Support deep link ?edit=<postId>
   useEffect(() => {
@@ -570,20 +617,66 @@ export function AdminStudioClient({
       const res = await fetch("/api/admin/session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ passcode })
+        body: JSON.stringify({ loginId: loginId.trim(), password: passcode })
       });
       const data = await res.json();
       if (res.ok && data.ok) {
         setAuthenticated(true);
+        if (data.adminId) setCurrentAdminId(data.adminId);
         if (data.storage?.label) setStorageLabel(data.storage.label);
         setPasscode("");
       } else {
-        setAuthError(data.error || "Incorrect password. Please try again.");
+        setAuthError(
+          data.error || "Invalid Login ID or Password. Please try again."
+        );
       }
     } catch {
       setAuthError("Could not connect. Please try again.");
     } finally {
       setAuthLoading(false);
+    }
+  }
+
+  async function handleSocialStatusChange(
+    id: string,
+    status: SocialPostStatus
+  ) {
+    const res = await fetch("/api/admin/social-plan", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, status })
+    });
+    if (res.ok) {
+      setSocialItems((prev) =>
+        prev.map((i) => (i.id === id ? { ...i, status } : i))
+      );
+      showToast("Social media campaign status saved!");
+    }
+  }
+
+  async function handleAddSocialPost(
+    payload: Omit<SocialCampaignItem, "id">
+  ) {
+    const res = await fetch("/api/admin/social-plan", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (res.ok && data.ok && data.item) {
+      setSocialItems((prev) => [data.item, ...prev]);
+      showToast("New campaign post saved to calendar!");
+    }
+  }
+
+  async function handleDeleteSocialPost(id: string) {
+    const res = await fetch(
+      `/api/admin/social-plan?id=${encodeURIComponent(id)}`,
+      { method: "DELETE" }
+    );
+    if (res.ok) {
+      setSocialItems((prev) => prev.filter((i) => i.id !== id));
+      showToast("Campaign post removed.");
     }
   }
 
@@ -1091,37 +1184,40 @@ export function AdminStudioClient({
   const chatbotLeadCount = enquiries.filter(
     (e) => e.source === "chat-engine"
   ).length;
+  const formEnquiryCount = enquiries.length - chatbotLeadCount;
   const compiledPreviewMarkdown = useMemo(
     () => visualBlocksToMarkdown(blogForm.blocks),
     [blogForm.blocks]
   );
 
   // -------------------------------------------------------------------------
-  // 1. Clean Standard Admin Sign-In Screen
+  // 1. Executive Private Sign-In Screen (/zadmin — Login ID + Password)
   // -------------------------------------------------------------------------
 
   if (!authenticated) {
     return (
-      <div className="min-h-screen bg-[#F3F4F6] text-[#111827] flex flex-col items-center justify-center p-4">
-        <div className="relative w-full max-w-md bg-white rounded-2xl border border-gray-200 shadow-lg overflow-hidden">
+      <div className="min-h-screen bg-[#11100E] zamra-jaali-pattern text-[#111827] flex flex-col items-center justify-center p-4">
+        <div className="relative w-full max-w-md bg-white rounded-3xl border border-[#C9A227]/45 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.85)] overflow-hidden">
           {authLoading ? (
             <ZamraBrandLoader
               variant="overlay"
-              statusText="Signing In to Website Manager..."
+              statusText="Signing In to Zamra Portal..."
             />
           ) : null}
-          <div className="bg-[#121212] text-white px-7 py-6 flex items-center gap-3.5">
+          <div className="bg-[#12110E] text-white px-7 py-6 border-b border-[#C9A227]/30 flex items-center gap-4">
             <Image
               src="/img/logo.png"
               alt="Zamra International"
               width={608}
               height={367}
-              className="h-10 w-auto object-contain"
+              className="h-11 w-auto object-contain"
             />
-            <div className="border-l border-white/15 pl-3.5">
-              <div className="text-sm font-semibold">Zamra Website Manager</div>
-              <div className="text-xs text-white/65">
-                Gallery, Blog &amp; Enquiries Login
+            <div className="border-l border-white/15 pl-4">
+              <div className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#F5DC84]">
+                Private Management Portal
+              </div>
+              <div className="font-display text-lg font-medium text-white">
+                Zamra Executive Studio
               </div>
             </div>
           </div>
@@ -1129,28 +1225,63 @@ export function AdminStudioClient({
           <form onSubmit={handleSignIn} className="p-7 space-y-5">
             <div className="space-y-1.5">
               <label
-                htmlFor="studio-passcode"
-                className="block text-sm font-semibold text-gray-800"
+                htmlFor="studio-login-id"
+                className="block text-xs font-bold uppercase tracking-[0.12em] text-gray-700"
               >
-                Admin Password
+                Login ID
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <User className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
-                  id="studio-passcode"
-                  type="password"
+                  id="studio-login-id"
+                  type="text"
                   required
                   autoFocus
-                  value={passcode}
-                  onChange={(e) => setPasscode(e.target.value)}
-                  placeholder="Enter your admin password"
+                  autoComplete="username"
+                  value={loginId}
+                  onChange={(e) => setLoginId(e.target.value)}
+                  placeholder="Enter admin Login ID"
                   className="w-full pl-10 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-sm text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227] focus:ring-2 focus:ring-[#C9A227]/20"
                 />
               </div>
             </div>
 
+            <div className="space-y-1.5">
+              <label
+                htmlFor="studio-passcode"
+                className="block text-xs font-bold uppercase tracking-[0.12em] text-gray-700"
+              >
+                Password
+              </label>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  id="studio-passcode"
+                  type={showPassword ? "text" : "password"}
+                  required
+                  autoComplete="current-password"
+                  value={passcode}
+                  onChange={(e) => setPasscode(e.target.value)}
+                  placeholder="Enter admin password"
+                  className="w-full pl-10 pr-11 py-3 rounded-xl bg-gray-50 border border-gray-300 text-sm text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227] focus:ring-2 focus:ring-[#C9A227]/20"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((p) => !p)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1"
+                >
+                  {showPassword ? (
+                    <EyeOff className="w-4 h-4" />
+                  ) : (
+                    <Eye className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+            </div>
+
             {authError ? (
-              <p className="text-xs text-red-600 font-medium bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+              <p className="text-xs text-red-700 font-medium bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5">
                 {authError}
               </p>
             ) : null}
@@ -1158,20 +1289,14 @@ export function AdminStudioClient({
             <button
               type="submit"
               disabled={authLoading}
-              className="w-full min-h-[48px] rounded-xl bg-[#121212] hover:bg-[#242424] text-white text-sm font-semibold transition-colors disabled:opacity-60"
+              className="w-full min-h-[48px] rounded-xl bg-gradient-to-b from-[#1E1C17] to-[#11100E] hover:from-[#2A2720] hover:to-[#181612] text-[#F5DC84] text-xs font-bold uppercase tracking-[0.16em] shadow-md transition-all disabled:opacity-60"
             >
-              {authLoading ? "Signing in..." : "Sign In to Dashboard"}
+              {authLoading ? "Verifying Credentials..." : "Sign In to Portal"}
             </button>
 
-            <div className="pt-2 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-              <span>Cloud Database Ready</span>
-              <Link
-                href="/"
-                className="font-semibold text-gray-700 hover:text-black inline-flex items-center gap-1"
-              >
-                <span>Back to Website</span>
-                <ExternalLink className="w-3 h-3" />
-              </Link>
+            <div className="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-500">
+              <span>Unlisted Private Access &bull; /zadmin</span>
+              <span>Kalamassery, Kochi</span>
             </div>
           </form>
         </div>
@@ -1180,7 +1305,7 @@ export function AdminStudioClient({
   }
 
   // -------------------------------------------------------------------------
-  // 2. Standard SaaS Sidebar + Clean Workspace Admin UI
+  // 2. Clean Professional Sidebar + Executive Workspace UI
   // -------------------------------------------------------------------------
 
   const navItems = [
@@ -1191,10 +1316,23 @@ export function AdminStudioClient({
       badge: ""
     },
     {
-      id: "gallery" as const,
-      label: "Gallery Photos",
-      icon: ImageIcon,
-      badge: String(galleryItems.length)
+      id: "enquiries" as const,
+      label: "Form & Chat Data",
+      icon: Inbox,
+      badge:
+        newEnquiryCount > 0 ? `${newEnquiryCount} new` : String(enquiries.length)
+    },
+    {
+      id: "social-plan" as const,
+      label: "Social Media Plan",
+      icon: CalendarRange,
+      badge: String(socialItems.length || 16)
+    },
+    {
+      id: "brand-guide" as const,
+      label: "Brand Guide",
+      icon: BookOpen,
+      badge: "2027"
     },
     {
       id: "blog" as const,
@@ -1203,10 +1341,10 @@ export function AdminStudioClient({
       badge: String(posts.length)
     },
     {
-      id: "enquiries" as const,
-      label: "Customer Enquiries",
-      icon: Inbox,
-      badge: newEnquiryCount > 0 ? `${newEnquiryCount} new` : String(enquiries.length)
+      id: "gallery" as const,
+      label: "Gallery Photos",
+      icon: ImageIcon,
+      badge: String(galleryItems.length)
     }
   ];
 
@@ -1270,9 +1408,15 @@ export function AdminStudioClient({
         </nav>
 
         <div className="p-4 border-t border-white/10 space-y-2.5">
-          <div className="px-3 py-2 rounded-xl bg-white/[0.05] text-[11px] text-white/70 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-            <span className="truncate">{storageLabel}</span>
+          <div className="px-3 py-2 rounded-xl bg-white/[0.05] text-[11px] text-white/75 space-y-1">
+            <div className="flex items-center gap-2 font-semibold text-[#F5DC84]">
+              <User className="w-3 h-3 shrink-0" />
+              <span className="truncate">{currentAdminId}</span>
+            </div>
+            <div className="flex items-center gap-2 text-white/60">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+              <span className="truncate">{storageLabel}</span>
+            </div>
           </div>
 
           <Link
@@ -1310,11 +1454,16 @@ export function AdminStudioClient({
               />
             </div>
             <h1 className="text-base sm:text-lg font-bold text-gray-900">
-              {activeSection === "overview" && "Dashboard Home"}
+              {activeSection === "overview" && "Executive Dashboard"}
+              {activeSection === "enquiries" &&
+                "Submitted Contact Form & Chatbot User Data"}
+              {activeSection === "social-plan" &&
+                "Zamra Social Media Strategy & Calendar"}
+              {activeSection === "brand-guide" &&
+                "Zamra International Brand Guidelines"}
               {activeSection === "gallery" && "Gallery Photos"}
               {activeSection === "blog" &&
                 (blogEditorOpen ? "Blog Post Editor" : "Blog Posts")}
-              {activeSection === "enquiries" && "Customer Enquiries"}
             </h1>
           </div>
 
@@ -1447,50 +1596,12 @@ export function AdminStudioClient({
                 </div>
               </div>
 
-              {/* 4 Clean Summary Cards */}
+              {/* 4 Clean Summary Cards: Form Data, Chat User Info, Blog, Gallery */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <button
                   type="button"
-                  onClick={() => setActiveSection("gallery")}
-                  className="text-left bg-white hover:border-[#C9A227] rounded-2xl border border-gray-200 p-5 shadow-sm transition-all"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#8A6D12] flex items-center justify-center mb-3">
-                    <ImageIcon className="w-5 h-5" />
-                  </div>
-                  <div className="font-num text-3xl font-bold text-gray-900">
-                    {galleryItems.length}
-                  </div>
-                  <div className="text-sm font-semibold text-gray-800 mt-0.5">
-                    Gallery Photos
-                  </div>
-                  <div className="text-xs text-gray-500 mt-1">
-                    Click to upload or edit photos &rarr;
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveSection("blog")}
-                  className="text-left bg-white hover:border-[#C9A227] rounded-2xl border border-gray-200 p-5 shadow-sm transition-all"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-3">
-                    <PenSquare className="w-5 h-5" />
-                  </div>
-                  <div className="font-num text-3xl font-bold text-gray-900">
-                    {posts.length}
-                  </div>
-                  <div className="text-sm font-semibold text-gray-800 mt-0.5">
-                    Blog Posts
-                  </div>
-                  <div className="text-xs text-gray-500 mt-1">
-                    Click to write or edit articles &rarr;
-                  </div>
-                </button>
-
-                <button
-                  type="button"
                   onClick={() => {
-                    setEnquirySourceFilter("all");
+                    setEnquirySourceFilter("contact-form");
                     setActiveSection("enquiries");
                   }}
                   className="text-left bg-white hover:border-[#C9A227] rounded-2xl border border-gray-200 p-5 shadow-sm transition-all"
@@ -1499,15 +1610,13 @@ export function AdminStudioClient({
                     <Inbox className="w-5 h-5" />
                   </div>
                   <div className="font-num text-3xl font-bold text-gray-900">
-                    {enquiries.length}
+                    {formEnquiryCount}
                   </div>
                   <div className="text-sm font-semibold text-gray-800 mt-0.5">
-                    Customer Enquiries
+                    Submitted Form Data
                   </div>
                   <div className="text-xs text-emerald-700 font-medium mt-1">
-                    {newEnquiryCount > 0
-                      ? `${newEnquiryCount} new waiting for reply →`
-                      : "View booking requests →"}
+                    Contact page enquiries saved &rarr;
                   </div>
                 </button>
 
@@ -1526,11 +1635,100 @@ export function AdminStudioClient({
                     {chatbotLeadCount}
                   </div>
                   <div className="text-sm font-semibold text-gray-800 mt-0.5">
-                    Chatbot Leads
+                    Chat User Info
                   </div>
                   <div className="text-xs text-gray-500 mt-1">
                     Names &amp; numbers from live chat &rarr;
                   </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveSection("blog")}
+                  className="text-left bg-white hover:border-[#C9A227] rounded-2xl border border-gray-200 p-5 shadow-sm transition-all"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-3">
+                    <PenSquare className="w-5 h-5" />
+                  </div>
+                  <div className="font-num text-3xl font-bold text-gray-900">
+                    {posts.length}
+                  </div>
+                  <div className="text-sm font-semibold text-gray-800 mt-0.5">
+                    Blog Posts
+                  </div>
+                  <div className="text-xs text-gray-500 mt-1">
+                    Write or edit SEO articles &rarr;
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveSection("gallery")}
+                  className="text-left bg-white hover:border-[#C9A227] rounded-2xl border border-gray-200 p-5 shadow-sm transition-all"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#8A6D12] flex items-center justify-center mb-3">
+                    <ImageIcon className="w-5 h-5" />
+                  </div>
+                  <div className="font-num text-3xl font-bold text-gray-900">
+                    {galleryItems.length}
+                  </div>
+                  <div className="text-sm font-semibold text-gray-800 mt-0.5">
+                    Gallery Photos
+                  </div>
+                  <div className="text-xs text-gray-500 mt-1">
+                    Upload or manage photos &rarr;
+                  </div>
+                </button>
+              </div>
+
+              {/* 2 Executive Feature Cards: Social Media Plan + Designed Brand Guide */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <button
+                  type="button"
+                  onClick={() => setActiveSection("social-plan")}
+                  className="text-left rounded-2xl bg-[#11100E] zamra-jaali-pattern text-white border border-[#C9A227]/45 p-6 shadow-md hover:border-[#F5DC84] transition-all space-y-2.5"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F5DC84]">
+                      <CalendarRange className="w-4 h-4" />
+                      <span>Marketing &amp; Growth</span>
+                    </span>
+                    <span className="font-num text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-[#F5DC84]">
+                      {socialItems.length || 16} Campaign Posts
+                    </span>
+                  </div>
+                  <h3 className="font-display text-2xl font-medium">
+                    Zamra Social Media Plan
+                  </h3>
+                  <p className="text-xs text-white/70 leading-relaxed">
+                    4 content pillars, Instagram/Facebook/LinkedIn cadence,
+                    monthly KPIs, and a 30-day execution calendar with 1-click
+                    copy captions &amp; status tracking.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveSection("brand-guide")}
+                  className="text-left rounded-2xl bg-[#F8F5EF] border border-[#C9A227]/45 p-6 shadow-sm hover:border-[#8A6B10] transition-all space-y-2.5"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8A6B10]">
+                      <BookOpen className="w-4 h-4" />
+                      <span>Official Identity System</span>
+                    </span>
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-[#E2DBD0] text-[#171614]">
+                      Edition 2027 + PDF
+                    </span>
+                  </div>
+                  <h3 className="font-display text-2xl font-medium text-[#171614]">
+                    Designed Brand Guidelines
+                  </h3>
+                  <p className="text-xs text-[#5A564F] leading-relaxed">
+                    Interactive 24K gold &amp; alabaster colour swatches,
+                    typography specimens, logo clear-space rules, factual
+                    guardrails, and 6 campaign poster specimens.
+                  </p>
                 </button>
               </div>
 
@@ -2415,16 +2613,17 @@ export function AdminStudioClient({
                   <div className="flex flex-wrap items-center gap-1.5">
                     {(
                       [
-                        { id: "all", label: `All Leads (${enquiries.length})` },
+                        {
+                          id: "all",
+                          label: `All Saved Records (${enquiries.length})`
+                        },
                         {
                           id: "contact-form",
-                          label: `Contact Form (${
-                            enquiries.length - chatbotLeadCount
-                          })`
+                          label: `Submitted Form Data (${formEnquiryCount})`
                         },
                         {
                           id: "chat-engine",
-                          label: `Chatbot Leads (${chatbotLeadCount})`
+                          label: `Chat User Info (${chatbotLeadCount})`
                         }
                       ] as const
                     ).map((src) => (
@@ -2524,10 +2723,20 @@ export function AdminStudioClient({
                             <span className="font-num font-bold text-gray-800 bg-gray-100 px-2.5 py-0.5 rounded-md">
                               {enq.reference}
                             </span>
-                            <span className="px-2 py-0.5 rounded-md bg-amber-50 text-[#8A6D12] font-medium">
+                            <span
+                              className={`px-2 py-0.5 rounded-md font-medium ${
+                                enq.source === "chat-engine"
+                                  ? "bg-purple-50 text-purple-700"
+                                  : "bg-amber-50 text-[#8A6D12]"
+                              }`}
+                            >
                               {enq.source === "chat-engine"
-                                ? "From Chatbot"
-                                : "Contact Form"}
+                                ? `Chat User Info (${
+                                    enq.language === "ml"
+                                      ? "മലയാളം"
+                                      : "English"
+                                  })`
+                                : "Submitted Contact Form"}
                             </span>
                             <span className="text-gray-400 font-num">
                               {formatDateTime(enq.createdAt)}
@@ -2626,6 +2835,23 @@ export function AdminStudioClient({
               )}
             </div>
           ) : null}
+
+          {/* =============================================================== */}
+          {/* SECTION 5: SOCIAL MEDIA STRATEGY & 30-DAY CONTENT CALENDAR      */}
+          {/* =============================================================== */}
+          {activeSection === "social-plan" ? (
+            <SocialMediaPlanView
+              items={socialItems}
+              onStatusChange={handleSocialStatusChange}
+              onAddPost={handleAddSocialPost}
+              onDeletePost={handleDeleteSocialPost}
+            />
+          ) : null}
+
+          {/* =============================================================== */}
+          {/* SECTION 6: DESIGNED BRAND GUIDELINES & POSTER SPECIMENS         */}
+          {/* =============================================================== */}
+          {activeSection === "brand-guide" ? <BrandGuideView /> : null}
         </div>
       </div>
 

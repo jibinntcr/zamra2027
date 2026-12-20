@@ -16,8 +16,7 @@ const publicPages: Array<{
   { path: "/gallery", priority: 0.85, changeFrequency: "weekly", lastModified: "2026-12-20" },
   { path: "/contact", priority: 0.85, changeFrequency: "monthly", lastModified: "2026-12-20" },
   { path: "/rooms", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-20" },
-  { path: "/blog", priority: 0.75, changeFrequency: "weekly", lastModified: "2026-12-20" },
-  { path: "/brand", priority: 0.5, changeFrequency: "yearly", lastModified: "2026-12-20" }
+  { path: "/blog", priority: 0.75, changeFrequency: "weekly", lastModified: "2026-12-20" }
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

@@ -194,7 +194,7 @@ function FloatingTabIcon({
 export function MobileBottomNav() {
   const pathname = usePathname() || "/";
 
-  if (pathname.startsWith("/admin")) {
+  if (pathname.startsWith("/zadmin")) {
     return null;
   }
 

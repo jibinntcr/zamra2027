@@ -9,8 +9,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Calendar,
-  Clock,
-  PenSquare
+  Clock
 } from "lucide-react";
 import { ArticleBodyRenderer } from "@/components/blog/ArticleBodyRenderer";
 import { ArticleShareBar } from "@/components/blog/ArticleShareBar";
@@ -136,16 +135,6 @@ export default async function BlogArticlePage(context: {
               <span>/</span>
               <span className="text-zamra-gold-light">{post.category}</span>
             </nav>
-
-            {isAdmin ? (
-              <Link
-                href={`/admin?edit=${encodeURIComponent(post.id)}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-zamra-gold/45 text-xs font-semibold text-zamra-gold-light transition-colors"
-              >
-                <PenSquare className="w-3.5 h-3.5" />
-                <span>Edit in Studio</span>
-              </Link>
-            ) : null}
           </div>
 
           {!post.published ? (

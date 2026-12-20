@@ -43,8 +43,8 @@ function getContextualStatusText(pathname: string): string {
   if (pathname.startsWith("/contact")) {
     return "Opening Enquiries & Directions";
   }
-  if (pathname.startsWith("/admin")) {
-    return "Opening Zamra Website Manager";
+  if (pathname.startsWith("/zadmin")) {
+    return "Opening Zamra Executive Portal";
   }
   return "Kalamassery • Kochi";
 }

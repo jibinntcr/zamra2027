@@ -4,8 +4,9 @@ import {
   ADMIN_COOKIE_NAME,
   createAdminSessionToken,
   getAdminCookieOptions,
+  getExpectedAdminLoginId,
   isRequestAdminAuthenticated,
-  verifyPasscodeInput
+  verifyAdminCredentials
 } from "@/lib/admin-auth";
 import { getBackendStorageInfo } from "@/lib/backend-store";
 
@@ -15,6 +16,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({
     ok: true,
     authenticated,
+    adminId: authenticated ? getExpectedAdminLoginId() : undefined,
     storage
   });
 }
@@ -22,14 +24,15 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const passcode = String(body.passcode ?? "").trim();
+    const loginId = String(body.loginId ?? "").trim();
+    const password = String(body.password ?? body.passcode ?? "").trim();
 
-    if (!passcode || !verifyPasscodeInput(passcode)) {
-      metric("admin.login", 1, { outcome: "invalid_passcode" });
+    if (!loginId || !password || !verifyAdminCredentials(loginId, password)) {
+      metric("admin.login", 1, { outcome: "invalid_credentials" });
       return NextResponse.json(
         {
           ok: false,
-          error: "Incorrect Studio passcode. Please verify and try again."
+          error: "Invalid Login ID or Password. Please verify and try again."
         },
         { status: 401 }
       );
@@ -40,6 +43,7 @@ export async function POST(req: NextRequest) {
     const res = NextResponse.json({
       ok: true,
       authenticated: true,
+      adminId: getExpectedAdminLoginId(),
       storage
     });
     res.cookies.set(ADMIN_COOKIE_NAME, token, getAdminCookieOptions(req));
