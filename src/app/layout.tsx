@@ -1,10 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Inter,
-  Noto_Sans_Malayalam,
-  Playfair_Display,
-  Plus_Jakarta_Sans
-} from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
@@ -15,31 +10,43 @@ import { ZamraChatWidget } from "@/components/chat/ZamraChatWidget";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 import { homeMetadata, homeTitle, siteUrl } from "@/lib/seo";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const inter = localFont({
+  src: "../fonts/inter-latin.woff2",
+  weight: "400 700",
+  style: "normal",
   display: "swap",
   variable: "--font-inter"
 });
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+const playfair = localFont({
+  src: [
+    {
+      path: "../fonts/playfair-latin.woff2",
+      weight: "400 700",
+      style: "normal"
+    },
+    {
+      path: "../fonts/playfair-italic-latin.woff2",
+      weight: "400 700",
+      style: "italic"
+    }
+  ],
   display: "swap",
   variable: "--font-playfair"
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+const jakarta = localFont({
+  src: "../fonts/plus-jakarta-latin.woff2",
+  weight: "500 700",
+  style: "normal",
   display: "swap",
   variable: "--font-jakarta"
 });
 
-const malayalam = Noto_Sans_Malayalam({
-  subsets: ["malayalam"],
-  weight: ["400", "500", "600"],
+const malayalam = localFont({
+  src: "../fonts/noto-malayalam.woff2",
+  weight: "400 600",
+  style: "normal",
   display: "swap",
   preload: false,
   variable: "--font-malayalam"
