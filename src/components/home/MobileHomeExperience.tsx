@@ -564,23 +564,33 @@ export function MobileHomeExperience() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <Link
-              href={enquireHref}
-              className="zamra-enquire-btn flex-1 min-h-[46px] inline-flex items-center justify-center gap-1.5 px-4 rounded-full text-[#11100E] text-xs font-bold uppercase tracking-[0.12em] shadow-[0_8px_20px_rgba(201,162,39,0.35),inset_0_1.5px_1px_rgba(255,255,255,0.65)] active:scale-95 transition-transform"
+          <div className="flex items-center gap-2">
+            <a
+              href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
+              aria-label={`Call ${ZAMRA_BRAND.contact.phonePrimary}`}
+              className="zamra-enquire-btn flex-1 min-h-[46px] inline-flex items-center justify-center gap-1.5 px-3.5 rounded-full text-[#11100E] text-xs font-bold uppercase tracking-[0.12em] shadow-[0_8px_20px_rgba(201,162,39,0.35),inset_0_1.5px_1px_rgba(255,255,255,0.65)] active:scale-95 transition-transform"
             >
-              <span className="relative z-10">Check Availability</span>
-              <ArrowUpRight className="w-3.5 h-3.5 relative z-10" />
-            </Link>
+              <Phone className="w-3.5 h-3.5 relative z-10 stroke-[2.2]" />
+              <span className="relative z-10">Call Desk</span>
+            </a>
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Enquire on WhatsApp"
-              className="w-[46px] h-[46px] rounded-full bg-[#1E8E4B] text-white inline-flex items-center justify-center shrink-0 shadow-[0_8px_18px_rgba(30,142,75,0.38),inset_0_1.5px_1px_rgba(255,255,255,0.45)] active:scale-90 transition-transform"
+              className="flex-1 min-h-[46px] rounded-full bg-[#1E8E4B] text-white text-xs font-bold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-1.5 px-3.5 shadow-[0_8px_18px_rgba(30,142,75,0.38),inset_0_1.5px_1px_rgba(255,255,255,0.45)] active:scale-95 transition-transform"
             >
-              <WhatsAppIcon className="w-5 h-5" />
+              <WhatsAppIcon className="w-4 h-4" />
+              <span>WhatsApp</span>
             </a>
+            <Link
+              href={enquireHref}
+              aria-label="Open Contact & Enquiry Page"
+              title="Contact & Enquiry Form"
+              className="w-[46px] h-[46px] rounded-full bg-white/[0.1] border border-white/25 text-[#F5DC84] inline-flex items-center justify-center shrink-0 active:scale-90 transition-transform"
+            >
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
