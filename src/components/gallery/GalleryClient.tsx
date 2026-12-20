@@ -37,6 +37,11 @@ export function GalleryClient({
   const [lightboxImgLoaded, setLightboxImgLoaded] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
+  useEffect(() => {
+    setFilter(validInitial);
+    setLightboxIndex(null);
+  }, [validInitial]);
+
   const visibleItems =
     filter === "all" ? items : items.filter((i) => i.category === filter);
 
