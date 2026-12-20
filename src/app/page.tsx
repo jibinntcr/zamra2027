@@ -4,11 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   MapPin,
   Navigation
 } from "lucide-react";
+import { CelebrationFlowCanvas } from "@/components/home/CelebrationFlowCanvas";
 import { CelebrativeHero } from "@/components/home/CelebrativeHero";
+import { FourSpacesShowcase } from "@/components/home/FourSpacesShowcase";
 import { InteractiveOverviewSection } from "@/components/home/InteractiveOverviewSection";
 import { MobileHomeExperience } from "@/components/home/MobileHomeExperience";
 import { SignatureMarqueeFrieze } from "@/components/home/SignatureMarqueeFrieze";
@@ -16,54 +17,6 @@ import { SpaceFinderConcierge } from "@/components/home/SpaceFinderConcierge";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 export const metadata = homeMetadata;
-
-const ARCHITECTURAL_VENUES = [
-  {
-    numeral: "01",
-    name: "Main Convention Hall",
-    badge: "Up to 3,500 Seated",
-    caption:
-      "100% pillarless auditorium with elevated stage & twin HD LED walls.",
-    image: "/img/celebrations/royal-gold-stage.webp",
-    shapeClass: "zamra-arch-portal",
-    staggerClass: "lg:mt-0",
-    href: "/venue#main-hall"
-  },
-  {
-    numeral: "02",
-    name: "Banquet & Dining Hall",
-    badge: "~800 / Sitting",
-    caption:
-      "Step-free dining pavilion on the exact same ground floor.",
-    image: "/img/celebrations/chandelier-gala-banquet.webp",
-    objectPosition: "50% 62%",
-    shapeClass: "zamra-couture-leaf-alt",
-    staggerClass: "lg:mt-12",
-    href: "/venue#dining-hall"
-  },
-  {
-    numeral: "03",
-    name: "Pillarless Exhibition & Expo Floor",
-    badge: "5,000+ Visitors*",
-    caption:
-      "Column-free indoor floor with ground-level loading & full backup.",
-    image: "/img/webp/carousel-2.webp",
-    shapeClass: "zamra-arch-portal",
-    staggerClass: "lg:mt-2",
-    href: "/venue#exhibition-hall"
-  },
-  {
-    numeral: "04",
-    name: "The Mini Hall",
-    badge: "~150–250 Seated*",
-    caption:
-      "Intimate air-conditioned wing for engagements, family events & meetings.",
-    image: "/img/zamra-stages/sage-gold-lantern-arches.webp",
-    shapeClass: "zamra-couture-leaf",
-    staggerClass: "lg:mt-14",
-    href: "/venue#mini-hall"
-  }
-] as const;
 
 const PROXIMITY_PILLARS = [
   {
@@ -104,113 +57,11 @@ export default function HomePage() {
 
       {/* DESKTOP & TABLET (>= md): Human-Art-Directed Luxury Architectural Monograph */}
       <div className="hidden md:block bg-zamra-bg text-zamra-text transition-colors">
-        {/* CHAPTER II: Clean Antigravity-Inspired Interactive Particle Overview & 4-Pillar Showcase */}
-        <InteractiveOverviewSection />
-
-        {/* CHAPTER III: Staggered Editorial Quartet — Alternating Arch & Couture Silhouettes on Open Canvas */}
-        <section
-          aria-labelledby="zamra-spaces-portraits-heading"
-          className="py-24 lg:py-32 bg-zamra-surface border-b border-zamra-border"
-        >
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-14">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div className="space-y-3 max-w-2xl">
-                <div className="flex items-center gap-3">
-                  <span className="h-[1px] w-8 bg-zamra-gold shrink-0" />
-                  <span className="zamra-eyebrow text-zamra-gold-deep">
-                    Our Four Spaces
-                  </span>
-                </div>
-                <h2
-                  id="zamra-spaces-portraits-heading"
-                  className="font-display text-4xl lg:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
-                >
-                  Spaces shaped around{" "}
-                  <span className="italic font-normal text-zamra-gold-deep">
-                    your occasion.
-                  </span>
-                </h2>
-              </div>
-
-              <div className="flex items-center gap-6">
-                <Link
-                  href="/venue"
-                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-zamra-gold-deep hover:text-zamra-text transition-colors"
-                >
-                  <span>All Halls &amp; Capacities</span>
-                </Link>
-                <Link
-                  href="/gallery"
-                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-zamra-text hover:text-zamra-gold-deep transition-colors"
-                >
-                  <span>Full Gallery</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-zamra-gold-deep" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Staggered 4-Column Architectural Silhouettes with Open Monograph Captions */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-7 lg:gap-8 items-start">
-              {ARCHITECTURAL_VENUES.map((venue) => (
-                <Link
-                  key={venue.name}
-                  href={venue.href}
-                  className={`group block space-y-4 ${venue.staggerClass}`}
-                >
-                  {/* Top Editorial Figure Number & Capacity Tag */}
-                  <div className="flex items-center justify-between gap-2 px-1">
-                    <span className="font-display italic text-2xl text-zamra-gold-deep leading-none">
-                      {venue.numeral}
-                    </span>
-                    <span className="font-num text-[10.5px] font-semibold uppercase tracking-[0.13em] text-zamra-muted">
-                      {venue.badge}
-                    </span>
-                  </div>
-
-                  {/* Sculpted Non-Boxy Photo Silhouette + Offset Brass Contour */}
-                  <div className="relative pr-2 pb-2">
-                    <div
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute top-2 left-2 right-0 bottom-0 ${venue.shapeClass} border border-[#C9A227]/40 group-hover:border-[#C9A227] transition-colors duration-500`}
-                    />
-                    <div
-                      className={`relative aspect-[3/3.85] ${venue.shapeClass} overflow-hidden bg-[#11100E] shadow-[0_18px_42px_-14px_rgba(17,16,14,0.22)] group-hover:shadow-[0_26px_54px_-14px_rgba(17,16,14,0.3)] transition-shadow duration-500`}
-                    >
-                      <Image
-                        src={venue.image}
-                        alt={venue.name}
-                        fill
-                        quality={95}
-                        sizes="(max-width: 1024px) 46vw, 24vw"
-                        style={
-                          "objectPosition" in venue && venue.objectPosition
-                            ? { objectPosition: venue.objectPosition }
-                            : undefined
-                        }
-                        className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                      />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-60 group-hover:opacity-35 transition-opacity" />
-                    </div>
-                  </div>
-
-                  {/* Open Book-Style Editorial Typography Below Image */}
-                  <div className="px-1 space-y-1.5 pt-0.5">
-                    <h3 className="font-display text-2xl font-medium leading-snug text-zamra-text group-hover:text-zamra-gold-deep transition-colors">
-                      {venue.name}
-                    </h3>
-                    <p className="text-xs text-zamra-muted leading-relaxed">
-                      {venue.caption}
-                    </p>
-                    <span className="pt-1 inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-zamra-gold-deep">
-                      <span>Explore Space</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* CHAPTERS II & III: Seamless Continuous Top-to-Bottom 24K Gold Celebration Cascade Across Overview & Our Four Spaces */}
+        <CelebrationFlowCanvas>
+          <InteractiveOverviewSection />
+          <FourSpacesShowcase />
+        </CelebrationFlowCanvas>
 
         {/* CHAPTER IV: Simple Hall Guide, Direct Office Call/WhatsApp & Inline Date Registration */}
         <SpaceFinderConcierge />

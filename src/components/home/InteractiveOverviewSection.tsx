@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -14,6 +14,7 @@ import {
   Sparkles,
   type LucideIcon
 } from "lucide-react";
+import { emitCelebrationPulse } from "@/components/home/CelebrationFlowCanvas";
 
 interface OverviewPillar {
   id: string;
@@ -118,450 +119,21 @@ const OVERVIEW_PILLARS: readonly OverviewPillar[] = [
   }
 ] as const;
 
-type ParticleKind = "petal" | "star" | "gem";
-
-interface CelebrationParticle {
-  kind: ParticleKind;
-  homeX: number;
-  homeY: number;
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  angle: number;
-  spin: number;
-  size: number;
-  width: number;
-  colorIdx: number;
-  alpha: number;
-  phase: number;
-}
-
-// Pure, gleaming 24K Celebration Gold, Sunlit Champagne & Warm Marigold Gold (rich jewel tones, zero muddy discs)
-const LIGHT_PALETTE = [
-  "206, 158, 24", // Signature Zamra 24K Gold
-  "224, 168, 28", // Warm Celebration Marigold Gold
-  "190, 138, 16", // Burnished Royal Gold
-  "234, 184, 48", // Sunlit Champagne Gold
-  "176, 122, 14" // Deep Heritage Gold
-];
-
-const DARK_PALETTE = [
-  "248, 216, 114", // Radiant Chandelier Gold
-  "230, 186, 62", // 24K Zamra Gold
-  "255, 232, 152", // Champagne Starlight
-  "220, 158, 38", // Warm Lantern Amber
-  "240, 198, 86" // Luminous Brass
-];
-
 export function InteractiveOverviewSection() {
   const [activeId, setActiveId] = useState<string>(OVERVIEW_PILLARS[0].id);
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const pointerRef = useRef<{
-    x: number;
-    y: number;
-    vx: number;
-    vy: number;
-    active: boolean;
-    pulseX: number;
-    pulseY: number;
-    pulseRadius: number;
-    pulseStrength: number;
-  }>({
-    x: -9999,
-    y: -9999,
-    vx: 0,
-    vy: 0,
-    active: false,
-    pulseX: 0,
-    pulseY: 0,
-    pulseRadius: 0,
-    pulseStrength: 0
-  });
 
   const activePillar =
     OVERVIEW_PILLARS.find((p) => p.id === activeId) ?? OVERVIEW_PILLARS[0];
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const section = sectionRef.current;
-    if (!canvas || !section) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let particles: CelebrationParticle[] = [];
-    let rafId = 0;
-    let isVisible = true;
-    let tick = 0;
-
-    function drawFourPointStar(c: CanvasRenderingContext2D, outerR: number) {
-      const innerR = outerR * 0.24;
-      c.beginPath();
-      c.moveTo(0, -outerR);
-      c.quadraticCurveTo(innerR * 0.4, -innerR * 0.4, outerR, 0);
-      c.quadraticCurveTo(innerR * 0.4, innerR * 0.4, 0, outerR);
-      c.quadraticCurveTo(-innerR * 0.4, innerR * 0.4, -outerR, 0);
-      c.quadraticCurveTo(-innerR * 0.4, -innerR * 0.4, 0, -outerR);
-      c.closePath();
-    }
-
-    function drawGoldPetal(
-      c: CanvasRenderingContext2D,
-      len: number,
-      w: number
-    ) {
-      const halfL = len * 0.5;
-      c.beginPath();
-      c.moveTo(-halfL, 0);
-      c.quadraticCurveTo(0, -w, halfL, 0);
-      c.quadraticCurveTo(0, w, -halfL, 0);
-      c.closePath();
-    }
-
-    function buildParticles() {
-      const rect = section!.getBoundingClientRect();
-      width = Math.max(1, Math.floor(rect.width));
-      height = Math.max(1, Math.floor(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      canvas!.width = Math.floor(width * dpr);
-      canvas!.height = Math.floor(height * dpr);
-      canvas!.style.width = `${width}px`;
-      canvas!.style.height = `${height}px`;
-      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const spacing = width < 1024 ? 66 : 58;
-      const cols = Math.ceil(width / spacing);
-      const rows = Math.ceil(height / spacing);
-      const next: CelebrationParticle[] = [];
-
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const hx = (c + 0.5) * spacing + (Math.random() - 0.5) * 30;
-          const hy = (r + 0.5) * spacing + (Math.random() - 0.5) * 30;
-
-          // Keep the core headline + subtitle reading box 100% clean so zero particles cross letters
-          const nx = hx / width - 0.5;
-          const ny = hy / height - 0.22;
-          const inHeadlineCore = Math.abs(nx) < 0.28 && Math.abs(ny) < 0.15;
-          if (inHeadlineCore) continue;
-
-          const baseAngle =
-            Math.atan2(ny, nx) + Math.PI * 0.5 + (Math.random() - 0.5) * 0.4;
-
-          const roll = Math.random();
-          const kind: ParticleKind =
-            roll < 0.56 ? "petal" : roll < 0.82 ? "star" : "gem";
-
-          const size =
-            kind === "petal"
-              ? 8.2 + Math.random() * 5.2
-              : kind === "star"
-              ? 5.0 + Math.random() * 3.2
-              : 2.2 + Math.random() * 1.4;
-
-          next.push({
-            kind,
-            homeX: hx,
-            homeY: hy,
-            x: hx,
-            y: hy,
-            vx: 0,
-            vy: 0,
-            angle: baseAngle,
-            spin: (Math.random() - 0.5) * 0.007,
-            size,
-            width: 2.1 + Math.random() * 1.25,
-            colorIdx: Math.floor(Math.random() * LIGHT_PALETTE.length),
-            // Solid, jewel-like low-transparency opacity (0.85 to 1.0)
-            alpha: 0.85 + Math.random() * 0.15,
-            phase: Math.random() * Math.PI * 2
-          });
-        }
-      }
-      particles = next;
-    }
-
-    function renderFrame() {
-      ctx!.clearRect(0, 0, width, height);
-      const isDark = document.documentElement.classList.contains("dark");
-      const palette = isDark ? DARK_PALETTE : LIGHT_PALETTE;
-      const ptr = pointerRef.current;
-      tick += 0.016;
-
-      if (ptr.pulseStrength > 0.01) {
-        ptr.pulseRadius += 10;
-        ptr.pulseStrength *= 0.93;
-      } else {
-        ptr.pulseStrength = 0;
-      }
-
-      // Warm chandelier spotlight aura following cursor
-      if (ptr.active && !reducedMotion) {
-        const grad = ctx!.createRadialGradient(
-          ptr.x,
-          ptr.y,
-          0,
-          ptr.x,
-          ptr.y,
-          230
-        );
-        grad.addColorStop(
-          0,
-          isDark ? "rgba(245, 212, 110, 0.16)" : "rgba(201, 162, 39, 0.16)"
-        );
-        grad.addColorStop(
-          0.5,
-          isDark ? "rgba(201, 162, 39, 0.06)" : "rgba(201, 162, 39, 0.06)"
-        );
-        grad.addColorStop(1, "rgba(201, 162, 39, 0)");
-        ctx!.fillStyle = grad;
-        ctx!.fillRect(ptr.x - 230, ptr.y - 230, 460, 460);
-      }
-
-      const interactionRadius = 215;
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        let cursorProximity = 0;
-
-        if (!reducedMotion) {
-          // Graceful floating celebration breeze around home anchor
-          const ambientX =
-            p.homeX + Math.cos(tick * 0.8 + p.phase) * 7.5;
-          const ambientY =
-            p.homeY + Math.sin(tick * 0.68 + p.phase * 1.25) * 7.5;
-
-          let ax = (ambientX - p.x) * 0.042;
-          let ay = (ambientY - p.y) * 0.042;
-
-          // Interactive cursor dance: zero-gravity repulsion + celebratory orbital swirl
-          if (ptr.active) {
-            const dx = p.x - ptr.x;
-            const dy = p.y - ptr.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist > 0.1 && dist < interactionRadius) {
-              const falloff = 1 - dist / interactionRadius;
-              cursorProximity = falloff;
-              const force = falloff * falloff * 2.75;
-              const ux = dx / dist;
-              const uy = dy / dist;
-              ax += ux * force - uy * force * 0.38 + ptr.vx * falloff * 0.065;
-              ay += uy * force + ux * force * 0.38 + ptr.vy * falloff * 0.065;
-            }
-          }
-
-          // Celebratory golden ripple ring on click / tab change
-          if (ptr.pulseStrength > 0.01) {
-            const pdx = p.x - ptr.pulseX;
-            const pdy = p.y - ptr.pulseY;
-            const pdist = Math.hypot(pdx, pdy);
-            const ringDelta = Math.abs(pdist - ptr.pulseRadius);
-            if (pdist > 0.1 && ringDelta < 54) {
-              const ringForce =
-                (1 - ringDelta / 54) * ptr.pulseStrength * 3.8;
-              ax += (pdx / pdist) * ringForce;
-              ay += (pdy / pdist) * ringForce;
-              cursorProximity = Math.max(
-                cursorProximity,
-                (1 - ringDelta / 54) * ptr.pulseStrength
-              );
-            }
-          }
-
-          p.vx = (p.vx + ax) * 0.86;
-          p.vy = (p.vy + ay) * 0.86;
-          p.x += p.vx;
-          p.y += p.vy;
-
-          const speed = Math.hypot(p.vx, p.vy);
-          if (p.kind === "petal" && speed > 0.2) {
-            const targetAngle = Math.atan2(p.vy, p.vx);
-            let diff = targetAngle - p.angle;
-            while (diff > Math.PI) diff -= Math.PI * 2;
-            while (diff < -Math.PI) diff += Math.PI * 2;
-            p.angle += diff * 0.18;
-          } else {
-            p.angle += p.spin;
-          }
-        }
-
-        const rgb = palette[p.colorIdx];
-        const twinkle = 0.9 + 0.1 * Math.sin(tick * 2.1 + p.phase);
-        const drawAlpha = Math.min(
-          1,
-          p.alpha * twinkle + cursorProximity * 0.22
-        );
-        const scale = 1 + cursorProximity * 0.28;
-
-        ctx!.save();
-        ctx!.translate(p.x, p.y);
-
-        if (p.kind === "star") {
-          // Razor-crisp curved 4-point celebration sparkle star (✦) with central champagne gleam
-          ctx!.rotate(p.angle * 0.45);
-          const r = p.size * scale;
-          drawFourPointStar(ctx!, r);
-          ctx!.fillStyle = `rgba(${rgb}, ${drawAlpha.toFixed(3)})`;
-          ctx!.fill();
-
-          ctx!.fillStyle = `rgba(255, 248, 214, ${(drawAlpha * 0.85).toFixed(
-            3
-          )})`;
-          ctx!.beginPath();
-          ctx!.arc(0, 0, Math.max(0.8, r * 0.18), 0, Math.PI * 2);
-          ctx!.fill();
-        } else if (p.kind === "petal") {
-          // Sculpted flowing 24K gold-leaf petal with warm specular highlight
-          ctx!.rotate(p.angle);
-          const len = p.size * scale;
-          const w = p.width * scale;
-          drawGoldPetal(ctx!, len, w);
-          ctx!.fillStyle = `rgba(${rgb}, ${drawAlpha.toFixed(3)})`;
-          ctx!.fill();
-
-          ctx!.strokeStyle = `rgba(255, 247, 210, ${(drawAlpha * 0.7).toFixed(
-            3
-          )})`;
-          ctx!.lineWidth = 0.75;
-          ctx!.beginPath();
-          ctx!.moveTo(-len * 0.25, 0);
-          ctx!.lineTo(len * 0.25, 0);
-          ctx!.stroke();
-        } else {
-          // Crisp solid 24K gold micro-pearl drop (no muddy outer disc)
-          const r = p.size * scale;
-          ctx!.fillStyle = `rgba(${rgb}, ${drawAlpha.toFixed(3)})`;
-          ctx!.beginPath();
-          ctx!.arc(0, 0, r, 0, Math.PI * 2);
-          ctx!.fill();
-
-          ctx!.fillStyle = `rgba(255, 250, 224, ${(drawAlpha * 0.75).toFixed(
-            3
-          )})`;
-          ctx!.beginPath();
-          ctx!.arc(-r * 0.28, -r * 0.28, r * 0.34, 0, Math.PI * 2);
-          ctx!.fill();
-        }
-
-        ctx!.restore();
-      }
-
-      ptr.vx *= 0.85;
-      ptr.vy *= 0.85;
-
-      if (!reducedMotion && isVisible) {
-        rafId = window.requestAnimationFrame(renderFrame);
-      }
-    }
-
-    buildParticles();
-    renderFrame();
-
-    let resizeTimer: ReturnType<typeof setTimeout> | null = null;
-    const onResize = () => {
-      if (resizeTimer) clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        buildParticles();
-        if (reducedMotion) renderFrame();
-      }, 120);
-    };
-    window.addEventListener("resize", onResize);
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        const nowVisible = Boolean(entry?.isIntersecting);
-        if (nowVisible && !isVisible && !reducedMotion) {
-          isVisible = true;
-          cancelAnimationFrame(rafId);
-          rafId = window.requestAnimationFrame(renderFrame);
-        } else {
-          isVisible = nowVisible;
-          if (!nowVisible) cancelAnimationFrame(rafId);
-        }
-      },
-      { threshold: 0.02 }
-    );
-    io.observe(section);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      if (resizeTimer) clearTimeout(resizeTimer);
-      window.removeEventListener("resize", onResize);
-      io.disconnect();
-    };
-  }, []);
-
-  function handlePointerMove(e: React.MouseEvent<HTMLElement>) {
-    const rect = sectionRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const nx = e.clientX - rect.left;
-    const ny = e.clientY - rect.top;
-    const ptr = pointerRef.current;
-    if (ptr.active) {
-      ptr.vx = nx - ptr.x;
-      ptr.vy = ny - ptr.y;
-    }
-    ptr.x = nx;
-    ptr.y = ny;
-    ptr.active = true;
-  }
-
-  function handlePointerLeave() {
-    pointerRef.current.active = false;
-  }
-
-  function handleSectionClick(e: React.MouseEvent<HTMLElement>) {
-    const rect = sectionRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const ptr = pointerRef.current;
-    ptr.pulseX = e.clientX - rect.left;
-    ptr.pulseY = e.clientY - rect.top;
-    ptr.pulseRadius = 12;
-    ptr.pulseStrength = 1;
-  }
-
-  function triggerPulseAtElement(el: HTMLElement | null) {
-    const secRect = sectionRef.current?.getBoundingClientRect();
-    const elRect = el?.getBoundingClientRect();
-    if (!secRect || !elRect) return;
-    const ptr = pointerRef.current;
-    ptr.pulseX = elRect.left + elRect.width * 0.5 - secRect.left;
-    ptr.pulseY = elRect.top + elRect.height * 0.5 - secRect.top;
-    ptr.pulseRadius = 18;
-    ptr.pulseStrength = 0.9;
-  }
-
   return (
     <section
-      ref={sectionRef}
-      onMouseMove={handlePointerMove}
-      onMouseLeave={handlePointerLeave}
-      onClick={handleSectionClick}
       aria-labelledby="zamra-overview-heading"
-      className="relative py-28 lg:py-36 bg-zamra-bg border-b border-zamra-border overflow-hidden select-none"
+      className="relative pt-28 pb-16 lg:pt-36 lg:pb-20"
     >
-      {/* 1. Interactive Celebration Gold-Leaf, Diamond Star & Chandelier Pearl Particle Field */}
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
-      />
-
-      <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8 space-y-12 lg:space-y-14 select-text">
-        {/* 2. Clean Centered Minimalist Editorial Header (Inspired by antigravity.google) */}
+      <div className="max-w-6xl mx-auto px-6 lg:px-8 space-y-12 lg:space-y-14">
+        {/* 1. Clean Centered Minimalist Editorial Header */}
         <div className="max-w-3xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-zamra-surface/85 backdrop-blur-md border border-[#C9A227]/35 shadow-sm">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-zamra-surface/90 backdrop-blur-md border border-[#C9A227]/35 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-zamra-gold animate-pulse" />
             <span className="zamra-eyebrow text-[10.5px] text-zamra-gold-deep">
               Overview &bull; Kalamassery, Kochi
@@ -597,7 +169,7 @@ export function InteractiveOverviewSection() {
 
             <Link
               href="/contact?service=site-visit#enquiry-form"
-              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-surface/85 hover:bg-zamra-surface backdrop-blur-md border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.16em] shadow-sm transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-zamra-surface/90 hover:bg-zamra-surface backdrop-blur-md border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.16em] shadow-sm transition-all hover:-translate-y-0.5"
             >
               <span>Book a Venue Tour</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-zamra-gold-deep" />
@@ -605,12 +177,12 @@ export function InteractiveOverviewSection() {
           </div>
         </div>
 
-        {/* 3. Interactive 4-Pillar Floating Glass Capsule Switcher */}
+        {/* 2. Interactive 4-Pillar Floating Glass Capsule Switcher */}
         <div className="flex flex-col items-center space-y-7">
           <div
             role="tablist"
             aria-label="Explore Zamra International overview pillars"
-            className="inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-full bg-zamra-surface/85 dark:bg-[#171512]/90 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.12] shadow-[0_14px_34px_-10px_rgba(17,16,14,0.12),inset_0_1px_0.5px_rgba(255,255,255,0.8)] dark:shadow-[0_16px_38px_rgba(0,0,0,0.45)]"
+            className="inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-full bg-zamra-surface/90 dark:bg-[#171512]/90 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.12] shadow-[0_14px_34px_-10px_rgba(17,16,14,0.12),inset_0_1px_0.5px_rgba(255,255,255,0.8)] dark:shadow-[0_16px_38px_rgba(0,0,0,0.45)]"
           >
             {OVERVIEW_PILLARS.map((pillar) => {
               const isActive = pillar.id === activePillar.id;
@@ -622,8 +194,14 @@ export function InteractiveOverviewSection() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={(e) => {
+                    e.stopPropagation();
                     setActiveId(pillar.id);
-                    triggerPulseAtElement(e.currentTarget);
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    emitCelebrationPulse(
+                      rect.left + rect.width * 0.5,
+                      rect.top + rect.height * 0.5,
+                      0.95
+                    );
                   }}
                   className={`relative px-5 py-2.5 rounded-full text-xs font-semibold tracking-[0.04em] transition-colors flex items-center gap-2 ${
                     isActive
@@ -655,8 +233,8 @@ export function InteractiveOverviewSection() {
             })}
           </div>
 
-          {/* 4. Weightless Frosted-Glass Showcase Window (Zero Overlapping Sticker Clutter) */}
-          <div className="w-full rounded-[32px] bg-zamra-surface/85 dark:bg-[#161411]/88 backdrop-blur-2xl border border-black/[0.07] dark:border-white/[0.1] p-3.5 lg:p-5 shadow-[0_32px_80px_-22px_rgba(17,16,14,0.16)]">
+          {/* 3. Weightless Frosted-Glass Showcase Window */}
+          <div className="w-full rounded-[32px] bg-zamra-surface/88 dark:bg-[#161411]/90 backdrop-blur-2xl border border-black/[0.07] dark:border-white/[0.1] p-3.5 lg:p-5 shadow-[0_32px_80px_-22px_rgba(17,16,14,0.16)]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activePillar.id}
@@ -666,7 +244,6 @@ export function InteractiveOverviewSection() {
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center"
               >
-                {/* Clean Unobstructed 4K Photograph Window */}
                 <div className="lg:col-span-7">
                   <div className="group relative aspect-[16/10.5] rounded-[22px] overflow-hidden bg-[#12110E] ring-1 ring-black/[0.06] dark:ring-white/[0.1]">
                     <Image
@@ -679,7 +256,6 @@ export function InteractiveOverviewSection() {
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
 
-                    {/* Single Minimalist Floating Glass Metric Pill */}
                     <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
                       <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#11100E]/80 backdrop-blur-md border border-white/15 text-white shadow-lg">
                         <span className="font-display italic text-base text-zamra-gold-light leading-none">
@@ -694,7 +270,6 @@ export function InteractiveOverviewSection() {
                   </div>
                 </div>
 
-                {/* Crisp, Uncluttered Details & Direct Link */}
                 <div className="lg:col-span-5 px-2 lg:px-0 lg:pr-4 py-2 space-y-5">
                   <div className="space-y-2.5">
                     <span className="zamra-eyebrow text-[10.5px] text-zamra-gold-deep block">
@@ -732,6 +307,16 @@ export function InteractiveOverviewSection() {
               </motion.div>
             </AnimatePresence>
           </div>
+        </div>
+
+        {/* Delicate Brass Diamond Flow Emblem Bridging Seamlessly Into Our Four Spaces Below */}
+        <div
+          aria-hidden="true"
+          className="pt-4 flex items-center justify-center gap-3 select-none"
+        >
+          <span className="h-[1px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-[#C9A227]/50" />
+          <span className="text-xs text-[#C9A227]">✦</span>
+          <span className="h-[1px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-[#C9A227]/50" />
         </div>
       </div>
     </section>
