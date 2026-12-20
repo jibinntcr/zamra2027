@@ -64,7 +64,7 @@ export function getDefaultSuggestions(lang: ChatLanguage): string[] {
   ];
 }
 
-const VERIFIED_SYSTEM_KNOWLEDGE = `You are the official Digital Concierge of Zamra International Convention & Exhibition Centre in North Kalamassery, Kochi, Kerala.
+const VERIFIED_SYSTEM_KNOWLEDGE = `You are the official Digital Concierge of Zamra International Convention & Exhibition Centre in Kalamassery, Kochi, Kerala.
 Speak with warm, refined international hospitality. Keep answers clear, accurate, well-structured (2–4 short paragraphs or bullet points), and under 140 words.
 
 CRITICAL MANDATORY RULES (NEVER VIOLATE):
@@ -114,7 +114,7 @@ function buildTailoredConsultationReply(lang: ChatLanguage): {
 
   return {
     reply:
-      "Every occasion at Zamra International is tailored around your event date, expected guest count, hall layout, and the services you wish to include.\n\nAt our North Kalamassery convention campus, we offer three core services:\n• **Venue Booking** — Pillarless Main Convention Hall (up to 3,500 seated), step-free Dining Hall (~800 per sitting), Exhibition Hall, or The Mini Hall (~150–250 seated*)\n• **Event Decoration** — Custom stage styling and space décor matched to your theme and colours\n• **Event Management** — Pre-event planning and calm on-the-day coordination\n\nTap **Share Date & Contact** below or speak directly with our bookings desk at **+91 98471 33335** (Office: **+91 98471 44445**) for a personalised consultation.",
+      "Every occasion at Zamra International is tailored around your event date, expected guest count, hall layout, and the services you wish to include.\n\nAt our Kalamassery convention campus, we offer three core services:\n• **Venue Booking** — Pillarless Main Convention Hall (up to 3,500 seated), step-free Dining Hall (~800 per sitting), Exhibition Hall, or The Mini Hall (~150–250 seated*)\n• **Event Decoration** — Custom stage styling and space décor matched to your theme and colours\n• **Event Management** — Pre-event planning and calm on-the-day coordination\n\nTap **Share Date & Contact** below or speak directly with our bookings desk at **+91 98471 33335** (Office: **+91 98471 44445**) for a personalised consultation.",
     actions: [
       { label: "Share Date & Contact", action: "open-enquiry" },
       {
@@ -188,7 +188,7 @@ export function classifyIntentAndAnswerDeterministically(
       intent: "event_decoration",
       language: "en",
       reply:
-        "**Event Decoration** is one of Zamra International’s dedicated in-house services in North Kalamassery:\n\n• **Custom Stage & Space Styling:** Our team styles the main stage, backdrops, and hall atmosphere around your preferred theme and colour palette—from grand wedding receptions to composed corporate stages.\n• **Tailored Across Halls:** Available for both the pillarless Main Convention Hall (with twin HD LED screens) and The Mini Hall.\n• **Flexible Choice:** You can pair Event Decoration with Event Management, or book Venue Hire independently with your own team.",
+        "**Event Decoration** is one of Zamra International’s dedicated in-house services in Kalamassery:\n\n• **Custom Stage & Space Styling:** Our team styles the main stage, backdrops, and hall atmosphere around your preferred theme and colour palette—from grand wedding receptions to composed corporate stages.\n• **Tailored Across Halls:** Available for both the pillarless Main Convention Hall (with twin HD LED screens) and The Mini Hall.\n• **Flexible Choice:** You can pair Event Decoration with Event Management, or book Venue Hire independently with your own team.",
       actions: [
         { label: "Explore Events & Décor", href: "/events" },
         { label: "Share Date & Contact", action: "open-enquiry" }
@@ -311,7 +311,7 @@ export function classifyIntentAndAnswerDeterministically(
       intent: "halls_capacities",
       language: "en",
       reply:
-        "Zamra International features four purpose-built spaces connected on a step-free campus in North Kalamassery:\n\n• **Main Convention Hall:** Pillarless central-AC auditorium accommodating **up to 3,500 seated guests** (or **up to 5,250 floating guests***), equipped with a wide ramp-accessible stage, twin HD LED walls, and VIP lounge seating.\n• **Same-Level Banquet & Dining Hall:** Step-free on the exact same floor as the main hall—accommodates **about 800 guests per sitting** for sadhya, buffet, or round-table banquets.\n• **Pillarless Exhibition Hall:** Open multi-stall floor for trade fairs and expos (**5,000+ visitors***) with ground-level loading and full backup power.\n• **The Mini Hall:** Air-conditioned acoustic hall for engagements, smaller family gatherings, workshops, and meetings (~150–250 attendees*).",
+        "Zamra International features four purpose-built spaces connected on a step-free campus in Kalamassery:\n\n• **Main Convention Hall:** Pillarless central-AC auditorium accommodating **up to 3,500 seated guests** (or **up to 5,250 floating guests***), equipped with a wide ramp-accessible stage, twin HD LED walls, and VIP lounge seating.\n• **Same-Level Banquet & Dining Hall:** Step-free on the exact same floor as the main hall—accommodates **about 800 guests per sitting** for sadhya, buffet, or round-table banquets.\n• **Pillarless Exhibition Hall:** Open multi-stall floor for trade fairs and expos (**5,000+ visitors***) with ground-level loading and full backup power.\n• **The Mini Hall:** Air-conditioned acoustic hall for engagements, smaller family gatherings, workshops, and meetings (~150–250 attendees*).",
       actions: [
         { label: "Explore Venue & Halls", href: "/venue" },
         { label: "Share Date & Contact", action: "open-enquiry" }
@@ -443,7 +443,7 @@ export function classifyIntentAndAnswerDeterministically(
       intent: "gallery_blog",
       language: "en",
       reply:
-        "You can browse 30 real event photographs across weddings, conferences, and trade exhibitions in our **Gallery**, or read venue planning guides in the **Zamra Blog**.",
+        "You can browse real event photographs across weddings, receptions, conferences, and trade exhibitions in our **Gallery**, or read venue planning guides in our **Editorial** section.",
       actions: [
         { label: "View Event Gallery", href: "/gallery" },
         { label: "Read Zamra Blog", href: "/blog" }
@@ -464,8 +464,8 @@ export function classifyIntentAndAnswerDeterministically(
       intent: isGreeting ? "greeting" : "services_overview",
       language: "ml",
       reply: isGreeting
-        ? "നമസ്കാരം! കൊച്ചി നോർത്ത് കളമശ്ശേരിയിലെ **സാംറ ഇന്റർനാഷണൽ കൺവെൻഷൻ & എക്സിബിഷൻ സെന്ററിലേക്ക്** സ്വാഗതം.\n\nഞങ്ങളുടെ പ്രധാന സേവനങ്ങളെക്കുറിച്ച് എന്ത് വിവരവും ചോദിക്കാം:\n1. **വേദി ബുക്കിംഗ്** (വിവാഹങ്ങൾ, കോൺഫറൻസുകൾ, എക്സിബിഷനുകൾ — 3,500 സീറ്റ് പില്ലർലെസ്സ് മെയിൻ ഹാൾ, ഒരേ നിരപ്പിലുള്ള ~800 സീറ്റ് ഡൈനിംഗ് ഹാൾ, എക്സിബിഷൻ ഹാൾ, മിനി ഹാൾ)\n2. **ഇവന്റ് ഡെക്കറേഷൻ** (സ്റ്റേജ് & ഹാൾ അലങ്കാരം)\n3. **ഇവന്റ് മാനേജ്‌മെന്റ്** (പ്ലാനിംഗും ചടങ്ങ് ദിവസത്തെ ഏകോപനവും)\n\nകൂടാതെ 500+ കാർ പാർക്കിംഗ്, ജനറേറ്റർ ബാക്കപ്പ്, സ്റ്റേജിനരികെ എ.സി ബ്രൈഡൽ ഡ്രസ്സിംഗ് & ഗ്രീൻ റൂമുകൾ എന്നിവയും സജ്ജമാണ്."
-        : "കൊച്ചി നോർത്ത് കളമശ്ശേരിയിലുള്ള **സാംറ ഇന്റർനാഷണൽ കൺവെൻഷൻ & എക്സിബിഷൻ സെന്റർ** മൂന്ന് പ്രധാന സേവനങ്ങളാണ് നൽകുന്നത്:\n\n• **വേദി ബുക്കിംഗ്:** തൂണുകളില്ലാത്ത മെയിൻ കൺവെൻഷൻ ഹാൾ (3,500 സീറ്റുകൾ / 5,250* ഫ്ലോട്ടിംഗ്), പടികളില്ലാത്ത ഒരേ നിരപ്പിലുള്ള ഡൈനിംഗ് ഹാൾ (~800 പേർക്ക് ഒരു സമയം), എക്സിബിഷൻ ഹാൾ, മിനി ഹാൾ (~150–250 പേർ*), 500+ കാർ പാർക്കിംഗ്, എ.സി ബ്രൈഡൽ ഡ്രസ്സിംഗ് & VIP ഗ്രീൻ റൂമുകൾ.\n• **ഇവന്റ് ഡെക്കറേഷൻ:** നിങ്ങളുടെ തീമിനും നിറങ്ങൾക്കും ഇണങ്ങുന്ന സ്റ്റേജ് & വേദി അലങ്കാരം.\n• **ഇവന്റ് മാനേജ്‌മെന്റ്:** ചടങ്ങിന്റെ പ്ലാനിംഗും ദിവസത്തെ പൂർണ്ണ ഏകോപനവും.",
+        ? "നമസ്കാരം! കൊച്ചി കളമശ്ശേരിയിലെ **സാംറ ഇന്റർനാഷണൽ കൺവെൻഷൻ & എക്സിബിഷൻ സെന്ററിലേക്ക്** സ്വാഗതം.\n\nഞങ്ങളുടെ പ്രധാന സേവനങ്ങളെക്കുറിച്ച് എന്ത് വിവരവും ചോദിക്കാം:\n1. **വേദി ബുക്കിംഗ്** (വിവാഹങ്ങൾ, കോൺഫറൻസുകൾ, എക്സിബിഷനുകൾ — 3,500 സീറ്റ് പില്ലർലെസ്സ് മെയിൻ ഹാൾ, ഒരേ നിരപ്പിലുള്ള ~800 സീറ്റ് ഡൈനിംഗ് ഹാൾ, എക്സിബിഷൻ ഹാൾ, മിനി ഹാൾ)\n2. **ഇവന്റ് ഡെക്കറേഷൻ** (സ്റ്റേജ് & ഹാൾ അലങ്കാരം)\n3. **ഇവന്റ് മാനേജ്‌മെന്റ്** (പ്ലാനിംഗും ചടങ്ങ് ദിവസത്തെ ഏകോപനവും)\n\nകൂടാതെ 500+ കാർ പാർക്കിംഗ്, ജനറേറ്റർ ബാക്കപ്പ്, സ്റ്റേജിനരികെ എ.സി ബ്രൈഡൽ ഡ്രസ്സിംഗ് & ഗ്രീൻ റൂമുകൾ എന്നിവയും സജ്ജമാണ്."
+        : "കൊച്ചി കളമശ്ശേരിയിലുള്ള **സാംറ ഇന്റർനാഷണൽ കൺവെൻഷൻ & എക്സിബിഷൻ സെന്റർ** മൂന്ന് പ്രധാന സേവനങ്ങളാണ് നൽകുന്നത്:\n\n• **വേദി ബുക്കിംഗ്:** തൂണുകളില്ലാത്ത മെയിൻ കൺവെൻഷൻ ഹാൾ (3,500 സീറ്റുകൾ / 5,250* ഫ്ലോട്ടിംഗ്), പടികളില്ലാത്ത ഒരേ നിരപ്പിലുള്ള ഡൈനിംഗ് ഹാൾ (~800 പേർക്ക് ഒരു സമയം), എക്സിബിഷൻ ഹാൾ, മിനി ഹാൾ (~150–250 പേർ*), 500+ കാർ പാർക്കിംഗ്, എ.സി ബ്രൈഡൽ ഡ്രസ്സിംഗ് & VIP ഗ്രീൻ റൂമുകൾ.\n• **ഇവന്റ് ഡെക്കറേഷൻ:** നിങ്ങളുടെ തീമിനും നിറങ്ങൾക്കും ഇണങ്ങുന്ന സ്റ്റേജ് & വേദി അലങ്കാരം.\n• **ഇവന്റ് മാനേജ്‌മെന്റ്:** ചടങ്ങിന്റെ പ്ലാനിംഗും ദിവസത്തെ പൂർണ്ണ ഏകോപനവും.",
       actions: [
         { label: "തീയതിയും വിവരങ്ങളും നൽകുക", action: "open-enquiry" },
         { label: "ഹാളുകൾ കാണുക", href: "/venue" }
@@ -478,8 +478,8 @@ export function classifyIntentAndAnswerDeterministically(
     intent: isGreeting ? "greeting" : "services_overview",
     language: "en",
     reply: isGreeting
-      ? "Welcome to **Zamra International Convention & Exhibition Centre** in North Kalamassery, Kochi. I am your bilingual concierge (English & മലയാളം).\n\nWe offer three core services on one step-free campus:\n1. **Venue Booking** — Pillarless Main Hall (up to 3,500 seated), step-free Dining Hall (~800 per sitting), Exhibition Hall, and The Mini Hall (~150–250 seated*)\n2. **Event Decoration** — Custom stage styling and space décor\n3. **Event Management** — Pre-event planning and day-of coordination\n\nBacked by 500+ car parking, generator backup, and stage-side AC Bridal Dressing & VIP Green Rooms. How may we assist you?"
-      : "At **Zamra International Convention & Exhibition Centre** in North Kalamassery, Kochi, we offer three core services under one roof:\n\n• **Venue Booking:** Pillarless Main Convention Hall (up to 3,500 seated / 5,250* floating), step-free Same-Level Dining Hall (~800 guests per sitting), Exhibition Hall, The Mini Hall (~150–250 seated*), 500+ car parking, and stage-side AC Bridal Dressing & VIP Green Rooms with lockers.\n• **Event Decoration:** In-house stage styling and hall décor tailored to your theme and colours.\n• **Event Management:** Event planning and calm on-the-day coordination (or hire the halls independently with your own team).",
+      ? "Welcome to **Zamra International Convention & Exhibition Centre** in Kalamassery, Kochi. I am your bilingual concierge (English & മലയാളം).\n\nWe offer three core services on one step-free campus:\n1. **Venue Booking** — Pillarless Main Hall (up to 3,500 seated), step-free Dining Hall (~800 per sitting), Exhibition Hall, and The Mini Hall (~150–250 seated*)\n2. **Event Decoration** — Custom stage styling and space décor\n3. **Event Management** — Pre-event planning and day-of coordination\n\nBacked by 500+ car parking, generator backup, and stage-side AC Bridal Dressing & VIP Green Rooms. How may we assist you?"
+      : "At **Zamra International Convention & Exhibition Centre** in Kalamassery, Kochi, we offer three core services under one roof:\n\n• **Venue Booking:** Pillarless Main Convention Hall (up to 3,500 seated / 5,250* floating), step-free Same-Level Dining Hall (~800 guests per sitting), Exhibition Hall, The Mini Hall (~150–250 seated*), 500+ car parking, and stage-side AC Bridal Dressing & VIP Green Rooms with lockers.\n• **Event Decoration:** In-house stage styling and hall décor tailored to your theme and colours.\n• **Event Management:** Event planning and calm on-the-day coordination (or hire the halls independently with your own team).",
     actions: [
       { label: "Share Date & Contact", action: "open-enquiry" },
       { label: "Explore Venue", href: "/venue" }

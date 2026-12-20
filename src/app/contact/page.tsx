@@ -8,8 +8,16 @@ import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 export const metadata = pageMetadata(
   "/contact",
-  "Contact Zamra | Venue Tours in Kalamassery, Kochi",
-  "Contact Zamra at GS Park, Kinfra, Kalamassery, Kochi (+91 98471 33335 / +91 98471 44445) to check hall availability, book a venue tour or enquire about event decoration and management."
+  "Contact Zamra International | Venue Tours & Bookings in Kalamassery, Kochi",
+  "Contact Zamra International at GS Park, Kinfra, Kalamassery, Kochi (+91 98471 33335 / +91 98471 44445) to check hall date availability, schedule a private venue tour, or enquire about stage decoration and event management.",
+  undefined,
+  [
+    "Zamra International contact number",
+    "book convention centre Kochi",
+    "Zamra Kalamassery address",
+    "GS Park Kinfra Kalamassery directions",
+    "wedding hall availability enquiry Kochi"
+  ]
 );
 
 export default async function ContactPage({
@@ -27,7 +35,9 @@ export default async function ContactPage({
 
   return (
     <div className="bg-zamra-bg text-zamra-text transition-colors">
-      <VenueStructuredData />
+      <VenueStructuredData
+        breadcrumbs={[{ name: "Contact & Enquiries", path: "/contact" }]}
+      />
       {/* 1. Hero Section: Heading + Short Text + Prominent Row of Icon Buttons */}
       <section className="pt-20 md:pt-32 lg:pt-44 pb-7 sm:pb-14 border-b border-zamra-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

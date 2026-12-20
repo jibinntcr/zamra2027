@@ -29,7 +29,9 @@ export async function GET(req: NextRequest) {
     availabilityStatus === "open"
       ? "Preferred date is currently open for booking enquiries & venue tours."
       : availabilityStatus === "high_interest"
-      ? `${activeEnquiries} active enquiry logged for this date — submit now to hold priority with our North Kalamassery desk.`
+      ? `${activeEnquiries} active ${
+          activeEnquiries === 1 ? "enquiry" : "enquiries"
+        } logged for this date — submit now to hold priority with our Kalamassery desk.`
       : "High demand on this date — our team can check slot and hall options for you.";
 
   return NextResponse.json({

@@ -1,11 +1,12 @@
+import { VenueStructuredData } from "@/components/VenueStructuredData";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Camera,
   Check,
   Info,
-  Phone
+  Phone,
+  ShieldCheck
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/SocialIcons";
 import { PageHero } from "@/components/PageHero";
@@ -13,21 +14,35 @@ import { ROOMS_SEED, ZAMRA_BRAND } from "@/data/zamra-data";
 
 export const metadata = pageMetadata(
   "/rooms",
-  "Bridal Dressing & VIP Green Rooms in Kochi | Zamra",
-  "Explore air-conditioned bridal and groom dressing rooms with lockers, plus VIP green rooms near the stage at Zamra in North Kalamassery, Kochi.",
-  { url: "/img/celebrations/twilight-porte-cochere.webp", alt: "Covered entrance to the Zamra venue in North Kalamassery, Kochi" }
+  "Bridal Dressing & VIP Green Rooms in Kochi | Zamra International",
+  "Explore stage-side air-conditioned bridal and groom dressing rooms with built-in lockers, plus backstage VIP speaker green rooms at Zamra International in Kalamassery, Kochi.",
+  {
+    url: "/img/celebrations/twilight-porte-cochere.webp",
+    alt: "Covered arrival entrance at Zamra International in Kalamassery, Kochi"
+  },
+  [
+    "bridal dressing room convention centre Kochi",
+    "VIP green rooms auditorium Kerala",
+    "wedding venue with bridal suite lockers Kochi",
+    "conference backstage green rooms Ernakulam"
+  ]
 );
 
 export default function RoomsPage() {
   return (
     <>
+      <VenueStructuredData
+        breadcrumbs={[
+          { name: "Bridal Dressing & VIP Green Rooms", path: "/rooms" }
+        ]}
+      />
       <PageHero
         breadcrumb="Dressing & Green Rooms"
         eyebrow="Event-Day Backstage Facilities"
         title="Stage-side bridal dressing and VIP green rooms."
         subtitle="Air-conditioned dressing and green rooms with built-in lockers near the main stage—provided for brides, grooms, keynote speakers, and performers during events at Zamra."
         image="/img/celebrations/twilight-porte-cochere.webp"
-        imageAlt="Covered entrance to the Zamra venue in North Kalamassery, Kochi"
+        imageAlt="Covered arrival entrance at Zamra International in Kalamassery, Kochi"
         actions={
           <>
             <Link
@@ -79,18 +94,18 @@ export default function RoomsPage() {
                 className="rounded-[8px] bg-zamra-surface border border-zamra-border shadow-card flex flex-col justify-between overflow-hidden"
               >
                 <div className="p-5 pb-0">
-                  <div className="rounded-[6px] bg-[#11100E] zamra-jaali-pattern text-white p-6 min-h-[190px] flex flex-col justify-between border border-[#C9A227]/30">
+                  <div className="rounded-[6px] bg-[#11100E] zamra-jaali-pattern text-white p-6 min-h-[185px] flex flex-col justify-between border border-[#C9A227]/30">
                     <div className="flex items-center justify-between text-xs">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] bg-zamra-gold/15 border border-zamra-gold/35 text-zamra-gold-light text-[10.5px] font-semibold uppercase tracking-[0.14em]">
-                        <Camera className="w-3.5 h-3.5" />
-                        <span>Approved Interior Photo Queued</span>
+                        <ShieldCheck className="w-3.5 h-3.5" />
+                        <span>Stage-Side Backstage Suite</span>
                       </span>
                     </div>
                     <div className="space-y-1 pt-5">
                       <h3 className="font-display text-xl font-medium">
                         {room.photoNeededTitle}
                       </h3>
-                      <p className="text-xs text-white/65 leading-relaxed">
+                      <p className="text-xs text-white/70 leading-relaxed">
                         {room.photoNeededSpec}
                       </p>
                     </div>

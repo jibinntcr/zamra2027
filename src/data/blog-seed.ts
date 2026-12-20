@@ -19,7 +19,7 @@ export const BLOG_POSTS_SEED: IBlogPostInput[] = [
       "Event Decoration"
     ],
     authorName: "Zamra Editorial Desk",
-    authorRole: "Events & Hospitality Team • North Kalamassery",
+    authorRole: "Events & Hospitality Team • Kalamassery, Kochi",
     readTimeMinutes: 5,
     featured: true,
     published: true,
@@ -30,7 +30,7 @@ export const BLOG_POSTS_SEED: IBlogPostInput[] = [
     publishedAt: "2026-11-28T09:00:00.000Z",
     content: `When families begin planning a wedding in Kochi, the conversation naturally starts with guest lists and stage aesthetics. Yet on the day of the celebration, what guests remember most is how effortlessly the occasion moved—from stepping out of the car under cover during a sudden Kerala rain shower to watching the ceremony clearly and walking straight into the feast.
 
-At **Zamra International Convention & Exhibition Centre** in North Kalamassery, every hall and backstage facility was planned around that guest journey.
+At **Zamra International Convention & Exhibition Centre** in Kalamassery, Kochi, every hall and backstage facility was planned around that guest journey.
 
 ## Clear Sightlines Across a Pillarless Main Hall
 
@@ -47,11 +47,11 @@ In many multi-storey convention venues, moving thousands of guests between the a
 - **About 800 guests per sitting** for traditional sadhya, live buffet counters, or round-table banquet dining
 - **Zero stairs required** between covered drop-off, auditorium seating, and dining
 - **Separate service access** so catering teams operate smoothly behind the scenes
-- **500+ on-site car parking spaces** within GS Business Park near Government Medical College
+- **500+ on-site car parking spaces** within GS Park, Kinfra near Government Medical College
 
 ## In-House Event Decoration, Event Management & Stage-Side Dressing Rooms
 
-Families hosting at Zamra can tailor how they work with our North Kalamassery team:
+Families hosting at Zamra can tailor how they work with our Kalamassery team:
 
 - **Event Decoration:** Our team styles the main stage, backdrops, floral arches, and hall ambience around your chosen theme and colour palette.
 - **Event Management:** From pre-event planning schedules to on-the-day guest flow and cue coordination, our coordinators help keep the celebration calm and punctual.
@@ -59,7 +59,7 @@ Families hosting at Zamra can tailor how they work with our North Kalamassery te
 - **Stage-Side Bridal & Groom Dressing Rooms:** Private air-conditioned dressing rooms close to the main stage include built-in lockers for safely storing wedding jewellery and valuables during the event.
 
 :::callout
-Planning an upcoming wedding or family reception in Kochi? Schedule a private walkthrough of the Main Convention Hall, Same-Level Dining Hall, and The Mini Hall with our North Kalamassery desk.
+Planning an upcoming wedding or family reception in Kochi? Schedule a private walkthrough of the Main Convention Hall, Same-Level Dining Hall, and The Mini Hall with our Kalamassery desk.
 :::`
   },
   {
@@ -87,7 +87,7 @@ Planning an upcoming wedding or family reception in Kochi? Schedule a private wa
     seoTitle:
       "In-House Event Decoration & Event Management in Kochi | Zamra International",
     seoDescription:
-      "Explore Zamra International's dedicated Event Decoration and Event Management services in North Kalamassery, Kochi.",
+      "Explore Zamra International's dedicated Event Decoration and Event Management services in Kalamassery, Kochi.",
     publishedAt: "2026-11-18T10:30:00.000Z",
     content: `Coordinating a memorable celebration or formal gathering involves two distinct creative and operational disciplines: **how the space looks and feels**, and **how the day unfolds behind the scenes**. At Zamra International, we present **Event Decoration** and **Event Management** as clear, distinct services so hosts can choose exact support for their occasion.
 
@@ -113,13 +113,13 @@ Even the finest stage benefits from calm, structured execution. Our **Event Mana
 
 ## Choose the Combination That Fits Your Event
 
-Every host has different preferences. You may book **Venue Hire** on its own and bring your preferred external team, ask Zamra specifically for **Event Decoration**, request **Event Management**, or bring all services together through one North Kalamassery point of contact.`
+Every host has different preferences. You may book **Venue Hire** on its own and bring your preferred external team, ask Zamra specifically for **Event Decoration**, request **Event Management**, or bring all services together through one Kalamassery point of contact.`
   },
   {
     slug: "hosting-conferences-medical-congresses-and-b2b-exhibitions-in-kochi",
     title: "Hosting Large Conferences & Multi-Stall Trade Exhibitions in Kalamassery",
     subtitle:
-      "Why institutional organisers and trade bodies choose North Kalamassery for high-attendance plenaries and commercial expos.",
+      "Why institutional organisers and trade bodies choose Kalamassery, Kochi for high-attendance plenaries and commercial expos.",
     excerpt:
       "From unobstructed auditorium plenaries to ground-level exhibition loading, backup power, and VIP speaker green rooms near Government Medical College.",
     category: "Conferences & Exhibitions",
@@ -140,9 +140,9 @@ Every host has different preferences. You may book **Venue Hire** on its own and
     seoTitle:
       "Conference & Exhibition Venue in Kochi | Zamra International Kalamassery",
     seoDescription:
-      "Pillarless exhibition hall, 3,500-seat convention auditorium, VIP green rooms, and 500+ car parking in North Kalamassery, Kochi.",
+      "Pillarless exhibition hall, 3,500-seat convention auditorium, VIP green rooms, and 500+ car parking at GS Park, Kinfra, Kalamassery, Kochi.",
     publishedAt: "2026-11-06T08:30:00.000Z",
-    content: `Positioned at **GS Business Park in North Kalamassery**—minutes from major arterial highway corridors, institutional campuses, CUSAT, NUALS, and Government Medical College—Zamra International serves as an accessible anchor for medical congresses, academic convocations, corporate town halls, and multi-day B2B trade shows.
+    content: `Positioned at **GS Park, Kinfra in Kalamassery, Kochi**—minutes from Kalamassery Metro Station, NH 544, Seaport–Airport Road, CUSAT, NUALS, and Government Medical College—Zamra International serves as an accessible anchor for medical congresses, academic convocations, corporate town halls, and multi-day B2B trade shows.
 
 ## Pillarless Exhibition Floor Built for Multi-Stall Layouts
 
@@ -171,13 +171,13 @@ Organising a trade fair, convocation, or medical symposium in Kerala? Contact ou
     slug: "campus-facilities-parking-accessibility-and-green-rooms-guide",
     title: "Campus Infrastructure Guide: 500+ Car Parking, Step-Free Access & Green Rooms",
     subtitle:
-      "How GS Business Park parking, wheelchair-friendly single-level circulation, backup power, and stage-side dressing rooms keep large events effortless.",
+      "How GS Park, Kinfra parking, wheelchair-friendly single-level circulation, backup power, and stage-side dressing rooms keep large events effortless.",
     excerpt:
       "An organiser’s checklist of Zamra International’s convention infrastructure—from covered guest arrival and 500+ car parking to backstage AC dressing and green rooms.",
     category: "Architecture & Planning",
     coverImage: "/img/celebrations/twilight-porte-cochere.webp",
     coverAlt:
-      "Twilight view of Zamra International covered arrival canopy in North Kalamassery",
+      "Twilight view of Zamra International covered arrival canopy in Kalamassery, Kochi",
     tags: [
       "Campus Facilities",
       "500+ Car Parking",
@@ -185,7 +185,7 @@ Organising a trade fair, convocation, or medical symposium in Kerala? Contact ou
       "Green Rooms"
     ],
     authorName: "Zamra Operations Desk",
-    authorRole: "Venue & Facility Operations • North Kalamassery",
+    authorRole: "Venue & Facility Operations • Kalamassery, Kochi",
     readTimeMinutes: 4,
     featured: false,
     published: true,
@@ -196,7 +196,7 @@ Organising a trade fair, convocation, or medical symposium in Kerala? Contact ou
     publishedAt: "2026-10-24T11:00:00.000Z",
     content: `Behind every smooth 3,000-guest wedding or multi-day commercial exhibition is practical convention infrastructure—parking turnarounds, rain-sheltered arrival, uninterrupted electrical power, and calm backstage preparation spaces.
 
-Here is how **Zamra International Convention & Exhibition Centre** supports high-attendance occasions at GS Business Park in North Kalamassery:
+Here is how **Zamra International Convention & Exhibition Centre** supports high-attendance occasions at GS Park, Kinfra in Kalamassery, Kochi:
 
 ## 1. Covered Arrival & 500+ On-Site Parking
 

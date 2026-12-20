@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
         String(body.authorName ?? "").trim() || "Zamra Editorial Desk",
       authorRole:
         String(body.authorRole ?? "").trim() ||
-        "Events & Hospitality Team • North Kalamassery",
+        "Events & Hospitality Team • Kalamassery, Kochi",
       readTimeMinutes:
         Number(body.readTimeMinutes) > 0
           ? Number(body.readTimeMinutes)

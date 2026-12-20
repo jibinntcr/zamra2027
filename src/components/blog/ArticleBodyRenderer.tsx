@@ -52,7 +52,7 @@ export function ArticleBodyRenderer({ content }: { content: string }) {
         >
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-zamra-gold-deep">
             <Sparkles className="w-4 h-4" />
-            <span>Zamra North Kalamassery Concierge</span>
+            <span>Zamra Kalamassery Concierge</span>
           </div>
           <p className="text-sm sm:text-base text-zamra-text leading-relaxed">
             {renderInlineSpans(calloutLines.join(" "))}

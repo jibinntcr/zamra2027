@@ -722,7 +722,7 @@ export function MobileHomeExperience() {
               <p className="text-xs text-zamra-muted leading-relaxed">
                 Near Govt. Medical College, HMT Colony P.O. &mdash; 10 mins from
                 Kalamassery Metro, 16 mins from Edappally &amp; ~30 mins from
-                Cochin Airport, with 500+ car parks.
+                Cochin Airport, with parking for 500+ cars.
               </p>
             </div>
 

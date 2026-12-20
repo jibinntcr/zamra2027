@@ -9,7 +9,7 @@ export interface ZamraBrandLoaderProps {
    * - "overlay": Translucent backdrop-blur overlay for modal uploads & high-res media transitions
    */
   variant?: "fullscreen" | "section" | "overlay";
-  /** Contextual line beneath INTERNATIONAL (defaults to "North Kalamassery • Kochi") */
+  /** Contextual line beneath INTERNATIONAL (defaults to "Kalamassery • Kochi") */
   statusText?: string;
   /** Determinate fills smoothly over ~0.92s (initial entrance); indeterminate glides while awaiting async I/O */
   progressMode?: "indeterminate" | "determinate";
@@ -21,7 +21,7 @@ export interface ZamraBrandLoaderProps {
 
 export function ZamraBrandLoader({
   variant = "fullscreen",
-  statusText = "North Kalamassery • Kochi",
+  statusText = "Kalamassery • Kochi",
   progressMode = "indeterminate",
   id,
   className = ""

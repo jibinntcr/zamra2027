@@ -100,7 +100,7 @@ const BlogPostSchema = new Schema<IBlogPostDocument>(
     },
     authorRole: {
       type: String,
-      default: "Events & Hospitality Team • North Kalamassery",
+      default: "Events & Hospitality Team • Kalamassery, Kochi",
       trim: true
     },
     readTimeMinutes: {

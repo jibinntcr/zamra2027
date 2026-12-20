@@ -1,3 +1,4 @@
+import { VenueStructuredData } from "@/components/VenueStructuredData";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -9,9 +10,18 @@ export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata(
   "/gallery",
-  "Wedding & Event Gallery in Kochi | Zamra",
-  "See photos of wedding stages, banquet layouts, conferences and exhibitions hosted at Zamra in North Kalamassery, Kochi.",
-  { url: "/img/celebrations/royal-gold-stage.webp", alt: "Wedding stage and chandeliers inside Zamra’s main convention hall" }
+  "Wedding, Banquet & Event Gallery in Kochi | Zamra International",
+  "Browse real photographs of wedding stages, crystal chandelier décor, step-free banquet layouts, conferences, and trade exhibitions hosted at Zamra International in Kalamassery, Kochi.",
+  {
+    url: "/img/celebrations/royal-gold-stage.webp",
+    alt: "Wedding stage and chandeliers inside Zamra’s main convention hall in Kalamassery, Kochi"
+  },
+  [
+    "Zamra convention centre photos",
+    "Kerala wedding stage decoration photos",
+    "luxury banquet hall interiors Kochi",
+    "convention hall seating layout photos Ernakulam"
+  ]
 );
 
 export default async function GalleryPage({
@@ -26,11 +36,14 @@ export default async function GalleryPage({
 
   return (
     <>
+      <VenueStructuredData
+        breadcrumbs={[{ name: "Event Gallery", path: "/gallery" }]}
+      />
       <PageHero
         breadcrumb="Gallery"
         eyebrow="Real Events at Zamra"
         title="See how our spaces look for different occasions."
-        subtitle="Browse real photos from Zamra International in North Kalamassery—including wedding stages, dining setups, conferences, and trade exhibitions."
+        subtitle="Browse real photos from Zamra International in Kalamassery, Kochi—including wedding stages, dining setups, conferences, and trade exhibitions."
         image="/img/celebrations/royal-gold-stage.webp"
         imageAlt="Wedding stage and chandeliers inside Zamra’s main convention hall"
         actions={

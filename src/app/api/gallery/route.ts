@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
       category,
       hall,
       title,
-      caption: caption || `${title} at Zamra International, North Kalamassery.`,
+      caption: caption || `${title} at Zamra International, Kalamassery, Kochi.`,
       featured: Boolean(body.featured)
     });
 

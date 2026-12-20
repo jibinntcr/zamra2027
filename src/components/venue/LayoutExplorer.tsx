@@ -28,7 +28,7 @@ const LAYOUTS = [
     tab: "Exhibition Stalls",
     hall: "Pillarless Exhibition Hall",
     title: "Multi-Aisle Exhibition & Trade Fair Floor",
-    capacity: "Custom Stall Layout (~26,000 sq. ft.*)",
+    capacity: "Custom Multi-Stall Layout (5,000+ Visitors*)",
     notes:
       "Open pillarless floor supporting custom exhibition stalls, overhead lighting, ground-level loading access, registration foyer, and backup power."
   },
@@ -37,7 +37,7 @@ const LAYOUTS = [
     tab: "Mini Hall & Meetings",
     hall: "The Mini Hall",
     title: "Smaller Celebrations, Meetings & Breakout Sessions",
-    capacity: "Smaller Events (Confirming Exact Capacity*)",
+    capacity: "About 150–250 Seated Guests*",
     notes:
       "Air-conditioned hall suited to engagements, pre-wedding events, family dinners, workshops, and conference breakout sessions."
   }

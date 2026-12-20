@@ -484,7 +484,7 @@ function normalizeBlogRecord(
     tags: Array.isArray(raw.tags) ? raw.tags.map(String) : [],
     authorName: String(raw.authorName || "Zamra Editorial Desk"),
     authorRole: String(
-      raw.authorRole || "Events & Hospitality Team • North Kalamassery"
+      raw.authorRole || "Events & Hospitality Team • Kalamassery, Kochi"
     ),
     readTimeMinutes: Math.max(1, Number(raw.readTimeMinutes || 4)),
     featured: Boolean(raw.featured),

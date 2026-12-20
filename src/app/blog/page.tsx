@@ -1,3 +1,4 @@
+import { VenueStructuredData } from "@/components/VenueStructuredData";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,9 +13,18 @@ export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata(
   "/blog",
-  "Event Planning Guides in Kochi | Zamra",
-  "Read Zamra’s guides to wedding décor, event planning and venue layouts for celebrations and conferences in North Kalamassery, Kochi.",
-  { url: "/img/celebrations/golden-lattice-chandeliers.webp", alt: "Golden lattice wedding stage and crystal chandeliers inside Zamra’s main convention hall" }
+  "Wedding, Conference & Event Planning Guides in Kochi | Zamra International",
+  "Read Zamra International’s editorial guides on Kerala wedding stage decoration, step-free banquet layouts, conferences, and trade exhibitions in Kalamassery, Kochi.",
+  {
+    url: "/img/celebrations/golden-lattice-chandeliers.webp",
+    alt: "Golden lattice wedding stage and crystal chandeliers inside Zamra’s main convention hall in Kalamassery, Kochi"
+  },
+  [
+    "Kerala wedding venue planning guide",
+    "Kochi conference venue planning",
+    "exhibition venue checklist Kerala",
+    "step-free wedding venue Kochi"
+  ]
 );
 
 export default async function BlogPage() {
@@ -22,6 +32,9 @@ export default async function BlogPage() {
 
   return (
     <>
+      <VenueStructuredData
+        breadcrumbs={[{ name: "Editorial & Event Guides", path: "/blog" }]}
+      />
       <PageHero
         breadcrumb="Editorial"
         eyebrow="Zamra Editorial & Event Insights"

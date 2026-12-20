@@ -394,16 +394,16 @@ function createDefaultBlogState(): BlogEditorState {
     coverImage: "/img/celebrations/royal-gold-stage.webp",
     coverAlt: "Zamra International Convention & Exhibition Centre",
     category: "Weddings & Celebrations",
-    tagsInput: "Weddings, North Kalamassery, Event Planning",
+    tagsInput: "Weddings, Kalamassery, Event Planning",
     authorName: "Zamra Editorial Desk",
-    authorRole: "Events & Hospitality Team • North Kalamassery",
+    authorRole: "Events & Hospitality Team • Kalamassery",
     featured: false,
     published: true,
     blocks: [
       {
         id: makeBlockId(),
         type: "paragraph",
-        text: "Write your opening paragraph here about the event, hall setup, or planning tip at Zamra International in North Kalamassery, Kochi."
+        text: "Write your opening paragraph here about the event, hall setup, or planning tip at Zamra International in Kalamassery, Kochi."
       },
       {
         id: makeBlockId(),
@@ -700,7 +700,7 @@ export function AdminStudioClient({
           title: galTitle.trim(),
           caption:
             galCaption.trim() ||
-            `${galTitle.trim()} at Zamra International, North Kalamassery.`
+            `${galTitle.trim()} at Zamra International, Kalamassery.`
         })
       });
       const data = await res.json();
@@ -792,7 +792,7 @@ export function AdminStudioClient({
       newBlock = {
         id,
         type: "callout",
-        text: "Planning an upcoming event in Kochi? Book a venue tour with our North Kalamassery team."
+        text: "Planning an upcoming event in Kochi? Book a venue tour with our Kalamassery team."
       };
     } else {
       newBlock = { id, type: "paragraph", text: "" };
@@ -899,7 +899,7 @@ export function AdminStudioClient({
         authorName: blogForm.authorName.trim() || "Zamra Editorial Desk",
         authorRole:
           blogForm.authorRole.trim() ||
-          "Events & Hospitality Team • North Kalamassery",
+          "Events & Hospitality Team • Kalamassery",
         featured: blogForm.featured,
         published
       };

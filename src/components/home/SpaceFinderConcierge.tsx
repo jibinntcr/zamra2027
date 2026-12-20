@@ -235,7 +235,7 @@ export function SpaceFinderConcierge() {
     setErrorMsg("");
 
     if (fullName.trim().length < 2) {
-      setErrorMsg("Please enter your name so our manager knows whom to call.");
+      setErrorMsg("Please enter your name so our bookings team can call you back.");
       return;
     }
     const digits = phone.replace(/\D/g, "");

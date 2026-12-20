@@ -1,4 +1,5 @@
-import { pageMetadata } from "@/lib/seo";
+import { VenueStructuredData } from "@/components/VenueStructuredData";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -30,7 +31,10 @@ export async function generateMetadata(context: {
     `/blog/${encodeURIComponent(post.slug)}`,
     post.seoTitle || post.title,
     post.seoDescription || post.excerpt,
-    post.coverImage ? { url: post.coverImage, alt: post.coverAlt || post.title } : undefined
+    post.coverImage
+      ? { url: post.coverImage, alt: post.coverAlt || post.title }
+      : undefined,
+    post.tags
   );
   return {
     ...metadata,
@@ -71,8 +75,48 @@ export default async function BlogArticlePage(context: {
     .filter((item) => item.slug !== post.slug)
     .slice(0, 3);
 
+  const articleUrl = absoluteUrl(`/blog/${encodeURIComponent(post.slug)}`);
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.seoDescription || post.excerpt,
+    image: post.coverImage ? [absoluteUrl(post.coverImage)] : undefined,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt || post.publishedAt,
+    author: {
+      "@type": "Organization",
+      name: post.authorName || ZAMRA_BRAND.name
+    },
+    publisher: {
+      "@type": "Organization",
+      name: ZAMRA_BRAND.name,
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/img/logo.png")
+      }
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": articleUrl
+    },
+    keywords: post.tags.join(", ")
+  };
+
   return (
     <>
+      <VenueStructuredData
+        breadcrumbs={[
+          { name: "Editorial & Event Guides", path: "/blog" },
+          { name: post.title, path: `/blog/${encodeURIComponent(post.slug)}` }
+        ]}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c")
+        }}
+      />
       {/* Obsidian Top Article Header */}
       <section className="relative bg-[#11100E] zamra-jaali-pattern text-white pt-20 sm:pt-32 lg:pt-44 pb-10 sm:pb-20 border-b border-[#C9A227]/25">
         <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-6">

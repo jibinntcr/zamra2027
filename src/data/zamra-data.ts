@@ -306,9 +306,9 @@ export const ROOMS_SEED: RoomCategory[] = [
       "Step-Free Stage-Side Indoor Access",
       "Attached Restroom & Dressing Mirrors"
     ],
-    photoNeededTitle: "Bridal & Groom Dressing Room Interior",
+    photoNeededTitle: "Private Stage-Side Preparation & Locker Suite",
     photoNeededSpec:
-      "Approved interior photo queued before launch: dressing mirror, locker wardrobe, seating, and attached restroom (1600×1067 px).",
+      "Located steps from the main convention stage with central air conditioning, dressing mirrors, lockable storage, and an attached private restroom—available to inspect during your guided venue tour.",
     defaultOccasion: "wedding"
   },
   {
@@ -323,9 +323,9 @@ export const ROOMS_SEED: RoomCategory[] = [
       "Lockable Storage Wardrobe",
       "Air-Conditioned with Full Generator Backup"
     ],
-    photoNeededTitle: "VIP Green Room Interior",
+    photoNeededTitle: "Quiet Protocol & Keynote Briefing Suite",
     photoNeededSpec:
-      "Approved interior photo queued before launch: lounge seating and backstage room finish (1600×1067 px).",
+      "Positioned directly off the podium wing for speaker preparation, VIP hospitality, and calm backstage transitions—backed by 24/7 generator power.",
     defaultOccasion: "conference"
   }
 ];

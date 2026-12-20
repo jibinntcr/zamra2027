@@ -182,12 +182,12 @@ export default function HomePage() {
                 </h2>
 
                 <p className="text-base lg:text-[17px] text-zamra-muted leading-[1.85]">
-                  Set on a peaceful campus at GS Park, Kinfra in Kalamassery,
-                  Zamra International connects a 3,500-seat pillarless
-                  auditorium, an 800-seat banquet pavilion, an exhibition hall,
-                  and The Mini Hall on one step-free ground floor—so family
-                  elders, wedding guests, and conference delegates never climb a
-                  single stair.
+                  Set on a peaceful convention campus at GS Park, Kinfra in
+                  Kalamassery, Kochi, Zamra International connects a 3,500-seat
+                  pillarless air-conditioned auditorium, an 800-seat banquet
+                  dining hall, an exhibition floor, and The Mini Hall on one
+                  step-free ground floor—so family elders, wedding guests, and
+                  conference delegates never climb a single stair.
                 </p>
 
                 <div className="pt-2">
@@ -411,11 +411,11 @@ export default function HomePage() {
                   <strong className="font-medium text-zamra-text">
                     {ZAMRA_BRAND.location.line1}, {ZAMRA_BRAND.location.line2}
                   </strong>{" "}
-                  in Kalamassery, Zamra International offers 500+ on-site car
-                  parks and wide coach bays away from city-centre traffic—just a
-                  few minutes from Kalamassery Metro Station, 16 minutes from
-                  Edappally Junction, and around 30 minutes from Cochin
-                  International Airport (COK).
+                  in Kalamassery, Kochi, Zamra International offers paved
+                  on-site parking for 500+ cars and wide coach bays away from
+                  city-centre traffic—just 10 minutes from Kalamassery Metro
+                  Station &amp; NH 544, 16 minutes from Edappally Junction, and
+                  around 30 minutes from Cochin International Airport (COK).
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center gap-4">

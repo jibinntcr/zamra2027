@@ -23,7 +23,7 @@ const NAV_SAFETY_CAP_MS = 5000;
 
 function getContextualStatusText(pathname: string): string {
   if (pathname.startsWith("/gallery")) {
-    return "Curating Event Gallery • North Kalamassery";
+    return "Curating Event Gallery • Kalamassery";
   }
   if (pathname === "/blog") {
     return "Loading Editorial & Event Guides";
@@ -46,7 +46,7 @@ function getContextualStatusText(pathname: string): string {
   if (pathname.startsWith("/admin")) {
     return "Opening Zamra Website Manager";
   }
-  return "North Kalamassery • Kochi";
+  return "Kalamassery • Kochi";
 }
 
 function NavigationDelayWatcher({
@@ -143,7 +143,7 @@ export function ZamraInitialLoader() {
     "hidden"
   );
   const [navStatusText, setNavStatusText] = useState(
-    "North Kalamassery • Kochi"
+    "Kalamassery • Kochi"
   );
 
   const delayTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);

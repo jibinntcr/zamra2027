@@ -25,6 +25,11 @@ export const metadata: Metadata = {
   },
   alternates: null,
   robots: { index: true, follow: true },
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false
+  },
   icons: {
     icon: "/favicon.ico",
     apple: "/apple-touch-icon.png"

@@ -11,18 +11,29 @@ import { HALLS_SEED } from "@/data/zamra-data";
 
 export const metadata = pageMetadata(
   "/venue",
-  "Pillarless Convention Halls in Kochi | Zamra",
-  "Tour Zamra’s pillarless halls in Kalamassery, Kochi. The auditorium seats 3,500, with same-level dining for about 800 and parking for 500+ cars.",
+  "Pillarless Convention & Wedding Halls in Kochi | Zamra International",
+  "Explore Zamra International’s pillarless convention halls at GS Park, Kinfra, Kalamassery, Kochi—featuring a 3,500-seat AC auditorium, step-free dining for ~800 guests, Exhibition Hall, The Mini Hall, and 500+ car parking.",
   {
     url: "/img/webp/carousel-2.webp",
-    alt: "Wide view of Zamra’s pillarless main convention hall and elevated stage"
-  }
+    alt: "Wide view of Zamra’s pillarless main convention hall and elevated stage in Kalamassery, Kochi"
+  },
+  [
+    "pillarless convention hall Kochi",
+    "3500 seat auditorium Kerala",
+    "step-free dining hall Kochi",
+    "mini hall in Kalamassery",
+    "exhibition hall Ernakulam",
+    "wedding hall with 500 car parking Kochi",
+    "air-conditioned marriage auditorium Kochi"
+  ]
 );
 
 export default function VenuePage() {
   return (
     <>
-      <VenueStructuredData />
+      <VenueStructuredData
+        breadcrumbs={[{ name: "The Venue & Capacities", path: "/venue" }]}
+      />
       <PageHero
         breadcrumb="Venue"
         eyebrow="Halls, Capacities & Interactive Walkthrough"
@@ -262,7 +273,9 @@ export default function VenuePage() {
             </table>
           </div>
           <p className="text-xs text-zamra-muted">
-            *Launch Verification Note: Exact per-hall square footage, ceiling clearance, kVA load for heavy exhibition machinery, and Mini Hall seat count are confirmed per event layout by the bookings desk.
+            *Exact hall dimensions, ceiling clearance, electrical load for
+            exhibition equipment, and Mini Hall seat count per layout are
+            confirmed directly by our Kalamassery bookings office.
           </p>
         </div>
       </section>

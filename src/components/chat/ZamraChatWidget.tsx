@@ -65,8 +65,8 @@ function buildWelcomeMessage(
       id: "welcome-ml",
       role: "assistant",
       content: firstName
-        ? `സ്വാഗതം **${firstName}**! കൊച്ചി നോർത്ത് കളമശ്ശേരിയിലെ **സാംറ ഇന്റർനാഷണൽ കൺവെൻഷൻ & എക്സിബിഷൻ സെന്ററിന്റെ** ഹാളുകൾ, ഡൈനിംഗ് സൗകര്യങ്ങൾ, **ഇവന്റ് ഡെക്കറേഷൻ**, **ഇവന്റ് മാനേജ്‌മെന്റ്** എന്നിവയെക്കുറിച്ച് മലയാളത്തിലോ ഇംഗ്ലീഷിലോ ചോദിക്കാം.`
-        : "കൊച്ചി നോർത്ത് കളമശ്ശേരിയിലെ **സാംറ ഇന്റർനാഷണൽ കൺവെൻഷൻ & എക്സിബിഷൻ സെന്ററിലേക്ക്** സ്വാഗതം! ഞങ്ങളുടെ ഹാളുകൾ, ഡൈനിംഗ് സൗകര്യങ്ങൾ, **ഇവന്റ് ഡെക്കറേഷൻ**, **ഇവന്റ് മാനേജ്‌മെന്റ്** എന്നിവയെക്കുറിച്ച് മലയാളത്തിലോ ഇംഗ്ലീഷിലോ ചോദിക്കാം.",
+        ? `സ്വാഗതം **${firstName}**! കൊച്ചി കളമശ്ശേരിയിലെ **സാംറ ഇന്റർനാഷണൽ കൺവെൻഷൻ & എക്സിബിഷൻ സെന്ററിന്റെ** ഹാളുകൾ, ഡൈനിംഗ് സൗകര്യങ്ങൾ, **ഇവന്റ് ഡെക്കറേഷൻ**, **ഇവന്റ് മാനേജ്‌മെന്റ്** എന്നിവയെക്കുറിച്ച് മലയാളത്തിലോ ഇംഗ്ലീഷിലോ ചോദിക്കാം.`
+        : "കൊച്ചി കളമശ്ശേരിയിലെ **സാംറ ഇന്റർനാഷണൽ കൺവെൻഷൻ & എക്സിബിഷൻ സെന്ററിലേക്ക്** സ്വാഗതം! ഞങ്ങളുടെ ഹാളുകൾ, ഡൈനിംഗ് സൗകര്യങ്ങൾ, **ഇവന്റ് ഡെക്കറേഷൻ**, **ഇവന്റ് മാനേജ്‌മെന്റ്** എന്നിവയെക്കുറിച്ച് മലയാളത്തിലോ ഇംഗ്ലീഷിലോ ചോദിക്കാം.",
       actions: [
         { label: "തീയതിയും ചടങ്ങും ചേർക്കുക", action: "open-enquiry" },
         { label: "Switch to English", action: "switch-en" }
@@ -77,8 +77,8 @@ function buildWelcomeMessage(
     id: "welcome-en",
     role: "assistant",
     content: firstName
-      ? `Welcome, **${firstName}**! Ask me anything in **English** or **മലയാളം** about Zamra International’s pillarless halls, step-free dining, **Event Decoration**, or **Event Management** in North Kalamassery, Kochi.`
-      : "Welcome to **Zamra International Convention & Exhibition Centre** in North Kalamassery, Kochi. Ask me anything in **English** or **മലയാളം** about our pillarless halls, step-free dining, **Event Decoration**, or **Event Management**.",
+      ? `Welcome, **${firstName}**! Ask me anything in **English** or **മലയാളം** about Zamra International’s pillarless halls, step-free dining, **Event Decoration**, or **Event Management** in Kalamassery, Kochi.`
+      : "Welcome to **Zamra International Convention & Exhibition Centre** in Kalamassery, Kochi. Ask me anything in **English** or **മലയാളം** about our pillarless halls, step-free dining, **Event Decoration**, or **Event Management**.",
     actions: [
       { label: "Share Preferred Date", action: "open-enquiry" },
       { label: "മലയാളത്തിൽ ചാറ്റ് ചെയ്യാം", action: "switch-ml" }
@@ -416,8 +416,8 @@ export function ZamraChatWidget() {
             role: "assistant",
             content:
               language === "ml"
-                ? `നന്ദി **${finalName}**! നിങ്ങളുടെ ചടങ്ങിന്റെ വിവരങ്ങൾ സാംറ ഡെസ്കിൽ രേഖപ്പെടുത്തിയിട്ടുണ്ട്.\n• **റഫറൻസ് നമ്പർ:** **${ref}**\nഞങ്ങളുടെ നോർത്ത് കളമശ്ശേരി ടീം ഉടൻ തന്നെ നിങ്ങളെ ബന്ധപ്പെടുന്നതാണ്.`
-                : `Thank you, **${finalName}**! Your preferred event details have been updated with our North Kalamassery desk.\n• **Reference ID:** **${ref}**\nOur hospitality team will reach out shortly to assist you.`,
+                ? `നന്ദി **${finalName}**! നിങ്ങളുടെ ചടങ്ങിന്റെ വിവരങ്ങൾ സാംറ ഡെസ്കിൽ രേഖപ്പെടുത്തിയിട്ടുണ്ട്.\n• **റഫറൻസ് നമ്പർ:** **${ref}**\nഞങ്ങളുടെ കളമശ്ശേരി ടീം ഉടൻ തന്നെ നിങ്ങളെ ബന്ധപ്പെടുന്നതാണ്.`
+                : `Thank you, **${finalName}**! Your preferred event details have been updated with our Kalamassery desk.\n• **Reference ID:** **${ref}**\nOur hospitality team will reach out shortly to assist you.`,
             actions: [
               {
                 label:
@@ -502,8 +502,8 @@ export function ZamraChatWidget() {
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     <span className="truncate">
                       {language === "ml"
-                        ? "നോർത്ത് കളമശ്ശേരി • തത്സമയ സഹായം"
-                        : "North Kalamassery • Live Assistant"}
+                        ? "കളമശ്ശേരി, കൊച്ചി • തത്സമയ സഹായം"
+                        : "Kalamassery, Kochi • Live Assistant"}
                     </span>
                   </div>
                 </div>
@@ -667,8 +667,8 @@ export function ZamraChatWidget() {
 
                   <p className="text-[11px] text-zamra-muted text-center leading-relaxed">
                     {language === "ml"
-                      ? "ഇവന്റ് സഹായത്തിനായി ഞങ്ങളുടെ നോർത്ത് കളമശ്ശേരി ടീമിന് ബന്ധപ്പെടാൻ മാത്രം."
-                      : "Saved securely with Zamra’s North Kalamassery hospitality desk."}
+                      ? "ഇവന്റ് സഹായത്തിനായി ഞങ്ങളുടെ കളമശ്ശേരി ടീമിന് ബന്ധപ്പെടാൻ മാത്രം."
+                      : "Saved securely with Zamra’s Kalamassery hospitality desk."}
                   </p>
                 </form>
               </div>

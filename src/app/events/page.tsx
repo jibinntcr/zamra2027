@@ -1,3 +1,4 @@
+import { VenueStructuredData } from "@/components/VenueStructuredData";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,9 +13,21 @@ import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 export const metadata = pageMetadata(
   "/events",
-  "Event Décor & Management in Kochi | Zamra",
-  "Plan weddings, conferences and exhibitions at Zamra in North Kalamassery, Kochi, with in-house stage decoration, event planning and coordination.",
-  { url: "/img/celebrations/royal-gold-stage.webp", alt: "Gold wedding stage and twin LED screens in Zamra’s main convention hall" }
+  "Wedding Stage Décor & Event Management in Kochi | Zamra International",
+  "Plan weddings, receptions, conferences, and trade exhibitions at Zamra International in Kalamassery, Kochi—with in-house stage decoration, event planning, and day-of coordination.",
+  {
+    url: "/img/celebrations/royal-gold-stage.webp",
+    alt: "Gold wedding stage and twin LED screens inside Zamra’s main convention hall in Kalamassery, Kochi"
+  },
+  [
+    "wedding stage decoration Kochi",
+    "event management convention centre Kochi",
+    "wedding reception venue Kalamassery",
+    "corporate conference venue Kochi",
+    "trade fair and exhibition venue Ernakulam",
+    "engagement and pre-wedding hall Kochi",
+    "nikah and sadhya wedding hall Kerala"
+  ]
 );
 
 const CORE_SERVICES = [
@@ -72,12 +85,15 @@ const EVENT_GALLERY_CARDS = [
 export default function EventsPage() {
   return (
     <>
+      <VenueStructuredData
+        breadcrumbs={[{ name: "Weddings, Décor & Events", path: "/events" }]}
+      />
       {/* 1. Split Hero (Preserved) */}
       <PageHero
         breadcrumb="Events"
         eyebrow="Event Decoration, Event Management & Venue Hire"
         title="Decoration, coordination, and venue hire in one place."
-        subtitle="Host weddings, family celebrations, conferences, and exhibitions in North Kalamassery—ask Zamra’s team for stage decoration and event management, or hire the venue on its own."
+        subtitle="Host weddings, family celebrations, conferences, and exhibitions in Kalamassery, Kochi—ask Zamra’s team for stage decoration and event management, or hire the venue on its own."
         image="/img/celebrations/golden-lattice-chandeliers.webp"
         imageAlt="Gold lattice wedding stage and crystal chandeliers in Zamra’s convention hall"
         actions={
@@ -118,7 +134,7 @@ export default function EventsPage() {
             </h2>
             <p className="hidden md:block text-sm sm:text-base text-zamra-muted leading-relaxed">
               Ask Zamra for stage decoration, event management, or both
-              alongside your venue booking in North Kalamassery.
+              alongside your venue booking in Kalamassery, Kochi.
             </p>
           </div>
 
@@ -179,9 +195,9 @@ export default function EventsPage() {
           </div>
 
           <p className="text-xs text-zamra-muted mt-6">
-            *Service Note: Exact decoration, AV, catering, or supplier
-            inclusions—and whether decoration or event management can be booked
-            for events held outside Zamra—are confirmed directly with our team.
+            *Exact stage decoration, audio-visual, and coordination inclusions
+            are tailored to your event brief and confirmed directly with our
+            Kalamassery bookings team.
           </p>
         </div>
       </section>
@@ -308,7 +324,7 @@ export default function EventsPage() {
                 <div className="flex items-center gap-2.5 sm:gap-3">
                   <span className="h-[1px] w-6 sm:w-8 bg-zamra-gold shrink-0" />
                   <span className="zamra-eyebrow text-[10px] sm:text-[11px] leading-snug text-zamra-gold-light">
-                    Events &amp; Venue Tours &bull; North Kalamassery
+                    Events &amp; Venue Tours &bull; Kalamassery, Kochi
                   </span>
                 </div>
                 <h2 className="font-display text-3xl sm:text-5xl font-medium leading-[1.08] tracking-[-0.02em]">
