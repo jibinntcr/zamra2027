@@ -118,7 +118,10 @@ const OVERVIEW_PILLARS: readonly OverviewPillar[] = [
   }
 ] as const;
 
-interface MicroParticle {
+type ParticleKind = "petal" | "star" | "gem";
+
+interface CelebrationParticle {
+  kind: ParticleKind;
   homeX: number;
   homeY: number;
   x: number;
@@ -126,28 +129,29 @@ interface MicroParticle {
   vx: number;
   vy: number;
   angle: number;
-  length: number;
-  thickness: number;
+  spin: number;
+  size: number;
+  width: number;
   colorIdx: number;
   alpha: number;
   phase: number;
 }
 
-// Warm luxury gold, champagne, bronze & subtle slate-taupe palette (inspired by antigravity.google's directional micro-capsules)
+// Pure, gleaming 24K Celebration Gold, Sunlit Champagne & Warm Marigold Gold (rich jewel tones, zero muddy discs)
 const LIGHT_PALETTE = [
-  "201, 162, 39", // Zamra Gold
-  "184, 134, 11", // Deep Brass
-  "217, 179, 68", // Champagne Gold
-  "138, 107, 16", // Warm Bronze
-  "120, 112, 98" // Architectural Taupe
+  "206, 158, 24", // Signature Zamra 24K Gold
+  "224, 168, 28", // Warm Celebration Marigold Gold
+  "190, 138, 16", // Burnished Royal Gold
+  "234, 184, 48", // Sunlit Champagne Gold
+  "176, 122, 14" // Deep Heritage Gold
 ];
 
 const DARK_PALETTE = [
-  "232, 202, 102", // Luminous Champagne
-  "201, 162, 39", // Zamra Gold
-  "245, 224, 142", // Pale Gold Dust
-  "184, 146, 35", // Rich Brass
-  "168, 160, 145" // Warm Silver-Sand
+  "248, 216, 114", // Radiant Chandelier Gold
+  "230, 186, 62", // 24K Zamra Gold
+  "255, 232, 152", // Champagne Starlight
+  "220, 158, 38", // Warm Lantern Amber
+  "240, 198, 86" // Luminous Brass
 ];
 
 export function InteractiveOverviewSection() {
@@ -194,10 +198,34 @@ export function InteractiveOverviewSection() {
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let particles: MicroParticle[] = [];
+    let particles: CelebrationParticle[] = [];
     let rafId = 0;
     let isVisible = true;
     let tick = 0;
+
+    function drawFourPointStar(c: CanvasRenderingContext2D, outerR: number) {
+      const innerR = outerR * 0.24;
+      c.beginPath();
+      c.moveTo(0, -outerR);
+      c.quadraticCurveTo(innerR * 0.4, -innerR * 0.4, outerR, 0);
+      c.quadraticCurveTo(innerR * 0.4, innerR * 0.4, 0, outerR);
+      c.quadraticCurveTo(-innerR * 0.4, innerR * 0.4, -outerR, 0);
+      c.quadraticCurveTo(-innerR * 0.4, -innerR * 0.4, 0, -outerR);
+      c.closePath();
+    }
+
+    function drawGoldPetal(
+      c: CanvasRenderingContext2D,
+      len: number,
+      w: number
+    ) {
+      const halfL = len * 0.5;
+      c.beginPath();
+      c.moveTo(-halfL, 0);
+      c.quadraticCurveTo(0, -w, halfL, 0);
+      c.quadraticCurveTo(0, w, -halfL, 0);
+      c.closePath();
+    }
 
     function buildParticles() {
       const rect = section!.getBoundingClientRect();
@@ -211,26 +239,38 @@ export function InteractiveOverviewSection() {
       canvas!.style.height = `${height}px`;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Clean, airy jittered grid density (like antigravity.google's breathing field)
-      const spacing = width < 1024 ? 64 : 56;
+      const spacing = width < 1024 ? 66 : 58;
       const cols = Math.ceil(width / spacing);
       const rows = Math.ceil(height / spacing);
-      const next: MicroParticle[] = [];
+      const next: CelebrationParticle[] = [];
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          const hx = (c + 0.5) * spacing + (Math.random() - 0.5) * 26;
-          const hy = (r + 0.5) * spacing + (Math.random() - 0.5) * 26;
-          // Keep center headline zone slightly airier while framing edges richly
+          const hx = (c + 0.5) * spacing + (Math.random() - 0.5) * 30;
+          const hy = (r + 0.5) * spacing + (Math.random() - 0.5) * 30;
+
+          // Keep the core headline + subtitle reading box 100% clean so zero particles cross letters
           const nx = hx / width - 0.5;
-          const ny = hy / height - 0.24;
-          const centerDist = Math.hypot(nx * 1.35, ny * 1.9);
-          if (centerDist < 0.24 && Math.random() < 0.62) continue;
+          const ny = hy / height - 0.22;
+          const inHeadlineCore = Math.abs(nx) < 0.28 && Math.abs(ny) < 0.15;
+          if (inHeadlineCore) continue;
 
           const baseAngle =
-            Math.atan2(ny, nx) + Math.PI * 0.5 + (Math.random() - 0.5) * 0.35;
+            Math.atan2(ny, nx) + Math.PI * 0.5 + (Math.random() - 0.5) * 0.4;
+
+          const roll = Math.random();
+          const kind: ParticleKind =
+            roll < 0.56 ? "petal" : roll < 0.82 ? "star" : "gem";
+
+          const size =
+            kind === "petal"
+              ? 8.2 + Math.random() * 5.2
+              : kind === "star"
+              ? 5.0 + Math.random() * 3.2
+              : 2.2 + Math.random() * 1.4;
 
           next.push({
+            kind,
             homeX: hx,
             homeY: hy,
             x: hx,
@@ -238,10 +278,12 @@ export function InteractiveOverviewSection() {
             vx: 0,
             vy: 0,
             angle: baseAngle,
-            length: 4.2 + Math.random() * 3.8,
-            thickness: 1.5 + Math.random() * 0.85,
+            spin: (Math.random() - 0.5) * 0.007,
+            size,
+            width: 2.1 + Math.random() * 1.25,
             colorIdx: Math.floor(Math.random() * LIGHT_PALETTE.length),
-            alpha: 0.34 + Math.random() * 0.42,
+            // Solid, jewel-like low-transparency opacity (0.85 to 1.0)
+            alpha: 0.85 + Math.random() * 0.15,
             phase: Math.random() * Math.PI * 2
           });
         }
@@ -257,13 +299,13 @@ export function InteractiveOverviewSection() {
       tick += 0.016;
 
       if (ptr.pulseStrength > 0.01) {
-        ptr.pulseRadius += 9.5;
+        ptr.pulseRadius += 10;
         ptr.pulseStrength *= 0.93;
       } else {
         ptr.pulseStrength = 0;
       }
 
-      // Soft cursor aura glow when pointer is inside section
+      // Warm chandelier spotlight aura following cursor
       if (ptr.active && !reducedMotion) {
         const grad = ctx!.createRadialGradient(
           ptr.x,
@@ -271,100 +313,146 @@ export function InteractiveOverviewSection() {
           0,
           ptr.x,
           ptr.y,
-          210
+          230
         );
         grad.addColorStop(
           0,
-          isDark ? "rgba(232, 202, 102, 0.09)" : "rgba(201, 162, 39, 0.09)"
+          isDark ? "rgba(245, 212, 110, 0.16)" : "rgba(201, 162, 39, 0.16)"
+        );
+        grad.addColorStop(
+          0.5,
+          isDark ? "rgba(201, 162, 39, 0.06)" : "rgba(201, 162, 39, 0.06)"
         );
         grad.addColorStop(1, "rgba(201, 162, 39, 0)");
         ctx!.fillStyle = grad;
-        ctx!.fillRect(ptr.x - 210, ptr.y - 210, 420, 420);
+        ctx!.fillRect(ptr.x - 230, ptr.y - 230, 460, 460);
       }
 
-      const interactionRadius = 195;
+      const interactionRadius = 215;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
+        let cursorProximity = 0;
 
         if (!reducedMotion) {
-          // Gentle zero-gravity ambient wave drift around home anchor
+          // Graceful floating celebration breeze around home anchor
           const ambientX =
-            p.homeX + Math.cos(tick * 0.85 + p.phase) * 5.5;
+            p.homeX + Math.cos(tick * 0.8 + p.phase) * 7.5;
           const ambientY =
-            p.homeY + Math.sin(tick * 0.72 + p.phase * 1.3) * 5.5;
+            p.homeY + Math.sin(tick * 0.68 + p.phase * 1.25) * 7.5;
 
-          // Spring pull back toward ambient anchor
-          let ax = (ambientX - p.x) * 0.045;
-          let ay = (ambientY - p.y) * 0.045;
+          let ax = (ambientX - p.x) * 0.042;
+          let ay = (ambientY - p.y) * 0.042;
 
-          // Antigravity cursor repulsion + subtle vortex swirl
+          // Interactive cursor dance: zero-gravity repulsion + celebratory orbital swirl
           if (ptr.active) {
             const dx = p.x - ptr.x;
             const dy = p.y - ptr.y;
             const dist = Math.hypot(dx, dy);
             if (dist > 0.1 && dist < interactionRadius) {
               const falloff = 1 - dist / interactionRadius;
-              const force = falloff * falloff * 2.55;
+              cursorProximity = falloff;
+              const force = falloff * falloff * 2.75;
               const ux = dx / dist;
               const uy = dy / dist;
-              // Radial antigravity push + subtle tangential swirl + pointer momentum
-              ax += ux * force - uy * force * 0.32 + ptr.vx * falloff * 0.06;
-              ay += uy * force + ux * force * 0.32 + ptr.vy * falloff * 0.06;
+              ax += ux * force - uy * force * 0.38 + ptr.vx * falloff * 0.065;
+              ay += uy * force + ux * force * 0.38 + ptr.vy * falloff * 0.065;
             }
           }
 
-          // Click shockwave ripple
+          // Celebratory golden ripple ring on click / tab change
           if (ptr.pulseStrength > 0.01) {
             const pdx = p.x - ptr.pulseX;
             const pdy = p.y - ptr.pulseY;
             const pdist = Math.hypot(pdx, pdy);
             const ringDelta = Math.abs(pdist - ptr.pulseRadius);
-            if (pdist > 0.1 && ringDelta < 48) {
+            if (pdist > 0.1 && ringDelta < 54) {
               const ringForce =
-                (1 - ringDelta / 48) * ptr.pulseStrength * 3.4;
+                (1 - ringDelta / 54) * ptr.pulseStrength * 3.8;
               ax += (pdx / pdist) * ringForce;
               ay += (pdy / pdist) * ringForce;
+              cursorProximity = Math.max(
+                cursorProximity,
+                (1 - ringDelta / 54) * ptr.pulseStrength
+              );
             }
           }
 
-          p.vx = (p.vx + ax) * 0.85;
-          p.vy = (p.vy + ay) * 0.85;
+          p.vx = (p.vx + ax) * 0.86;
+          p.vy = (p.vy + ay) * 0.86;
           p.x += p.vx;
           p.y += p.vy;
 
           const speed = Math.hypot(p.vx, p.vy);
-          if (speed > 0.18) {
+          if (p.kind === "petal" && speed > 0.2) {
             const targetAngle = Math.atan2(p.vy, p.vx);
             let diff = targetAngle - p.angle;
             while (diff > Math.PI) diff -= Math.PI * 2;
             while (diff < -Math.PI) diff += Math.PI * 2;
             p.angle += diff * 0.18;
           } else {
-            p.angle += 0.003;
+            p.angle += p.spin;
           }
         }
 
-        const displacement = Math.min(
+        const rgb = palette[p.colorIdx];
+        const twinkle = 0.9 + 0.1 * Math.sin(tick * 2.1 + p.phase);
+        const drawAlpha = Math.min(
           1,
-          Math.hypot(p.x - p.homeX, p.y - p.homeY) / 36
+          p.alpha * twinkle + cursorProximity * 0.22
         );
-        const drawAlpha = Math.min(0.95, p.alpha + displacement * 0.42);
-        const halfLen = (p.length + displacement * 2.8) * 0.5;
+        const scale = 1 + cursorProximity * 0.28;
 
-        // Draw crisp directional micro-capsule tick (exact antigravity.google particle geometry)
         ctx!.save();
         ctx!.translate(p.x, p.y);
-        ctx!.rotate(p.angle);
-        ctx!.strokeStyle = `rgba(${palette[p.colorIdx]}, ${drawAlpha.toFixed(
-          3
-        )})`;
-        ctx!.lineWidth = p.thickness;
-        ctx!.lineCap = "round";
-        ctx!.beginPath();
-        ctx!.moveTo(-halfLen, 0);
-        ctx!.lineTo(halfLen, 0);
-        ctx!.stroke();
+
+        if (p.kind === "star") {
+          // Razor-crisp curved 4-point celebration sparkle star (✦) with central champagne gleam
+          ctx!.rotate(p.angle * 0.45);
+          const r = p.size * scale;
+          drawFourPointStar(ctx!, r);
+          ctx!.fillStyle = `rgba(${rgb}, ${drawAlpha.toFixed(3)})`;
+          ctx!.fill();
+
+          ctx!.fillStyle = `rgba(255, 248, 214, ${(drawAlpha * 0.85).toFixed(
+            3
+          )})`;
+          ctx!.beginPath();
+          ctx!.arc(0, 0, Math.max(0.8, r * 0.18), 0, Math.PI * 2);
+          ctx!.fill();
+        } else if (p.kind === "petal") {
+          // Sculpted flowing 24K gold-leaf petal with warm specular highlight
+          ctx!.rotate(p.angle);
+          const len = p.size * scale;
+          const w = p.width * scale;
+          drawGoldPetal(ctx!, len, w);
+          ctx!.fillStyle = `rgba(${rgb}, ${drawAlpha.toFixed(3)})`;
+          ctx!.fill();
+
+          ctx!.strokeStyle = `rgba(255, 247, 210, ${(drawAlpha * 0.7).toFixed(
+            3
+          )})`;
+          ctx!.lineWidth = 0.75;
+          ctx!.beginPath();
+          ctx!.moveTo(-len * 0.25, 0);
+          ctx!.lineTo(len * 0.25, 0);
+          ctx!.stroke();
+        } else {
+          // Crisp solid 24K gold micro-pearl drop (no muddy outer disc)
+          const r = p.size * scale;
+          ctx!.fillStyle = `rgba(${rgb}, ${drawAlpha.toFixed(3)})`;
+          ctx!.beginPath();
+          ctx!.arc(0, 0, r, 0, Math.PI * 2);
+          ctx!.fill();
+
+          ctx!.fillStyle = `rgba(255, 250, 224, ${(drawAlpha * 0.75).toFixed(
+            3
+          )})`;
+          ctx!.beginPath();
+          ctx!.arc(-r * 0.28, -r * 0.28, r * 0.34, 0, Math.PI * 2);
+          ctx!.fill();
+        }
+
         ctx!.restore();
       }
 
@@ -463,21 +551,11 @@ export function InteractiveOverviewSection() {
       aria-labelledby="zamra-overview-heading"
       className="relative py-28 lg:py-36 bg-zamra-bg border-b border-zamra-border overflow-hidden select-none"
     >
-      {/* 1. Interactive Antigravity Directional Gold-Dust Particle Field */}
+      {/* 1. Interactive Celebration Gold-Leaf, Diamond Star & Chandelier Pearl Particle Field */}
       <canvas
         ref={canvasRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
-      />
-
-      {/* Soft Radial Airy Center Veil so Typography Stays Razor-Clean */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1]"
-        style={{
-          background:
-            "radial-gradient(640px 340px at 50% 23%, var(--zamra-bg) 25%, transparent 100%)"
-        }}
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8 space-y-12 lg:space-y-14 select-text">
