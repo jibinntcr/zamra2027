@@ -258,34 +258,6 @@ export function MobileHomeExperience() {
             </Link>
           ))}
         </div>
-
-        {/* Glanceable 4-Metric Pill Card */}
-        <div className="rounded-2xl bg-zamra-surface border border-zamra-border py-3 px-2 shadow-card grid grid-cols-4 divide-x divide-zamra-border text-center">
-          <div>
-            <div className="font-num text-sm font-bold text-zamra-text">
-              3,500
-            </div>
-            <div className="text-[10px] text-zamra-muted mt-0.5">Seated</div>
-          </div>
-          <div>
-            <div className="font-num text-sm font-bold text-zamra-text">
-              ~800
-            </div>
-            <div className="text-[10px] text-zamra-muted mt-0.5">Dining</div>
-          </div>
-          <div>
-            <div className="font-num text-sm font-bold text-zamra-text">
-              500+
-            </div>
-            <div className="text-[10px] text-zamra-muted mt-0.5">Parking</div>
-          </div>
-          <div>
-            <div className="font-num text-sm font-bold text-zamra-gold-deep">
-              AC
-            </div>
-            <div className="text-[10px] text-zamra-muted mt-0.5">Suites</div>
-          </div>
-        </div>
       </section>
 
       {/* 2. Contained Full-Width Interactive Space Viewer (Zero Half-Cut Overlapping Cards!) */}

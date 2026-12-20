@@ -373,10 +373,32 @@ html.zamra-skip-loader #zamra-initial-loader {
   }
 }
 
+@keyframes zamraLuxuryMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.zamra-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: zamraLuxuryMarquee 48s linear infinite;
+}
+
+.zamra-marquee-wrapper:hover .zamra-marquee-track,
+.zamra-marquee-wrapper:focus-within .zamra-marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
   }
+  .zamra-marquee-track,
   .animate-ken-burns,
   .zamra-enquire-btn,
   .zamra-enquire-btn::after,

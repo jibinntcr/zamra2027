@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { CelebrativeHero } from "@/components/home/CelebrativeHero";
 import { MobileHomeExperience } from "@/components/home/MobileHomeExperience";
+import { SignatureMarqueeFrieze } from "@/components/home/SignatureMarqueeFrieze";
 import { SpaceFinderConcierge } from "@/components/home/SpaceFinderConcierge";
 import {
   BrassFiligreeDivider,
@@ -19,29 +20,6 @@ import {
 import { ZAMRA_BRAND } from "@/data/zamra-data";
 
 export const metadata = homeMetadata;
-
-const SIGNATURE_METRICS = [
-  {
-    value: "3,500",
-    label: "Pillarless Auditorium",
-    sub: "Seated • Up to 5,250 Floating*"
-  },
-  {
-    value: "~800",
-    label: "Same-Level Banquet",
-    sub: "Guests per Sitting • Zero Stairs"
-  },
-  {
-    value: "500+",
-    label: "On-Site Parking",
-    sub: "Cars, Valet Forecourt & Coaches"
-  },
-  {
-    value: "In-House",
-    label: "Décor & Coordination",
-    sub: "Stage Styling + AC Bridal Suites"
-  }
-] as const;
 
 const ARCHITECTURAL_VENUES = [
   {
@@ -122,52 +100,14 @@ export default function HomePage() {
       {/* CHAPTER I: Full-Bleed 4K UHD Cinema Hero (Single H1 for SEO) */}
       <CelebrativeHero />
 
+      {/* SILK-GLIDE ARCHITECTURAL MARQUEE FRIEZE (Mughlai-Arch 4K Medallions + Metallic Gold Numerals) */}
+      <SignatureMarqueeFrieze />
+
       {/* MOBILE (< md): Hand-Crafted Editorial & Native Visual Experience */}
       <MobileHomeExperience />
 
       {/* DESKTOP & TABLET (>= md): Human-Art-Directed Luxury Architectural Monograph */}
       <div className="hidden md:block bg-zamra-bg text-zamra-text transition-colors">
-        {/* Obsidian & Brass Architectural Frieze */}
-        <section
-          aria-label="Zamra Signature Venue Capacities"
-          className="bg-[#11100E] zamra-jaali-pattern text-white border-y border-[#C9A227]/30"
-        >
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-white/10">
-              {SIGNATURE_METRICS.map((item, idx) => (
-                <div
-                  key={item.label}
-                  className={`py-6 lg:py-7 ${
-                    idx === 0
-                      ? "pr-6"
-                      : idx === 1
-                      ? "pl-6 lg:px-7"
-                      : idx === 2
-                      ? "pr-6 lg:px-7"
-                      : "pl-6 lg:pl-7"
-                  }`}
-                >
-                  <div className="flex items-baseline gap-2">
-                    <span className="font-display italic text-3xl lg:text-[2.1rem] font-normal text-zamra-gold-light leading-none">
-                      {item.value}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="text-[10px] text-zamra-gold/65"
-                    >
-                      ✦
-                    </span>
-                  </div>
-                  <div className="text-[11px] font-bold uppercase tracking-[0.15em] text-white mt-2">
-                    {item.label}
-                  </div>
-                  <div className="text-xs text-white/60 mt-0.5">{item.sub}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* CHAPTER II: Layered Architectural Arch & Couture Collages (Zero Boxy Rectangles) */}
         <section
           aria-labelledby="zamra-overview-heading"
