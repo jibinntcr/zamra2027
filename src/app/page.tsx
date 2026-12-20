@@ -66,7 +66,7 @@ const ARCHITECTURAL_VENUES = [
     name: "The Mini Hall",
     badge: "~150–250 Seated*",
     caption: "Intimate air-conditioned wing for engagements, family events & meetings.",
-    image: "/img/webp/gallery-01.webp",
+    image: "/img/zamra-stages/sage-gold-lantern-arches.webp",
     href: "/venue#mini-hall"
   }
 ] as const;
@@ -146,13 +146,13 @@ export default function HomePage() {
           className="py-24 lg:py-32 bg-zamra-bg border-b border-zamra-border"
         >
           <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-20 lg:space-y-28">
-            {/* Split 1: Framed 4K Chandelier Photography Left + Calm Overview Prose Right */}
+            {/* Split 1: Framed 4K Champagne Mughlai Arch Photography Left + Calm Overview Prose Right */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               <div className="lg:col-span-6">
                 <div className="group relative aspect-[4/3] overflow-hidden bg-[#141310] shadow-card-hover">
                   <Image
-                    src="/img/celebrations/golden-lattice-chandeliers.webp"
-                    alt="Golden jaali lattice stage and crystal chandeliers inside Zamra International"
+                    src="/img/zamra-stages/champagne-mughlai-arches.webp"
+                    alt="Champagne ivory Mughlai arches, crystal chandeliers, and floral promenade inside Zamra International, Kalamassery, Kochi"
                     fill
                     quality={95}
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -248,8 +248,8 @@ export default function HomePage() {
               <div className="lg:col-span-6 order-1 lg:order-2">
                 <div className="group relative aspect-[4/3] overflow-hidden bg-[#141310] shadow-card-hover">
                   <Image
-                    src="/img/celebrations/draped-banquet-pavilion.webp"
-                    alt="Chandelier-draped gala banquet pavilion at Zamra International"
+                    src="/img/zamra-stages/sculptural-gold-wave-stage.webp"
+                    alt="Sculptural gold and ivory wave stage beneath twin monumental crystal chandeliers at Zamra International, Kochi"
                     fill
                     quality={95}
                     sizes="(max-width: 1024px) 100vw, 50vw"

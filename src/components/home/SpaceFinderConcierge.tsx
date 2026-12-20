@@ -44,7 +44,7 @@ const HALL_GUIDE: HallGuideOption[] = [
     hallTitle: "Main Convention Hall + Ground-Floor Dining",
     plainSummary:
       "Pillarless air-conditioned ceremony hall connected directly on the same ground floor to our 800-seat dining hall (zero stairs for elders), with AC bridal dressing rooms beside the stage.",
-    image: "/img/celebrations/royal-gold-stage.webp",
+    image: "/img/zamra-stages/sculptural-gold-wave-stage.webp",
     spaceParam: "main-hall",
     venueHash: "main-hall",
     defaultGuestTier: "800-2000",
@@ -62,7 +62,7 @@ const HALL_GUIDE: HallGuideOption[] = [
     hallTitle: "The Mini Hall (Air-Conditioned)",
     plainSummary:
       "Comfortable, intimately sized AC hall so engagements, nikah ceremonies, birthdays, and family get-togethers feel warm and full—with custom stage decoration available.",
-    image: "/img/webp/gallery-01.webp",
+    image: "/img/zamra-stages/champagne-mughlai-arches.webp",
     spaceParam: "mini-hall",
     venueHash: "mini-hall",
     defaultGuestTier: "up-to-250",

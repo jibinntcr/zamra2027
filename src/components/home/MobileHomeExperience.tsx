@@ -29,12 +29,12 @@ const HIGHLIGHTS = [
   {
     label: "Weddings",
     href: "/events",
-    img: "/img/celebrations/royal-gold-stage.webp"
+    img: "/img/zamra-stages/sculptural-gold-wave-stage.webp"
   },
   {
     label: "Main Hall",
     href: "/venue#main-hall",
-    img: "/img/webp/carousel-2.webp"
+    img: "/img/celebrations/royal-gold-stage.webp"
   },
   {
     label: "Banquet",
@@ -44,7 +44,7 @@ const HIGHLIGHTS = [
   {
     label: "Décor",
     href: "/events#engagement-modes",
-    img: "/img/celebrations/golden-lattice-chandeliers.webp"
+    img: "/img/zamra-stages/champagne-mughlai-arches.webp"
   },
   {
     label: "Suites",
@@ -81,7 +81,7 @@ const MOBILE_SPACES = [
     badge: "~150–250 Guests*",
     meta: "Acoustic Ceiling • Central AC",
     sub: "Warm, boutique proportions tailored for engagements, pre-wedding ceremonies, and executive seminars.",
-    img: "/img/webp/gallery-01.webp",
+    img: "/img/zamra-stages/sage-gold-lantern-arches.webp",
     href: "/venue#mini-hall"
   },
   {
@@ -138,26 +138,26 @@ const QUICK_SCALES = [
 ] as const;
 
 const FEATURED_MOMENT = {
-  src: "/img/celebrations/royal-gold-stage.webp",
-  tag: "Royal Weddings & Receptions",
-  title: "Grand Chandelier Mandap & Illuminated Gold Risers"
+  src: "/img/zamra-stages/sculptural-gold-wave-stage.webp",
+  tag: "Bespoke Wedding Stages",
+  title: "Sculptural Gold Wave & Twin Crystal Chandeliers"
 } as const;
 
 const GRID_MOMENTS = [
   {
-    src: "/img/celebrations/golden-lattice-chandeliers.webp",
+    src: "/img/zamra-stages/champagne-mughlai-arches.webp",
     tag: "Stage Styling",
-    title: "Golden Jaali & Chandeliers"
+    title: "Champagne Mughlai Arches"
   },
   {
-    src: "/img/celebrations/chandelier-gala-banquet.webp",
-    tag: "Gala Dining",
-    title: "Radial Draped Banquet"
+    src: "/img/zamra-stages/sage-gold-lantern-arches.webp",
+    tag: "Nikah & Receptions",
+    title: "Sage & Gold Lantern Arches"
   },
   {
-    src: "/img/webp/carousel-2.webp",
-    tag: "Conventions",
-    title: "3,500-Seat Auditorium"
+    src: "/img/zamra-stages/velvet-crimson-rose-stage.webp",
+    tag: "Evening Galas",
+    title: "Crimson Velvet & Ivory Rose"
   },
   {
     src: "/img/celebrations/twilight-porte-cochere.webp",
@@ -201,7 +201,7 @@ export function MobileHomeExperience() {
           title: "The Mini Hall",
           meta: "~150–250 seated* • Central AC • Custom stage décor",
           space: "mini-hall",
-          img: "/img/webp/gallery-01.webp"
+          img: "/img/zamra-stages/champagne-mughlai-arches.webp"
         }
       : occ === "conference"
       ? {

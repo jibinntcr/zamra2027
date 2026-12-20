@@ -17,7 +17,9 @@ export const metadata = pageMetadata(
   "Bridal Dressing & VIP Green Rooms in Kochi | Zamra International",
   "Explore stage-side air-conditioned bridal and groom dressing rooms with built-in lockers, plus backstage VIP speaker green rooms at Zamra International in Kalamassery, Kochi.",
   {
-    url: "/img/celebrations/twilight-porte-cochere.webp",
+    url: "/img/og-share.jpg",
+    width: 1200,
+    height: 630,
     alt: "Covered arrival entrance at Zamra International in Kalamassery, Kochi"
   },
   [

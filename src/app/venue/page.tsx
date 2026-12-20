@@ -14,8 +14,10 @@ export const metadata = pageMetadata(
   "Pillarless Convention & Wedding Halls in Kochi | Zamra International",
   "Explore Zamra International’s pillarless convention halls at GS Park, Kinfra, Kalamassery, Kochi—featuring a 3,500-seat AC auditorium, step-free dining for ~800 guests, Exhibition Hall, The Mini Hall, and 500+ car parking.",
   {
-    url: "/img/webp/carousel-2.webp",
-    alt: "Wide view of Zamra’s pillarless main convention hall and elevated stage in Kalamassery, Kochi"
+    url: "/img/og-share.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Zamra International Convention & Exhibition Centre in Kalamassery, Kochi"
   },
   [
     "pillarless convention hall Kochi",

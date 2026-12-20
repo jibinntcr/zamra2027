@@ -73,10 +73,10 @@ export function GalleryClient({
 
   return (
     <div className="space-y-5 md:space-y-10">
-      {/* Soft Pill Filter Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+      {/* Soft 3D Capsule Filter Bar — Proportional Flex on Mobile (Zero 'Weddin...' Truncation at 360px!) & Full Wrapped Pills on Desktop (Zero '...' Truncation!) */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
         <div
-          className="grid grid-cols-5 sm:flex sm:overflow-x-auto no-scrollbar gap-1 sm:gap-2 p-1 sm:py-1 rounded-full sm:rounded-none bg-[#ECE8DF] sm:bg-transparent dark:bg-white/[0.07] sm:dark:bg-transparent border border-black/[0.05] sm:border-0 dark:border-white/[0.08] shadow-[inset_0_1.5px_3px_rgba(0,0,0,0.08)] sm:shadow-none"
+          className="flex sm:flex-wrap items-center justify-between sm:justify-start gap-0.5 sm:gap-2 p-1 sm:p-0 rounded-full sm:rounded-none bg-[#ECE8DF] sm:bg-transparent dark:bg-white/[0.07] sm:dark:bg-transparent border border-black/[0.05] sm:border-0 dark:border-white/[0.08] shadow-[inset_0_1.5px_3px_rgba(0,0,0,0.08)] sm:shadow-none"
           role="group"
           aria-label="Filter gallery photos by occasion"
         >
@@ -95,7 +95,7 @@ export function GalleryClient({
                   setFilter(f.key);
                   setLightboxIndex(null);
                 }}
-                className={`min-h-[38px] sm:min-h-[42px] px-1 sm:px-5 rounded-full text-[11px] sm:text-[13px] font-semibold text-center truncate transition-all active:scale-95 ${
+                className={`flex-1 sm:flex-none shrink-0 min-h-[38px] sm:min-h-[42px] px-2 sm:px-4 rounded-full text-[11px] sm:text-[13px] font-semibold text-center whitespace-nowrap transition-all active:scale-95 ${
                   active
                     ? "bg-white dark:bg-[#221F1A] sm:bg-[#121212] text-[#11100E] dark:text-zamra-gold-light sm:text-zamra-gold-light shadow-[0_3px_10px_rgba(0,0,0,0.12),inset_0_1.5px_1px_rgba(255,255,255,1)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.5),inset_0_1px_0.5px_rgba(255,255,255,0.18)] sm:shadow-sm"
                     : "bg-transparent sm:bg-zamra-surface text-zamra-muted sm:text-zamra-text sm:border sm:border-zamra-border hover:border-zamra-gold"
@@ -133,8 +133,8 @@ export function GalleryClient({
                 unoptimized={!photo.webp.startsWith("/img/")}
                 alt={`${photo.title} at Zamra International Kalamassery`}
                 fill
-                quality={90}
-                sizes="(max-width: 768px) 60vw, (max-width: 1200px) 50vw, 33vw"
+                quality={85}
+                sizes="(max-width: 768px) 48vw, (max-width: 1200px) 48vw, 420px"
                 style={
                   photo.objectPosition
                     ? { objectPosition: photo.objectPosition }

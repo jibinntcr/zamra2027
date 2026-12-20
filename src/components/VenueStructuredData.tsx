@@ -65,6 +65,9 @@ const baseGraph = [
     description: homeDescription,
     image: [
       absoluteUrl("/img/og-share.jpg"),
+      absoluteUrl("/img/zamra-stages/sculptural-gold-wave-stage.webp"),
+      absoluteUrl("/img/zamra-stages/champagne-mughlai-arches.webp"),
+      absoluteUrl("/img/zamra-stages/sage-gold-lantern-arches.webp"),
       absoluteUrl("/img/celebrations/royal-gold-stage.webp"),
       absoluteUrl("/img/celebrations/draped-banquet-pavilion.webp"),
       absoluteUrl("/img/celebrations/twilight-porte-cochere.webp")

@@ -13,8 +13,9 @@
 # Local preview fallback store
 /.data/
 
-# Source photo drop folder (optimized versions live in public/img/celebrations)
+# Source photo drop folders (optimized versions live in public/img/)
 /Zamra Public/
+/Zamra Images/
 
 # Production
 /build

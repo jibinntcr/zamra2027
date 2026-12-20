@@ -93,48 +93,59 @@ export const ZAMRA_BRAND = {
 
 export const HERO_SCENES = [
   {
+    id: "sculptural-gold-wave",
+    tag: "Bespoke Stage Styling",
+    title: "Sculptural Gold Wave & Twin Crystal Chandeliers",
+    caption:
+      "Monumental crystal chandeliers, warm champagne jaali curves, and a candlelit marble aisle styled inside Zamra’s convention hall.",
+    image: "/img/zamra-stages/sculptural-gold-wave-stage.webp",
+    alt: "Sculptural ivory and gold wave wedding stage beneath twin crystal chandeliers at Zamra International in Kalamassery, Kochi",
+    fallback: "/img/zamra-stages/sculptural-gold-wave-stage.webp",
+    accentMood: "from-[#140F07]/85 via-[#120E08]/45 to-transparent"
+  },
+  {
     id: "royal-stage",
     tag: "Weddings & Receptions",
-    title: "Grand Chandelier Stage & Gold Risers",
+    title: "Grand Chandelier Stage & Twin HD LED Walls",
     caption:
       "Warm chandelier-lit main stage flanked by twin high-definition LED screens inside our air-conditioned convention hall.",
     image: "/img/celebrations/royal-gold-stage.webp",
-    alt: "Wedding stage and twin LED screens inside Zamra’s main convention hall",
+    alt: "Wedding stage and twin Zamra International LED screens inside the main convention hall in Kalamassery, Kochi",
     fallback: "/img/celebrations/royal-gold-stage.webp",
     accentMood: "from-[#140F07]/85 via-[#120E08]/45 to-transparent"
   },
   {
-    id: "golden-chandeliers",
-    tag: "Bespoke Stage Styling",
-    title: "Golden Jaali Lattice & Crystal Chandeliers",
+    id: "champagne-mughlai-arches",
+    tag: "Signature Reception Décor",
+    title: "Champagne Mughlai Arches & Chandelier Canopy",
     caption:
-      "High acoustic ceilings suited to bespoke floral, lattice, and chandelier stage setups tailored to your occasion.",
-    image: "/img/celebrations/golden-lattice-chandeliers.webp",
-    alt: "Gold lattice wedding stage and crystal chandeliers inside Zamra’s convention hall",
-    fallback: "/img/celebrations/golden-lattice-chandeliers.webp",
+      "Gold-trimmed champagne archways, pleated ivory ceiling drapery, and crystal chandeliers crafted by our stage decoration team.",
+    image: "/img/zamra-stages/champagne-mughlai-arches.webp",
+    alt: "Champagne ivory Mughlai arches, crystal chandeliers, and floral aisle at Zamra International, Kochi",
+    fallback: "/img/zamra-stages/champagne-mughlai-arches.webp",
     accentMood: "from-[#14100B]/85 via-[#120F0B]/45 to-transparent"
   },
   {
-    id: "step-free-dining",
-    tag: "Gala Banquet Pavilion",
-    title: "Step-Free Banquet Floor (~800 / Sitting)",
+    id: "sage-gold-lanterns",
+    tag: "Nikah & Evening Galas",
+    title: "Illuminated Gold Archways & Hanging Lanterns",
     caption:
-      "Air-conditioned dining hall on the exact same ground floor as the main auditorium—no stairs for elders or families.",
-    image: "/img/celebrations/draped-banquet-pavilion.webp",
-    alt: "Chandelier-lit same-level banquet dining hall at Zamra International",
-    fallback: "/img/celebrations/draped-banquet-pavilion.webp",
+      "Warm under-lit staircase, intricate gold lattice arches, white florals, and suspended brass lanterns for distinguished celebrations.",
+    image: "/img/zamra-stages/sage-gold-lantern-arches.webp",
+    alt: "Sage-olive and illuminated gold arch stage with white florals and hanging lanterns at Zamra International, Kochi",
+    fallback: "/img/zamra-stages/sage-gold-lantern-arches.webp",
     accentMood: "from-[#140F07]/85 via-[#120E08]/45 to-transparent"
   },
   {
-    id: "pillarless-auditorium",
-    tag: "Main Convention Hall",
-    title: "Pillarless Seating for Up to 3,500 Guests",
+    id: "velvet-crimson-rose",
+    tag: "Evening Receptions",
+    title: "Crimson Velvet Drapery & Sculpted Rose Stage",
     caption:
-      "Unobstructed sightlines from every row across our air-conditioned auditorium, accommodating up to 3,500 seated or 5,250 floating guests*.",
-    image: "/img/webp/carousel-2.webp",
-    alt: "Wide view of Zamra’s pillarless main convention hall and elevated stage",
-    fallback: "/img/webp/carousel-2.webp",
-    accentMood: "from-[#140F07]/85 via-[#120E08]/50 to-transparent"
+      "Rich crimson ceiling canopy, warm crystal chandeliers, and an illuminated architectural rose backdrop for evening receptions.",
+    image: "/img/zamra-stages/velvet-crimson-rose-stage.webp",
+    alt: "Crimson velvet ceiling canopy, crystal chandeliers, and sculpted ivory rose reception stage at Zamra International",
+    fallback: "/img/zamra-stages/velvet-crimson-rose-stage.webp",
+    accentMood: "from-[#140A0A]/85 via-[#120B0B]/50 to-transparent"
   },
   {
     id: "covered-arrival",
@@ -143,20 +154,9 @@ export const HERO_SCENES = [
     caption:
       "Wide covered porte-cochère entrance at GS Park, Kinfra, with paved on-site parking for 500+ cars and coach access.",
     image: "/img/celebrations/twilight-porte-cochere.webp",
-    alt: "Covered drop-off entrance canopy at Zamra’s convention centre in Kalamassery",
+    alt: "Covered drop-off entrance canopy at Zamra International Convention & Exhibition Centre in Kalamassery, Kochi",
     fallback: "/img/webp/carousel-1.webp",
     accentMood: "from-[#0E0C0A]/85 via-[#110E0B]/45 to-transparent"
-  },
-  {
-    id: "vip-conferences",
-    tag: "Conferences & Conventions",
-    title: "VIP Front-Row Lounges & Plenary Layouts",
-    caption:
-      "Plush front-row lounge seating, clear hall acoustics, and stage-side speaker green rooms for conferences and convocations.",
-    image: "/img/webp/gallery-04.webp",
-    alt: "Front-row VIP lounge seating and auditorium chairs inside Zamra’s convention hall",
-    fallback: "/img/webp/gallery-04.webp",
-    accentMood: "from-[#0D1015]/85 via-[#0F1318]/50 to-transparent"
   }
 ] as const;
 
@@ -228,7 +228,7 @@ export const HALLS_SEED: HallSpec[] = [
     subtitle: "Air-conditioned hall for smaller celebrations, meetings, and breakouts.",
     description:
       "Designed for smaller family events and business sessions, with central air conditioning, acoustic ceiling panels, generator backup, and access to the main 500+ car parking area.",
-    image: "/img/webp/gallery-01.webp",
+    image: "/img/zamra-stages/champagne-mughlai-arches.webp",
     seatedCapacity: "~150–250*",
     floatingCapacity: "Compact*",
     footprintLabel: "Use",
@@ -331,6 +331,206 @@ export const ROOMS_SEED: RoomCategory[] = [
 ];
 
 export const GALLERY_SEED: GalleryPhoto[] = [
+  {
+    id: "gal-zimg-01",
+    src: "/img/zamra-stages/sculptural-gold-wave-stage.webp",
+    webp: "/img/zamra-stages/sculptural-gold-wave-stage.webp",
+    width: 3840,
+    height: 2161,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Convention Stage",
+    title: "Sculptural Ivory & Gold Wave Stage Beneath Twin Chandeliers",
+    caption:
+      "Contemporary layered champagne-gold jaali wave backdrop framed by twin monumental crystal chandeliers and a candlelit marble aisle at Zamra International.",
+    featured: true
+  },
+  {
+    id: "gal-zimg-02",
+    src: "/img/zamra-stages/champagne-mughlai-arches.webp",
+    webp: "/img/zamra-stages/champagne-mughlai-arches.webp",
+    width: 3200,
+    height: 2561,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Convention Stage",
+    title: "Champagne Mughlai Arches & Crystal Chandelier Canopy",
+    caption:
+      "Warm ivory pleated ceiling drapery, suspended crystal chandeliers, gold-trimmed Mughlai archways, and cream rose arrangements.",
+    featured: true
+  },
+  {
+    id: "gal-zimg-03",
+    src: "/img/zamra-stages/sage-gold-lantern-arches.webp",
+    webp: "/img/zamra-stages/sage-gold-lantern-arches.webp",
+    width: 3840,
+    height: 2244,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Convention Stage",
+    title: "Sage & Illuminated Gold Archways with Hanging Brass Lanterns",
+    caption:
+      "Architectural sage-olive and gold jaali arches paired with white floral garlands, warm brass lanterns, and an under-lit ceremonial staircase.",
+    featured: true
+  },
+  {
+    id: "gal-zimg-04",
+    src: "/img/zamra-stages/velvet-crimson-rose-stage.webp",
+    webp: "/img/zamra-stages/velvet-crimson-rose-stage.webp",
+    width: 3840,
+    height: 2162,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Convention Stage",
+    title: "Crimson Velvet Draped Canopy & Sculpted Ivory Rose Medallion",
+    caption:
+      "Dramatic evening reception stage featuring deep crimson ceiling drapery, multi-tier chandeliers, candlelit red florals, and a central sculpted ivory rose.",
+    featured: true
+  },
+  {
+    id: "gal-zimg-05",
+    src: "/img/zamra-stages/crimson-canopy-ivory-jaali.webp",
+    webp: "/img/zamra-stages/crimson-canopy-ivory-jaali.webp",
+    width: 3840,
+    height: 2157,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Convention Stage",
+    title: "Regal Carved Ivory Jaali Colonnade Under Pleated Crimson Drapery",
+    caption:
+      "Intricately carved ivory arch colonnade accented with red rose pillars and five suspended crystal chandeliers across Zamra’s wide elevated stage.",
+    featured: true
+  },
+  {
+    id: "gal-zimg-06",
+    src: "/img/zamra-stages/golden-peacock-wisteria-stage.webp",
+    webp: "/img/zamra-stages/golden-peacock-wisteria-stage.webp",
+    width: 2400,
+    height: 1081,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Convention Stage",
+    title: "Golden Peacock-Lattice Backdrop & Cascading Wisteria Canopy",
+    caption:
+      "Panoramic wedding stage dressed with an overhead white wisteria floral ceiling, eleven crystal chandeliers, and a golden lattice centrepiece."
+  },
+  {
+    id: "gal-zimg-07",
+    src: "/img/zamra-stages/ruby-mughlai-chandelier-stage.webp",
+    webp: "/img/zamra-stages/ruby-mughlai-chandelier-stage.webp",
+    width: 2400,
+    height: 1800,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Convention Stage",
+    title: "Ruby-Red Gold-Trimmed Arches & Crystal Chandelier Rig",
+    caption:
+      "Rich ruby-red arched panels framed in mirror gold beneath tiered crystal chandeliers and crimson floral aisle planters."
+  },
+  {
+    id: "gal-zimg-08",
+    src: "/img/zamra-stages/ivory-jaali-crimson-rotunda.webp",
+    webp: "/img/zamra-stages/ivory-jaali-crimson-rotunda.webp",
+    width: 2400,
+    height: 1350,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Convention Stage",
+    title: "Carved Ivory Jaali Alcoves & Hanging-Crystal Crimson Rotunda",
+    caption:
+      "Warm backlit filigree wall niches surrounding a circular hanging-crystal chandelier crown and lush red rose lounge."
+  },
+  {
+    id: "gal-zimg-09",
+    src: "/img/zamra-stages/emerald-gold-wisteria-panoramic.webp",
+    webp: "/img/zamra-stages/emerald-gold-wisteria-panoramic.webp",
+    width: 2400,
+    height: 1082,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Convention Stage",
+    title: "Emerald & Gold Illuminated Arch Stage Under White Wisteria",
+    caption:
+      "Deep emerald-teal arched backdrop accented with warm chandelier alcoves, concentric halo lighting, and cascading white florals."
+  },
+  {
+    id: "gal-zimg-10",
+    src: "/img/zamra-stages/emerald-gold-mirror-walkway.webp",
+    webp: "/img/zamra-stages/emerald-gold-mirror-walkway.webp",
+    width: 2400,
+    height: 1600,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Convention Hall",
+    title: "Reflective Gold Mirror Walkway & Pleated Ivory Ceiling Canopy",
+    caption:
+      "Ceremonial aisle view along a golden mirror platform flanked by white floral pedestals toward the emerald-and-gold reception stage."
+  },
+  {
+    id: "gal-zimg-11",
+    src: "/img/zamra-stages/champagne-concentric-arch-stage.webp",
+    webp: "/img/zamra-stages/champagne-concentric-arch-stage.webp",
+    width: 2400,
+    height: 960,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "The Mini Hall & Boutique Stage",
+    title: "Soft Champagne Concentric Halo Arch & Blush Floral Towers",
+    caption:
+      "Refined champagne-ivory concentric arch backdrop with French lattice window panels and pastel blush floral columns."
+  },
+  {
+    id: "gal-zimg-12",
+    src: "/img/zamra-stages/orchid-lavender-classical-stage.webp",
+    webp: "/img/zamra-stages/orchid-lavender-classical-stage.webp",
+    width: 2400,
+    height: 1185,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Convention Hall",
+    title: "Orchid-Lavender Classical Arches & Coordinated Aisle Seating",
+    caption:
+      "Pastel orchid-and-ivory floral stage paired with matching lavender carpet aisle and ribbon-dressed guest seating."
+  },
+  {
+    id: "gal-zimg-13",
+    src: "/img/zamra-stages/ivory-gold-filigree-mandap.webp",
+    webp: "/img/zamra-stages/ivory-gold-filigree-mandap.webp",
+    width: 2400,
+    height: 1403,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Convention Stage",
+    title: "White Filigree Crown & Golden Alcove Stage",
+    caption:
+      "Luminous golden arch alcoves crowned with intricate white latticework, crystal chandeliers, and fresh ivory floral hedges."
+  },
+  {
+    id: "gal-zimg-14",
+    src: "/img/zamra-stages/crimson-wisteria-moroccan-stage.webp",
+    webp: "/img/zamra-stages/crimson-wisteria-moroccan-stage.webp",
+    width: 2400,
+    height: 1067,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Convention Stage",
+    title: "Crimson Floral Canopy & Moroccan Geometric Arch Stage",
+    caption:
+      "Vibrant crimson hanging florals, glowing crystal chandeliers, and backlit geometric jaali arches across the elevated stage."
+  },
+  {
+    id: "gal-zimg-15",
+    src: "/img/zamra-stages/glass-led-walkway-peacock-stage.webp",
+    webp: "/img/zamra-stages/glass-led-walkway-peacock-stage.webp",
+    width: 2400,
+    height: 1296,
+    category: "weddings",
+    occasionLabel: "Weddings & Receptions",
+    hall: "Main Convention Hall",
+    title: "Illuminated Glass LED Walkway Toward Golden Lattice Stage",
+    caption:
+      "Under-lit glass ceremonial ramp bordered by crimson florals leading up to the golden peacock-lattice stage."
+  },
   {
     id: "gal-cel-01",
     src: "/img/celebrations/royal-gold-stage.webp",

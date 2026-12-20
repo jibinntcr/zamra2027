@@ -115,9 +115,15 @@ const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     enquirySpaceParam: "main-hall",
     photos: [
       {
+        src: "/img/zamra-stages/sculptural-gold-wave-stage.webp",
+        label: "Gold Wave Stage",
+        shortLabel: "Gold Wave",
+        alt: "Sculptural gold and ivory wave stage beneath twin crystal chandeliers in Zamra Main Convention Hall"
+      },
+      {
         src: "/img/celebrations/royal-gold-stage.webp",
-        label: "Wedding Stage",
-        shortLabel: "Stage",
+        label: "Twin LED Stage",
+        shortLabel: "LED Stage",
         alt: "Grand wedding stage and twin LED walls in Zamra Main Convention Hall"
       },
       {
@@ -125,12 +131,6 @@ const WALKTHROUGH_STOPS: WalkthroughStop[] = [
         label: "Full Auditorium",
         shortLabel: "Auditorium",
         alt: "Wide pillarless seating view across Zamra Main Convention Hall"
-      },
-      {
-        src: "/img/celebrations/golden-lattice-chandeliers.webp",
-        label: "Chandelier Décor",
-        shortLabel: "Chandeliers",
-        alt: "Golden lattice stage styling and crystal chandeliers"
       },
       {
         src: "/img/webp/gallery-04.webp",
@@ -259,14 +259,22 @@ const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     enquirySpaceParam: "mini-hall",
     photos: [
       {
-        src: "/img/webp/gallery-01.webp",
-        label: "Boutique Banquet",
-        alt: "Warm gold and ivory celebration table layout suited to smaller gatherings"
+        src: "/img/zamra-stages/champagne-mughlai-arches.webp",
+        label: "Champagne Arches",
+        shortLabel: "Arches",
+        alt: "Champagne ivory Mughlai arch stage and crystal chandeliers suited to celebrations at Zamra"
       },
       {
-        src: "/img/celebrations/chandelier-gala-banquet.webp",
-        label: "Evening Reception",
-        alt: "Intimate chandelier table styling at Zamra International"
+        src: "/img/zamra-stages/sage-gold-lantern-arches.webp",
+        label: "Sage & Gold Stage",
+        shortLabel: "Sage & Gold",
+        alt: "Sage-olive and illuminated gold arch stage with white florals at Zamra International"
+      },
+      {
+        src: "/img/zamra-stages/champagne-concentric-arch-stage.webp",
+        label: "Halo Arch Décor",
+        shortLabel: "Halo Arch",
+        alt: "Soft champagne concentric halo arch and blush floral columns"
       }
     ],
     box: { x: 84, y: 290, w: 150, h: 76, rx: 14 }

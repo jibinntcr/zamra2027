@@ -70,9 +70,9 @@ Planning an upcoming wedding or family reception in Kochi? Schedule a private wa
     excerpt:
       "Understand the difference between Zamra’s Event Decoration and Event Management services—and how hosts combine them or book the venue independently.",
     category: "Weddings & Celebrations",
-    coverImage: "/img/celebrations/golden-lattice-chandeliers.webp",
+    coverImage: "/img/zamra-stages/sculptural-gold-wave-stage.webp",
     coverAlt:
-      "Golden architectural lattice wedding stage with crystal chandeliers at Zamra International",
+      "Sculptural gold and ivory wave wedding stage beneath twin crystal chandeliers at Zamra International",
     tags: [
       "Event Decoration",
       "Event Management",
@@ -99,7 +99,7 @@ High ceilings and wide stage proportions inside Zamra’s Main Convention Hall a
 - Theme and colour palette coordination across welcome walkways and dining spaces
 - Clean, composed stage backdrops for academic convocations and corporate plenaries
 
-![Gold and ivory reception banquet setting with floral stage](/img/webp/gallery-01.webp)
+![Champagne ivory Mughlai arches and crystal chandeliers inside Zamra International](/img/zamra-stages/champagne-mughlai-arches.webp)
 
 ## 2. Event Management: Planning & On-the-Day Coordination
 

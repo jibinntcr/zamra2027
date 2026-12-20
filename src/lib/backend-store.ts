@@ -806,6 +806,29 @@ function normalizeGalleryPhoto(
   };
 }
 
+function mergeMissingNewStageSeeds(existing: GalleryPhoto[]): {
+  merged: GalleryPhoto[];
+  addedCount: number;
+} {
+  // One-time migration for the 'Zamra Images' collection (gal-zimg-01..15):
+  // if none of gal-zimg-* exist yet in persisted storage, prepend them so live /gallery updates automatically.
+  const hasNewStageBatch = existing.some(
+    (item) =>
+      item.id.startsWith("gal-zimg-") ||
+      item.webp.startsWith("/img/zamra-stages/")
+  );
+  if (hasNewStageBatch) {
+    return { merged: existing, addedCount: 0 };
+  }
+  const newStageItems = GALLERY_SEED.filter((g) =>
+    g.id.startsWith("gal-zimg-")
+  ).map((g) => normalizeGalleryPhoto(g));
+  return {
+    merged: [...newStageItems, ...existing],
+    addedCount: newStageItems.length
+  };
+}
+
 async function loadAllGalleryPhotosRaw(): Promise<{
   items: GalleryPhoto[];
   backend: ActiveStorageBackend;
@@ -829,6 +852,32 @@ async function loadAllGalleryPhotosRaw(): Promise<{
           featured: Boolean(g.featured)
         }))
       );
+    } else {
+      const hasZimg = await GalleryItemModel.exists({
+        photoId: { $regex: /^gal-zimg-/ }
+      });
+      if (!hasZimg) {
+        const newSeeds = GALLERY_SEED.filter((g) =>
+          g.id.startsWith("gal-zimg-")
+        );
+        if (newSeeds.length > 0) {
+          await GalleryItemModel.insertMany(
+            newSeeds.map((g) => ({
+              photoId: g.id,
+              src: g.src,
+              webp: g.webp,
+              width: g.width,
+              height: g.height,
+              category: g.category,
+              occasionLabel: g.occasionLabel,
+              hall: g.hall,
+              title: g.title,
+              caption: g.caption,
+              featured: Boolean(g.featured)
+            }))
+          );
+        }
+      }
     }
     const docs = await GalleryItemModel.find({}).sort({ createdAt: -1 }).lean();
     return {
@@ -854,9 +903,14 @@ async function loadAllGalleryPhotosRaw(): Promise<{
         return { backend: "vercel-blob", items: seeded };
       }
     } else {
+      const normalized = blobRead.value.map((g) => normalizeGalleryPhoto(g));
+      const { merged, addedCount } = mergeMissingNewStageSeeds(normalized);
+      if (addedCount > 0) {
+        await writePrivateBlobJson(BLOB_KEYS.gallery, merged);
+      }
       return {
         backend: "vercel-blob",
-        items: blobRead.value.map((g) => normalizeGalleryPhoto(g))
+        items: merged
       };
     }
   }
@@ -870,9 +924,15 @@ async function loadAllGalleryPhotosRaw(): Promise<{
     await writeLocalJson("gallery-items.json", seeded);
     return { backend: "local-json", items: seeded };
   }
+  const normalizedLocal = local.map((g) => normalizeGalleryPhoto(g));
+  const { merged: mergedLocal, addedCount: localAdded } =
+    mergeMissingNewStageSeeds(normalizedLocal);
+  if (localAdded > 0) {
+    await writeLocalJson("gallery-items.json", mergedLocal);
+  }
   return {
     backend: "local-json",
-    items: local.map((g) => normalizeGalleryPhoto(g))
+    items: mergedLocal
   };
 }
 

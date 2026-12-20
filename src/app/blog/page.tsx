@@ -16,8 +16,10 @@ export const metadata = pageMetadata(
   "Wedding, Conference & Event Planning Guides in Kochi | Zamra International",
   "Read Zamra International’s editorial guides on Kerala wedding stage decoration, step-free banquet layouts, conferences, and trade exhibitions in Kalamassery, Kochi.",
   {
-    url: "/img/celebrations/golden-lattice-chandeliers.webp",
-    alt: "Golden lattice wedding stage and crystal chandeliers inside Zamra’s main convention hall in Kalamassery, Kochi"
+    url: "/img/og-arches-share.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Champagne ivory Mughlai arches and crystal chandeliers inside Zamra’s main convention hall in Kalamassery, Kochi"
   },
   [
     "Kerala wedding venue planning guide",

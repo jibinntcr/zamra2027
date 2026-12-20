@@ -16,8 +16,10 @@ export const metadata = pageMetadata(
   "Wedding Stage Décor & Event Management in Kochi | Zamra International",
   "Plan weddings, receptions, conferences, and trade exhibitions at Zamra International in Kalamassery, Kochi—with in-house stage decoration, event planning, and day-of coordination.",
   {
-    url: "/img/celebrations/royal-gold-stage.webp",
-    alt: "Gold wedding stage and twin LED screens inside Zamra’s main convention hall in Kalamassery, Kochi"
+    url: "/img/og-stage-share.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Sculptural gold wave wedding stage and twin crystal chandeliers inside Zamra International in Kalamassery, Kochi"
   },
   [
     "wedding stage decoration Kochi",
@@ -36,8 +38,8 @@ const CORE_SERVICES = [
     title: "Event Decoration",
     description:
       "Zamra’s team can style the stage and event space to suit your occasion, using your preferred theme and colours.",
-    image: "/img/celebrations/royal-gold-stage.webp",
-    alt: "Wedding stage decoration and twin LED screens inside Zamra International",
+    image: "/img/zamra-stages/champagne-mughlai-arches.webp",
+    alt: "Champagne ivory Mughlai arches, crystal chandeliers, and floral stage styling inside Zamra International, Kochi",
     points: [
       "Stage styling and backdrop setups suited to weddings, receptions, and celebrations",
       "Theme and colour coordination for the Main Convention Hall and The Mini Hall",
@@ -63,7 +65,7 @@ const CORE_SERVICES = [
 
 const EVENT_GALLERY_CARDS = [
   {
-    src: "/img/webp/gallery-01.webp",
+    src: "/img/zamra-stages/sage-gold-lantern-arches.webp",
     tag: "Weddings & Celebrations",
     title: "Weddings, Receptions & Family Events",
     href: "/gallery?occasion=weddings"
@@ -94,8 +96,8 @@ export default function EventsPage() {
         eyebrow="Event Decoration, Event Management & Venue Hire"
         title="Decoration, coordination, and venue hire in one place."
         subtitle="Host weddings, family celebrations, conferences, and exhibitions in Kalamassery, Kochi—ask Zamra’s team for stage decoration and event management, or hire the venue on its own."
-        image="/img/celebrations/golden-lattice-chandeliers.webp"
-        imageAlt="Gold lattice wedding stage and crystal chandeliers in Zamra’s convention hall"
+        image="/img/zamra-stages/sculptural-gold-wave-stage.webp"
+        imageAlt="Sculptural gold and ivory wave wedding stage with twin crystal chandeliers inside Zamra’s convention hall"
         actions={
           <>
             <Link
