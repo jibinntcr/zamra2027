@@ -350,14 +350,14 @@ export function SpaceFinderConcierge() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => handleSelectOccasion(opt)}
-                className={`p-4 rounded-[8px] border text-left transition-all flex items-center gap-3.5 ${
+                className={`p-4 rounded-2xl border text-left transition-all flex items-center gap-3.5 ${
                   active
                     ? "bg-[#11100E] border-[#C9A227] text-white shadow-md"
                     : "bg-zamra-surface border-zamra-border hover:border-zamra-gold/70 text-zamra-text"
                 }`}
               >
                 <span
-                  className={`w-10 h-10 rounded-[6px] inline-flex items-center justify-center shrink-0 transition-colors ${
+                  className={`w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 transition-colors ${
                     active
                       ? "bg-zamra-gold text-[#11100E]"
                       : "bg-zamra-gold/15 text-zamra-gold-deep"
@@ -375,10 +375,10 @@ export function SpaceFinderConcierge() {
 
         {/* Clean 2-Column Split: Left = Visual Hall Match | Right = Direct Call/WhatsApp + Simple Online Date Registration */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* LEFT 6 COLS: Clear Visual Hall Preview in Plain Everyday English */}
-          <div className="lg:col-span-6 rounded-[8px] bg-zamra-surface border border-zamra-border overflow-hidden shadow-card flex flex-col justify-between">
-            <div>
-              <div className="relative aspect-[16/10] bg-[#11100E] overflow-hidden">
+          {/* LEFT 6 COLS: Sculpted Couture Visual Hall Preview in Plain Everyday English */}
+          <div className="lg:col-span-6 rounded-3xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card flex flex-col justify-between">
+            <div className="p-3.5 pb-0">
+              <div className="relative aspect-[16/10] rounded-tl-[16px] rounded-bl-[16px] rounded-tr-[80px] rounded-br-[48px] bg-[#11100E] overflow-hidden ring-1 ring-[#C9A227]/35">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentHall.image}
@@ -401,11 +401,11 @@ export function SpaceFinderConcierge() {
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
 
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-[4px] bg-[#11100E]/85 backdrop-blur-md border border-[#C9A227]/45 text-[11px] font-semibold uppercase tracking-[0.14em] text-zamra-gold-light">
+                <span className="absolute top-3.5 left-4 px-3.5 py-1 rounded-full bg-[#11100E]/85 backdrop-blur-md border border-[#C9A227]/45 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-zamra-gold-light">
                   {currentHall.hallBadge}
                 </span>
 
-                <div className="absolute bottom-4 left-5 right-5 text-white">
+                <div className="absolute bottom-4 left-5 right-10 text-white">
                   <span className="text-xs font-medium text-[#F5DC84] block">
                     Recommended Space for {currentHall.tabLabel}
                   </span>
@@ -473,7 +473,7 @@ export function SpaceFinderConcierge() {
           </div>
 
           {/* RIGHT 6 COLS: Direct Connect (Call / WhatsApp) + Simple Online Date Registration */}
-          <div className="lg:col-span-6 relative overflow-hidden rounded-[8px] bg-[#11100E] zamra-jaali-pattern text-white border border-[#C9A227]/35 p-6 sm:p-8 shadow-card-hover flex flex-col justify-between gap-6">
+          <div className="lg:col-span-6 relative overflow-hidden rounded-tl-[24px] rounded-tr-[24px] rounded-bl-[24px] rounded-br-[64px] bg-[#11100E] zamra-jaali-pattern text-white border border-[#C9A227]/35 p-6 sm:p-8 shadow-card-hover flex flex-col justify-between gap-6">
             {submitting ? (
               <ZamraBrandLoader
                 variant="overlay"

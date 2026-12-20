@@ -342,7 +342,7 @@ export function MobileHomeExperience() {
           })}
         </div>
 
-        {/* Single Contained Full-Width High-Res Space Card (Supports Touch Swipe + Arrows + Dots) */}
+        {/* Single Contained Full-Width Sculpted Arch Space Stage (Supports Touch Swipe + Arrows + Dots) */}
         <div
           onTouchStart={(e) => {
             spaceTouchX.current = e.touches[0]?.clientX ?? null;
@@ -358,9 +358,9 @@ export function MobileHomeExperience() {
               else prevSpace();
             }
           }}
-          className="rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card"
+          className="rounded-t-[118px] rounded-b-[26px] bg-zamra-surface border border-[#C9A227]/35 p-2.5 pb-0 overflow-hidden shadow-card"
         >
-          <div className="relative aspect-[16/10] bg-[#141310] overflow-hidden">
+          <div className="relative aspect-[16/11.5] rounded-t-[108px] rounded-b-[18px] bg-[#141310] overflow-hidden ring-1 ring-[#C9A227]/30">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeSpace.slug}
@@ -381,9 +381,9 @@ export function MobileHomeExperience() {
               </motion.div>
             </AnimatePresence>
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/25" />
 
-            <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#11100E]/85 backdrop-blur-md border border-[#C9A227]/40 font-num text-[11px] font-semibold text-zamra-gold-light">
+            <span className="absolute top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#11100E]/85 backdrop-blur-md border border-[#C9A227]/45 font-num text-[10.5px] font-semibold text-zamra-gold-light whitespace-nowrap">
               {activeSpace.badge}
             </span>
 
@@ -426,7 +426,7 @@ export function MobileHomeExperience() {
             </div>
           </div>
 
-          <div className="p-4 space-y-3">
+          <div className="px-2 py-4 space-y-3">
             <div>
               <div className="text-[11px] font-semibold text-zamra-gold-deep">
                 {activeSpace.meta}
@@ -633,72 +633,149 @@ export function MobileHomeExperience() {
           </Link>
         </div>
 
-        <div className="space-y-2.5">
-          {/* Featured Full-Width 4K Moment with Fine Inner Architectural Hairline */}
-          <Link
-            href="/gallery"
-            className="block relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#141310] border border-zamra-border shadow-card"
-          >
-            <Image
-              src={FEATURED_MOMENT.src}
-              alt={FEATURED_MOMENT.title}
-              fill
-              quality={95}
-              sizes="(max-width: 768px) 96vw, 600px"
-              className="object-cover"
+        <div className="space-y-3.5">
+          {/* Featured Full-Width 4K Moment in an Asymmetric Couture Curve + Offset Brass Contour */}
+          <div className="relative pr-1.5 pb-1.5">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1.5 left-1.5 right-0 bottom-0 zamra-couture-leaf border border-[#C9A227]/45"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-            <div className="pointer-events-none absolute inset-2.5 rounded-xl border border-white/30" />
-            <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2 text-white">
-              <div>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#F5DC84] block">
-                  {FEATURED_MOMENT.tag}
-                </span>
-                <span className="font-display text-lg font-medium leading-snug block mt-0.5">
-                  {FEATURED_MOMENT.title}
+            <Link
+              href="/gallery"
+              className="block relative aspect-[16/10.5] w-full zamra-couture-leaf overflow-hidden bg-[#141310] shadow-card"
+            >
+              <Image
+                src={FEATURED_MOMENT.src}
+                alt={FEATURED_MOMENT.title}
+                fill
+                quality={95}
+                sizes="(max-width: 768px) 96vw, 600px"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+              <div className="absolute bottom-3.5 left-4 right-5 flex items-end justify-between gap-2 text-white">
+                <div>
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#F5DC84] block">
+                    {FEATURED_MOMENT.tag}
+                  </span>
+                  <span className="font-display text-lg font-medium leading-snug block mt-0.5">
+                    {FEATURED_MOMENT.title}
+                  </span>
+                </div>
+                <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md border border-white/25 inline-flex items-center justify-center shrink-0">
+                  <ArrowUpRight className="w-4 h-4" />
                 </span>
               </div>
-              <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md inline-flex items-center justify-center shrink-0">
-                <ArrowUpRight className="w-4 h-4" />
-              </span>
-            </div>
-          </Link>
+            </Link>
+          </div>
 
-          {/* 2x2 Crisp High-Res Square Grid */}
-          <div className="grid grid-cols-2 gap-2.5">
-            {GRID_MOMENTS.map((photo) => (
+          {/* Staggered Human-Curated Arch & Couture Mosaic (Zero Identical Box Grid!) */}
+          <div className="grid grid-cols-2 gap-3 items-start">
+            {/* Left Column: Tall Arch Portal + Sculpted Couture Vignette */}
+            <div className="space-y-3">
               <Link
-                key={photo.src}
                 href="/gallery"
-                className="relative aspect-square rounded-2xl overflow-hidden bg-[#141310] border border-zamra-border shadow-card"
+                className="block relative aspect-[3/3.85] rounded-t-[92px] rounded-b-[16px] overflow-hidden bg-[#141310] ring-1 ring-[#C9A227]/35 shadow-card"
               >
                 <Image
-                  src={photo.src}
-                  alt={photo.title}
+                  src={GRID_MOMENTS[0].src}
+                  alt={GRID_MOMENTS[0].title}
                   fill
                   quality={95}
-                  sizes="(max-width: 768px) 50vw, 320px"
+                  sizes="48vw"
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
                 <div className="absolute bottom-2.5 left-3 right-3 text-white">
                   <span className="text-[9.5px] font-semibold uppercase tracking-[0.13em] text-[#F5DC84] block">
-                    {photo.tag}
+                    {GRID_MOMENTS[0].tag}
                   </span>
                   <span className="font-display text-sm font-medium leading-tight block mt-0.5">
-                    {photo.title}
+                    {GRID_MOMENTS[0].title}
                   </span>
                 </div>
               </Link>
-            ))}
+
+              <Link
+                href="/gallery"
+                className="block relative aspect-[4/3.35] rounded-tl-[38px] rounded-br-[38px] rounded-tr-[12px] rounded-bl-[12px] overflow-hidden bg-[#141310] ring-1 ring-zamra-border shadow-card"
+              >
+                <Image
+                  src={GRID_MOMENTS[2].src}
+                  alt={GRID_MOMENTS[2].title}
+                  fill
+                  quality={95}
+                  sizes="48vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                <div className="absolute bottom-2.5 left-3 right-3 text-white">
+                  <span className="text-[9.5px] font-semibold uppercase tracking-[0.13em] text-[#F5DC84] block">
+                    {GRID_MOMENTS[2].tag}
+                  </span>
+                  <span className="font-display text-sm font-medium leading-tight block mt-0.5">
+                    {GRID_MOMENTS[2].title}
+                  </span>
+                </div>
+              </Link>
+            </div>
+
+            {/* Right Column: Staggered Downward — Mirrored Couture Vignette + Tall Arch Portal */}
+            <div className="space-y-3 pt-4">
+              <Link
+                href="/gallery"
+                className="block relative aspect-[4/3.35] rounded-tr-[38px] rounded-bl-[38px] rounded-tl-[12px] rounded-br-[12px] overflow-hidden bg-[#141310] ring-1 ring-zamra-border shadow-card"
+              >
+                <Image
+                  src={GRID_MOMENTS[1].src}
+                  alt={GRID_MOMENTS[1].title}
+                  fill
+                  quality={95}
+                  sizes="48vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                <div className="absolute bottom-2.5 left-3 right-3 text-white">
+                  <span className="text-[9.5px] font-semibold uppercase tracking-[0.13em] text-[#F5DC84] block">
+                    {GRID_MOMENTS[1].tag}
+                  </span>
+                  <span className="font-display text-sm font-medium leading-tight block mt-0.5">
+                    {GRID_MOMENTS[1].title}
+                  </span>
+                </div>
+              </Link>
+
+              <Link
+                href="/gallery"
+                className="block relative aspect-[3/3.85] rounded-t-[92px] rounded-b-[16px] overflow-hidden bg-[#141310] ring-1 ring-[#C9A227]/35 shadow-card"
+              >
+                <Image
+                  src={GRID_MOMENTS[3].src}
+                  alt={GRID_MOMENTS[3].title}
+                  fill
+                  quality={95}
+                  sizes="48vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                <div className="absolute bottom-2.5 left-3 right-3 text-white">
+                  <span className="text-[9.5px] font-semibold uppercase tracking-[0.13em] text-[#F5DC84] block">
+                    {GRID_MOMENTS[3].tag}
+                  </span>
+                  <span className="font-display text-sm font-medium leading-tight block mt-0.5">
+                    {GRID_MOMENTS[3].title}
+                  </span>
+                </div>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 6. Chakolas-Inspired Atmospheric Location & Direct Connect Card — 4K Arrival Header + Pure Circular Symbols */}
+      {/* 6. Sculpted Arched Arrival & Direct Connect Card — 4K Porte-Cochère Arch + Pure Circular Symbols */}
       <section aria-label="Location and quick contact symbols" className="px-4">
-        <div className="rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card">
-          <div className="relative aspect-[16/8.5] bg-[#11100E] overflow-hidden">
+        <div className="rounded-t-[98px] rounded-b-[26px] bg-zamra-surface border border-[#C9A227]/35 p-2.5 pb-0 overflow-hidden shadow-card">
+          <div className="relative aspect-[16/9.5] rounded-t-[88px] rounded-b-[16px] bg-[#11100E] overflow-hidden ring-1 ring-[#C9A227]/30">
             <Image
               src="/img/celebrations/twilight-porte-cochere.webp"
               alt="Zamra International twilight porte-cochère entrance in Kalamassery, Kochi"
@@ -708,7 +785,6 @@ export function MobileHomeExperience() {
               className="object-cover"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15" />
-            <div className="pointer-events-none absolute inset-2.5 rounded-xl border border-white/35" />
             <span className="absolute bottom-2.5 left-3.5 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-md border border-[#E5C558]/45 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F5DC84]">
               Location &bull; Kalamassery, Kochi
             </span>

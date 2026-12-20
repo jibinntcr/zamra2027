@@ -619,11 +619,11 @@ export function InteractiveVenueWalkthrough() {
             </div>
           </div>
 
-          {/* Right 7 Cols: Synchronized Photo Viewport + Spatial Details */}
-          <div className="lg:col-span-7 rounded-[8px] bg-zamra-surface border border-zamra-border overflow-hidden shadow-card flex flex-col justify-between">
-            <div>
+          {/* Right 7 Cols: Synchronized Sculpted Couture Photo Viewport + Spatial Details */}
+          <div className="lg:col-span-7 rounded-3xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card flex flex-col justify-between">
+            <div className="p-3 sm:p-4 pb-0">
               {/* Active Photograph + Multi-Angle Switcher */}
-              <div className="relative aspect-[16/10.5] sm:aspect-[16/9.5] bg-[#141413] overflow-hidden">
+              <div className="relative aspect-[16/10.5] sm:aspect-[16/9.5] rounded-tl-[16px] rounded-bl-[16px] rounded-tr-[52px] sm:rounded-tr-[84px] rounded-br-[52px] sm:rounded-br-[84px] bg-[#141413] overflow-hidden ring-1 ring-[#C9A227]/35">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`${current.id}-${activePhoto.src}`}
@@ -643,7 +643,7 @@ export function InteractiveVenueWalkthrough() {
                   </motion.div>
                 </AnimatePresence>
 
-                <div className="absolute top-3 sm:top-4 left-3 sm:left-4 right-3 sm:right-4 flex items-center justify-between gap-2">
+                <div className="absolute top-3 sm:top-4 left-3.5 sm:left-4 right-14 sm:right-20 flex items-center justify-start gap-2">
                   <span className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-xs font-semibold text-zamra-gold-light">
                     {current.zoneLabel}
                   </span>

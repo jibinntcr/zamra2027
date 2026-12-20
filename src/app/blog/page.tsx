@@ -70,8 +70,8 @@ export default async function BlogPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-12 sm:space-y-24">
           <BlogIndexClient posts={posts} />
 
-          {/* Final Enquiry Banner (Matched 1:1 to Homepage & Events) */}
-          <div className="relative rounded-[8px] overflow-hidden bg-[#11100E] zamra-jaali-pattern text-white border border-[#C9A227]/35 p-6 sm:p-12 lg:p-14 shadow-card-hover">
+          {/* Final Enquiry Banner — Sculpted Couture Curve */}
+          <div className="relative rounded-tl-[56px] rounded-br-[56px] rounded-tr-[18px] rounded-bl-[18px] overflow-hidden bg-[#11100E] zamra-jaali-pattern text-white border border-[#C9A227]/40 p-6 sm:p-12 lg:p-14 shadow-card-hover">
             <Image
               src="/img/webp/carousel-1.webp"
               alt="Zamra International illuminated evening facade in Kalamassery"

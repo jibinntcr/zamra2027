@@ -110,28 +110,34 @@ export function BlogIndexClient({ posts }: { posts: IBlogPostRecord[] }) {
         </div>
       </div>
 
-      {/* Featured Lead Editorial Story */}
+      {/* Featured Lead Editorial Story — Open Couture Magazine Spread */}
       {featuredPost ? (
         <Link
           href={`/blog/${featuredPost.slug}`}
-          className="group grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden bg-zamra-surface border border-zamra-border shadow-card hover:shadow-card-hover transition-all"
+          className="group grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center"
         >
-          <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[420px] bg-[#121212] overflow-hidden">
-            <Image
-              src={featuredPost.coverImage}
-              unoptimized={!featuredPost.coverImage.startsWith("/img/")}
-              alt={featuredPost.coverAlt || featuredPost.title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 58vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
+          <div className="lg:col-span-7 relative pr-2.5 pb-2.5 sm:pr-3.5 sm:pb-3.5">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 right-0 bottom-0 zamra-couture-leaf border border-[#C9A227]/45 group-hover:border-[#C9A227] transition-colors"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-            <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#121212]/80 backdrop-blur-md border border-white/15 text-xs font-medium text-zamra-gold-light">
-              Featured Editorial &bull; {featuredPost.category}
-            </span>
+            <div className="relative aspect-[16/10.5] zamra-couture-leaf bg-[#121212] overflow-hidden shadow-[0_24px_54px_-16px_rgba(17,16,14,0.24)]">
+              <Image
+                src={featuredPost.coverImage}
+                unoptimized={!featuredPost.coverImage.startsWith("/img/")}
+                alt={featuredPost.coverAlt || featuredPost.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-cover transition-transform duration-1000 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+              <span className="absolute bottom-4 left-5 px-3.5 py-1.5 rounded-full bg-[#121212]/85 backdrop-blur-md border border-[#C9A227]/45 text-xs font-medium text-zamra-gold-light">
+                Featured Editorial &bull; {featuredPost.category}
+              </span>
+            </div>
           </div>
 
-          <div className="lg:col-span-5 p-5 sm:p-10 lg:p-12 flex flex-col justify-between gap-5 sm:gap-6">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-5 sm:gap-6">
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-xs text-zamra-muted font-medium">
                 <span>{formatEditorialDate(featuredPost.publishedAt)}</span>
@@ -170,62 +176,84 @@ export function BlogIndexClient({ posts }: { posts: IBlogPostRecord[] }) {
         </Link>
       ) : null}
 
-      {/* Editorial Articles Grid */}
+      {/* Editorial Articles — Open Magazine Lookbook with Alternating Arch & Couture Frames */}
       {gridPosts.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          {gridPosts.map((post) => (
-            <Link
-              key={post.id}
-              href={`/blog/${post.slug}`}
-              className="group rounded-2xl overflow-hidden bg-zamra-surface border border-zamra-border shadow-card hover:shadow-card-hover transition-all flex flex-col"
-            >
-              <div className="relative aspect-[16/10] bg-[#121212] overflow-hidden">
-                <Image
-                  src={post.coverImage}
-                  unoptimized={!post.coverImage.startsWith("/img/")}
-                  alt={post.coverAlt || post.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#121212]/80 backdrop-blur-md border border-white/15 text-[11px] font-medium text-zamra-gold-light">
-                  {post.category}
-                </span>
-              </div>
-
-              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2.5 text-xs text-zamra-muted">
-                    <span>{formatEditorialDate(post.publishedAt)}</span>
-                    <span>&bull;</span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-zamra-gold-deep" />
-                      <span>{post.readTimeMinutes} min read</span>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start pt-4">
+          {gridPosts.map((post, idx) => {
+            const shapeClass =
+              idx % 3 === 1
+                ? "zamra-arch-portal"
+                : idx % 3 === 0
+                ? "zamra-couture-leaf"
+                : "zamra-couture-leaf-alt";
+            return (
+              <Link
+                key={post.id}
+                href={`/blog/${post.slug}`}
+                className={`group flex flex-col space-y-4 ${
+                  idx % 3 === 1 ? "lg:mt-6" : ""
+                }`}
+              >
+                <div className="relative pr-2 pb-2">
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute top-2 left-2 right-0 bottom-0 ${shapeClass} border border-[#C9A227]/40 group-hover:border-[#C9A227] transition-colors`}
+                  />
+                  <div
+                    className={`relative aspect-[16/10.8] ${shapeClass} bg-[#121212] overflow-hidden shadow-card group-hover:shadow-card-hover transition-shadow`}
+                  >
+                    <Image
+                      src={post.coverImage}
+                      unoptimized={!post.coverImage.startsWith("/img/")}
+                      alt={post.coverAlt || post.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                    <span
+                      className={`absolute bottom-3.5 ${
+                        idx % 3 === 2 ? "right-4" : "left-4"
+                      } px-3 py-1 rounded-full bg-[#121212]/85 backdrop-blur-md border border-[#C9A227]/40 text-[11px] font-medium text-zamra-gold-light`}
+                    >
+                      {post.category}
                     </span>
                   </div>
-
-                  <h3 className="font-display text-xl sm:text-2xl font-medium leading-snug text-zamra-text group-hover:text-zamra-gold-deep transition-colors">
-                    {post.title}
-                  </h3>
-
-                  <p className="text-sm text-zamra-muted leading-relaxed line-clamp-3">
-                    {post.excerpt}
-                  </p>
                 </div>
 
-                <div className="pt-4 border-t border-zamra-border flex items-center justify-between text-xs font-semibold text-zamra-text">
-                  <span className="text-zamra-muted font-medium truncate">
-                    {post.authorName}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-zamra-gold-deep shrink-0">
-                    <span>Read</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                  </span>
+                <div className="px-1 flex-1 flex flex-col justify-between gap-4">
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-2.5 text-xs text-zamra-muted">
+                      <span>{formatEditorialDate(post.publishedAt)}</span>
+                      <span>&bull;</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-zamra-gold-deep" />
+                        <span>{post.readTimeMinutes} min read</span>
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-xl sm:text-2xl font-medium leading-snug text-zamra-text group-hover:text-zamra-gold-deep transition-colors">
+                      {post.title}
+                    </h3>
+
+                    <p className="text-sm text-zamra-muted leading-relaxed line-clamp-3">
+                      {post.excerpt}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-zamra-border flex items-center justify-between text-xs font-semibold text-zamra-text">
+                    <span className="text-zamra-muted font-medium truncate">
+                      {post.authorName}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-zamra-gold-deep shrink-0">
+                      <span>Read</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       ) : !featuredPost ? (
         <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-12 text-center space-y-3">

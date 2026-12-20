@@ -59,8 +59,13 @@ export function PageHero({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="p-1.5 sm:p-2 rounded-[8px] border border-[#C9A227]/35 bg-[#181613] shadow-glass">
-              <div className="relative aspect-[16/9] sm:aspect-[16/10.5] rounded-[4px] overflow-hidden bg-[#11100E]">
+            <div className="relative pr-2.5 pb-2.5 sm:pr-3.5 sm:pb-3.5">
+              {/* Offset Warm Brass Couture Contour */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 right-0 bottom-0 zamra-couture-leaf border border-[#C9A227]/45"
+              />
+              <div className="relative aspect-[16/9.5] sm:aspect-[16/10.8] zamra-couture-leaf overflow-hidden bg-[#11100E] ring-1 ring-[#C9A227]/30 shadow-glass">
                 <Image
                   src={image}
                   alt={imageAlt}
@@ -70,7 +75,14 @@ export function PageHero({
                   sizes="(max-width: 1023px) 100vw, 2560px"
                   className="object-cover"
                 />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
               </div>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none hidden sm:inline-flex absolute -top-2.5 -right-1 w-6 h-6 rounded-full bg-[#11100E] border border-[#C9A227]/55 text-[#E5C558] text-[10px] items-center justify-center shadow-md"
+              >
+                ✦
+              </span>
             </div>
           </div>
         </div>

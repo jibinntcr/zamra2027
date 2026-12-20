@@ -140,60 +140,82 @@ export default function EventsPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-            {CORE_SERVICES.map((service) => (
-              <article
-                key={service.title}
-                className="group rounded-[8px] bg-zamra-surface border border-zamra-border overflow-hidden shadow-card hover:shadow-card-hover transition-shadow flex flex-col justify-between"
-              >
-                <div>
-                  <div className="relative aspect-[16/10] bg-[#11100E] overflow-hidden">
-                    <Image
-                      src={service.image}
-                      alt={service.alt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <span className="absolute top-4 left-4 px-3 py-1 rounded-[4px] bg-[#11100E]/85 backdrop-blur-md border border-[#C9A227]/40 text-[10.5px] font-semibold uppercase tracking-[0.15em] text-zamra-gold-light">
-                      {service.badge}
-                    </span>
-                  </div>
-
-                  <div className="p-5 sm:p-9 space-y-5">
-                    <div className="space-y-2.5">
-                      <h3 className="font-display text-2xl sm:text-4xl font-medium text-zamra-text leading-[1.12] tracking-[-0.015em]">
-                        {service.title}
-                      </h3>
-                      <p className="text-sm sm:text-[15px] text-zamra-muted leading-relaxed">
-                        {service.description}
-                      </p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-10 items-stretch">
+            {CORE_SERVICES.map((service, idx) => {
+              const shapeClass =
+                idx === 0 ? "zamra-couture-leaf" : "zamra-couture-leaf-alt";
+              return (
+                <article
+                  key={service.title}
+                  className="group rounded-3xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card hover:shadow-card-hover transition-shadow flex flex-col justify-between p-3.5 sm:p-5"
+                >
+                  <div>
+                    <div className="relative pr-2 pb-2">
+                      <div
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute top-2 left-2 right-0 bottom-0 ${shapeClass} border border-[#C9A227]/40 group-hover:border-[#C9A227] transition-colors`}
+                      />
+                      <div
+                        className={`relative aspect-[16/10.2] ${shapeClass} bg-[#11100E] overflow-hidden`}
+                      >
+                        <Image
+                          src={service.image}
+                          alt={service.alt}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+                        <span
+                          className={`absolute bottom-3.5 ${
+                            idx === 1 ? "right-4" : "left-4"
+                          } px-3.5 py-1 rounded-full bg-[#11100E]/85 backdrop-blur-md border border-[#C9A227]/45 text-[10.5px] font-semibold uppercase tracking-[0.15em] text-zamra-gold-light`}
+                        >
+                          {service.badge}
+                        </span>
+                      </div>
                     </div>
 
-                    <ul className="space-y-2.5 pt-4 border-t border-zamra-border text-xs sm:text-sm text-zamra-text">
-                      {service.points.map((point) => (
-                        <li key={point} className="flex items-start gap-2.5">
-                          <span className="w-5 h-5 rounded-full bg-zamra-gold/15 text-zamra-gold-deep inline-flex items-center justify-center shrink-0 mt-0.5">
-                            <Check className="w-3 h-3" />
+                    <div className="px-2 sm:px-4 pt-6 pb-4 space-y-5">
+                      <div className="space-y-2.5">
+                        <div className="flex items-baseline gap-3">
+                          <span className="font-display italic text-2xl text-zamra-gold-deep">
+                            0{idx + 1}
                           </span>
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+                          <h3 className="font-display text-2xl sm:text-4xl font-medium text-zamra-text leading-[1.12] tracking-[-0.015em]">
+                            {service.title}
+                          </h3>
+                        </div>
+                        <p className="text-sm sm:text-[15px] text-zamra-muted leading-relaxed">
+                          {service.description}
+                        </p>
+                      </div>
 
-                <div className="px-5 sm:px-9 pb-6 sm:pb-9">
-                  <Link
-                    href={service.href}
-                    className="zamra-enquire-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-4 sm:px-7 rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
-                  >
-                    <span className="relative z-10">Enquire About Availability</span>
-                    <ArrowUpRight className="w-4 h-4 relative z-10 shrink-0" />
-                  </Link>
-                </div>
-              </article>
-            ))}
+                      <ul className="space-y-2.5 pt-4 border-t border-zamra-border text-xs sm:text-sm text-zamra-text">
+                        {service.points.map((point) => (
+                          <li key={point} className="flex items-start gap-2.5">
+                            <span className="w-5 h-5 rounded-full bg-zamra-gold/15 text-zamra-gold-deep inline-flex items-center justify-center shrink-0 mt-0.5">
+                              <Check className="w-3 h-3" />
+                            </span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="px-2 sm:px-4 pb-2 sm:pb-4 pt-2">
+                    <Link
+                      href={service.href}
+                      className="zamra-enquire-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-5 sm:px-7 rounded-full text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
+                    >
+                      <span className="relative z-10">Enquire About Availability</span>
+                      <ArrowUpRight className="w-4 h-4 relative z-10 shrink-0" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
           <p className="text-xs text-zamra-muted mt-6">
@@ -231,36 +253,58 @@ export default function EventsPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-5">
-            {EVENT_GALLERY_CARDS.map((card) => (
-              <Link
-                key={card.src}
-                href={card.href}
-                className="group relative aspect-[16/9] md:aspect-[4/3] rounded-xl md:rounded-[6px] overflow-hidden bg-[#11100E] border border-zamra-border shadow-card"
-              >
-                <Image
-                  src={card.src}
-                  alt={card.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2 text-white">
-                  <div>
-                    <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-zamra-gold-light block">
-                      {card.tag}
-                    </span>
-                    <span className="font-display text-lg sm:text-xl font-medium leading-snug">
-                      {card.title}
-                    </span>
+          {/* Architectural Triptych: Couture Leaf Left + Elevated Center Arch Portal + Mirrored Couture Leaf Right */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-7 items-start">
+            {EVENT_GALLERY_CARDS.map((card, idx) => {
+              const shapeClass =
+                idx === 1
+                  ? "zamra-arch-portal"
+                  : idx === 0
+                  ? "zamra-couture-leaf"
+                  : "zamra-couture-leaf-alt";
+              const staggerClass = idx === 1 ? "md:mt-0" : "md:mt-7";
+              return (
+                <Link
+                  key={card.src}
+                  href={card.href}
+                  className={`group block relative pr-2 pb-2 ${staggerClass}`}
+                >
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute top-2 left-2 right-0 bottom-0 ${shapeClass} border border-[#C9A227]/40 group-hover:border-[#C9A227] transition-colors`}
+                  />
+                  <div
+                    className={`relative aspect-[16/10] md:aspect-[4/4.3] ${shapeClass} overflow-hidden bg-[#11100E] shadow-card group-hover:shadow-card-hover transition-shadow`}
+                  >
+                    <Image
+                      src={card.src}
+                      alt={card.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                    <div
+                      className={`absolute bottom-4 ${
+                        idx === 2 ? "left-9 sm:left-11" : "left-5"
+                      } right-5 flex items-end justify-between gap-2 text-white`}
+                    >
+                      <div>
+                        <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-zamra-gold-light block">
+                          {card.tag}
+                        </span>
+                        <span className="font-display text-lg sm:text-2xl font-medium leading-snug">
+                          {card.title}
+                        </span>
+                      </div>
+                      <span className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 inline-flex items-center justify-center shrink-0 group-hover:bg-zamra-gold group-hover:text-[#11100E] transition-colors">
+                        <ArrowUpRight className="w-4 h-4" />
+                      </span>
+                    </div>
                   </div>
-                  <span className="w-8 h-8 rounded-[4px] bg-white/15 backdrop-blur-md inline-flex items-center justify-center shrink-0 group-hover:bg-zamra-gold group-hover:text-[#11100E] transition-colors">
-                    <ArrowUpRight className="w-4 h-4" />
-                  </span>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -310,8 +354,8 @@ export default function EventsPage() {
             </div>
           </div>
 
-          {/* Final Enquiry Banner (Matched 1:1 to Homepage Final Banner) */}
-          <div className="relative rounded-[8px] overflow-hidden bg-[#11100E] zamra-jaali-pattern text-white border border-[#C9A227]/35 p-6 sm:p-12 lg:p-14 shadow-card-hover">
+          {/* Final Enquiry Banner — Sculpted Couture Curve */}
+          <div className="relative rounded-tl-[56px] rounded-br-[56px] rounded-tr-[18px] rounded-bl-[18px] overflow-hidden bg-[#11100E] zamra-jaali-pattern text-white border border-[#C9A227]/40 p-6 sm:p-12 lg:p-14 shadow-card-hover">
             <Image
               src="/img/webp/carousel-1.webp"
               alt="Zamra International illuminated evening facade in Kalamassery"

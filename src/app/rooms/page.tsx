@@ -90,21 +90,21 @@ export default function RoomsPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {ROOMS_SEED.map((room) => (
+            {ROOMS_SEED.map((room, idx) => (
               <article
                 key={room.slug}
-                className="rounded-[8px] bg-zamra-surface border border-zamra-border shadow-card flex flex-col justify-between overflow-hidden"
+                className="rounded-t-[84px] rounded-b-[26px] bg-zamra-surface border border-[#C9A227]/35 shadow-card flex flex-col justify-between overflow-hidden"
               >
-                <div className="p-5 pb-0">
-                  <div className="rounded-[6px] bg-[#11100E] zamra-jaali-pattern text-white p-6 min-h-[185px] flex flex-col justify-between border border-[#C9A227]/30">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] bg-zamra-gold/15 border border-zamra-gold/35 text-zamra-gold-light text-[10.5px] font-semibold uppercase tracking-[0.14em]">
+                <div className="p-4 sm:p-5 pb-0">
+                  <div className="rounded-t-[72px] rounded-b-[18px] bg-[#11100E] zamra-jaali-pattern text-white px-6 pt-8 pb-6 min-h-[195px] flex flex-col justify-between border border-[#C9A227]/35">
+                    <div className="flex items-center justify-center sm:justify-between text-xs">
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-zamra-gold/15 border border-zamra-gold/35 text-zamra-gold-light text-[10.5px] font-semibold uppercase tracking-[0.14em]">
                         <ShieldCheck className="w-3.5 h-3.5" />
-                        <span>Stage-Side Backstage Suite</span>
+                        <span>Stage-Side Backstage Suite 0{idx + 1}</span>
                       </span>
                     </div>
-                    <div className="space-y-1 pt-5">
-                      <h3 className="font-display text-xl font-medium">
+                    <div className="space-y-1.5 pt-5 text-center sm:text-left">
+                      <h3 className="font-display text-xl sm:text-2xl font-medium">
                         {room.photoNeededTitle}
                       </h3>
                       <p className="text-xs text-white/70 leading-relaxed">

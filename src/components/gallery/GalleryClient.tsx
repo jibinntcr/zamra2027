@@ -115,56 +115,80 @@ export function GalleryClient({
         </p>
       </div>
 
-      {/* Mobile: Instagram 2-Column Pure Visual Grid | Desktop: 3-Column Editorial Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-6">
-        {visibleItems.map((photo, idx) => (
-          <article
-            key={photo.id}
-            className="group rounded-xl md:rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card hover:shadow-card-hover transition-shadow flex flex-col"
-          >
-            <button
-              type="button"
-              onClick={() => setLightboxIndex(idx)}
-              aria-label={`Open full-screen photo: ${photo.title}`}
-              className="relative aspect-square md:aspect-[3/2] w-full overflow-hidden bg-[#121212] text-left focus:outline-none"
-            >
-              <Image
-                src={photo.webp}
-                unoptimized={!photo.webp.startsWith("/img/")}
-                alt={`${photo.title} at Zamra International Kalamassery`}
-                fill
-                quality={85}
-                sizes="(max-width: 768px) 48vw, (max-width: 1200px) 48vw, 420px"
-                style={
-                  photo.objectPosition
-                    ? { objectPosition: photo.objectPosition }
-                    : undefined
-                }
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="md:hidden absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/75 via-black/20 to-transparent">
-                <span className="text-[10.5px] font-medium text-white line-clamp-1">
-                  {photo.title}
-                </span>
-              </div>
-              <span className="hidden md:flex absolute bottom-3 right-3 w-9 h-9 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-zamra-gold-light group-hover:bg-zamra-gold group-hover:text-[#121212] items-center justify-center transition-colors">
-                <Expand className="w-4 h-4" />
-              </span>
-            </button>
+      {/* Curated Exhibition Lookbook — Alternating Arch Portals & Couture Curves on Open Ivory Canvas */}
+      <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3.5 md:gap-8 items-start">
+        {visibleItems.map((photo, idx) => {
+          const isCenterArch = idx % 3 === 1;
+          const isLeftCouture = idx % 3 === 0;
+          const shapeClass = isCenterArch
+            ? "rounded-t-[82px] md:rounded-t-[136px] rounded-b-[16px] md:rounded-b-[20px]"
+            : isLeftCouture
+            ? "rounded-tl-[44px] md:rounded-tl-[76px] rounded-br-[44px] md:rounded-br-[76px] rounded-tr-[14px] rounded-bl-[14px]"
+            : "rounded-tr-[44px] md:rounded-tr-[76px] rounded-bl-[44px] md:rounded-bl-[76px] rounded-tl-[14px] rounded-br-[14px]";
+          const aspectClass = isCenterArch
+            ? "aspect-[3/3.65] md:aspect-[4/4.25]"
+            : "aspect-[4/4.1] md:aspect-[4/3.15]";
+          const staggerClass = isCenterArch ? "lg:mt-6" : "";
 
-            <div className="hidden md:flex p-5 flex-1 flex-col space-y-1.5">
-              <div className="text-xs font-medium text-zamra-gold-deep">
-                {photo.occasionLabel} &bull; {photo.hall}
+          return (
+            <article
+              key={photo.id}
+              className={`group flex flex-col space-y-3 ${staggerClass}`}
+            >
+              <div className="relative pr-1.5 pb-1.5 md:pr-2 md:pb-2">
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute top-1.5 left-1.5 md:top-2 md:left-2 right-0 bottom-0 ${shapeClass} border border-[#C9A227]/35 group-hover:border-[#C9A227] transition-colors duration-500`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  aria-label={`Open full-screen photo: ${photo.title}`}
+                  className={`relative ${aspectClass} ${shapeClass} w-full overflow-hidden bg-[#121212] text-left shadow-card group-hover:shadow-card-hover transition-shadow focus:outline-none`}
+                >
+                  <Image
+                    src={photo.webp}
+                    unoptimized={!photo.webp.startsWith("/img/")}
+                    alt={`${photo.title} at Zamra International Kalamassery`}
+                    fill
+                    quality={85}
+                    sizes="(max-width: 768px) 48vw, (max-width: 1200px) 48vw, 420px"
+                    style={
+                      photo.objectPosition
+                        ? { objectPosition: photo.objectPosition }
+                        : undefined
+                    }
+                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                  />
+                  <div className="md:hidden absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/80 via-black/25 to-transparent">
+                    <span className="font-display text-[11.5px] font-medium text-white line-clamp-1">
+                      {photo.title}
+                    </span>
+                  </div>
+                  <span className="hidden md:flex absolute bottom-3.5 right-3.5 w-9 h-9 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-zamra-gold-light group-hover:bg-zamra-gold group-hover:text-[#121212] items-center justify-center transition-colors">
+                    <Expand className="w-4 h-4" />
+                  </span>
+                </button>
               </div>
-              <h3 className="font-display text-xl font-medium text-zamra-text leading-snug">
-                {photo.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-zamra-muted leading-relaxed">
-                {photo.caption}
-              </p>
-            </div>
-          </article>
-        ))}
+
+              <div className="hidden md:flex px-1 flex-1 flex-col space-y-1">
+                <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-zamra-gold-deep">
+                  <span className="font-display italic text-sm normal-case tracking-normal">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span className="h-[1px] w-4 bg-zamra-gold/55" />
+                  <span className="truncate">{photo.hall}</span>
+                </div>
+                <h3 className="font-display text-xl font-medium text-zamra-text leading-snug group-hover:text-zamra-gold-deep transition-colors">
+                  {photo.title}
+                </h3>
+                <p className="text-xs sm:text-[13px] text-zamra-muted leading-relaxed line-clamp-2">
+                  {photo.caption}
+                </p>
+              </div>
+            </article>
+          );
+        })}
       </div>
 
       {/* Editorial Curation Note (Desktop Only — Keeps Mobile Gallery Pure Visual!) */}

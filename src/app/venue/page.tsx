@@ -89,45 +89,72 @@ export default function VenuePage() {
             </p>
           </div>
 
-          <div className="space-y-5 sm:space-y-10">
+          <div className="divide-y divide-zamra-border">
             {HALLS_SEED.map((hall, index) => {
               const reversed = index % 2 === 1;
+              const shapeClass =
+                index === 0 || index === 2
+                  ? "zamra-arch-portal"
+                  : index === 1
+                  ? "zamra-couture-leaf-alt"
+                  : "zamra-couture-leaf";
               return (
                 <article
                   key={hall.slug}
                   id={`spec-${hall.slug}`}
-                  className="rounded-[8px] bg-zamra-surface border border-zamra-border overflow-hidden shadow-card hover:shadow-card-hover transition-shadow"
+                  className="py-8 sm:py-14 first:pt-2 last:pb-2"
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-14 items-center">
                     <div
-                      className={`lg:col-span-6 relative min-h-[210px] sm:min-h-[380px] bg-[#11100E] ${
+                      className={`lg:col-span-6 ${
                         reversed ? "lg:order-2" : ""
                       }`}
                     >
-                      <Image
-                        src={hall.image}
-                        alt={`${hall.name} at Zamra International Kalamassery`}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover"
-                      />
-                      <span className="absolute top-4 left-4 px-3 py-1 rounded-[4px] bg-[#11100E]/85 backdrop-blur-md border border-[#C9A227]/40 text-[10.5px] font-semibold uppercase tracking-[0.15em] text-zamra-gold-light">
-                        {hall.badge}
-                      </span>
+                      <div className="group relative pr-2.5 pb-2.5 sm:pr-3.5 sm:pb-3.5">
+                        <div
+                          aria-hidden="true"
+                          className={`pointer-events-none absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 right-0 bottom-0 ${shapeClass} border border-[#C9A227]/45`}
+                        />
+                        <div
+                          className={`relative aspect-[16/11] sm:aspect-[4/3.35] ${shapeClass} overflow-hidden bg-[#11100E] shadow-[0_24px_54px_-16px_rgba(17,16,14,0.24)]`}
+                        >
+                          <Image
+                            src={hall.image}
+                            alt={`${hall.name} at Zamra International Kalamassery`}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 50vw"
+                            className="object-cover transition-transform duration-1000 group-hover:scale-[1.04]"
+                          />
+                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+                          <span
+                            className={`absolute bottom-4 ${
+                              index === 1 ? "right-5" : "left-5"
+                            } px-3.5 py-1 rounded-full bg-[#11100E]/85 backdrop-blur-md border border-[#C9A227]/45 text-[10.5px] font-semibold uppercase tracking-[0.15em] text-zamra-gold-light`}
+                          >
+                            {hall.badge}
+                          </span>
+                        </div>
+                      </div>
                     </div>
 
                     <div
-                      className={`lg:col-span-6 p-5 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4 sm:space-y-6 ${
+                      className={`lg:col-span-6 flex flex-col justify-center space-y-4 sm:space-y-6 ${
                         reversed ? "lg:order-1" : ""
                       }`}
                     >
                       <div className="space-y-1.5 sm:space-y-2">
-                        <h3 className="font-display text-2xl sm:text-4xl font-medium text-zamra-text">
+                        <div className="flex items-center gap-3">
+                          <span className="font-display italic text-2xl sm:text-3xl text-zamra-gold-deep leading-none">
+                            0{index + 1}
+                          </span>
+                          <span className="h-[1px] w-7 bg-zamra-gold/55" />
+                          <p className="text-xs sm:text-sm font-medium text-zamra-gold-deep">
+                            {hall.subtitle}
+                          </p>
+                        </div>
+                        <h3 className="font-display text-2xl sm:text-4xl font-medium text-zamra-text pt-0.5">
                           {hall.name}
                         </h3>
-                        <p className="text-xs sm:text-sm font-medium text-zamra-gold-deep">
-                          {hall.subtitle}
-                        </p>
                         <p className="hidden md:block text-sm sm:text-[15px] text-zamra-muted leading-relaxed pt-1">
                           {hall.description}
                         </p>
@@ -135,7 +162,7 @@ export default function VenuePage() {
 
                       {/* Mobile (< sm): Clean 2+1 Bento Tiles (Zero Text Bleed or Wrap on 360px Phones!) | Desktop (>= sm): 3-Col Architectural Bar */}
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-0 sm:divide-x sm:divide-zamra-border sm:border-y sm:border-zamra-border sm:py-4">
-                        <div className="min-w-0 rounded-lg sm:rounded-none bg-zamra-subtle sm:bg-transparent border sm:border-0 border-zamra-border px-3 py-2.5 sm:p-0 sm:pr-3">
+                        <div className="min-w-0 rounded-lg sm:rounded-none bg-zamra-surface sm:bg-transparent border sm:border-0 border-zamra-border px-3 py-2.5 sm:p-0 sm:pr-3">
                           <div className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.13em] text-zamra-muted">
                             Seated
                           </div>
@@ -144,7 +171,7 @@ export default function VenuePage() {
                           </div>
                         </div>
 
-                        <div className="min-w-0 rounded-lg sm:rounded-none bg-zamra-subtle sm:bg-transparent border sm:border-0 border-zamra-border px-3 py-2.5 sm:p-0 sm:px-3">
+                        <div className="min-w-0 rounded-lg sm:rounded-none bg-zamra-surface sm:bg-transparent border sm:border-0 border-zamra-border px-3 py-2.5 sm:p-0 sm:px-3">
                           <div className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.13em] text-zamra-muted">
                             Floating
                           </div>
@@ -153,7 +180,7 @@ export default function VenuePage() {
                           </div>
                         </div>
 
-                        <div className="col-span-2 sm:col-span-1 min-w-0 rounded-lg sm:rounded-none bg-zamra-subtle sm:bg-transparent border sm:border-0 border-zamra-border px-3 py-2 sm:p-0 sm:pl-3 flex sm:block items-center justify-between gap-2">
+                        <div className="col-span-2 sm:col-span-1 min-w-0 rounded-lg sm:rounded-none bg-zamra-surface sm:bg-transparent border sm:border-0 border-zamra-border px-3 py-2 sm:p-0 sm:pl-3 flex sm:block items-center justify-between gap-2">
                           <div className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.13em] text-zamra-muted">
                             {hall.footprintLabel}
                           </div>
@@ -190,7 +217,7 @@ export default function VenuePage() {
                           href={`/contact?service=site-visit&space=${
                             hall.slug === "dining-hall" ? "main-hall" : hall.slug
                           }#enquiry-form`}
-                          className="zamra-enquire-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.14em]"
+                          className="zamra-enquire-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-full text-[#11100E] text-xs font-bold uppercase tracking-[0.14em]"
                         >
                           <span className="relative z-10">Book a Venue Tour</span>
                           <ArrowUpRight className="w-4 h-4 relative z-10" />
@@ -199,7 +226,7 @@ export default function VenuePage() {
                           href={`/contact?service=venue-and-events&space=${
                             hall.slug === "dining-hall" ? "main-hall" : hall.slug
                           }#enquiry-form`}
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-[4px] border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
                         >
                           <span>Enquire About Availability</span>
                         </Link>

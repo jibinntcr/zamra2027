@@ -339,6 +339,40 @@ html.zamra-skip-loader #zamra-initial-loader {
   animation: zamraLoaderFailsafe 0.38s ease 2.2s forwards;
 }
 
+/* ==========================================================================
+   BESPOKE HUMAN-CRAFTED ARCHITECTURAL SILHOUETTES (NON-BOXY EDITORIAL FRAMES)
+   Inspired by Zamra's Mughlai stage arches, Porte-Cochère dome, and gold crest
+   ========================================================================== */
+.zamra-arch-portal {
+  border-radius: 999px 999px 22px 22px;
+}
+
+.zamra-couture-leaf {
+  border-radius: 68px 16px 68px 16px;
+}
+
+.zamra-couture-leaf-alt {
+  border-radius: 16px 68px 16px 68px;
+}
+
+.zamra-panoramic-arch {
+  border-radius: 60px 18px 60px 18px;
+}
+
+@media (min-width: 768px) {
+  .zamra-couture-leaf {
+    border-radius: 116px 20px 116px 20px;
+  }
+
+  .zamra-couture-leaf-alt {
+    border-radius: 20px 116px 20px 116px;
+  }
+
+  .zamra-panoramic-arch {
+    border-radius: 132px 24px 132px 24px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
