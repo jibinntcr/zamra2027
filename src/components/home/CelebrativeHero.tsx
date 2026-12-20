@@ -139,7 +139,7 @@ export function CelebrativeHero() {
           <div className="flex items-center gap-2.5 sm:gap-3.5">
             <Link
               href="/contact#enquiry-form"
-              className="zamra-enquire-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[46px] sm:min-h-[50px] px-4 sm:px-7 rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.13em] sm:tracking-[0.15em] whitespace-nowrap"
+              className="zamra-enquire-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[48px] sm:min-h-[50px] px-4 sm:px-7 rounded-full sm:rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.13em] sm:tracking-[0.15em] whitespace-nowrap shadow-[0_10px_24px_rgba(201,162,39,0.35),inset_0_1.5px_1px_rgba(255,255,255,0.65)] sm:shadow-none active:scale-95 transition-transform"
             >
               <span className="relative z-10 sm:hidden">Enquire Now</span>
               <span className="relative z-10 hidden sm:inline">Enquire Availability</span>
@@ -148,7 +148,7 @@ export function CelebrativeHero() {
 
             <Link
               href="/venue"
-              className="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[46px] sm:min-h-[50px] px-4 sm:px-7 rounded-[4px] bg-black/55 hover:bg-white hover:text-[#11100E] backdrop-blur-md border border-white/45 text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.13em] sm:tracking-[0.15em] whitespace-nowrap shadow-sm transition-all"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[48px] sm:min-h-[50px] px-4 sm:px-7 rounded-full sm:rounded-[4px] bg-white/[0.14] sm:bg-black/55 hover:bg-white hover:text-[#11100E] backdrop-blur-xl border border-white/40 text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.13em] sm:tracking-[0.15em] whitespace-nowrap shadow-[0_10px_24px_rgba(0,0,0,0.35),inset_0_1px_0.5px_rgba(255,255,255,0.35)] sm:shadow-sm active:scale-95 transition-all"
             >
               <span>Explore Spaces</span>
             </Link>

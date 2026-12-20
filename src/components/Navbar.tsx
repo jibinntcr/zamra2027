@@ -187,23 +187,23 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile (< md): Clean Instagram-Style Minimal Top Action Icons (Call, WhatsApp, Live Chat, Theme) */}
-          <div className="flex md:hidden items-center gap-0.5">
+          {/* Mobile (< md): 3D Floating Glass Top Control Capsule (Call, WhatsApp, Live Chat, Theme) */}
+          <div className="flex md:hidden items-center gap-0.5 px-1.5 py-1 rounded-full bg-white/[0.1] backdrop-blur-xl border border-white/[0.16] shadow-[0_6px_18px_rgba(0,0,0,0.32),inset_0_1px_0.5px_rgba(255,255,255,0.28)]">
             <a
               href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
               aria-label={`Call ${ZAMRA_BRAND.contact.phonePrimary}`}
-              className="w-9 h-9 rounded-full text-white/90 hover:text-zamra-gold-light inline-flex items-center justify-center active:scale-95 transition-transform"
+              className="w-8 h-8 rounded-full text-white/95 hover:bg-white/10 hover:text-zamra-gold-light inline-flex items-center justify-center active:scale-90 transition-all"
             >
-              <Phone className="w-[18px] h-[18px] stroke-[1.8]" />
+              <Phone className="w-[17px] h-[17px] stroke-[1.9]" />
             </a>
             <a
               href={ZAMRA_BRAND.contact.whatsappDefaultUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat on WhatsApp"
-              className="w-9 h-9 rounded-full text-white/90 hover:text-[#25D366] inline-flex items-center justify-center active:scale-95 transition-transform"
+              className="w-8 h-8 rounded-full text-white/95 hover:bg-white/10 hover:text-[#25D366] inline-flex items-center justify-center active:scale-90 transition-all"
             >
-              <WhatsAppIcon className="w-[18px] h-[18px]" />
+              <WhatsAppIcon className="w-[17px] h-[17px]" />
             </a>
             <button
               type="button"
@@ -211,21 +211,21 @@ export function Navbar() {
                 window.dispatchEvent(new CustomEvent("zamra:toggle-chat"))
               }
               aria-label="Open Zamra Live Chat (English & Malayalam)"
-              className="relative w-9 h-9 rounded-full text-white/90 hover:text-zamra-gold-light inline-flex items-center justify-center active:scale-95 transition-transform"
+              className="relative w-8 h-8 rounded-full text-white/95 hover:bg-white/10 hover:text-zamra-gold-light inline-flex items-center justify-center active:scale-90 transition-all"
             >
-              <MessageSquareText className="w-[18px] h-[18px] stroke-[1.8]" />
+              <MessageSquareText className="w-[17px] h-[17px] stroke-[1.9]" />
               <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-400 ring-1 ring-[#11100E]" />
             </button>
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              className="w-9 h-9 rounded-full text-white/85 hover:text-zamra-gold-light inline-flex items-center justify-center active:scale-95 transition-transform"
+              className="w-8 h-8 rounded-full text-white/90 hover:bg-white/10 hover:text-zamra-gold-light inline-flex items-center justify-center active:scale-90 transition-all"
             >
               {isDark ? (
-                <Sun className="w-[18px] h-[18px] stroke-[1.8]" />
+                <Sun className="w-[17px] h-[17px] stroke-[1.9]" />
               ) : (
-                <Moon className="w-[18px] h-[18px] stroke-[1.8]" />
+                <Moon className="w-[17px] h-[17px] stroke-[1.9]" />
               )}
             </button>
           </div>

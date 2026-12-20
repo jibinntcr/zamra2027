@@ -16,8 +16,8 @@ import type { GalleryPhoto, OccasionCategory } from "@/data/zamra-data";
 const FILTERS: { key: "all" | OccasionCategory; label: string; shortLabel: string }[] = [
   { key: "all", label: "All Occasions", shortLabel: "All" },
   { key: "weddings", label: "Weddings & Receptions", shortLabel: "Weddings" },
-  { key: "conferences", label: "Conferences & Summits", shortLabel: "Conferences" },
-  { key: "exhibitions", label: "Exhibitions & Expos", shortLabel: "Exhibitions" },
+  { key: "conferences", label: "Conferences & Summits", shortLabel: "Summits" },
+  { key: "exhibitions", label: "Exhibitions & Expos", shortLabel: "Expos" },
   { key: "venue", label: "Architecture & Arrival", shortLabel: "Campus" }
 ];
 
@@ -76,7 +76,7 @@ export function GalleryClient({
       {/* Soft Pill Filter Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div
-          className="flex overflow-x-auto no-scrollbar gap-1.5 sm:gap-2 py-1"
+          className="grid grid-cols-5 sm:flex sm:overflow-x-auto no-scrollbar gap-1 sm:gap-2 p-1 sm:py-1 rounded-full sm:rounded-none bg-[#ECE8DF] sm:bg-transparent dark:bg-white/[0.07] sm:dark:bg-transparent border border-black/[0.05] sm:border-0 dark:border-white/[0.08] shadow-[inset_0_1.5px_3px_rgba(0,0,0,0.08)] sm:shadow-none"
           role="group"
           aria-label="Filter gallery photos by occasion"
         >
@@ -95,14 +95,16 @@ export function GalleryClient({
                   setFilter(f.key);
                   setLightboxIndex(null);
                 }}
-                className={`shrink-0 min-h-[36px] sm:min-h-[42px] px-3.5 sm:px-5 rounded-full text-xs sm:text-[13px] font-semibold transition-all ${
+                className={`min-h-[38px] sm:min-h-[42px] px-1 sm:px-5 rounded-full text-[11px] sm:text-[13px] font-semibold text-center truncate transition-all active:scale-95 ${
                   active
-                    ? "bg-[#121212] text-zamra-gold-light shadow-sm"
-                    : "bg-zamra-surface text-zamra-text border border-zamra-border hover:border-zamra-gold"
+                    ? "bg-white dark:bg-[#221F1A] sm:bg-[#121212] text-[#11100E] dark:text-zamra-gold-light sm:text-zamra-gold-light shadow-[0_3px_10px_rgba(0,0,0,0.12),inset_0_1.5px_1px_rgba(255,255,255,1)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.5),inset_0_1px_0.5px_rgba(255,255,255,0.18)] sm:shadow-sm"
+                    : "bg-transparent sm:bg-zamra-surface text-zamra-muted sm:text-zamra-text sm:border sm:border-zamra-border hover:border-zamra-gold"
                 }`}
               >
-                <span className="md:hidden">{f.shortLabel}</span>
-                <span className="hidden md:inline">{f.label}</span> ({count})
+                <span className="sm:hidden">{f.shortLabel}</span>
+                <span className="hidden sm:inline">
+                  {f.label} ({count})
+                </span>
               </button>
             );
           })}

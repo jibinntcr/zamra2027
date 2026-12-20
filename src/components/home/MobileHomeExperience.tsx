@@ -308,11 +308,11 @@ export function MobileHomeExperience() {
           </Link>
         </div>
 
-        {/* 4 Symmetrical Space Tabs */}
+        {/* 4 Symmetrical Space Tabs — Unified 3D Pill Capsule Switcher */}
         <div
           role="tablist"
           aria-label="Select a Zamra space"
-          className="grid grid-cols-4 gap-1.5"
+          className="grid grid-cols-4 gap-1 p-1 rounded-full bg-[#ECE8DF] dark:bg-white/[0.08] border border-black/[0.05] dark:border-white/[0.08] shadow-[inset_0_1.5px_3px_rgba(0,0,0,0.08)]"
         >
           {MOBILE_SPACES.map((sp, idx) => {
             const active = idx === spaceIdx;
@@ -323,13 +323,20 @@ export function MobileHomeExperience() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSpaceIdx(idx)}
-                className={`py-2 px-1 rounded-xl text-[11px] font-semibold text-center truncate border transition-all ${
+                className={`relative py-2 px-1 rounded-full text-[11px] font-semibold text-center truncate transition-colors active:scale-95 ${
                   active
-                    ? "bg-[#11100E] border-[#11100E] text-zamra-gold-light shadow-sm"
-                    : "bg-zamra-surface border-zamra-border text-zamra-muted"
+                    ? "text-[#11100E] dark:text-zamra-gold-light"
+                    : "text-zamra-muted"
                 }`}
               >
-                {sp.tab}
+                {active ? (
+                  <motion.span
+                    layoutId="zamra-mobile-space-3d-pill"
+                    transition={{ type: "spring", stiffness: 430, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-white dark:bg-[#221F1A] shadow-[0_3px_10px_rgba(0,0,0,0.12),inset_0_1.5px_1px_rgba(255,255,255,1)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.5),inset_0_1px_0.5px_rgba(255,255,255,0.18)]"
+                  />
+                ) : null}
+                <span className="relative z-10">{sp.tab}</span>
               </button>
             );
           })}
@@ -380,28 +387,29 @@ export function MobileHomeExperience() {
               {activeSpace.badge}
             </span>
 
-            {/* Prev / Next Controls Inside Frame */}
-            <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
+            {/* 3D Floating Glass Prev / Next Controls Inside Frame */}
+            <div className="absolute bottom-3 right-3 flex items-center gap-1 p-1 rounded-full bg-white/90 backdrop-blur-xl border border-white shadow-[0_8px_20px_rgba(0,0,0,0.28),inset_0_1.5px_1px_rgba(255,255,255,1)]">
               <button
                 type="button"
                 onClick={prevSpace}
                 aria-label="Previous space"
-                className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/25 text-white inline-flex items-center justify-center active:scale-95"
+                className="w-7 h-7 rounded-full text-[#11100E] hover:bg-black/5 inline-flex items-center justify-center active:scale-90 transition-transform"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-4 h-4 stroke-[2.2]" />
               </button>
+              <span className="w-[1px] h-3.5 bg-black/10" />
               <button
                 type="button"
                 onClick={nextSpace}
                 aria-label="Next space"
-                className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/25 text-white inline-flex items-center justify-center active:scale-95"
+                className="w-7 h-7 rounded-full text-[#11100E] hover:bg-black/5 inline-flex items-center justify-center active:scale-90 transition-transform"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4 stroke-[2.2]" />
               </button>
             </div>
 
-            {/* Clean Pagination Dots */}
-            <div className="absolute bottom-4 left-3.5 flex items-center gap-1.5">
+            {/* Clean 3D Glass Pagination Dots */}
+            <div className="absolute bottom-3.5 left-3.5 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15">
               {MOBILE_SPACES.map((s, i) => (
                 <button
                   key={s.slug}
@@ -411,7 +419,7 @@ export function MobileHomeExperience() {
                   className={`h-1.5 rounded-full transition-all ${
                     i === spaceIdx
                       ? "w-5 bg-zamra-gold"
-                      : "w-1.5 bg-white/50"
+                      : "w-1.5 bg-white/55"
                   }`}
                 />
               ))}
@@ -431,10 +439,10 @@ export function MobileHomeExperience() {
               </p>
             </div>
 
-            <div className="pt-2.5 border-t border-zamra-border flex items-center justify-between">
+            <div className="pt-2.5 border-t border-zamra-border flex items-center justify-between gap-2">
               <Link
                 href={activeSpace.href}
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-zamra-text"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F1EFEA] dark:bg-white/[0.08] shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.9),0_2px_6px_rgba(0,0,0,0.06)] text-[11px] font-bold uppercase tracking-[0.1em] text-zamra-text active:scale-95 transition-transform"
               >
                 <span>Explore Space</span>
                 <ArrowRight className="w-3.5 h-3.5 text-zamra-gold-deep" />
@@ -446,7 +454,7 @@ export function MobileHomeExperience() {
                     ? "main-hall"
                     : activeSpace.slug
                 }#enquiry-form`}
-                className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-[#11100E] text-zamra-gold-light text-[11px] font-semibold"
+                className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[#11100E] text-zamra-gold-light text-[11px] font-semibold shadow-[0_6px_14px_rgba(17,16,14,0.22),inset_0_1px_0.5px_rgba(255,255,255,0.2)] active:scale-95 transition-transform"
               >
                 <span>Check Dates</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -509,8 +517,8 @@ export function MobileHomeExperience() {
             </h2>
           </div>
 
-          {/* Occasion Chips (4-Column Full-Width Grid — Zero Clipping) */}
-          <div className="grid grid-cols-4 gap-1.5">
+          {/* Occasion Chips — 3D Recessed Glass Capsule Track */}
+          <div className="grid grid-cols-4 gap-1 p-1 rounded-full bg-white/[0.07] border border-white/10 shadow-[inset_0_1.5px_3px_rgba(0,0,0,0.4)]">
             {QUICK_OCCASIONS.map((item) => {
               const active = item.id === occ;
               return (
@@ -518,20 +526,25 @@ export function MobileHomeExperience() {
                   key={item.id}
                   type="button"
                   onClick={() => setOcc(item.id)}
-                  className={`py-2 px-1 rounded-full text-[11.5px] font-semibold text-center truncate transition-all ${
-                    active
-                      ? "bg-zamra-gold text-[#11100E]"
-                      : "bg-white/[0.07] text-white/75 border border-white/10"
+                  className={`relative py-2 px-1 rounded-full text-[11.5px] font-semibold text-center truncate transition-colors active:scale-95 ${
+                    active ? "text-[#11100E]" : "text-white/75"
                   }`}
                 >
-                  {item.label}
+                  {active ? (
+                    <motion.span
+                      layoutId="zamra-mobile-occ-3d-pill"
+                      transition={{ type: "spring", stiffness: 430, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-zamra-gold shadow-[0_4px_12px_rgba(201,162,39,0.4),inset_0_1.5px_1px_rgba(255,255,255,0.65)]"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{item.label}</span>
                 </button>
               );
             })}
           </div>
 
-          {/* Guest Scale Chips */}
-          <div className="grid grid-cols-4 gap-1.5">
+          {/* Guest Scale Chips — 3D Recessed Glass Capsule Track */}
+          <div className="grid grid-cols-4 gap-1 p-1 rounded-full bg-white/[0.05] border border-white/10 shadow-[inset_0_1.5px_3px_rgba(0,0,0,0.4)]">
             {QUICK_SCALES.map((item) => {
               const active = item.id === scale;
               return (
@@ -539,13 +552,18 @@ export function MobileHomeExperience() {
                   key={item.id}
                   type="button"
                   onClick={() => setScale(item.id)}
-                  className={`py-2 rounded-xl font-num text-xs font-bold border transition-all ${
-                    active
-                      ? "bg-zamra-gold/20 border-zamra-gold text-zamra-gold-light"
-                      : "bg-white/[0.04] border-white/10 text-white/75"
+                  className={`relative py-2 rounded-full font-num text-xs font-bold transition-colors active:scale-95 ${
+                    active ? "text-[#11100E]" : "text-white/75"
                   }`}
                 >
-                  {item.label}
+                  {active ? (
+                    <motion.span
+                      layoutId="zamra-mobile-scale-3d-pill"
+                      transition={{ type: "spring", stiffness: 430, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-white shadow-[0_4px_12px_rgba(0,0,0,0.35),inset_0_1.5px_1px_rgba(255,255,255,1)]"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{item.label}</span>
                 </button>
               );
             })}
@@ -576,10 +594,10 @@ export function MobileHomeExperience() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <Link
               href={enquireHref}
-              className="zamra-enquire-btn flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 rounded-xl text-[#11100E] text-xs font-bold uppercase tracking-[0.12em]"
+              className="zamra-enquire-btn flex-1 min-h-[46px] inline-flex items-center justify-center gap-1.5 px-4 rounded-full text-[#11100E] text-xs font-bold uppercase tracking-[0.12em] shadow-[0_8px_20px_rgba(201,162,39,0.35),inset_0_1.5px_1px_rgba(255,255,255,0.65)] active:scale-95 transition-transform"
             >
               <span className="relative z-10">Check Availability</span>
               <ArrowUpRight className="w-3.5 h-3.5 relative z-10" />
@@ -589,7 +607,7 @@ export function MobileHomeExperience() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Enquire on WhatsApp"
-              className="w-[44px] h-[44px] rounded-xl bg-[#1E8E4B] text-white inline-flex items-center justify-center shrink-0"
+              className="w-[46px] h-[46px] rounded-full bg-[#1E8E4B] text-white inline-flex items-center justify-center shrink-0 shadow-[0_8px_18px_rgba(30,142,75,0.38),inset_0_1.5px_1px_rgba(255,255,255,0.45)] active:scale-90 transition-transform"
             >
               <WhatsAppIcon className="w-5 h-5" />
             </a>
@@ -744,16 +762,16 @@ export function MobileHomeExperience() {
               </div>
 
               <div
-                className="grid grid-cols-4 gap-3 pt-0.5"
+                className="grid grid-cols-4 gap-2 p-1.5 rounded-full bg-[#F1EFEA] dark:bg-white/[0.07] border border-black/[0.05] dark:border-white/[0.08] shadow-[inset_0_1.5px_3px_rgba(0,0,0,0.08)]"
                 aria-label="Direct contact symbols"
               >
                 <a
                   href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
                   aria-label={`Call ${ZAMRA_BRAND.contact.phonePrimary}`}
                   title={`Call ${ZAMRA_BRAND.contact.phonePrimary}`}
-                  className="h-12 rounded-2xl bg-zamra-gold text-[#11100E] shadow-gold inline-flex items-center justify-center active:scale-95 transition-transform"
+                  className="h-12 rounded-full bg-zamra-gold text-[#11100E] shadow-[0_6px_14px_rgba(201,162,39,0.34),inset_0_1.5px_1px_rgba(255,255,255,0.7)] inline-flex items-center justify-center active:scale-90 transition-transform"
                 >
-                  <Phone className="w-5 h-5" />
+                  <Phone className="w-5 h-5 stroke-[2.1]" />
                 </a>
 
                 <a
@@ -762,7 +780,7 @@ export function MobileHomeExperience() {
                   rel="noopener noreferrer"
                   aria-label="Chat on WhatsApp"
                   title="WhatsApp"
-                  className="h-12 rounded-2xl bg-[#1E8E4B] text-white shadow-sm inline-flex items-center justify-center active:scale-95 transition-transform"
+                  className="h-12 rounded-full bg-[#1E8E4B] text-white shadow-[0_6px_14px_rgba(30,142,75,0.32),inset_0_1.5px_1px_rgba(255,255,255,0.42)] inline-flex items-center justify-center active:scale-90 transition-transform"
                 >
                   <WhatsAppIcon className="w-[21px] h-[21px]" />
                 </a>
@@ -771,9 +789,9 @@ export function MobileHomeExperience() {
                   href={`mailto:${ZAMRA_BRAND.contact.email}`}
                   aria-label={`Email ${ZAMRA_BRAND.contact.email}`}
                   title={`Email ${ZAMRA_BRAND.contact.email}`}
-                  className="h-12 rounded-2xl bg-zamra-subtle border border-zamra-border text-zamra-gold-deep inline-flex items-center justify-center active:scale-95 transition-transform"
+                  className="h-12 rounded-full bg-white dark:bg-[#24211C] text-zamra-gold-deep dark:text-zamra-gold-light shadow-[0_4px_12px_rgba(0,0,0,0.09),inset_0_1.5px_1px_rgba(255,255,255,1)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.45),inset_0_1px_0.5px_rgba(255,255,255,0.18)] inline-flex items-center justify-center active:scale-90 transition-transform"
                 >
-                  <Mail className="w-5 h-5" />
+                  <Mail className="w-5 h-5 stroke-[2.1]" />
                 </a>
 
                 <a
@@ -782,9 +800,9 @@ export function MobileHomeExperience() {
                   rel="noopener noreferrer"
                   aria-label="Open Google Maps Directions"
                   title="Google Maps Directions"
-                  className="h-12 rounded-2xl bg-[#11100E] text-zamra-gold-light border border-[#C9A227]/40 inline-flex items-center justify-center active:scale-95 transition-transform"
+                  className="h-12 rounded-full bg-[#11100E] text-zamra-gold-light shadow-[0_6px_14px_rgba(17,16,14,0.28),inset_0_1px_0.5px_rgba(255,255,255,0.24)] inline-flex items-center justify-center active:scale-90 transition-transform"
                 >
-                  <MapPin className="w-5 h-5" />
+                  <MapPin className="w-5 h-5 stroke-[2.1]" />
                 </a>
               </div>
             </div>

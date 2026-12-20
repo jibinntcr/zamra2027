@@ -52,18 +52,18 @@ export default async function ContactPage({
               private venue tour.
             </p>
 
-            {/* Prominent Row of Icon CTA Buttons (Phone, Green WhatsApp, Email, Map/Directions) */}
+            {/* Prominent Row of 3D Tactile Capsule Icon CTA Buttons (Phone, Green WhatsApp, Email, Map/Directions) */}
             <div
-              className="pt-1 sm:pt-2 flex flex-wrap items-center gap-3 sm:gap-3.5"
+              className="pt-1 sm:pt-2 inline-flex flex-wrap items-center gap-2.5 sm:gap-3.5 p-1.5 sm:p-0 rounded-full sm:rounded-none bg-white/80 sm:bg-transparent dark:bg-white/[0.06] sm:dark:bg-transparent border border-black/[0.06] sm:border-0 dark:border-white/[0.1] shadow-[0_10px_28px_rgba(17,16,14,0.1),inset_0_1.5px_1px_rgba(255,255,255,1)] sm:shadow-none"
               aria-label="Quick contact actions"
             >
               <a
                 href={`tel:${ZAMRA_BRAND.contact.phonePrimaryTel}`}
                 aria-label={`Call ${ZAMRA_BRAND.contact.phonePrimary}`}
                 title={`Call ${ZAMRA_BRAND.contact.phonePrimary}`}
-                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] shadow-gold inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#121212] shadow-[0_6px_14px_rgba(201,162,39,0.34),inset_0_1.5px_1px_rgba(255,255,255,0.7)] inline-flex items-center justify-center transition-all active:scale-90 hover:-translate-y-0.5"
               >
-                <Phone className="w-5 h-5" />
+                <Phone className="w-5 h-5 stroke-[2.1]" />
               </a>
 
               <a
@@ -72,7 +72,7 @@ export default async function ContactPage({
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
                 title={`WhatsApp ${ZAMRA_BRAND.contact.phonePrimary}`}
-                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white shadow-sm inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white shadow-[0_6px_14px_rgba(30,142,75,0.32),inset_0_1.5px_1px_rgba(255,255,255,0.42)] inline-flex items-center justify-center transition-all active:scale-90 hover:-translate-y-0.5"
               >
                 <WhatsAppIcon className="w-5 h-5 sm:w-6 sm:h-6" />
               </a>
@@ -81,18 +81,18 @@ export default async function ContactPage({
                 href={`mailto:${ZAMRA_BRAND.contact.email}`}
                 aria-label={`Email ${ZAMRA_BRAND.contact.email}`}
                 title={`Email ${ZAMRA_BRAND.contact.email}`}
-                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-zamra-surface border border-zamra-border text-zamra-gold-deep hover:bg-zamra-gold hover:border-zamra-gold hover:text-[#121212] shadow-card inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-zamra-surface border border-zamra-border text-zamra-gold-deep hover:bg-zamra-gold hover:border-zamra-gold hover:text-[#121212] shadow-[0_4px_12px_rgba(0,0,0,0.08),inset_0_1.5px_1px_rgba(255,255,255,1)] inline-flex items-center justify-center transition-all active:scale-90 hover:-translate-y-0.5"
               >
-                <Mail className="w-5 h-5" />
+                <Mail className="w-5 h-5 stroke-[2.1]" />
               </a>
 
               <a
                 href="#campus-map"
                 aria-label="View Metro, Bus, Highway & Campus Map"
                 title="View Metro, Bus, Highway & Campus Map"
-                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-zamra-surface border border-zamra-border text-zamra-gold-deep hover:bg-zamra-gold hover:border-zamra-gold hover:text-[#121212] shadow-card inline-flex items-center justify-center transition-all hover:-translate-y-0.5"
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#11100E] sm:bg-zamra-surface border border-[#11100E] sm:border-zamra-border text-zamra-gold-light sm:text-zamra-gold-deep hover:bg-zamra-gold hover:border-zamra-gold hover:text-[#121212] shadow-[0_6px_14px_rgba(17,16,14,0.24),inset_0_1px_0.5px_rgba(255,255,255,0.25)] sm:shadow-card inline-flex items-center justify-center transition-all active:scale-90 hover:-translate-y-0.5"
               >
-                <MapPin className="w-5 h-5" />
+                <MapPin className="w-5 h-5 stroke-[2.1]" />
               </a>
             </div>
           </div>

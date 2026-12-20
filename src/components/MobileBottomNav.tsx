@@ -1,122 +1,192 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 
-interface TabItem {
-  id: string;
-  label: string;
+interface FloatingTabItem {
+  id: "home" | "gallery" | "enquire" | "spaces" | "events";
+  ariaLabel: string;
   href: string;
-  isCenterAction?: boolean;
   match: (pathname: string) => boolean;
 }
 
-const MOBILE_TABS: TabItem[] = [
+const FLOATING_TABS: FloatingTabItem[] = [
   {
     id: "home",
-    label: "Home",
+    ariaLabel: "Home",
     href: "/",
     match: (p) => p === "/"
   },
   {
-    id: "spaces",
-    label: "Spaces",
-    href: "/venue",
-    match: (p) => p.startsWith("/venue") || p.startsWith("/rooms")
+    id: "gallery",
+    ariaLabel: "Event Gallery & Moments",
+    href: "/gallery",
+    match: (p) => p.startsWith("/gallery") || p.startsWith("/blog")
   },
   {
     id: "enquire",
-    label: "Enquire",
+    ariaLabel: "Direct Enquiry & Dates",
     href: "/contact#enquiry-form",
-    isCenterAction: true,
     match: (p) => p.startsWith("/contact")
   },
   {
-    id: "events",
-    label: "Events",
-    href: "/events",
-    match: (p) => p.startsWith("/events")
+    id: "spaces",
+    ariaLabel: "Explore Halls & Spaces",
+    href: "/venue",
+    match: (p) => p.startsWith("/venue")
   },
   {
-    id: "gallery",
-    label: "Gallery",
-    href: "/gallery",
-    match: (p) => p.startsWith("/gallery") || p.startsWith("/blog")
+    id: "events",
+    ariaLabel: "Zamra Events, Décor & Suites",
+    href: "/events",
+    match: (p) => p.startsWith("/events") || p.startsWith("/rooms")
   }
 ];
 
-function TabIcon({ id, active }: { id: string; active: boolean }) {
+function FloatingTabIcon({
+  id,
+  active
+}: {
+  id: FloatingTabItem["id"];
+  active: boolean;
+}) {
   switch (id) {
     case "home":
       return active ? (
-        <svg viewBox="0 0 24 24" className="w-[22px] h-[22px]" fill="currentColor" aria-hidden="true">
-          <path d="M11.47 2.47a.75.75 0 0 1 1.06 0l8.25 8.25a.75.75 0 0 1-.53 1.28H19v7.75A1.75 1.75 0 0 1 17.25 21.5h-3.5a.75.75 0 0 1-.75-.75v-4.5a1 1 0 0 0-1-1h-0a1 1 0 0 0-1 1v4.5a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 5 19.75V12H3.75a.75.75 0 0 1-.53-1.28l8.25-8.25Z" />
-        </svg>
-      ) : (
-        <svg viewBox="0 0 24 24" className="w-[22px] h-[22px]" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M3 10.5 12 3l9 7.5" />
-          <path d="M5.5 9.5V20a1 1 0 0 0 1 1h3.75v-5.25a1.75 1.75 0 0 1 3.5 0V21h3.75a1 1 0 0 0 1-1V9.5" />
-        </svg>
-      );
-
-    case "spaces":
-      return active ? (
-        <svg viewBox="0 0 24 24" className="w-[22px] h-[22px]" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.25" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="1.95" />
-          <path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4 5.4-2.2Z" fill="currentColor" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-        </svg>
-      ) : (
-        <svg viewBox="0 0 24 24" className="w-[22px] h-[22px]" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <polygon points="15.8 8.2 13.6 13.6 8.2 15.8 10.4 10.4 15.8 8.2" />
-        </svg>
-      );
-
-    case "enquire":
-      return (
-        <span
-          className={`w-[28px] h-[28px] rounded-[8px] inline-flex items-center justify-center transition-all ${
-            active
-              ? "bg-zamra-gold text-[#11100E] shadow-[0_2px_12px_rgba(201,162,39,0.45)]"
-              : "border-[1.85px] border-current bg-zamra-gold/10 text-zamra-gold-deep dark:text-zamra-gold-light"
-          }`}
+        <svg
+          viewBox="0 0 24 24"
+          className="w-[25px] h-[25px]"
+          fill="currentColor"
+          aria-hidden="true"
         >
-          <svg viewBox="0 0 24 24" className="w-[16px] h-[16px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-            <path d="M12 5.5v13M5.5 12h13" />
-          </svg>
-        </span>
-      );
-
-    case "events":
-      return active ? (
-        <svg viewBox="0 0 24 24" className="w-[22px] h-[22px]" fill="currentColor" aria-hidden="true">
-          <path d="M12 2.25a.75.75 0 0 1 .69.46l2.12 5.02 5.02 2.12a.75.75 0 0 1 0 1.38l-5.02 2.12-2.12 5.02a.75.75 0 0 1-1.38 0l-2.12-5.02-5.02-2.12a.75.75 0 0 1 0-1.38l5.02-2.12 2.12-5.02A.75.75 0 0 1 12 2.25Z" />
-          <path d="M19 15.5a.5.5 0 0 1 .46.3l.74 1.74 1.74.74a.5.5 0 0 1 0 .92l-1.74.74-.74 1.74a.5.5 0 0 1-.92 0l-.74-1.74-1.74-.74a.5.5 0 0 1 0-.92l1.74-.74.74-1.74a.5.5 0 0 1 .46-.3Z" />
+          <path d="M10.55 2.82a2.25 2.25 0 0 1 2.9 0l6.3 5.4A2.75 2.75 0 0 1 20.75 10.3v7.95A2.75 2.75 0 0 1 18 21h-2.5A1.75 1.75 0 0 1 13.75 19.25v-3.5a1.75 1.75 0 1 0-3.5 0v3.5A1.75 1.75 0 0 1 8.5 21H6a2.75 2.75 0 0 1-2.75-2.75V10.3a2.75 2.75 0 0 1 1-2.08l6.3-5.4Z" />
         </svg>
       ) : (
-        <svg viewBox="0 0 24 24" className="w-[22px] h-[22px]" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="m12 3 2.1 5.1L19.2 10l-5.1 2.1L12 17.2l-2.1-5.1L4.8 10l5.1-1.9L12 3Z" />
-          <path d="m19 16 .8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8.8-1.7Z" />
+        <svg
+          viewBox="0 0 24 24"
+          className="w-[25px] h-[25px]"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.15"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M10.7 3.35a2 2 0 0 1 2.6 0l6.15 5.28a2.4 2.4 0 0 1 .85 1.83v7.79A2.25 2.25 0 0 1 18.05 20.5h-2.3a1.5 1.5 0 0 1-1.5-1.5v-3.4a2.25 2.25 0 0 0-4.5 0V19a1.5 1.5 0 0 1-1.5 1.5h-2.3A2.25 2.25 0 0 1 3.7 18.25v-7.79c0-.7.31-1.37.85-1.83l6.15-5.28Z" />
         </svg>
       );
 
     case "gallery":
-    default:
       return active ? (
-        <svg viewBox="0 0 24 24" className="w-[22px] h-[22px]" fill="none" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="4.5" fill="currentColor" />
-          <path d="M3 8.5h18" stroke="var(--zamra-surface)" strokeWidth="1.6" />
-          <path d="m8.5 3 2.2 5.5M14.5 3l2.2 5.5" stroke="var(--zamra-surface)" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="m10.4 11.6 4.6 2.65a.45.45 0 0 1 0 .78l-4.6 2.65a.45.45 0 0 1-.68-.39V12a.45.45 0 0 1 .68-.4Z" fill="var(--zamra-surface)" />
+        <svg
+          viewBox="0 0 24 24"
+          className="w-[24px] h-[24px]"
+          fill="none"
+          aria-hidden="true"
+        >
+          <rect
+            x="4"
+            y="2.75"
+            width="16"
+            height="18.5"
+            rx="5.75"
+            fill="currentColor"
+          />
+          <path
+            d="M10.15 9.15c0-.68.74-1.1 1.33-.76l4.05 2.35c.58.34.58 1.18 0 1.52l-4.05 2.35c-.59.34-1.33-.08-1.33-.76V9.15Z"
+            fill="#F1F0EC"
+            className="dark:fill-[#26231D]"
+          />
         </svg>
       ) : (
-        <svg viewBox="0 0 24 24" className="w-[22px] h-[22px]" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="4.5" />
-          <path d="M3.5 8.5h17" />
-          <path d="m8.5 3.5 2 5M14.5 3.5l2 5" />
-          <polygon points="10.2 11.8 15 14.5 10.2 17.2 10.2 11.8" fill="currentColor" stroke="none" />
+        <svg
+          viewBox="0 0 24 24"
+          className="w-[24px] h-[24px]"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.15"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="4.5" y="3.25" width="15" height="17.5" rx="5.25" />
+          <path d="M10.35 9.35c0-.54.59-.88 1.06-.6l3.7 2.15c.46.27.46.93 0 1.2l-3.7 2.15c-.47.28-1.06-.06-1.06-.6V9.35Z" />
         </svg>
+      );
+
+    case "enquire":
+      return active ? (
+        <svg
+          viewBox="0 0 24 24"
+          className="w-[24px] h-[24px]"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M3.45 4.46c-1.08.35-1.26 1.8-.27 2.38l5.95 3.5 9.16-5.28a.65.65 0 0 1 .79.99l-7.24 7.77 1.98 6.26c.35 1.11 1.88 1.2 2.36.14l5.49-12.16c.56-1.24-.62-2.55-1.92-2.13L3.45 4.46Z" />
+        </svg>
+      ) : (
+        <svg
+          viewBox="0 0 24 24"
+          className="w-[24px] h-[24px]"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.15"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.2 4.8 3.9 9.75c-.92.28-1.01 1.54-.15 1.98l6.35 3.22 3.22 6.35c.44.86 1.7.77 1.98-.15L20.2 4.8Z" />
+          <path d="m10.1 14.95 9.8-9.85" />
+        </svg>
+      );
+
+    case "spaces":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          className="w-[24px] h-[24px]"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={active ? "2.75" : "2.15"}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle
+            cx="11"
+            cy="11"
+            r="6.85"
+            fill={active ? "currentColor" : "none"}
+            fillOpacity={active ? "0.14" : "0"}
+          />
+          <path d="m16.1 16.1 4.15 4.15" />
+        </svg>
+      );
+
+    case "events":
+    default:
+      return (
+        <span className="relative inline-flex items-center justify-center">
+          <span
+            className={`w-[32px] h-[32px] rounded-full bg-[#12100D] inline-flex items-center justify-center overflow-hidden shadow-[0_3px_8px_rgba(0,0,0,0.28),inset_0_1px_1px_rgba(255,255,255,0.22)] transition-all ${
+              active
+                ? "ring-[2.2px] ring-zamra-gold scale-[1.04]"
+                : "ring-1 ring-black/15 dark:ring-white/20"
+            }`}
+          >
+            <Image
+              src="/img/logo.png"
+              alt="Zamra Events & Services"
+              width={96}
+              height={58}
+              className="w-[22px] h-auto object-contain"
+            />
+          </span>
+          {/* Live Status Badge Dot (Matching Reference Screenshot 1:1) */}
+          <span className="absolute -bottom-0.5 -right-0.5 w-[10px] h-[10px] rounded-full bg-[#F25268] ring-[2px] ring-white dark:ring-[#1B1916]" />
+        </span>
       );
   }
 }
@@ -129,49 +199,53 @@ export function MobileBottomNav() {
   }
 
   return (
-    <nav
-      aria-label="Mobile bottom navigation"
-      className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-[#11100E]/95 backdrop-blur-2xl border-t border-black/[0.08] dark:border-white/[0.1] shadow-[0_-8px_28px_rgba(0,0,0,0.08)] select-none"
+    <div
+      className="md:hidden fixed inset-x-0 z-50 px-3.5 pointer-events-none select-none"
       style={{
-        paddingBottom: "max(0.35rem, env(safe-area-inset-bottom))"
+        bottom: "max(0.75rem, calc(env(safe-area-inset-bottom) + 0.4rem))"
       }}
     >
-      <ul className="grid grid-cols-5 items-center h-[56px] max-w-md mx-auto px-1">
-        {MOBILE_TABS.map((tab) => {
-          const active = tab.match(pathname);
-          return (
-            <li key={tab.id} className="h-full">
-              <Link
-                href={tab.href}
-                aria-current={active ? "page" : undefined}
-                className={`relative h-full w-full flex flex-col items-center justify-center gap-0.5 transition-colors active:scale-95 ${
-                  active
-                    ? "text-[#11100E] dark:text-zamra-gold-light"
-                    : "text-[#6E6A63] dark:text-white/60 hover:text-[#11100E] dark:hover:text-white"
-                }`}
-              >
-                {active ? (
-                  <motion.span
-                    layoutId="zamra-mobile-tab-line"
-                    className="absolute top-0 w-7 h-[2px] rounded-full bg-zamra-gold"
-                    transition={{ type: "spring", stiffness: 450, damping: 34 }}
-                  />
-                ) : null}
-
-                <TabIcon id={tab.id} active={active} />
-
-                <span
-                  className={`text-[10px] leading-none tracking-[0.02em] ${
-                    active ? "font-bold text-[#11100E] dark:text-zamra-gold-light" : "font-medium"
+      <nav
+        aria-label="Mobile bottom navigation"
+        className="pointer-events-auto max-w-[392px] mx-auto h-[62px] p-[6px] rounded-full bg-white/95 dark:bg-[#1B1916]/95 backdrop-blur-2xl backdrop-saturate-150 border border-black/[0.06] dark:border-white/[0.12] shadow-[0_12px_32px_-4px_rgba(17,16,14,0.20),0_3px_10px_-1px_rgba(17,16,14,0.09),inset_0_1.5px_1px_rgba(255,255,255,1),inset_0_-1px_1px_rgba(0,0,0,0.03)] dark:shadow-[0_16px_36px_-4px_rgba(0,0,0,0.72),0_4px_12px_rgba(0,0,0,0.45),inset_0_1px_0.5px_rgba(255,255,255,0.16)]"
+      >
+        <ul className="grid grid-cols-5 items-center h-full w-full">
+          {FLOATING_TABS.map((tab) => {
+            const active = tab.match(pathname);
+            return (
+              <li key={tab.id} className="h-full">
+                <Link
+                  href={tab.href}
+                  aria-label={tab.ariaLabel}
+                  title={tab.ariaLabel}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative h-full w-full rounded-full flex items-center justify-center transition-transform active:scale-90 ${
+                    active
+                      ? "text-[#11100E] dark:text-zamra-gold-light"
+                      : "text-[#1C1B19] dark:text-white/75"
                   }`}
                 >
-                  {tab.label}
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+                  {active ? (
+                    <motion.span
+                      layoutId="zamra-3d-floating-nav-pill"
+                      transition={{
+                        type: "spring",
+                        stiffness: 430,
+                        damping: 32
+                      }}
+                      className="absolute inset-0 rounded-full bg-[#F1F0EC] dark:bg-white/[0.12] shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.9),0_1px_3px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.18)]"
+                    />
+                  ) : null}
+
+                  <span className="relative z-10 inline-flex items-center justify-center">
+                    <FloatingTabIcon id={tab.id} active={active} />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </div>
   );
 }

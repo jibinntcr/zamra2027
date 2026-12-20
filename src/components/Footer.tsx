@@ -15,7 +15,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="bg-[#11100E] text-white/75 border-t border-[#C9A227]/25 pb-20 md:pb-0">
+    <footer className="bg-[#11100E] text-white/75 border-t border-[#C9A227]/25 pb-28 md:pb-0">
       {/* MOBILE (< md): Slim, Elegant Native-App Footer */}
       <div className="md:hidden px-5 pt-9 pb-6 space-y-6 text-center">
         <div className="flex flex-col items-center space-y-2.5">
