@@ -476,6 +476,39 @@ function buildSeedBlogRecords(): IBlogPostRecord[] {
   }));
 }
 
+const LEGACY_IMAGE_REPLACEMENTS: Record<string, string> = {
+  "/img/webp/gallery-16.webp": "/img/webp/gallery-08.webp",
+  "/img/webp/gallery-02.webp": "/img/webp/carousel-2.webp",
+  "/img/webp/gallery-14.webp": "/img/webp/gallery-13.webp",
+  "/img/webp/gallery-17.webp": "/img/webp/gallery-15.webp",
+  "/img/celebrations/chandelier-aisle-arch.webp":
+    "/img/celebrations/floral-arch-stage.webp",
+  "/img/celebrations/mini-hall-boutique-stage.webp":
+    "/img/zamra-stages/sage-gold-lantern-arches.webp",
+  "/img/celebrations/wedding-confetti-moment.webp":
+    "/img/celebrations/couple-celebration-entry.webp",
+  "/img/celebrations/blossom-welcome-promenade.webp":
+    "/img/celebrations/chandelier-gala-banquet.webp"
+};
+
+function repairLegacyImagePath(value: string, fallback = ""): string {
+  const trimmed = String(value || "").trim();
+  if (!trimmed) return fallback;
+  return LEGACY_IMAGE_REPLACEMENTS[trimmed] || trimmed;
+}
+
+function repairLegacyInlineMarkdownImages(content: string): string {
+  let next = String(content || "");
+  for (const [legacyPath, replacementPath] of Object.entries(
+    LEGACY_IMAGE_REPLACEMENTS
+  )) {
+    if (next.includes(legacyPath)) {
+      next = next.split(legacyPath).join(replacementPath);
+    }
+  }
+  return next;
+}
+
 function normalizeBlogRecord(
   raw: Partial<IBlogPostRecord> & { _id?: unknown; id?: string }
 ): IBlogPostRecord {
@@ -488,9 +521,10 @@ function normalizeBlogRecord(
     title: String(raw.title || ""),
     subtitle: String(raw.subtitle || ""),
     excerpt: String(raw.excerpt || ""),
-    content: String(raw.content || ""),
-    coverImage: String(
-      raw.coverImage || "/img/celebrations/royal-gold-stage.webp"
+    content: repairLegacyInlineMarkdownImages(String(raw.content || "")),
+    coverImage: repairLegacyImagePath(
+      String(raw.coverImage || ""),
+      "/img/celebrations/royal-gold-stage.webp"
     ),
     coverAlt: String(raw.coverAlt || raw.title || "Zamra International"),
     category: raw.category || "Weddings & Celebrations",
@@ -560,14 +594,35 @@ async function loadAllBlogPostsRaw(): Promise<{
     const docs = await BlogPostModel.find({})
       .sort({ featured: -1, publishedAt: -1 })
       .lean();
+    const normalizedDocs = docs.map((d) =>
+      normalizeBlogRecord({
+        ...(d as unknown as Partial<IBlogPostRecord>),
+        id: String(d._id)
+      })
+    );
+    await Promise.all(
+      docs.map((d, idx) => {
+        const repaired = normalizedDocs[idx];
+        if (
+          String(d.coverImage || "") !== repaired.coverImage ||
+          String(d.content || "") !== repaired.content
+        ) {
+          return BlogPostModel.updateOne(
+            { _id: d._id },
+            {
+              $set: {
+                coverImage: repaired.coverImage,
+                content: repaired.content
+              }
+            }
+          ).catch(() => null);
+        }
+        return null;
+      })
+    );
     return {
       backend: "mongodb",
-      posts: docs.map((d) =>
-        normalizeBlogRecord({
-          ...(d as unknown as Partial<IBlogPostRecord>),
-          id: String(d._id)
-        })
-      )
+      posts: normalizedDocs
     };
   }
 
@@ -585,7 +640,13 @@ async function loadAllBlogPostsRaw(): Promise<{
         return { backend: "vercel-blob", posts: seedRecords };
       }
     } else {
-      const current = blobRead.value.map((p) => normalizeBlogRecord(p));
+      const rawBlogList = blobRead.value;
+      const current = rawBlogList.map((p) => normalizeBlogRecord(p));
+      const wasBlogHealed = rawBlogList.some(
+        (raw, idx) =>
+          String(raw.coverImage || "") !== current[idx].coverImage ||
+          String(raw.content || "") !== current[idx].content
+      );
       const metaRead = await readPrivateBlobJson<{ seededSlugs?: string[] }>(
         BLOB_KEYS.blogMeta,
         {}
@@ -626,6 +687,10 @@ async function loadAllBlogPostsRaw(): Promise<{
         return { backend: "vercel-blob", posts: merged };
       }
 
+      if (wasBlogHealed) {
+        await writePrivateBlobJson(BLOB_KEYS.blogPosts, current);
+      }
+
       return {
         backend: "vercel-blob",
         posts: current
@@ -646,6 +711,11 @@ async function loadAllBlogPostsRaw(): Promise<{
   }
 
   const currentLocal = local.map((p) => normalizeBlogRecord(p));
+  const wasLocalBlogHealed = local.some(
+    (raw, idx) =>
+      String(raw.coverImage || "") !== currentLocal[idx].coverImage ||
+      String(raw.content || "") !== currentLocal[idx].content
+  );
   const localMeta = await readLocalJson<{ seededSlugs?: string[] }>(
     "blog-meta.json",
     {}
@@ -679,6 +749,10 @@ async function loadAllBlogPostsRaw(): Promise<{
       )
     });
     return { backend: "local-json", posts: mergedLocal };
+  }
+
+  if (wasLocalBlogHealed) {
+    await writeLocalJson("blog-posts.json", currentLocal);
   }
 
   return {
@@ -908,9 +982,20 @@ export interface IGalleryPhotoInput {
   objectPosition?: string;
 }
 
+const RETIRED_GALLERY_SEED_IDS = new Set([
+  "gal-cel-08",
+  "gal-cel-02",
+  "gal-cel-11",
+  "gal-cel-06",
+  "gal-16",
+  "gal-14",
+  "gal-17"
+]);
+
 function normalizeGalleryPhoto(
   raw: Partial<GalleryPhoto> & { photoId?: string; _id?: unknown }
 ): GalleryPhoto {
+  const id = String(raw.id || raw.photoId || raw._id || `gal_${Date.now()}`);
   const cat: OccasionCategory =
     raw.category === "weddings" ||
     raw.category === "conferences" ||
@@ -918,10 +1003,15 @@ function normalizeGalleryPhoto(
     raw.category === "venue"
       ? raw.category
       : "weddings";
-  const imageUrl = String(raw.webp || raw.src || "");
+  let imageUrl = repairLegacyImagePath(String(raw.webp || raw.src || ""));
+  let srcUrl = repairLegacyImagePath(String(raw.src || imageUrl));
+  if (id === "gal-ext-01" && imageUrl === "/img/webp/carousel-1.webp") {
+    imageUrl = "/img/celebrations/zamra-grand-facade-4k.webp";
+    srcUrl = "/img/celebrations/zamra-grand-facade-4k.webp";
+  }
   return {
-    id: String(raw.id || raw.photoId || raw._id || `gal_${Date.now()}`),
-    src: String(raw.src || imageUrl),
+    id,
+    src: srcUrl,
     webp: imageUrl,
     width: Number(raw.width || 1440),
     height: Number(raw.height || 960),
@@ -933,6 +1023,37 @@ function normalizeGalleryPhoto(
     featured: Boolean(raw.featured),
     ...(raw.objectPosition ? { objectPosition: String(raw.objectPosition) } : {})
   };
+}
+
+function healAndMergeGalleryPhotos(rawList: GalleryPhoto[]): {
+  items: GalleryPhoto[];
+  changed: boolean;
+} {
+  let changed = false;
+  const activeNormalized: GalleryPhoto[] = [];
+
+  for (const raw of rawList) {
+    const rawId = String(raw.id || "");
+    if (RETIRED_GALLERY_SEED_IDS.has(rawId)) {
+      changed = true;
+      continue;
+    }
+    const norm = normalizeGalleryPhoto(raw);
+    if (
+      String(raw.src || "") !== norm.src ||
+      String(raw.webp || "") !== norm.webp
+    ) {
+      changed = true;
+    }
+    activeNormalized.push(norm);
+  }
+
+  const { merged, addedCount } = mergeMissingNewStageSeeds(activeNormalized);
+  if (addedCount > 0) {
+    changed = true;
+  }
+
+  return { items: merged, changed };
 }
 
 function mergeMissingNewStageSeeds(existing: GalleryPhoto[]): {
@@ -982,6 +1103,10 @@ async function loadAllGalleryPhotosRaw(): Promise<{
         }))
       );
     } else {
+      await GalleryItemModel.deleteMany({
+        photoId: { $in: Array.from(RETIRED_GALLERY_SEED_IDS) }
+      }).catch(() => null);
+
       const hasZimg = await GalleryItemModel.exists({
         photoId: { $regex: /^gal-zimg-/ }
       });
@@ -1009,14 +1134,27 @@ async function loadAllGalleryPhotosRaw(): Promise<{
       }
     }
     const docs = await GalleryItemModel.find({}).sort({ createdAt: -1 }).lean();
+    const normalizedItems = docs.map((d) =>
+      normalizeGalleryPhoto({
+        ...(d as unknown as Partial<GalleryPhoto> & { photoId?: string }),
+        id: d.photoId || String(d._id)
+      })
+    );
+    await Promise.all(
+      docs.map((d, idx) => {
+        const norm = normalizedItems[idx];
+        if (String(d.src || "") !== norm.src || String(d.webp || "") !== norm.webp) {
+          return GalleryItemModel.updateOne(
+            { _id: d._id },
+            { $set: { src: norm.src, webp: norm.webp } }
+          ).catch(() => null);
+        }
+        return null;
+      })
+    );
     return {
       backend: "mongodb",
-      items: docs.map((d) =>
-        normalizeGalleryPhoto({
-          ...(d as unknown as Partial<GalleryPhoto> & { photoId?: string }),
-          id: d.photoId || String(d._id)
-        })
-      )
+      items: normalizedItems
     };
   }
 
@@ -1032,14 +1170,14 @@ async function loadAllGalleryPhotosRaw(): Promise<{
         return { backend: "vercel-blob", items: seeded };
       }
     } else {
-      const normalized = blobRead.value.map((g) => normalizeGalleryPhoto(g));
-      const { merged, addedCount } = mergeMissingNewStageSeeds(normalized);
-      if (addedCount > 0) {
-        await writePrivateBlobJson(BLOB_KEYS.gallery, merged);
+      const { items: healedBlobItems, changed: blobChanged } =
+        healAndMergeGalleryPhotos(blobRead.value);
+      if (blobChanged) {
+        await writePrivateBlobJson(BLOB_KEYS.gallery, healedBlobItems);
       }
       return {
         backend: "vercel-blob",
-        items: merged
+        items: healedBlobItems
       };
     }
   }
@@ -1053,15 +1191,14 @@ async function loadAllGalleryPhotosRaw(): Promise<{
     await writeLocalJson("gallery-items.json", seeded);
     return { backend: "local-json", items: seeded };
   }
-  const normalizedLocal = local.map((g) => normalizeGalleryPhoto(g));
-  const { merged: mergedLocal, addedCount: localAdded } =
-    mergeMissingNewStageSeeds(normalizedLocal);
-  if (localAdded > 0) {
-    await writeLocalJson("gallery-items.json", mergedLocal);
+  const { items: healedLocalItems, changed: localChanged } =
+    healAndMergeGalleryPhotos(local);
+  if (localChanged) {
+    await writeLocalJson("gallery-items.json", healedLocalItems);
   }
   return {
     backend: "local-json",
-    items: mergedLocal
+    items: healedLocalItems
   };
 }
 
@@ -1221,7 +1358,20 @@ export async function listSocialPlanItems(): Promise<{
       await writePrivateBlobJson(BLOB_KEYS.socialPlan, SOCIAL_PLAN_SEED);
       return { backend: "vercel-blob", items: SOCIAL_PLAN_SEED };
     }
-    return { backend: "vercel-blob", items: blobRead.value };
+    const healedBlobSocial = blobRead.value.map((item) => ({
+      ...item,
+      visualAsset: repairLegacyImagePath(
+        item.visualAsset,
+        "/img/celebrations/royal-gold-stage.webp"
+      )
+    }));
+    const socialBlobChanged = blobRead.value.some(
+      (raw, idx) => raw.visualAsset !== healedBlobSocial[idx].visualAsset
+    );
+    if (socialBlobChanged) {
+      await writePrivateBlobJson(BLOB_KEYS.socialPlan, healedBlobSocial);
+    }
+    return { backend: "vercel-blob", items: healedBlobSocial };
   }
 
   const local = await readLocalJson<SocialCampaignItem[] | null>(
@@ -1232,7 +1382,20 @@ export async function listSocialPlanItems(): Promise<{
     await writeLocalJson("social-plan.json", SOCIAL_PLAN_SEED);
     return { backend: "local-json", items: SOCIAL_PLAN_SEED };
   }
-  return { backend: "local-json", items: local };
+  const healedLocalSocial = local.map((item) => ({
+    ...item,
+    visualAsset: repairLegacyImagePath(
+      item.visualAsset,
+      "/img/celebrations/royal-gold-stage.webp"
+    )
+  }));
+  const socialLocalChanged = local.some(
+    (raw, idx) => raw.visualAsset !== healedLocalSocial[idx].visualAsset
+  );
+  if (socialLocalChanged) {
+    await writeLocalJson("social-plan.json", healedLocalSocial);
+  }
+  return { backend: "local-json", items: healedLocalSocial };
 }
 
 export async function updateSocialPlanStatusRecord(

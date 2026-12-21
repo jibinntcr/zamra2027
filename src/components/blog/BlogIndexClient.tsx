@@ -36,11 +36,19 @@ function formatEditorialDate(iso: string): string {
   }
 }
 
+const FALLBACK_BLOG_COVER = "/img/celebrations/royal-gold-stage.webp";
+
 export function BlogIndexClient({ posts }: { posts: IBlogPostRecord[] }) {
   const [activeCategory, setActiveCategory] = useState<"All" | BlogCategory>(
     "All"
   );
   const [search, setSearch] = useState("");
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
+  const resolveCoverSrc = (post: IBlogPostRecord) =>
+    failedImages[post.id] || !post.coverImage?.trim()
+      ? FALLBACK_BLOG_COVER
+      : post.coverImage.trim();
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -133,12 +141,19 @@ export function BlogIndexClient({ posts }: { posts: IBlogPostRecord[] }) {
           {/* Left 7 Cols: Flush Edge-to-Edge 4K Cover Image */}
           <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[410px] bg-[#12110E] overflow-hidden">
             <Image
-              src={featuredPost.coverImage}
-              unoptimized={!featuredPost.coverImage.startsWith("/img/")}
+              src={resolveCoverSrc(featuredPost)}
+              unoptimized={!resolveCoverSrc(featuredPost).startsWith("/img/")}
               alt={featuredPost.coverAlt || featuredPost.title}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 58vw"
+              onError={() =>
+                setFailedImages((prev) =>
+                  prev[featuredPost.id]
+                    ? prev
+                    : { ...prev, [featuredPost.id]: true }
+                )
+              }
               className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
@@ -208,11 +223,16 @@ export function BlogIndexClient({ posts }: { posts: IBlogPostRecord[] }) {
               {/* Uniform 16:10 Image Header Across Every Card */}
               <div className="relative aspect-[16/10] w-full bg-[#12110E] overflow-hidden shrink-0">
                 <Image
-                  src={post.coverImage}
-                  unoptimized={!post.coverImage.startsWith("/img/")}
+                  src={resolveCoverSrc(post)}
+                  unoptimized={!resolveCoverSrc(post).startsWith("/img/")}
                   alt={post.coverAlt || post.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  onError={() =>
+                    setFailedImages((prev) =>
+                      prev[post.id] ? prev : { ...prev, [post.id]: true }
+                    )
+                  }
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15" />
