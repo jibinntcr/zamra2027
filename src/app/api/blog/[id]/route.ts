@@ -117,6 +117,7 @@ export async function PUT(
       updates.publishedAt = new Date(String(body.publishedAt)).toISOString();
     }
 
+    const priorPost = await getBlogPostById(id);
     const result = await updateBlogPostRecord(id, updates);
     if (!result) {
       return NextResponse.json(
@@ -126,7 +127,11 @@ export async function PUT(
     }
 
     revalidatePath("/blog");
+    if (priorPost?.slug && priorPost.slug !== result.post.slug) {
+      revalidatePath(`/blog/${priorPost.slug}`);
+    }
     revalidatePath(`/blog/${result.post.slug}`);
+    revalidatePath("/sitemap.xml");
 
     metric("blog.mutated", 1, { action: "update", outcome: "success" });
 
@@ -158,6 +163,7 @@ export async function DELETE(
 
   try {
     const { id } = await context.params;
+    const priorPost = await getBlogPostById(id);
     const deleted = await deleteBlogPostRecord(id);
     if (!deleted) {
       return NextResponse.json(
@@ -166,6 +172,10 @@ export async function DELETE(
       );
     }
     revalidatePath("/blog");
+    if (priorPost?.slug) {
+      revalidatePath(`/blog/${priorPost.slug}`);
+    }
+    revalidatePath("/sitemap.xml");
     metric("blog.mutated", 1, { action: "delete", outcome: "success" });
     return NextResponse.json({ ok: true });
   } catch (error) {

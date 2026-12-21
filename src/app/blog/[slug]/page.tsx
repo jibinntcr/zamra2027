@@ -117,9 +117,9 @@ export default async function BlogArticlePage(context: {
           __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c")
         }}
       />
-      {/* Obsidian Top Article Header */}
-      <section className="relative bg-[#11100E] zamra-jaali-pattern text-white pt-20 sm:pt-32 lg:pt-44 pb-10 sm:pb-20 border-b border-[#C9A227]/25">
-        <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-6">
+      {/* Obsidian Top Article Header — Centered Symmetrical Editorial Alignment */}
+      <section className="relative bg-[#11100E] zamra-jaali-pattern text-white pt-24 sm:pt-36 lg:pt-44 pb-12 sm:pb-16 border-b border-[#C9A227]/25">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-5 text-left">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <nav
               aria-label="Breadcrumb"
@@ -130,11 +130,15 @@ export default async function BlogArticlePage(context: {
               </Link>
               <span>/</span>
               <Link href="/blog" className="hover:text-white transition-colors">
-                Blog
+                Editorial
               </Link>
               <span>/</span>
               <span className="text-zamra-gold-light">{post.category}</span>
             </nav>
+
+            <span className="px-3 py-1 rounded-full bg-white/[0.06] border border-[#C9A227]/40 text-[11px] font-semibold text-[#F5DC84]">
+              {post.category}
+            </span>
           </div>
 
           {!post.published ? (
@@ -143,12 +147,12 @@ export default async function BlogArticlePage(context: {
             </div>
           ) : null}
 
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-medium leading-[1.08] tracking-[-0.02em]">
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.15rem] font-medium leading-[1.12] tracking-[-0.02em]">
             {post.title}
           </h1>
 
           {post.subtitle ? (
-            <p className="text-base sm:text-xl text-white/75 leading-relaxed max-w-3xl">
+            <p className="text-base sm:text-lg text-white/75 leading-relaxed max-w-3xl">
               {post.subtitle}
             </p>
           ) : null}
@@ -172,9 +176,9 @@ export default async function BlogArticlePage(context: {
         </div>
       </section>
 
-      {/* Main Editorial Reading Body */}
-      <article className="py-14 sm:py-20 bg-zamra-bg transition-colors">
-        <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-12">
+      {/* Main Symmetrical Editorial Reading Body */}
+      <article className="py-12 sm:py-20 bg-zamra-bg transition-colors">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-10">
           {/* Hero Cover Photograph */}
           <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#11100E] border border-zamra-border shadow-card">
             <Image
@@ -188,8 +192,8 @@ export default async function BlogArticlePage(context: {
             />
           </div>
 
-          {/* Formatted Article Content */}
-          <div className="max-w-3xl mx-auto space-y-8">
+          {/* Harmonious Reading Card Surface */}
+          <div className="rounded-3xl bg-zamra-surface border border-zamra-border p-6 sm:p-10 lg:p-12 shadow-sm space-y-8">
             <ArticleShareBar title={post.title} url={articleUrl} />
 
             <ArticleBodyRenderer content={post.content} />
@@ -197,12 +201,12 @@ export default async function BlogArticlePage(context: {
             <ArticleShareBar title={post.title} url={articleUrl} />
 
             {/* Tags & Back Link */}
-            <div className="mt-12 pt-8 border-t border-zamra-border flex flex-wrap items-center justify-between gap-4">
+            <div className="pt-6 border-t border-zamra-border flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-2">
                 {post.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3.5 py-1.5 rounded-full bg-zamra-surface border border-zamra-border text-xs font-medium text-zamra-muted"
+                    className="px-3.5 py-1.5 rounded-full bg-zamra-subtle border border-zamra-border text-xs font-medium text-zamra-muted"
                   >
                     {tag}
                   </span>
@@ -214,12 +218,13 @@ export default async function BlogArticlePage(context: {
                 className="inline-flex items-center gap-2 text-sm font-semibold text-zamra-gold-deep hover:underline"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Back to All Articles</span>
+                <span>Back to All Guides</span>
               </Link>
             </div>
+          </div>
 
-            {/* End-of-Article Hospitality Invitation Card */}
-            <div className="mt-12 rounded-2xl bg-[#11100E] zamra-jaali-pattern border border-[#C9A227]/35 text-white p-6 sm:p-10 space-y-5 shadow-card-hover">
+          {/* End-of-Article Hospitality Invitation Card */}
+          <div className="rounded-3xl bg-[#11100E] zamra-jaali-pattern border border-[#C9A227]/35 text-white p-6 sm:p-10 space-y-5 shadow-card-hover">
               <span className="zamra-eyebrow text-zamra-gold-light">
                 {ZAMRA_BRAND.shortName} &bull; Kalamassery, Kochi
               </span>
@@ -246,12 +251,11 @@ export default async function BlogArticlePage(context: {
                   <span>Explore Venue &amp; Halls</span>
                 </Link>
               </div>
-            </div>
           </div>
         </div>
       </article>
 
-      {/* Related Editorial Stories */}
+      {/* Related Editorial Stories — Equal-Height Symmetrical 3-Col Grid */}
       {related.length > 0 ? (
         <section className="py-20 bg-zamra-subtle border-t border-zamra-border transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
@@ -268,19 +272,19 @@ export default async function BlogArticlePage(context: {
                 href="/blog"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-zamra-gold-deep hover:underline"
               >
-                <span>All Articles</span>
+                <span>All Guides</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
               {related.map((item) => (
                 <Link
                   key={item.id}
                   href={`/blog/${item.slug}`}
-                  className="group rounded-2xl overflow-hidden bg-zamra-surface border border-zamra-border shadow-card hover:shadow-card-hover transition-all flex flex-col"
+                  className="group h-full rounded-2xl overflow-hidden bg-zamra-surface border border-zamra-border hover:border-[#C9A227]/70 shadow-card hover:shadow-card-hover transition-all flex flex-col"
                 >
-                  <div className="relative aspect-[16/10] bg-[#121212] overflow-hidden">
+                  <div className="relative aspect-[16/10] bg-[#12110E] overflow-hidden shrink-0">
                     <Image
                       src={item.coverImage}
                       unoptimized={!item.coverImage.startsWith("/img/")}
@@ -289,17 +293,32 @@ export default async function BlogArticlePage(context: {
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                  </div>
-                  <div className="p-6 space-y-2.5">
-                    <span className="text-xs font-semibold text-zamra-gold-deep">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#12110E]/85 backdrop-blur-md border border-[#C9A227]/45 text-[10.5px] font-semibold text-[#F5DC84]">
                       {item.category}
                     </span>
-                    <h3 className="font-display text-xl font-medium text-zamra-text group-hover:text-zamra-gold-deep transition-colors leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-zamra-muted line-clamp-2 leading-relaxed">
-                      {item.excerpt}
-                    </p>
+                  </div>
+                  <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between text-xs text-zamra-muted">
+                        <span>{formatFullDate(item.publishedAt)}</span>
+                        <span>{item.readTimeMinutes} min read</span>
+                      </div>
+                      <h3 className="font-display text-xl font-medium text-zamra-text group-hover:text-zamra-gold-deep transition-colors leading-snug line-clamp-2 min-h-[2.5em]">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-zamra-muted line-clamp-2 leading-relaxed">
+                        {item.excerpt}
+                      </p>
+                    </div>
+                    <div className="pt-3.5 mt-auto border-t border-zamra-border flex items-center justify-between text-xs">
+                      <span className="text-zamra-muted truncate">
+                        {item.authorName}
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-bold uppercase tracking-[0.11em] text-[11px] text-zamra-gold-deep shrink-0">
+                        <span>Read</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                      </span>
+                    </div>
                   </div>
                 </Link>
               ))}

@@ -213,7 +213,7 @@ type VisualBlock =
   | { id: string; type: "subheading"; text: string }
   | { id: string; type: "paragraph"; text: string }
   | { id: string; type: "image"; src: string; caption: string }
-  | { id: string; type: "list"; items: string[] }
+  | { id: string; type: "list"; ordered?: boolean; items: string[] }
   | { id: string; type: "quote"; text: string }
   | { id: string; type: "callout"; text: string };
 
@@ -303,17 +303,28 @@ function markdownToVisualBlocks(markdown: string): VisualBlock[] {
     if (/^[-•]\s+/.test(line)) {
       const items: string[] = [];
       while (i < lines.length && /^[-•]\s+/.test(lines[i].trim())) {
-        items.push(
-          lines[i]
-            .trim()
-            .replace(/^[-•]\s+/, "")
-            .replace(/\*\*(.+?)\*\*/g, "$1")
-        );
+        items.push(lines[i].trim().replace(/^[-•]\s+/, ""));
         i++;
       }
       blocks.push({
         id: makeBlockId(),
         type: "list",
+        ordered: false,
+        items
+      });
+      continue;
+    }
+
+    if (/^\d+\.\s+/.test(line)) {
+      const items: string[] = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^\d+\.\s+/, ""));
+        i++;
+      }
+      blocks.push({
+        id: makeBlockId(),
+        type: "list",
+        ordered: true,
         items
       });
       continue;
@@ -328,7 +339,8 @@ function markdownToVisualBlocks(markdown: string): VisualBlock[] {
       !lines[i].trim().startsWith(">") &&
       !lines[i].trim().startsWith(":::") &&
       !lines[i].trim().startsWith("![") &&
-      !/^[-•]\s+/.test(lines[i].trim())
+      !/^[-•]\s+/.test(lines[i].trim()) &&
+      !/^\d+\.\s+/.test(lines[i].trim())
     ) {
       paraLines.push(lines[i].trim());
       i++;
@@ -336,7 +348,7 @@ function markdownToVisualBlocks(markdown: string): VisualBlock[] {
     blocks.push({
       id: makeBlockId(),
       type: "paragraph",
-      text: paraLines.join(" ").replace(/\*\*(.+?)\*\*/g, "$1")
+      text: paraLines.join(" ")
     });
   }
 
@@ -367,7 +379,9 @@ function visualBlocksToMarkdown(blocks: VisualBlock[]): string {
             : "";
         case "list": {
           const clean = b.items.map((x) => x.trim()).filter(Boolean);
-          return clean.map((x) => `- ${x}`).join("\n");
+          return clean
+            .map((x, idx) => (b.ordered ? `${idx + 1}. ${x}` : `- ${x}`))
+            .join("\n");
         }
         case "quote":
           return b.text.trim() ? `> "${b.text.trim().replace(/^"|"$/g, "")}"` : "";
@@ -495,6 +509,10 @@ export function AdminStudioClient({
 
   // Blog Editor State
   const [posts, setPosts] = useState<IBlogPostRecord[]>([]);
+  const [blogSearch, setBlogSearch] = useState("");
+  const [blogCategoryFilter, setBlogCategoryFilter] = useState<
+    "all" | BlogCategory
+  >("all");
   const [blogEditorOpen, setBlogEditorOpen] = useState(false);
   const [blogPreviewOpen, setBlogPreviewOpen] = useState(false);
   const [blogForm, setBlogForm] = useState<BlogEditorState>(
@@ -2245,6 +2263,28 @@ export function AdminStudioClient({
 
                       <div>
                         <label className="block text-sm font-semibold text-gray-800 mb-1.5">
+                          Subtitle{" "}
+                          <span className="text-xs font-normal text-gray-500">
+                            (optional — shown below the title on the article
+                            page)
+                          </span>
+                        </label>
+                        <input
+                          type="text"
+                          value={blogForm.subtitle}
+                          onChange={(e) =>
+                            setBlogForm((prev) => ({
+                              ...prev,
+                              subtitle: e.target.value
+                            }))
+                          }
+                          placeholder="Optional supporting line beneath the main headline..."
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-300 text-sm text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227]"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-800 mb-1.5">
                           Short Summary{" "}
                           <span className="text-xs font-normal text-gray-500">
                             (1–2 lines shown on the Blog listing page)
@@ -2260,6 +2300,27 @@ export function AdminStudioClient({
                             }))
                           }
                           placeholder="Write a brief 1–2 sentence summary..."
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-300 text-sm text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227]"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-800 mb-1.5">
+                          SEO Keywords / Tags{" "}
+                          <span className="text-xs font-normal text-gray-500">
+                            (comma-separated)
+                          </span>
+                        </label>
+                        <input
+                          type="text"
+                          value={blogForm.tagsInput}
+                          onChange={(e) =>
+                            setBlogForm((prev) => ({
+                              ...prev,
+                              tagsInput: e.target.value
+                            }))
+                          }
+                          placeholder="Marriage Venue in Kochi, Kalamassery Convention Centre, Stage Decoration"
                           className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-300 text-sm text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227]"
                         />
                       </div>
@@ -2682,75 +2743,140 @@ export function AdminStudioClient({
                 </div>
               </div>
             ) : (
-              /* Clean Blog Posts List */
-              <div className="space-y-6">
-                <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <h2 className="text-lg font-bold text-gray-900">
-                      Website Blog Posts ({posts.length})
-                    </h2>
-                    <p className="text-sm text-gray-600">
-                      Click <strong>Edit Post</strong> on any article to update
-                      its text or photos, or click{" "}
-                      <strong>Write New Blog Post</strong>.
-                    </p>
+              /* Clean Symmetrical Blog Posts List With Search & Category Filter */
+              <div className="space-y-5">
+                <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <h2 className="text-lg font-bold text-gray-900">
+                        Website Blog Posts ({posts.length})
+                      </h2>
+                      <p className="text-sm text-gray-600">
+                        Click <strong>Edit Post</strong> on any article to
+                        update its text or photos, or click{" "}
+                        <strong>Write New Blog Post</strong> to publish a new
+                        guide live.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={openNewBlogPost}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#C9A227] hover:bg-[#B8961F] text-[#121212] text-sm font-semibold shrink-0 shadow-sm"
+                    >
+                      <Plus className="w-4 h-4" />
+                      <span>Write New Blog Post</span>
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={openNewBlogPost}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#C9A227] hover:bg-[#B8961F] text-[#121212] text-sm font-semibold shrink-0 shadow-sm"
-                  >
-                    <Plus className="w-4 h-4" />
-                    <span>Write New Blog Post</span>
-                  </button>
+
+                  <div className="pt-3 border-t border-gray-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setBlogCategoryFilter("all")}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                          blogCategoryFilter === "all"
+                            ? "bg-[#121212] text-white"
+                            : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        }`}
+                      >
+                        All ({posts.length})
+                      </button>
+                      {BLOG_CATEGORIES.map((cat) => {
+                        const cnt = posts.filter(
+                          (p) => p.category === cat
+                        ).length;
+                        return (
+                          <button
+                            key={cat}
+                            type="button"
+                            onClick={() => setBlogCategoryFilter(cat)}
+                            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                              blogCategoryFilter === cat
+                                ? "bg-[#121212] text-white"
+                                : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                            }`}
+                          >
+                            {cat} ({cnt})
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="relative w-full lg:w-64 shrink-0">
+                      <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="search"
+                        value={blogSearch}
+                        onChange={(e) => setBlogSearch(e.target.value)}
+                        placeholder="Search blog posts..."
+                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227]"
+                      />
+                    </div>
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  {posts.map((post) => (
-                    <div
-                      key={post.id}
-                      className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="relative aspect-[16/9] bg-gray-900">
-                          <Image
-                            unoptimized
-                            src={post.coverImage}
-                            alt={post.title}
-                            fill
-                            sizes="(max-width: 768px) 100vw, 50vw"
-                            className="object-cover"
-                          />
-                          <div className="absolute top-3 left-3 flex gap-1.5">
-                            <span
-                              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${
-                                post.published
-                                  ? "bg-emerald-600 text-white"
-                                  : "bg-amber-500 text-black"
-                              }`}
-                            >
-                              {post.published ? "Live on Website" : "Draft"}
-                            </span>
-                            {post.featured ? (
-                              <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#121212] text-[#DFBD4B]">
-                                Top Featured
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+                  {posts
+                    .filter((p) => {
+                      if (
+                        blogCategoryFilter !== "all" &&
+                        p.category !== blogCategoryFilter
+                      ) {
+                        return false;
+                      }
+                      const q = blogSearch.trim().toLowerCase();
+                      if (!q) return true;
+                      return (
+                        p.title.toLowerCase().includes(q) ||
+                        p.excerpt.toLowerCase().includes(q) ||
+                        p.category.toLowerCase().includes(q)
+                      );
+                    })
+                    .map((post) => (
+                      <div
+                        key={post.id}
+                        className="h-full bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm flex flex-col justify-between"
+                      >
+                        <div>
+                          <div className="relative aspect-[16/10] bg-gray-900">
+                            <Image
+                              unoptimized
+                              src={post.coverImage}
+                              alt={post.title}
+                              fill
+                              sizes="(max-width: 768px) 100vw, 33vw"
+                              className="object-cover"
+                            />
+                            <div className="absolute top-3 left-3 flex gap-1.5">
+                              <span
+                                className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                                  post.published
+                                    ? "bg-emerald-600 text-white"
+                                    : "bg-amber-500 text-black"
+                                }`}
+                              >
+                                {post.published ? "Live" : "Draft"}
                               </span>
-                            ) : null}
+                              {post.featured ? (
+                                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#121212] text-[#DFBD4B]">
+                                  Featured
+                                </span>
+                              ) : null}
+                            </div>
                           </div>
-                        </div>
 
-                        <div className="p-5 space-y-1.5">
-                          <div className="text-xs font-semibold text-[#8A6D12]">
-                            {post.category}
+                          <div className="p-5 space-y-2">
+                            <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8A6D12]">
+                              {post.category}
+                            </div>
+                            <h3 className="text-base font-bold text-gray-900 leading-snug line-clamp-2 min-h-[2.75rem]">
+                              {post.title}
+                            </h3>
+                            <p className="text-xs text-gray-500 line-clamp-2 min-h-[2rem]">
+                              {post.excerpt}
+                            </p>
                           </div>
-                          <h3 className="text-base sm:text-lg font-bold text-gray-900 leading-snug">
-                            {post.title}
-                          </h3>
-                          <p className="text-xs sm:text-sm text-gray-500 line-clamp-2">
-                            {post.excerpt}
-                          </p>
                         </div>
-                      </div>
 
                       <div className="px-5 py-3.5 bg-gray-50 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">

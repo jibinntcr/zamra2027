@@ -839,10 +839,16 @@ export async function updateBlogPostRecord(
 
   if (backend === "vercel-blob") {
     const wrote = await writePrivateBlobJson(BLOB_KEYS.blogPosts, nextPosts);
+    await writePrivateBlobJson(BLOB_KEYS.blogMeta, {
+      seededSlugs: BLOG_POSTS_SEED.map((s) => s.slug.toLowerCase())
+    });
     if (wrote) return { post: updatedRecord, backend: "vercel-blob" };
   }
 
   await writeLocalJson("blog-posts.json", nextPosts);
+  await writeLocalJson("blog-meta.json", {
+    seededSlugs: BLOG_POSTS_SEED.map((s) => s.slug.toLowerCase())
+  });
   return { post: updatedRecord, backend: "local-json" };
 }
 
@@ -860,12 +866,20 @@ export async function deleteBlogPostRecord(id: string): Promise<boolean> {
   const nextPosts = posts.filter((p) => p.id !== id && p.slug !== id);
   if (nextPosts.length === posts.length) return false;
 
+  const allSeedSlugs = BLOG_POSTS_SEED.map((s) => s.slug.toLowerCase());
+
   if (backend === "vercel-blob") {
     const wrote = await writePrivateBlobJson(BLOB_KEYS.blogPosts, nextPosts);
+    await writePrivateBlobJson(BLOB_KEYS.blogMeta, {
+      seededSlugs: allSeedSlugs
+    });
     if (wrote) return true;
   }
 
   await writeLocalJson("blog-posts.json", nextPosts);
+  await writeLocalJson("blog-meta.json", {
+    seededSlugs: allSeedSlugs
+  });
   return true;
 }
 
