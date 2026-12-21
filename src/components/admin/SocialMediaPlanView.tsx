@@ -63,8 +63,8 @@ const ASSET_CHOICES = [
     src: "/img/celebrations/draped-banquet-pavilion.webp"
   },
   {
-    label: "Twilight Porte-Cochère Arrival",
-    src: "/img/celebrations/twilight-porte-cochere.webp"
+    label: "Grand Twilight Facade & Forecourt",
+    src: "/img/celebrations/zamra-grand-facade-4k.webp"
   },
   {
     label: "Pillarless Exhibition Floor",
