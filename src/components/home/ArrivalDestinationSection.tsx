@@ -22,68 +22,74 @@ interface ArrivalCorridor {
   place: string;
   detail: string;
   routeNote: string;
-  nodeX: number;
-  nodeY: number;
-  pathD: string;
-  badgeLabel: string;
+  steps: readonly [string, string, string];
+  originQuery: string;
   kind: "landmark" | "metro" | "highway" | "airport";
 }
 
 const ARRIVAL_CORRIDORS: readonly ArrivalCorridor[] = [
   {
     id: "medical-college",
-    time: "2 Mins",
-    distance: "650 m",
+    time: "3 Mins",
+    distance: "1.3 km",
     place: "Govt. Medical College",
-    detail: "650 m • Primary HMT / Kinfra landmark",
+    detail: "1.3 km • Closest HMT Road landmark",
     routeNote:
-      "Immediate turn-in via GS Park, Kinfra—wide internal campus road for wedding coaches & VIP convoys.",
-    nodeX: 74,
-    nodeY: 78,
-    pathD: "M 74 78 Q 180 86 306 56",
-    badgeLabel: "HMT / Kinfra",
+      "Continue 1.3 km straight past Govt. Medical College main gate along HMT Road directly into GS Park, Kinfra.",
+    steps: [
+      "Govt. Medical College Gate",
+      "1.3 km on HMT Road",
+      "Zamra Campus (GS Park)"
+    ],
+    originQuery: "Government Medical College Ernakulam, Kalamassery",
     kind: "landmark"
   },
   {
     id: "kalamassery-metro",
-    time: "10 Mins",
-    distance: "3.6 km",
+    time: "13 Mins",
+    distance: "5.7 km",
     place: "Kalamassery Metro & NH 544",
-    detail: "3.6 km • Kochi Metro Blue Line & highway",
+    detail: "5.7 km • Turn onto HMT Road at HMT Jn",
     routeNote:
-      "Direct approach from Kalamassery Metro Station and Salem–Kochi NH 544 without entering city traffic.",
-    nodeX: 52,
-    nodeY: 30,
-    pathD: "M 52 30 Q 176 16 306 56",
-    badgeLabel: "Metro & NH 544",
+      "From Kalamassery Metro Station or NH 544, turn onto HMT Road at HMT Junction and pass Govt. Medical College to GS Park.",
+    steps: [
+      "Kalamassery Metro / NH 544",
+      "HMT Rd → Medical College",
+      "Zamra Campus (GS Park)"
+    ],
+    originQuery: "Kalamassery Metro Station, Kochi, Kerala",
     kind: "metro"
   },
   {
     id: "edappally",
-    time: "16 Mins",
-    distance: "6.5 km",
-    place: "Edappally Junction",
-    detail: "6.5 km • NH 66 interchange & Lulu Mall",
+    time: "20 Mins",
+    distance: "9.2 km",
+    place: "Edappally & Lulu Mall",
+    detail: "9.2 km • Via NH 544 & HMT Road",
     routeNote:
-      "Smooth multi-lane corridor from Edappally / Lulu Mall interchange for guests arriving across Ernakulam.",
-    nodeX: 158,
-    nodeY: 88,
-    pathD: "M 158 88 Q 236 90 306 56",
-    badgeLabel: "Edappally / NH 66",
+      "Drive north on NH 544 from Edappally / Lulu Mall, turn right at HMT Junction onto HMT Road, and continue past Medical College.",
+    steps: [
+      "Edappally / Lulu Mall",
+      "NH 544 → HMT Junction",
+      "Zamra Campus (GS Park)"
+    ],
+    originQuery: "Lulu International Shopping Mall, Edappally, Kochi",
     kind: "highway"
   },
   {
     id: "cochin-airport",
-    time: "~30 Mins",
-    distance: "21 km",
+    time: "~32 Mins",
+    distance: "19 km",
     place: "Cochin International Airport",
-    detail: "21 km • Smooth northern highway approach",
+    detail: "19 km • Smooth northern approach",
     routeNote:
-      "Fast northern NH 544 approach from Cochin International Airport (COK) for out-of-town delegates & families.",
-    nodeX: 174,
-    nodeY: 20,
-    pathD: "M 174 20 Q 246 20 306 56",
-    badgeLabel: "COK Airport",
+      "Direct northern approach from Cochin International Airport (COK) or Aluva Railway Station (7.2 km) without entering city traffic.",
+    steps: [
+      "Cochin Airport (COK)",
+      "Northern Kalamassery Rd",
+      "Zamra Campus (GS Park)"
+    ],
+    originQuery: "Cochin International Airport, Nedumbassery, Kerala",
     kind: "airport"
   }
 ] as const;
@@ -395,142 +401,56 @@ export function ArrivalDestinationSection() {
               onMouseLeave={() => setIsPaused(false)}
               className="lg:col-span-6 lg:border-l lg:border-zamra-border lg:pl-10 space-y-5"
             >
-              {/* Lightweight Inline SVG Architectural Corridor Visualizer (0 KB Network Cost) */}
-              <div className="relative rounded-2xl bg-[#13120F] text-white px-5 py-4 border border-[#C9A227]/35 shadow-inner overflow-hidden">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 zamra-jaali-pattern opacity-40"
-                />
-                <div className="relative flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E8CF7A]/85 mb-1.5">
-                  <span>Kochi Arrival Corridors</span>
-                  <span className="text-white/60">
-                    Hover or Tap Route &bull; Live View
+              {/* Clear 3-Step Visual Highway Signpost Strip (Understandable at a Glance — Zero Confusing Radar Graph!) */}
+              <div className="rounded-2xl bg-zamra-subtle/75 border border-[#C9A227]/35 p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2 text-[10.5px] font-bold uppercase tracking-[0.15em] text-zamra-gold-deep">
+                  <span>Simple Route: {activeCorridor.place}</span>
+                  <span className="font-num px-2.5 py-0.5 rounded-full bg-zamra-surface border border-zamra-border text-zamra-text">
+                    {activeCorridor.distance} &bull; {activeCorridor.time}
                   </span>
                 </div>
 
-                <svg
-                  viewBox="0 0 380 116"
-                  className="w-full h-[102px] overflow-visible"
-                  role="img"
-                  aria-label="Schematic arrival corridors from Cochin Airport, Kalamassery Metro, Medical College, and Edappally into Zamra International"
-                >
-                  <defs>
-                    <linearGradient
-                      id="zamra-corridor-gold"
-                      x1="0%"
-                      y1="0%"
-                      x2="100%"
-                      y2="0%"
-                    >
-                      <stop offset="0%" stopColor="#DFBD4B" stopOpacity="0.35" />
-                      <stop offset="65%" stopColor="#F5DC84" stopOpacity="0.95" />
-                      <stop offset="100%" stopColor="#C9A227" stopOpacity="1" />
-                    </linearGradient>
-                  </defs>
-
-                  {/* Base Corridor Arcs */}
-                  {ARRIVAL_CORRIDORS.map((corridor, idx) => {
-                    const isActive = idx === activeIdx;
+                <div className="grid grid-cols-3 gap-2 items-stretch">
+                  {activeCorridor.steps.map((stepText, sIdx) => {
+                    const isFinal = sIdx === 2;
                     return (
-                      <g key={corridor.id}>
-                        <path
-                          d={corridor.pathD}
-                          fill="none"
-                          stroke={
-                            isActive
-                              ? "url(#zamra-corridor-gold)"
-                              : "rgba(255,255,255,0.16)"
-                          }
-                          strokeWidth={isActive ? 2.2 : 1.1}
-                          strokeDasharray={isActive ? "none" : "3 4"}
-                        />
-
-                        {/* Animated Travelling Golden Light Pulse on Active Corridor */}
-                        {isActive && !prefersReducedMotion ? (
-                          <motion.path
-                            key={`pulse-${corridor.id}`}
-                            d={corridor.pathD}
-                            fill="none"
-                            stroke="#FFF3C4"
-                            strokeWidth={2.8}
-                            strokeLinecap="round"
-                            initial={{ pathLength: 0.22, pathOffset: 0, opacity: 0.2 }}
-                            animate={{
-                              pathOffset: [0, 0.82],
-                              opacity: [0.2, 1, 0.15]
-                            }}
-                            transition={{
-                              duration: 1.85,
-                              repeat: Infinity,
-                              ease: "easeInOut"
-                            }}
-                          />
-                        ) : null}
-
-                        {/* Origin Gateway Node */}
-                        <g
-                          onClick={() => setActiveIdx(idx)}
-                          className="cursor-pointer"
-                        >
-                          {isActive ? (
-                            <circle
-                              cx={corridor.nodeX}
-                              cy={corridor.nodeY}
-                              r={9}
-                              fill="rgba(229, 197, 88, 0.2)"
-                            />
-                          ) : null}
-                          <circle
-                            cx={corridor.nodeX}
-                            cy={corridor.nodeY}
-                            r={isActive ? 4.2 : 3}
-                            fill={isActive ? "#F5DC84" : "rgba(255,255,255,0.48)"}
-                          />
-                          <text
-                            x={corridor.nodeX}
-                            y={
-                              corridor.nodeY < 45
-                                ? corridor.nodeY - 9
-                                : corridor.nodeY + 14
+                      <div
+                        key={stepText}
+                        className={`relative rounded-xl px-3 py-2.5 border flex flex-col justify-between gap-1 ${
+                          isFinal
+                            ? "bg-[#12110E] text-white border-[#C9A227]"
+                            : "bg-zamra-surface text-zamra-text border-zamra-border"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-[0.12em]">
+                          <span
+                            className={
+                              isFinal
+                                ? "text-[#F5DC84]"
+                                : "text-zamra-gold-deep"
                             }
-                            textAnchor="middle"
-                            fill={
-                              isActive ? "#F5DC84" : "rgba(255,255,255,0.58)"
-                            }
-                            fontSize="8.5"
-                            fontWeight={isActive ? "700" : "500"}
-                            letterSpacing="0.06em"
                           >
-                            {corridor.badgeLabel}
-                          </text>
-                        </g>
-                      </g>
+                            {sIdx === 0
+                              ? "01 Start"
+                              : sIdx === 1
+                              ? "02 Via"
+                              : "03 Arrive"}
+                          </span>
+                          {!isFinal ? (
+                            <ArrowRight className="w-3 h-3 text-zamra-gold-deep shrink-0" />
+                          ) : null}
+                        </div>
+                        <div
+                          className={`text-[11.5px] font-semibold leading-snug ${
+                            isFinal ? "text-white" : "text-zamra-text"
+                          }`}
+                        >
+                          {isFinal ? `★ ${stepText}` : stepText}
+                        </div>
+                      </div>
                     );
                   })}
-
-                  {/* Destination Hub: ZAMRA INTERNATIONAL */}
-                  <g transform="translate(306, 56)">
-                    <circle
-                      r="17"
-                      fill="rgba(201, 162, 39, 0.16)"
-                      stroke="rgba(245, 220, 132, 0.38)"
-                      strokeWidth="1"
-                    />
-                    <circle r="10" fill="rgba(201, 162, 39, 0.32)" />
-                    <circle r="5" fill="#F5DC84" />
-                    <text
-                      x="0"
-                      y="30"
-                      textAnchor="middle"
-                      fill="#F5DC84"
-                      fontSize="9"
-                      fontWeight="700"
-                      letterSpacing="0.14em"
-                    >
-                      ZAMRA
-                    </text>
-                  </g>
-                </svg>
+                </div>
               </div>
 
               {/* 2x2 Interactive Milestone Cards with Spring Highlight Cushion */}

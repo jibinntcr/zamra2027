@@ -786,28 +786,28 @@ export function MobileHomeExperience() {
                 GS Park, Kinfra, Kalamassery
               </h2>
               <p className="text-xs text-zamra-muted leading-relaxed">
-                Near Govt. Medical College, HMT Colony P.O. &mdash; 10 mins from
-                Kalamassery Metro, 16 mins from Edappally &amp; ~30 mins from
-                Cochin Airport, with parking for 500+ cars.
+                Near Govt. Medical College (1.3 km on HMT Road) &mdash; 13 mins
+                from Kalamassery Metro, 20 mins from Edappally &amp; ~32 mins
+                from Cochin Airport, with parking for 500+ cars.
               </p>
             </div>
 
             <div className="grid grid-cols-3 gap-1.5 text-center">
               <div className="py-2 px-1 rounded-xl bg-zamra-subtle border border-zamra-border">
                 <div className="font-num text-xs font-bold text-zamra-gold-deep">
-                  10 Mins
+                  3 Mins
+                </div>
+                <div className="text-[10px] text-zamra-muted">Med. College</div>
+              </div>
+              <div className="py-2 px-1 rounded-xl bg-zamra-subtle border border-zamra-border">
+                <div className="font-num text-xs font-bold text-zamra-gold-deep">
+                  13 Mins
                 </div>
                 <div className="text-[10px] text-zamra-muted">Metro &amp; NH</div>
               </div>
               <div className="py-2 px-1 rounded-xl bg-zamra-subtle border border-zamra-border">
                 <div className="font-num text-xs font-bold text-zamra-gold-deep">
-                  16 Mins
-                </div>
-                <div className="text-[10px] text-zamra-muted">Edappally</div>
-              </div>
-              <div className="py-2 px-1 rounded-xl bg-zamra-subtle border border-zamra-border">
-                <div className="font-num text-xs font-bold text-zamra-gold-deep">
-                  ~30 Mins
+                  ~32 Mins
                 </div>
                 <div className="text-[10px] text-zamra-muted">COK Airport</div>
               </div>

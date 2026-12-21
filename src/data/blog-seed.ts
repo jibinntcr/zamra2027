@@ -382,10 +382,10 @@ Here is why NRI families increasingly anchor their celebrations along the **nort
 
 ## 1. ~30 Minutes From Cochin International Airport (COK)
 
-Positioned at **GS Park, Kinfra in Kalamassery**, Zamra International sits along the smooth northern approach between **Cochin International Airport (~21 km / ~30 minutes)** and Ernakulam:
+Positioned at **GS Park, Kinfra in Kalamassery**, Zamra International sits along the smooth northern approach between **Cochin International Airport (~19 km / ~32 minutes)** and Ernakulam:
 
-- Out-of-town relatives arriving by flight, **Kochi Metro (Kalamassery Station, 10 mins)**, or highway coaches from Thrissur and Palakkad reach the venue without entering downtown bottlenecks
-- Guests driving up from Edappally and central Kochi arrive in **around 16 minutes**
+- Out-of-town relatives arriving by flight, **Kochi Metro (Kalamassery Station, 5.7 km / ~13 mins)**, or highway coaches from Thrissur and Palakkad reach the venue without entering downtown bottlenecks
+- Guests driving up from Edappally and central Kochi arrive in **around 20 minutes (9.2 km)**
 
 ![Illuminated glass LED ceremonial walkway leading to the golden wedding stage at Zamra](/img/zamra-stages/glass-led-walkway-peacock-stage.webp)
 
@@ -424,7 +424,7 @@ When planning over WhatsApp and video calls across time zones, having one accoun
     seoTitle:
       "Marriage Venue in Kochi With 500+ Car Parking | Zamra Kalamassery",
     seoDescription:
-      "Avoid wedding parking headaches in Kochi. Zamra International at GS Park, Kinfra in Kalamassery offers 500+ car parking, coach bus bays, and 10-minute access from Kalamassery Metro & NH 544.",
+      "Avoid wedding parking headaches in Kochi. Zamra International at GS Park, Kinfra in Kalamassery offers 500+ car parking, coach bus bays, and easy access 1.3 km past Govt. Medical College.",
     publishedAt: "2026-12-05T10:00:00.000Z",
     content: `Think back to the last three large weddings you attended in Ernakulam. Chances are, at least once, the driver had to drop the family half a kilometre away in the heat or rain and spend twenty minutes searching for a narrow lane to park—missing the muhurtham or nikah altogether.
 
@@ -437,7 +437,7 @@ Set inside **GS Park, Kinfra near Government Medical College, Kalamassery**, Zam
 - **500+ paved car parking bays** and **250 two-wheeler spaces** within the campus perimeter
 - **Wide turning radius for 45-seater family wedding buses** arriving from neighbouring districts
 - **Covered porte-cochère drop-off** right at the hall entrance, supported by valet parking assistance
-- **2 minutes (650 m)** from Government Medical College, **10 minutes (3.6 km)** from Kalamassery Metro Station & NH 544, and **16 minutes** from Edappally Junction
+- **3–4 minutes (1.3 km)** from Government Medical College on HMT Road, **~13 minutes (5.7 km)** from Kalamassery Metro Station & NH 544, and **~20 minutes (9.2 km)** from Edappally Junction
 
 > "Guests judge a venue within the first three minutes of turning through the gate. Smooth parking sets a calm, celebratory tone before they even step inside the hall."`
   },
@@ -759,9 +759,9 @@ Every host has different preferences. You may book **Venue Hire** on its own and
     seoTitle:
       "Medical Conference & University Convocation Venue in Kalamassery, Kochi | Zamra",
     seoDescription:
-      "Host medical congresses, college convocations, and corporate summits 2 minutes from Govt. Medical College, Kalamassery—up to 3,500 auditorium seats, VIP green rooms, and 800-seat dining.",
+      "Host medical congresses, college convocations, and corporate summits 3–4 minutes (1.3 km) from Govt. Medical College, Kalamassery—up to 3,500 auditorium seats, VIP green rooms, and 800-seat dining.",
     publishedAt: "2026-11-14T09:00:00.000Z",
-    content: `North Kalamassery has grown into Kochi’s leading academic, healthcare, and technology corridor—anchored by **Government Medical College Ernakulam (just 650 metres / 2 minutes away)**, **CUSAT**, **NUALS**, **Kinfra Hi-Tech Park**, and direct **Kochi Metro Blue Line** connectivity.
+    content: `North Kalamassery has grown into Kochi’s leading academic, healthcare, and technology corridor—anchored by **Government Medical College Ernakulam (just 1.3 km / 3–4 minutes away on HMT Road)**, **CUSAT**, **NUALS**, **Kinfra Hi-Tech Park**, and direct **Kochi Metro Blue Line** connectivity.
 
 For organising committees planning a state medical conference, engineering symposium, graduation convocation, or large association AGM, proximity and single-level logistics keep schedules running strictly on time.
 
@@ -808,7 +808,7 @@ For organising committees planning a state medical conference, engineering sympo
 3. **Easy Public Visitor Parking:** Weekend family visitors rarely stop at an exhibition if parking looks chaotic. Having **500+ paved on-site car spaces** at GS Park, Kinfra encourages families from across Kochi, Aluva, and Kakkanad to visit leisurely.
 4. **Reliable Climate Control & Generator Backup:** Continuous air conditioning and full backup power protect sensitive electronics, Spot-lit jewellery stalls, and visitor dwell time.
 5. **Combined Expo + Conference Capability:** Need an inauguration plenary or dealer conference alongside your exhibition? The **Main Auditorium** and **The Mini Hall** sit on the exact same campus.
-6. **Metro & NH 544 Reach:** Exhibitor teams and trade visitors arriving via **Kalamassery Metro Station (10 mins)** or **Cochin Airport (~30 mins)** connect effortlessly.`
+6. **Metro & NH 544 Reach:** Exhibitor teams and trade visitors arriving via **Kalamassery Metro Station (5.7 km / ~13 mins)** or **Cochin Airport (~19 km / ~32 mins)** connect effortlessly.`
   },
   {
     slug: "hosting-conferences-medical-congresses-and-b2b-exhibitions-in-kochi",

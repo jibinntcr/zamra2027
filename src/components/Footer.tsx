@@ -331,8 +331,8 @@ export function Footer() {
                   </div>
                   <p className="text-xs text-white/55 pl-0.5">
                     {ZAMRA_BRAND.location.line1}, HMT Colony P.O., Kochi 683503
-                    &bull; 500+ Paved Car Parking &bull; 10 Mins from Kochi
-                    Metro &amp; NH 544
+                    &bull; 1.3 km past Govt. Medical College &bull; 500+ Car
+                    Parking
                   </p>
                 </div>
 
@@ -360,17 +360,19 @@ export function Footer() {
                 </div>
               </div>
 
-              {/* 100% Unobstructed Full-Width Panoramic Map Viewport (350px Tall) */}
-              <div className="relative h-[310px] lg:h-[350px] w-full rounded-[20px] overflow-hidden bg-[#161511] border border-white/10 shadow-inner">
-                <iframe
-                  title="Zamra International Convention & Exhibition Centre Full Campus Map"
-                  src={ZAMRA_BRAND.location.mapsEmbedUrl}
-                  className="w-full h-full block border-0 opacity-95 group-hover:opacity-100 contrast-[1.03] saturate-[0.92] group-hover:saturate-100 transition-all duration-500"
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              </div>
+              {/* 100% Unobstructed Full-Width Panoramic Map Viewport (Hidden on /contact & /venue where the Live Map already sits right above the footer!) */}
+              {pathname !== "/contact" && pathname !== "/venue" ? (
+                <div className="relative h-[310px] lg:h-[350px] w-full rounded-[20px] overflow-hidden bg-[#161511] border border-white/10 shadow-inner">
+                  <iframe
+                    title="Zamra International Convention & Exhibition Centre Full Campus Map"
+                    src={ZAMRA_BRAND.location.mapsEmbedUrl}
+                    className="w-full h-full block border-0 opacity-95 group-hover:opacity-100 contrast-[1.03] saturate-[0.92] group-hover:saturate-100 transition-all duration-500"
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+              ) : null}
             </div>
           </div>
         </div>

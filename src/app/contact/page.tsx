@@ -262,42 +262,9 @@ export default async function ContactPage({
             </div>
           </div>
 
-          {/* 4. Mobile: Simple Live Google Map Card | Desktop: Full Interactive Transit & Landmarks Map */}
+          {/* 4. Unified Step-by-Step Landmark Route Guide, Live Google Map & Verified Road Distances */}
           <div id="campus-map">
-            <div className="md:hidden rounded-2xl bg-zamra-surface border border-zamra-border overflow-hidden shadow-card">
-              <div className="p-4 flex items-center justify-between gap-3 border-b border-zamra-border">
-                <div className="min-w-0">
-                  <div className="font-display text-lg font-medium text-zamra-text truncate">
-                    GS Park, Kinfra, Kalamassery
-                  </div>
-                  <div className="text-xs text-zamra-muted">
-                    Near Govt. Medical College &bull; 500+ Parking
-                  </div>
-                </div>
-                <a
-                  href={ZAMRA_BRAND.location.mapsDirectionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-[#11100E] text-zamra-gold-light text-xs font-semibold"
-                >
-                  <span>Open Map</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-              <div className="h-[220px] w-full bg-[#ECE7DD]">
-                <iframe
-                  title="Google Map of Zamra International Convention & Exhibition Centre in Kalamassery, Kochi"
-                  src={ZAMRA_BRAND.location.mapsEmbedUrl}
-                  className="w-full h-full block border-0"
-                  allowFullScreen
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              </div>
-            </div>
-
-            <div className="hidden md:block">
-              <CampusConnectivityMap />
-            </div>
+            <CampusConnectivityMap />
           </div>
         </div>
       </section>

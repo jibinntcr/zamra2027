@@ -152,12 +152,12 @@ export const SOCIAL_PLAN_SEED: SocialCampaignItem[] = [
     dayLabel: "Week 1 • Sat",
     pillar: "Conferences, Medical & Expos",
     platform: "LinkedIn B2B",
-    title: "2 Minutes From Govt. Medical College: Built for State Congresses",
+    title: "3 Minutes From Govt. Medical College: Built for State Congresses",
     visualAsset: "/img/webp/carousel-2.webp",
     shotDirection:
-      "Wide architectural photograph of auditorium plenary with VIP front-row lounges, twin HD LED walls, and infographic overlay showing 2 mins Medical College, 10 mins Kalamassery Metro, ~30 mins COK Airport.",
+      "Wide architectural photograph of auditorium plenary with VIP front-row lounges, twin HD LED walls, and infographic overlay showing 1.3 km (3 mins) Medical College, 5.7 km (13 mins) Kalamassery Metro, 19 km (~32 mins) COK Airport.",
     caption:
-      "Hosting an academic convocation, medical symposium, or association AGM in Kochi? Positioned at GS Park, Kinfra in Kalamassery—just 650m from Govt. Medical College and 10 minutes from Kochi Metro—Zamra International pairs a 3,500-seat pillarless plenary with podium-side VIP speaker green rooms and an 800-seat same-level delegate dining hall.",
+      "Hosting an academic convocation, medical symposium, or association AGM in Kochi? Positioned at GS Park, Kinfra in Kalamassery—just 1.3 km (3–4 mins) past Govt. Medical College on HMT Road and ~13 minutes from Kochi Metro—Zamra International pairs a 3,500-seat pillarless plenary with podium-side VIP speaker green rooms and an 800-seat same-level delegate dining hall.",
     hashtags:
       "#KochiEvents #MICEKerala #MedicalConferenceIndia #Kalamassery #ConventionCentreKochi #ZamraInternational",
     cta: "Email office.zamra@gmail.com for Floor Specs",
