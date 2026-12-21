@@ -8,11 +8,12 @@ export const siteUrl = new URL(
 export const absoluteUrl = (path: string) => new URL(path, siteUrl).href;
 
 const siteName = ZAMRA_BRAND.name;
-const shareImage = {
-  url: "/img/og-share.jpg",
+export const shareImage = {
+  url: "/img/zamra-social-preview-2027.jpg",
   width: 1200,
   height: 630,
-  alt: "Zamra International Convention & Exhibition Centre in Kalamassery, Kochi"
+  type: "image/jpeg",
+  alt: "Zamra International Convention & Exhibition Centre in Kalamassery, Kochi — Where every occasion finds its space"
 };
 
 export const CORE_SEO_KEYWORDS: string[] = [
@@ -36,16 +37,40 @@ export const CORE_SEO_KEYWORDS: string[] = [
 export const homeTitle =
   "Zamra International Convention & Exhibition Centre | Kalamassery, Kochi";
 export const homeDescription =
-  "Luxury convention and exhibition centre at GS Park, Kinfra, Kalamassery, Kochi—featuring a 3,500-seat pillarless AC auditorium, step-free dining for ~800 guests, exhibition hall, Mini Hall, 500+ car parking, and in-house stage decoration & event management.";
+  "3,500-seat pillarless convention hall, ~800-seat step-free dining, 500+ car parking & in-house stage décor and event management at GS Park, Kinfra, Kalamassery, Kochi.";
 
 export function pageMetadata(
   path: string,
   title: string,
   description: string,
-  image: { url: string; alt: string; width?: number; height?: number } = shareImage,
+  image: {
+    url: string;
+    alt: string;
+    width?: number;
+    height?: number;
+    type?: string;
+  } = shareImage,
   extraKeywords: string[] = []
 ): Metadata {
   const url = absoluteUrl(path);
+  const resolvedImageUrl = image.url.startsWith("http")
+    ? image.url
+    : absoluteUrl(image.url);
+  const resolvedImageType =
+    image.type ||
+    (resolvedImageUrl.endsWith(".webp")
+      ? "image/webp"
+      : resolvedImageUrl.endsWith(".png")
+      ? "image/png"
+      : "image/jpeg");
+  const normalizedOgImage = {
+    url: resolvedImageUrl,
+    secureUrl: resolvedImageUrl,
+    width: image.width ?? 1200,
+    height: image.height ?? 630,
+    type: resolvedImageType,
+    alt: image.alt
+  };
   const mergedKeywords = Array.from(
     new Set([...extraKeywords, ...CORE_SEO_KEYWORDS])
   );
@@ -77,13 +102,13 @@ export function pageMetadata(
       url,
       title,
       description,
-      images: [image]
+      images: [normalizedOgImage]
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [image]
+      images: [normalizedOgImage]
     },
     other: {
       "geo.region": "IN-KL",
