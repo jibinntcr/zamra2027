@@ -35,7 +35,7 @@ const MARQUEE_PILLARS: readonly MarqueePillar[] = [
     value: "500+",
     label: "On-Site Parking",
     sub: "Paved Cars, Forecourt & Coaches",
-    image: "/img/celebrations/twilight-porte-cochere.webp",
+    image: "/img/celebrations/zamra-grand-facade-4k.webp",
     href: "/contact"
   },
   {

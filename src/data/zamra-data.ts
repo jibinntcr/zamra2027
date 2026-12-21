@@ -150,12 +150,12 @@ export const HERO_SCENES = [
   {
     id: "covered-arrival",
     tag: "Arrival & 500+ Parking",
-    title: "Twilight Porte-Cochère & Welcome Canopy",
+    title: "Grand Convention Facade & Arrival Forecourt",
     caption:
-      "Wide covered porte-cochère entrance at GS Park, Kinfra, with paved on-site parking for 500+ cars and coach access.",
-    image: "/img/celebrations/twilight-porte-cochere.webp",
-    alt: "Covered drop-off entrance canopy at Zamra International Convention & Exhibition Centre in Kalamassery, Kochi",
-    fallback: "/img/webp/carousel-1.webp",
+      "Full twilight view of Zamra International at GS Park, Kinfra, with covered porte-cochère drop-off and paved on-site parking for 500+ cars.",
+    image: "/img/celebrations/zamra-grand-facade-4k.webp",
+    alt: "Full twilight view of Zamra International Convention & Exhibition Centre facade, porte-cochère canopy, and arrival forecourt in Kalamassery, Kochi",
+    fallback: "/img/celebrations/zamra-grand-facade-4k.webp",
     accentMood: "from-[#0E0C0A]/85 via-[#110E0B]/45 to-transparent"
   }
 ] as const;
@@ -818,16 +818,16 @@ export const GALLERY_SEED: GalleryPhoto[] = [
   },
   {
     id: "gal-ext-01",
-    src: "/img/webp/carousel-1.webp",
-    webp: "/img/webp/carousel-1.webp",
+    src: "/img/celebrations/zamra-grand-facade-4k.webp",
+    webp: "/img/celebrations/zamra-grand-facade-4k.webp",
     width: 3840,
     height: 2160,
     category: "venue",
     occasionLabel: "Architecture & Arrival",
     hall: "Arrival Forecourt & Porte-Cochère",
-    title: "Illuminated Evening Facade & Grand Porte-Cochère",
+    title: "Grand Twilight Facade & 500+ Parking Forecourt",
     caption:
-      "Warm golden architectural wall-wash lighting, covered guest arrival canopy, and expansive paved parking grounds in Kalamassery.",
+      "Full blue-hour view of Zamra International’s golden-lit facade, covered porte-cochère drop-off canopy, and expansive paved parking grounds in Kalamassery.",
     featured: true
   },
   {

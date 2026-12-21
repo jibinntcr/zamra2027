@@ -233,13 +233,13 @@ export function ArrivalDestinationSection() {
               }}
             >
               <Image
-                src="/img/celebrations/twilight-porte-cochere.webp"
-                alt="Zamra International twilight porte-cochère entrance canopy and arrival forecourt in Kalamassery, Kochi"
+                src="/img/celebrations/zamra-grand-facade-4k.webp"
+                alt="Full twilight view of Zamra International Convention & Exhibition Centre facade, porte-cochère canopy, and arrival forecourt in Kalamassery, Kochi"
                 fill
                 quality={95}
                 loading="lazy"
                 sizes="(max-width: 1280px) 96vw, 1240px"
-                className="object-cover object-center"
+                className="object-cover object-[50%_46%]"
               />
             </div>
 

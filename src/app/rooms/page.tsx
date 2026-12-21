@@ -43,8 +43,8 @@ export default function RoomsPage() {
         eyebrow="Event-Day Backstage Facilities"
         title="Stage-side bridal dressing and VIP green rooms."
         subtitle="Air-conditioned dressing and green rooms with built-in lockers near the main stage—provided for brides, grooms, keynote speakers, and performers during events at Zamra."
-        image="/img/celebrations/twilight-porte-cochere.webp"
-        imageAlt="Covered arrival entrance at Zamra International in Kalamassery, Kochi"
+        image="/img/celebrations/zamra-grand-facade-4k.webp"
+        imageAlt="Full twilight view of Zamra International facade and porte-cochère entrance in Kalamassery, Kochi"
         actions={
           <>
             <Link

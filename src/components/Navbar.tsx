@@ -199,10 +199,10 @@ const NAV_ITEMS: NavItemConfig[] = [
       },
       {
         title: "Architecture & Arrival",
-        meta: "Twilight porte-cochère canopy & paved forecourt",
+        meta: "Full twilight facade, porte-cochère & 500+ forecourt",
         badge: "3 Photos • 4K",
         href: "/gallery?occasion=venue",
-        image: "/img/celebrations/twilight-porte-cochere.webp",
+        image: "/img/celebrations/zamra-grand-facade-4k.webp",
         icon: Building2
       }
     ]

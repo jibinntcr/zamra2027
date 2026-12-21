@@ -70,6 +70,7 @@ const baseGraph = [
       absoluteUrl("/img/zamra-stages/sage-gold-lantern-arches.webp"),
       absoluteUrl("/img/celebrations/royal-gold-stage.webp"),
       absoluteUrl("/img/celebrations/draped-banquet-pavilion.webp"),
+      absoluteUrl("/img/celebrations/zamra-grand-facade-4k.webp"),
       absoluteUrl("/img/celebrations/twilight-porte-cochere.webp")
     ],
     geo: {

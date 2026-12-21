@@ -48,7 +48,7 @@ const HIGHLIGHTS = [
   {
     label: "Green Rooms",
     href: "/rooms",
-    img: "/img/celebrations/twilight-porte-cochere.webp"
+    img: "/img/celebrations/zamra-grand-facade-4k.webp"
   }
 ] as const;
 
@@ -159,9 +159,9 @@ const GRID_MOMENTS = [
     title: "Crimson Velvet & Ivory Rose"
   },
   {
-    src: "/img/celebrations/twilight-porte-cochere.webp",
+    src: "/img/celebrations/zamra-grand-facade-4k.webp",
     tag: "Arrival",
-    title: "Twilight Porte-Cochère"
+    title: "Grand Twilight Facade"
   }
 ] as const;
 
@@ -767,8 +767,8 @@ export function MobileHomeExperience() {
         <div className="rounded-t-[98px] rounded-b-[26px] bg-zamra-surface border border-[#C9A227]/35 p-2.5 pb-0 overflow-hidden shadow-card">
           <div className="relative aspect-[16/9.5] rounded-t-[88px] rounded-b-[16px] bg-[#11100E] overflow-hidden ring-1 ring-[#C9A227]/30">
             <Image
-              src="/img/celebrations/twilight-porte-cochere.webp"
-              alt="Zamra International twilight porte-cochère entrance in Kalamassery, Kochi"
+              src="/img/celebrations/zamra-grand-facade-4k.webp"
+              alt="Full twilight view of Zamra International facade and arrival forecourt in Kalamassery, Kochi"
               fill
               quality={95}
               sizes="(max-width: 768px) 96vw, 600px"
