@@ -3,280 +3,104 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { emitCelebrationPulse } from "@/components/home/CelebrationFlowCanvas";
 
 interface ArchitecturalSpaceItem {
   numeral: string;
   name: string;
-  badge: string;
-  occasionMood: string;
+  shortName: string;
+  compactBadge: string;
+  expandedBadge: string;
   caption: string;
   image: string;
   objectPosition?: string;
-  shapeClass: string;
-  staggerClass: string;
   href: string;
+  enquireHref: string;
 }
 
 const ARCHITECTURAL_VENUES: readonly ArchitecturalSpaceItem[] = [
   {
     numeral: "01",
     name: "Main Convention Hall",
-    badge: "Up to 3,500 Seated",
-    occasionMood: "Grand Weddings & Conventions",
+    shortName: "Main Hall",
+    compactBadge: "Up to 3,500",
+    expandedBadge: "Up to 3,500 Seated · Grand Weddings & Conventions",
     caption:
-      "100% pillarless auditorium with elevated stage & twin HD LED walls.",
+      "100% pillarless air-conditioned auditorium with elevated stage, twin HD LED walls, and step-free guest entry.",
     image: "/img/celebrations/royal-gold-stage.webp",
-    shapeClass: "zamra-arch-portal",
-    staggerClass: "lg:mt-0",
-    href: "/venue#main-hall"
+    objectPosition: "50% 45%",
+    href: "/venue#main-hall",
+    enquireHref: "/contact?space=main-hall#enquiry-form"
   },
   {
     numeral: "02",
     name: "Banquet & Dining Hall",
-    badge: "~800 / Sitting",
-    occasionMood: "Zero-Stair Sadhya & Gala Feasts",
+    shortName: "Dining Hall",
+    compactBadge: "~800 / Sitting",
+    expandedBadge: "~800 / Sitting · Zero-Stair Sadhya & Gala Feasts",
     caption:
-      "Step-free dining pavilion on the exact same ground floor.",
+      "Step-free dining pavilion on the exact same ground floor so elders and wedding guests move effortlessly from ceremony to feast.",
     image: "/img/celebrations/chandelier-gala-banquet.webp",
-    objectPosition: "50% 62%",
-    shapeClass: "zamra-couture-leaf-alt",
-    staggerClass: "lg:mt-12",
-    href: "/venue#dining-hall"
+    objectPosition: "50% 58%",
+    href: "/venue#dining-hall",
+    enquireHref: "/contact?space=dining-hall#enquiry-form"
   },
   {
     numeral: "03",
     name: "Pillarless Exhibition & Expo Floor",
-    badge: "5,000+ Visitors*",
-    occasionMood: "B2B Trade Fairs & Product Launches",
+    shortName: "Exhibition Floor",
+    compactBadge: "5,000+ Expo*",
+    expandedBadge: "5,000+ Visitors* · B2B Trade Fairs & Product Launches",
     caption:
-      "Column-free indoor floor with ground-level loading & full backup.",
+      "Column-free indoor floor with wide ground-level loading access, 500+ on-site car parking, and full generator power backup.",
     image: "/img/webp/carousel-2.webp",
-    shapeClass: "zamra-arch-portal",
-    staggerClass: "lg:mt-2",
-    href: "/venue#exhibition-hall"
+    objectPosition: "50% 48%",
+    href: "/venue#exhibition-hall",
+    enquireHref: "/contact?space=exhibition-hall#enquiry-form"
   },
   {
     numeral: "04",
     name: "The Mini Hall",
-    badge: "~150–250 Seated*",
-    occasionMood: "Intimate Nikahs & Executive Seminars",
+    shortName: "The Mini Hall",
+    compactBadge: "~150–250*",
+    expandedBadge: "~150–250 Seated* · Intimate Nikahs & Executive Seminars",
     caption:
-      "Intimate air-conditioned wing for engagements, family events & meetings.",
+      "Intimate air-conditioned wing tailored for engagements, nikahs, family celebrations, corporate workshops, and board meetings.",
     image: "/img/zamra-stages/sage-gold-lantern-arches.webp",
-    shapeClass: "zamra-couture-leaf",
-    staggerClass: "lg:mt-14",
-    href: "/venue#mini-hall"
+    objectPosition: "50% 46%",
+    href: "/venue#mini-hall",
+    enquireHref: "/contact?space=mini-hall#enquiry-form"
   }
 ];
 
-function SpacePortalCard({
-  venue,
-  index,
-  hoveredIdx,
-  onHoverChange
-}: {
-  venue: ArchitecturalSpaceItem;
-  index: number;
-  hoveredIdx: number | null;
-  onHoverChange: (idx: number | null) => void;
-}) {
-  const isHovered = hoveredIdx === index;
-  const isSiblingDimmed = hoveredIdx !== null && hoveredIdx !== index;
-
-  function handlePointerMove(e: React.MouseEvent<HTMLAnchorElement>) {
-    const el = e.currentTarget;
-    const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    const rx = ((0.5 - py) * 9).toFixed(2);
-    const ry = ((px - 0.5) * 10).toFixed(2);
-    const bx = ((0.5 - px) * 10).toFixed(1);
-    const by = ((0.5 - py) * 10).toFixed(1);
-
-    el.style.setProperty("--portal-rx", `${rx}deg`);
-    el.style.setProperty("--portal-ry", `${ry}deg`);
-    el.style.setProperty("--contour-tx", `${bx}px`);
-    el.style.setProperty("--contour-ty", `${by}px`);
-    el.style.setProperty("--sheen-x", `${(px * 100).toFixed(1)}%`);
-    el.style.setProperty("--sheen-y", `${(py * 100).toFixed(1)}%`);
-  }
-
-  function handlePointerEnter(e: React.MouseEvent<HTMLAnchorElement>) {
-    onHoverChange(index);
-    const rect = e.currentTarget.getBoundingClientRect();
-    emitCelebrationPulse(
-      rect.left + rect.width * 0.5,
-      rect.top + rect.height * 0.38,
-      0.65
-    );
-  }
-
-  function handlePointerLeave(e: React.MouseEvent<HTMLAnchorElement>) {
-    onHoverChange(null);
-    const el = e.currentTarget;
-    el.style.setProperty("--portal-rx", "0deg");
-    el.style.setProperty("--portal-ry", "0deg");
-    el.style.setProperty("--contour-tx", "0px");
-    el.style.setProperty("--contour-ty", "0px");
-  }
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 26 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{
-        duration: 0.65,
-        delay: index * 0.09,
-        ease: [0.22, 1, 0.36, 1]
-      }}
-      className={venue.staggerClass}
-    >
-      <Link
-        href={venue.href}
-        onMouseMove={handlePointerMove}
-        onMouseEnter={handlePointerEnter}
-        onMouseLeave={handlePointerLeave}
-        style={
-          {
-            "--portal-rx": "0deg",
-            "--portal-ry": "0deg",
-            "--contour-tx": "0px",
-            "--contour-ty": "0px",
-            "--sheen-x": "50%",
-            "--sheen-y": "35%"
-          } as React.CSSProperties
-        }
-        className={`group block space-y-4 [perspective:1100px] transition-all duration-500 ${
-          isSiblingDimmed ? "opacity-70 scale-[0.985]" : "opacity-100"
-        }`}
-      >
-        {/* Top Editorial Figure Number & Capacity Tag */}
-        <div className="flex items-center justify-between gap-2 px-1">
-          <span
-            className={`font-display italic text-2xl leading-none transition-all duration-300 ${
-              isHovered
-                ? "gold-text-gradient -translate-y-0.5 scale-110"
-                : "text-zamra-gold-deep"
-            }`}
-          >
-            {venue.numeral}
-          </span>
-          <span
-            className={`font-num text-[10.5px] font-semibold uppercase tracking-[0.13em] transition-colors duration-300 ${
-              isHovered ? "text-zamra-gold-deep" : "text-zamra-muted"
-            }`}
-          >
-            {venue.badge}
-          </span>
-        </div>
-
-        {/* 3D Tilt Architectural Portal + Counter-Parallax Brass Contour + Chandelier Sheen */}
-        <div className="relative pr-2.5 pb-2.5">
-          {/* Warm Celebratory Backlight Aura on Hover */}
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute -inset-3 ${venue.shapeClass} bg-gradient-to-tr from-[#C9A227]/0 via-[#DFBD4B]/25 to-[#F5DC84]/0 blur-xl transition-opacity duration-500 ${
-              isHovered ? "opacity-100" : "opacity-0"
-            }`}
-          />
-
-          {/* Counter-Shifting Brass Contour Frame (3D Parallax Separation) */}
-          <div
-            aria-hidden="true"
-            style={{
-              transform:
-                "translate3d(var(--contour-tx), var(--contour-ty), 0)"
-            }}
-            className={`pointer-events-none absolute top-2.5 left-2.5 right-0 bottom-0 ${venue.shapeClass} border transition-all duration-300 ease-out ${
-              isHovered
-                ? "border-[#C9A227] shadow-[0_0_20px_rgba(201,162,39,0.22)]"
-                : "border-[#C9A227]/45"
-            }`}
-          />
-
-          {/* Sculpted Non-Boxy 4K Portal Canvas with Smooth 3D Tilt */}
-          <div
-            style={{
-              transform:
-                "rotateX(var(--portal-rx)) rotateY(var(--portal-ry))",
-              transformStyle: "preserve-3d"
-            }}
-            className={`relative aspect-[3/3.85] ${venue.shapeClass} overflow-hidden bg-[#11100E] shadow-[0_18px_42px_-14px_rgba(17,16,14,0.22)] group-hover:shadow-[0_30px_64px_-14px_rgba(17,16,14,0.36)] transition-[transform,box-shadow] duration-200 ease-out`}
-          >
-            <Image
-              src={venue.image}
-              alt={venue.name}
-              fill
-              quality={95}
-              sizes="(max-width: 1024px) 46vw, 24vw"
-              style={
-                venue.objectPosition
-                  ? { objectPosition: venue.objectPosition }
-                  : undefined
-              }
-              className="object-cover transition-transform duration-1000 group-hover:scale-[1.07]"
-            />
-
-            {/* Base Architectural Vignette */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10 opacity-65 group-hover:opacity-80 transition-opacity duration-500" />
-
-            {/* Cursor-Tracking Golden Chandelier Specular Gleam */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              style={{
-                background:
-                  "radial-gradient(240px circle at var(--sheen-x) var(--sheen-y), rgba(248, 222, 130, 0.24), transparent 68%)"
-              }}
-            />
-
-            {/* Celebratory Floating Glass Occasion Pill Revealed Inside Frame on Hover */}
-            <div
-              className={`pointer-events-none absolute inset-x-3.5 bottom-3.5 flex justify-center transition-all duration-300 ${
-                isHovered
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-2.5"
-              }`}
-            >
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#11100E]/82 backdrop-blur-md border border-[#E5C558]/50 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#F6DF8E] shadow-lg truncate">
-                <Sparkles className="w-3 h-3 text-zamra-gold shrink-0" />
-                <span className="truncate">{venue.occasionMood}</span>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Open Book-Style Editorial Typography Below Image */}
-        <div className="px-1 space-y-1.5 pt-0.5">
-          <h3 className="font-display text-2xl font-medium leading-snug text-zamra-text group-hover:text-zamra-gold-deep transition-colors">
-            {venue.name}
-          </h3>
-          <p className="text-xs text-zamra-muted leading-relaxed">
-            {venue.caption}
-          </p>
-          <span className="pt-1 inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-zamra-gold-deep">
-            <span>Explore Space</span>
-            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
-          </span>
-        </div>
-      </Link>
-    </motion.div>
-  );
-}
-
 export function FourSpacesShowcase() {
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [activeIdx, setActiveIdx] = useState<number>(0);
+
+  function activateSpace(
+    idx: number,
+    el?: HTMLElement | null,
+    emitPulse = true
+  ) {
+    if (idx === activeIdx) return;
+    setActiveIdx(idx);
+    if (emitPulse && el) {
+      const rect = el.getBoundingClientRect();
+      emitCelebrationPulse(
+        rect.left + rect.width * 0.5,
+        rect.top + rect.height * 0.42,
+        0.55
+      );
+    }
+  }
 
   return (
     <section
       aria-labelledby="zamra-spaces-portraits-heading"
       className="relative pt-12 pb-28 lg:pt-14 lg:pb-32"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-14">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-11">
+        {/* Section Editorial Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-3">
@@ -289,23 +113,23 @@ export function FourSpacesShowcase() {
               id="zamra-spaces-portraits-heading"
               className="font-display text-4xl lg:text-5xl font-medium leading-[1.08] tracking-[-0.02em] text-zamra-text"
             >
-              Spaces shaped around{" "}
+              From intimate ceremonies{" "}
               <span className="italic font-normal text-zamra-gold-deep">
-                your occasion.
+                to 3,500-seat conventions.
               </span>
             </h2>
           </div>
 
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
             <Link
               href="/venue"
-              className="px-4 py-2 rounded-full bg-zamra-surface/85 hover:bg-zamra-surface backdrop-blur-md border border-zamra-border hover:border-zamra-gold text-xs font-bold uppercase tracking-[0.15em] text-zamra-gold-deep hover:text-zamra-text shadow-sm transition-all"
+              className="px-4 py-2.5 rounded-full bg-zamra-surface/85 hover:bg-zamra-surface backdrop-blur-md border border-zamra-border hover:border-zamra-gold text-xs font-bold uppercase tracking-[0.15em] text-zamra-gold-deep hover:text-zamra-text shadow-sm transition-all"
             >
               <span>All Halls &amp; Capacities</span>
             </Link>
             <Link
               href="/gallery"
-              className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#12110E] hover:bg-[#1E1C17] text-xs font-bold uppercase tracking-[0.15em] text-white shadow-sm transition-all"
+              className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#12110E] hover:bg-[#1E1C17] border border-[#C9A227]/35 text-xs font-bold uppercase tracking-[0.15em] text-white shadow-sm transition-all"
             >
               <span>Full Gallery</span>
               <ArrowRight className="w-3.5 h-3.5 text-zamra-gold-light transition-transform group-hover:translate-x-0.5" />
@@ -313,17 +137,182 @@ export function FourSpacesShowcase() {
           </div>
         </div>
 
-        {/* Staggered 4-Column 3D Interactive Architectural Silhouettes */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-7 lg:gap-8 items-start">
-          {ARCHITECTURAL_VENUES.map((venue, idx) => (
-            <SpacePortalCard
-              key={venue.name}
-              venue={venue}
-              index={idx}
-              hoveredIdx={hoveredIdx}
-              onHoverChange={setHoveredIdx}
-            />
-          ))}
+        {/* Interactive 4-Panel Expanding Architectural Accordion (Zamra Gold & Obsidian Theme) */}
+        <div
+          role="region"
+          aria-label="Interactive showcase of Zamra International's four event spaces"
+          className="flex flex-col lg:flex-row gap-3 lg:h-[clamp(470px,46vw,550px)]"
+        >
+          {ARCHITECTURAL_VENUES.map((venue, idx) => {
+            const isActive = activeIdx === idx;
+
+            return (
+              <article
+                key={venue.numeral}
+                role="button"
+                tabIndex={0}
+                aria-expanded={isActive}
+                aria-label={`${venue.numeral} ${venue.name} — ${venue.compactBadge}`}
+                onClick={(e) => activateSpace(idx, e.currentTarget)}
+                onPointerEnter={(e) => {
+                  if (
+                    typeof window !== "undefined" &&
+                    window.matchMedia("(hover: hover)").matches
+                  ) {
+                    activateSpace(idx, e.currentTarget);
+                  }
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    activateSpace(idx, e.currentTarget);
+                  }
+                }}
+                style={{
+                  flexGrow: isActive ? 4.2 : 1,
+                  flexShrink: 1,
+                  flexBasis: "0%"
+                }}
+                className={`group relative overflow-hidden rounded-2xl bg-[#11100E] text-left select-none outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227] focus-visible:ring-offset-2 transition-[flex-grow,height,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+                  isActive
+                    ? "min-h-[360px] lg:min-h-0 cursor-default border border-[#C9A227]/80 shadow-[0_28px_64px_-16px_rgba(17,16,14,0.42)]"
+                    : "min-h-[96px] lg:min-h-0 cursor-pointer border border-[#C9A227]/25 hover:border-[#C9A227]/60 shadow-[0_14px_32px_-14px_rgba(17,16,14,0.22)]"
+                }`}
+              >
+                {/* 4K Space Photograph (Fixed High-Res sizes Across All 4 Panels for Instant Zero-Blur Hover Expansion) */}
+                <Image
+                  src={venue.image}
+                  alt={venue.name}
+                  fill
+                  quality={95}
+                  sizes="(max-width: 1024px) 96vw, 62vw"
+                  style={
+                    venue.objectPosition
+                      ? { objectPosition: venue.objectPosition }
+                      : undefined
+                  }
+                  className={`object-cover transition-[transform,filter] duration-1000 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+                    isActive
+                      ? "scale-100 brightness-100"
+                      : "scale-[1.05] brightness-[0.82] group-hover:brightness-[0.94]"
+                  }`}
+                />
+
+                {/* Warm Obsidian & Champagne Silk Gradient Vignette (100% Zamra Palette) */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${
+                    isActive
+                      ? "bg-[linear-gradient(180deg,rgba(14,12,9,0.46)_0%,rgba(14,12,9,0.06)_34%,rgba(13,11,8,0.68)_58%,rgba(11,10,8,0.94)_82%,rgba(9,8,6,0.98)_100%)]"
+                      : "bg-[linear-gradient(180deg,rgba(14,12,9,0.52)_0%,rgba(14,12,9,0.18)_42%,rgba(11,10,8,0.92)_100%)]"
+                  }`}
+                />
+
+                {/* Subtle Brushed 24K Gold Top Hairline Highlight on Active Panel */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#E5C558] to-transparent transition-opacity duration-500 ${
+                    isActive ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+
+                {/* Top Micro-Metadata Bar (.mc) */}
+                <div className="absolute top-4 left-4 right-4 sm:top-5 sm:left-5 sm:right-5 z-10 flex items-center justify-between gap-3">
+                  {isActive ? (
+                    <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#12110E]/85 backdrop-blur-md border border-[#C9A227]/60 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#F5DC84] shadow-md truncate">
+                      <Sparkles className="w-3 h-3 text-zamra-gold shrink-0" />
+                      <span className="truncate">{venue.expandedBadge}</span>
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#12110E]/75 backdrop-blur-md border border-[#C9A227]/40 font-num text-[10px] font-bold uppercase tracking-[0.11em] text-[#F5DC84] shadow-sm truncate">
+                      {venue.compactBadge}
+                    </span>
+                  )}
+
+                  {isActive ? (
+                    <span className="hidden sm:inline-flex font-num px-2.5 py-1 rounded-full bg-[#12110E]/75 backdrop-blur-md border border-white/20 text-[10.5px] font-semibold tracking-[0.14em] text-white/90 shrink-0">
+                      {venue.numeral} / 04
+                    </span>
+                  ) : null}
+                </div>
+
+                {/* Bottom Editorial Content Stage (.tx) */}
+                <div
+                  className={`absolute z-10 transition-all duration-500 ${
+                    isActive
+                      ? "left-6 right-6 bottom-6 sm:left-8 sm:right-8 sm:bottom-7"
+                      : "left-5 right-4 bottom-5"
+                  }`}
+                >
+                  {/* Monumental Editorial Numeral (.n) */}
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span
+                      className={`font-display leading-none tracking-[-0.03em] transition-all duration-500 ${
+                        isActive
+                          ? "text-[clamp(44px,4.6vw,68px)] gold-text-gradient font-medium"
+                          : "text-[clamp(34px,3.2vw,48px)] text-[#E5C558]/85 group-hover:text-[#F5DC84]"
+                      }`}
+                    >
+                      {venue.numeral}
+                    </span>
+                  </div>
+
+                  {/* Hall Title */}
+                  <h3
+                    className={`font-display font-medium text-white leading-[1.16] transition-all duration-500 ${
+                      isActive
+                        ? "text-2xl sm:text-[1.85rem] mt-1.5"
+                        : "text-lg xl:text-[1.2rem] mt-1 text-white/92 group-hover:text-white"
+                    }`}
+                  >
+                    <span className={isActive ? "inline" : "hidden sm:inline lg:hidden"}>
+                      {venue.name}
+                    </span>
+                    <span className={isActive ? "hidden" : "inline sm:hidden lg:inline"}>
+                      {venue.shortName}
+                    </span>
+                  </h3>
+
+                  {/* Delayed Smooth-Reveal Description + CTAs on Active Panel Only */}
+                  <div
+                    className={`overflow-hidden transition-all ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+                      isActive
+                        ? "max-h-44 opacity-100 translate-y-0 mt-2.5 duration-500 delay-200"
+                        : "max-h-0 opacity-0 translate-y-2.5 mt-0 duration-150 delay-0 pointer-events-none"
+                    }`}
+                  >
+                    <div className="min-w-[280px] sm:min-w-[340px] space-y-4">
+                      <p
+                        style={{ color: "rgba(255, 251, 243, 0.9)" }}
+                        className="text-sm sm:text-[15px] leading-relaxed max-w-[46ch] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
+                      >
+                        {venue.caption}
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-3 pt-0.5">
+                        <Link
+                          href={venue.href}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#12110E] text-[11px] font-bold uppercase tracking-[0.14em] shadow-md transition-all"
+                        >
+                          <span>Explore Space</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
+
+                        <Link
+                          href={venue.enquireHref}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/18 backdrop-blur-md border border-[#C9A227]/40 text-white text-[11px] font-semibold uppercase tracking-[0.13em] transition-colors"
+                        >
+                          <span>Enquire Availability</span>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
