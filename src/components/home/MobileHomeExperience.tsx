@@ -583,6 +583,16 @@ export function MobileHomeExperience() {
               <WhatsAppIcon className="w-4 h-4" />
               <span>WhatsApp</span>
             </a>
+            <a
+              href={`mailto:${ZAMRA_BRAND.contact.email}?subject=${encodeURIComponent(
+                `Zamra International Enquiry — ${activeOccLabel}`
+              )}`}
+              aria-label={`Email ${ZAMRA_BRAND.contact.email}`}
+              title={`Email ${ZAMRA_BRAND.contact.email}`}
+              className="w-[46px] h-[46px] rounded-full bg-white/[0.1] border border-white/25 text-[#F5DC84] inline-flex items-center justify-center shrink-0 active:scale-90 transition-transform"
+            >
+              <Mail className="w-4 h-4" />
+            </a>
             <Link
               href={enquireHref}
               aria-label="Open Contact & Enquiry Page"

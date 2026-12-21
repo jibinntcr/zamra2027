@@ -327,7 +327,13 @@ export async function updateEnquiryDetailsRecord(
   updates: Partial<
     Pick<
       IEnquiryInput,
-      "fullName" | "phone" | "occasion" | "eventDate" | "notes" | "language"
+      | "fullName"
+      | "phone"
+      | "email"
+      | "occasion"
+      | "eventDate"
+      | "notes"
+      | "language"
     >
   >
 ): Promise<{ record: IEnquiryRecord; backend: ActiveStorageBackend } | null> {

@@ -25,6 +25,7 @@ import {
   List,
   Lock,
   LogOut,
+  Mail,
   MessageSquareText,
   PenSquare,
   Phone,
@@ -461,7 +462,8 @@ export function AdminStudioClient({
   // Navigation
   const [activeSection, setActiveSection] = useState<
     | "overview"
-    | "enquiries"
+    | "form-enquiries"
+    | "chat-leads"
     | "social-plan"
     | "brand-guide"
     | "blog"
@@ -505,14 +507,11 @@ export function AdminStudioClient({
     null | { kind: "cover" } | { kind: "block"; blockId: string }
   >(null);
 
-  // Enquiries & Chatbot Visitor Leads State
+  // Enquiries & Chatbot Visitor Leads State (Kept Separate in UI)
   const [enquiries, setEnquiries] = useState<IEnquiryRecord[]>([]);
   const [enquiryFilter, setEnquiryFilter] = useState<"all" | EnquiryStatusType>(
     "all"
   );
-  const [enquirySourceFilter, setEnquirySourceFilter] = useState<
-    "all" | "contact-form" | "chat-engine"
-  >("all");
   const [enquirySearch, setEnquirySearch] = useState("");
 
   const galleryFileRef = useRef<HTMLInputElement | null>(null);
@@ -580,12 +579,15 @@ export function AdminStudioClient({
     }
   }, [authenticated, loadWorkspaceData]);
 
-  // Support deep link ?tab=social-plan | brand-guide | enquiries | blog | gallery
+  // Support deep link ?tab=form-enquiries | chat-leads | social-plan | brand-guide | blog | gallery
   useEffect(() => {
     const tab = searchParams?.get("tab");
-    if (
+    if (tab === "enquiries" || tab === "form-enquiries") {
+      setActiveSection("form-enquiries");
+    } else if (tab === "chat-leads") {
+      setActiveSection("chat-leads");
+    } else if (
       tab === "overview" ||
-      tab === "enquiries" ||
       tab === "social-plan" ||
       tab === "brand-guide" ||
       tab === "blog" ||
@@ -1109,11 +1111,22 @@ export function AdminStudioClient({
     }
   }
 
-  function exportEnquiriesCsv() {
+  const formEnquiries = useMemo(
+    () => enquiries.filter((e) => e.source !== "chat-engine"),
+    [enquiries]
+  );
+  const chatLeads = useMemo(
+    () => enquiries.filter((e) => e.source === "chat-engine"),
+    [enquiries]
+  );
+
+  function exportRecordsCsv(mode: "form" | "chat") {
+    const sourceRecords = mode === "chat" ? chatLeads : formEnquiries;
     const headers = [
       "Reference",
       "Customer Name",
       "Phone / WhatsApp",
+      "Email Address",
       "Occasion",
       "Preferred Date",
       "Status",
@@ -1121,15 +1134,16 @@ export function AdminStudioClient({
       "Message",
       "Received At"
     ];
-    const rows = enquiries.map((e) =>
+    const rows = sourceRecords.map((e) =>
       [
         e.reference,
         e.fullName,
         e.phone,
+        e.email || "",
         e.occasion || "General",
         e.eventDate || "Flexible",
         ENQUIRY_STATUS_LABELS[e.status || "new"],
-        e.source === "chat-engine" ? "Website Chatbot" : "Contact Form",
+        mode === "chat" ? "Website Chatbot" : "Contact Form",
         (e.notes || "").replace(/\r?\n/g, " "),
         formatDateTime(e.createdAt)
       ]
@@ -1141,7 +1155,9 @@ export function AdminStudioClient({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `zamra-enquiries-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `zamra-${
+      mode === "chat" ? "chat-user-data" : "form-enquiries"
+    }-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -1154,37 +1170,35 @@ export function AdminStudioClient({
     [galleryItems, galleryFilter]
   );
 
-  const filteredEnquiries = useMemo(() => {
+  const activeModeRecords =
+    activeSection === "chat-leads" ? chatLeads : formEnquiries;
+
+  const filteredActiveRecords = useMemo(() => {
     const q = enquirySearch.trim().toLowerCase();
-    return enquiries.filter((item) => {
+    return activeModeRecords.filter((item) => {
       if (enquiryFilter !== "all" && item.status !== enquiryFilter) {
-        return false;
-      }
-      if (enquirySourceFilter === "chat-engine" && item.source !== "chat-engine") {
-        return false;
-      }
-      if (
-        enquirySourceFilter === "contact-form" &&
-        item.source === "chat-engine"
-      ) {
         return false;
       }
       if (!q) return true;
       return (
         item.fullName.toLowerCase().includes(q) ||
         item.phone.toLowerCase().includes(q) ||
+        (item.email || "").toLowerCase().includes(q) ||
         item.reference.toLowerCase().includes(q) ||
         (item.occasion || "").toLowerCase().includes(q) ||
         (item.notes || "").toLowerCase().includes(q)
       );
     });
-  }, [enquiries, enquiryFilter, enquirySourceFilter, enquirySearch]);
+  }, [activeModeRecords, enquiryFilter, enquirySearch]);
 
-  const newEnquiryCount = enquiries.filter((e) => e.status === "new").length;
-  const chatbotLeadCount = enquiries.filter(
-    (e) => e.source === "chat-engine"
+  const formEnquiryCount = formEnquiries.length;
+  const chatbotLeadCount = chatLeads.length;
+  const newFormEnquiryCount = formEnquiries.filter(
+    (e) => (e.status || "new") === "new"
   ).length;
-  const formEnquiryCount = enquiries.length - chatbotLeadCount;
+  const newChatLeadCount = chatLeads.filter(
+    (e) => (e.status || "new") === "new"
+  ).length;
   const compiledPreviewMarkdown = useMemo(
     () => visualBlocksToMarkdown(blogForm.blocks),
     [blogForm.blocks]
@@ -1316,11 +1330,22 @@ export function AdminStudioClient({
       badge: ""
     },
     {
-      id: "enquiries" as const,
-      label: "Form & Chat Data",
+      id: "form-enquiries" as const,
+      label: "Form Enquiries",
       icon: Inbox,
       badge:
-        newEnquiryCount > 0 ? `${newEnquiryCount} new` : String(enquiries.length)
+        newFormEnquiryCount > 0
+          ? `${newFormEnquiryCount} new`
+          : String(formEnquiryCount)
+    },
+    {
+      id: "chat-leads" as const,
+      label: "Chat User Data",
+      icon: MessageSquareText,
+      badge:
+        newChatLeadCount > 0
+          ? `${newChatLeadCount} new`
+          : String(chatbotLeadCount)
     },
     {
       id: "social-plan" as const,
@@ -1377,6 +1402,13 @@ export function AdminStudioClient({
                 type="button"
                 onClick={() => {
                   setActiveSection(item.id);
+                  if (
+                    item.id === "form-enquiries" ||
+                    item.id === "chat-leads"
+                  ) {
+                    setEnquiryFilter("all");
+                    setEnquirySearch("");
+                  }
                   if (item.id !== "blog") setBlogEditorOpen(false);
                 }}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
@@ -1455,8 +1487,9 @@ export function AdminStudioClient({
             </div>
             <h1 className="text-base sm:text-lg font-bold text-gray-900">
               {activeSection === "overview" && "Executive Dashboard"}
-              {activeSection === "enquiries" &&
-                "Submitted Contact Form & Chatbot User Data"}
+              {activeSection === "form-enquiries" &&
+                "Submitted Contact Form Enquiries"}
+              {activeSection === "chat-leads" && "Chatbot User Data"}
               {activeSection === "social-plan" &&
                 "Zamra Social Media Strategy & Calendar"}
               {activeSection === "brand-guide" &&
@@ -1523,6 +1556,13 @@ export function AdminStudioClient({
                 type="button"
                 onClick={() => {
                   setActiveSection(item.id);
+                  if (
+                    item.id === "form-enquiries" ||
+                    item.id === "chat-leads"
+                  ) {
+                    setEnquiryFilter("all");
+                    setEnquirySearch("");
+                  }
                   if (item.id !== "blog") setBlogEditorOpen(false);
                 }}
                 className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold ${
@@ -1600,13 +1640,14 @@ export function AdminStudioClient({
                 </div>
               </div>
 
-              {/* 4 Clean Summary Cards: Form Data, Chat User Info, Blog, Gallery */}
+              {/* 4 Clean Summary Cards: Form Enquiries, Chat User Data, Blog, Gallery */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <button
                   type="button"
                   onClick={() => {
-                    setEnquirySourceFilter("contact-form");
-                    setActiveSection("enquiries");
+                    setEnquiryFilter("all");
+                    setEnquirySearch("");
+                    setActiveSection("form-enquiries");
                   }}
                   className="text-left bg-white hover:border-[#C9A227] rounded-2xl border border-gray-200 p-5 shadow-sm transition-all"
                 >
@@ -1617,18 +1658,19 @@ export function AdminStudioClient({
                     {formEnquiryCount}
                   </div>
                   <div className="text-sm font-semibold text-gray-800 mt-0.5">
-                    Submitted Form Data
+                    Form Enquiries
                   </div>
                   <div className="text-xs text-emerald-700 font-medium mt-1">
-                    Contact page enquiries saved &rarr;
+                    Submitted contact form records &rarr;
                   </div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => {
-                    setEnquirySourceFilter("chat-engine");
-                    setActiveSection("enquiries");
+                    setEnquiryFilter("all");
+                    setEnquirySearch("");
+                    setActiveSection("chat-leads");
                   }}
                   className="text-left bg-white hover:border-[#C9A227] rounded-2xl border border-gray-200 p-5 shadow-sm transition-all"
                 >
@@ -1639,10 +1681,10 @@ export function AdminStudioClient({
                     {chatbotLeadCount}
                   </div>
                   <div className="text-sm font-semibold text-gray-800 mt-0.5">
-                    Chat User Info
+                    Chat User Data
                   </div>
                   <div className="text-xs text-gray-500 mt-1">
-                    Names &amp; numbers from live chat &rarr;
+                    Live chatbot visitor leads &rarr;
                   </div>
                 </button>
 
@@ -1736,52 +1778,113 @@ export function AdminStudioClient({
                 </button>
               </div>
 
-              {/* Recent Enquiries Quick View */}
-              <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-gray-900">
-                    Latest Customer Enquiries
-                  </h3>
-                  <button
-                    type="button"
-                    onClick={() => setActiveSection("enquiries")}
-                    className="text-xs font-semibold text-[#8A6D12] hover:underline"
-                  >
-                    View all enquiries &rarr;
-                  </button>
+              {/* Two Separate Quick-View Panels: Latest Form Enquiries vs Latest Chat User Data */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-base font-bold text-gray-900">
+                      Latest Form Enquiries
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEnquiryFilter("all");
+                        setEnquirySearch("");
+                        setActiveSection("form-enquiries");
+                      }}
+                      className="text-xs font-semibold text-[#8A6D12] hover:underline"
+                    >
+                      Open Form Enquiries &rarr;
+                    </button>
+                  </div>
+
+                  {formEnquiries.length === 0 ? (
+                    <p className="text-sm text-gray-500 py-4">
+                      No contact form enquiries yet. Submissions from the
+                      Contact page will appear here.
+                    </p>
+                  ) : (
+                    <div className="divide-y divide-gray-100">
+                      {formEnquiries.slice(0, 4).map((enq) => (
+                        <div
+                          key={enq.id}
+                          className="py-3 flex flex-wrap items-center justify-between gap-3"
+                        >
+                          <div className="min-w-0">
+                            <div className="text-sm font-semibold text-gray-900">
+                              {enq.fullName}{" "}
+                              <span className="font-num font-normal text-gray-500">
+                                &bull; {enq.phone}
+                              </span>
+                            </div>
+                            <div className="text-xs text-gray-500 truncate">
+                              {enq.email ? `${enq.email} • ` : ""}
+                              <span className="capitalize">
+                                {enq.occasion || "General Enquiry"}
+                              </span>{" "}
+                              &bull; Date: {enq.eventDate || "Flexible"}
+                            </div>
+                          </div>
+                          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-800 shrink-0">
+                            {ENQUIRY_STATUS_LABELS[enq.status || "new"]}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
-                {enquiries.length === 0 ? (
-                  <p className="text-sm text-gray-500 py-4">
-                    No customer enquiries yet. New form and chatbot requests
-                    will appear here automatically.
-                  </p>
-                ) : (
-                  <div className="divide-y divide-gray-100">
-                    {enquiries.slice(0, 4).map((enq) => (
-                      <div
-                        key={enq.id}
-                        className="py-3 flex flex-wrap items-center justify-between gap-3"
-                      >
-                        <div>
-                          <div className="text-sm font-semibold text-gray-900">
-                            {enq.fullName}{" "}
-                            <span className="font-num font-normal text-gray-500">
-                              &bull; {enq.phone}
-                            </span>
-                          </div>
-                          <div className="text-xs text-gray-500 capitalize">
-                            {enq.occasion || "General Enquiry"} &bull; Date:{" "}
-                            {enq.eventDate || "Flexible"}
-                          </div>
-                        </div>
-                        <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-800">
-                          {ENQUIRY_STATUS_LABELS[enq.status || "new"]}
-                        </span>
-                      </div>
-                    ))}
+                <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-base font-bold text-gray-900">
+                      Latest Chat User Data
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEnquiryFilter("all");
+                        setEnquirySearch("");
+                        setActiveSection("chat-leads");
+                      }}
+                      className="text-xs font-semibold text-[#8A6D12] hover:underline"
+                    >
+                      Open Chat User Data &rarr;
+                    </button>
                   </div>
-                )}
+
+                  {chatLeads.length === 0 ? (
+                    <p className="text-sm text-gray-500 py-4">
+                      No chatbot visitor records yet. Visitors starting live
+                      chat will appear here separately.
+                    </p>
+                  ) : (
+                    <div className="divide-y divide-gray-100">
+                      {chatLeads.slice(0, 4).map((enq) => (
+                        <div
+                          key={enq.id}
+                          className="py-3 flex flex-wrap items-center justify-between gap-3"
+                        >
+                          <div className="min-w-0">
+                            <div className="text-sm font-semibold text-gray-900">
+                              {enq.fullName}{" "}
+                              <span className="font-num font-normal text-gray-500">
+                                &bull; {enq.phone}
+                              </span>
+                            </div>
+                            <div className="text-xs text-gray-500 truncate">
+                              {enq.email ? `${enq.email} • ` : ""}
+                              {enq.language === "ml" ? "മലയാളം" : "English"}{" "}
+                              &bull; {formatDateTime(enq.createdAt)}
+                            </div>
+                          </div>
+                          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-800 shrink-0">
+                            {ENQUIRY_STATUS_LABELS[enq.status || "new"]}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           ) : null}
@@ -2607,60 +2710,60 @@ export function AdminStudioClient({
           ) : null}
 
           {/* =============================================================== */}
-          {/* SECTION 4: CUSTOMER ENQUIRIES & CHATBOT VISITOR LEADS           */}
+          {/* SEPARATE SECTIONS: FORM ENQUIRIES vs CHAT USER DATA             */}
+          {/* (Identical Options, Filters, CSV Export & Call/WhatsApp/Email)  */}
           {/* =============================================================== */}
-          {activeSection === "enquiries" ? (
+          {activeSection === "form-enquiries" ||
+          activeSection === "chat-leads" ? (
             <div className="space-y-5">
               <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm space-y-3.5">
-                {/* Source Filter Row (All | Contact Form | Chatbot Leads) */}
+                {/* Section Header + Search + CSV Download (Identical Options Across Both Tabs) */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-gray-100">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {(
-                      [
-                        {
-                          id: "all",
-                          label: `All Saved Records (${enquiries.length})`
-                        },
-                        {
-                          id: "contact-form",
-                          label: `Submitted Form Data (${formEnquiryCount})`
-                        },
-                        {
-                          id: "chat-engine",
-                          label: `Chat User Info (${chatbotLeadCount})`
-                        }
-                      ] as const
-                    ).map((src) => (
-                      <button
-                        key={src.id}
-                        type="button"
-                        onClick={() => setEnquirySourceFilter(src.id)}
-                        className={`font-num px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
-                          enquirySourceFilter === src.id
-                            ? "bg-[#C9A227] text-[#121212]"
-                            : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                  <div className="space-y-0.5">
+                    <div className="flex items-center gap-2">
+                      <h2 className="text-base font-bold text-gray-900">
+                        {activeSection === "chat-leads"
+                          ? `Chat User Data (${chatbotLeadCount})`
+                          : `Form Enquiries (${formEnquiryCount})`}
+                      </h2>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                          activeSection === "chat-leads"
+                            ? "bg-purple-50 text-purple-700"
+                            : "bg-emerald-50 text-emerald-700"
                         }`}
                       >
-                        {src.label}
-                      </button>
-                    ))}
+                        {activeSection === "chat-leads"
+                          ? "Live Chatbot Only"
+                          : "Contact Form Only"}
+                      </span>
+                    </div>
+                    <p className="text-xs text-gray-500">
+                      {activeSection === "chat-leads"
+                        ? "Visitor names, phone numbers, emails, and event dates captured from the live website chatbot."
+                        : "Customer enquiries submitted directly through the Contact & Enquiries page form."}
+                    </p>
                   </div>
 
                   <div className="flex items-center gap-2.5 w-full sm:w-auto">
-                    <div className="relative flex-1 sm:w-56">
+                    <div className="relative flex-1 sm:w-60">
                       <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                       <input
                         type="search"
                         value={enquirySearch}
                         onChange={(e) => setEnquirySearch(e.target.value)}
-                        placeholder="Search name or phone..."
+                        placeholder="Search name, phone, or email..."
                         className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-900 focus:bg-white focus:outline-none focus:border-[#C9A227]"
                       />
                     </div>
                     <button
                       type="button"
-                      onClick={exportEnquiriesCsv}
-                      disabled={enquiries.length === 0}
+                      onClick={() =>
+                        exportRecordsCsv(
+                          activeSection === "chat-leads" ? "chat" : "form"
+                        )
+                      }
+                      disabled={activeModeRecords.length === 0}
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800 disabled:opacity-45 shrink-0"
                     >
                       <Download className="w-3.5 h-3.5" />
@@ -2669,7 +2772,7 @@ export function AdminStudioClient({
                   </div>
                 </div>
 
-                {/* Status Filter Row */}
+                {/* Identical Status Filter Row */}
                 <div className="flex flex-wrap items-center gap-1.5">
                   {(
                     [
@@ -2698,31 +2801,53 @@ export function AdminStudioClient({
                 </div>
               </div>
 
-              {filteredEnquiries.length === 0 ? (
+              {filteredActiveRecords.length === 0 ? (
                 <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center space-y-2">
                   <FileText className="w-8 h-8 text-gray-400 mx-auto" />
                   <h3 className="text-base font-bold text-gray-900">
-                    No customer enquiries found
+                    {activeSection === "chat-leads"
+                      ? "No chat user records found"
+                      : "No contact form enquiries found"}
                   </h3>
                   <p className="text-xs text-gray-500">
-                    Enquiries submitted on the website will appear here.
+                    {activeSection === "chat-leads"
+                      ? "Visitors who start a live chat on the website will appear here automatically."
+                      : "Enquiries submitted on the Contact page will appear here automatically."}
                   </p>
                 </div>
               ) : (
                 <div className="space-y-3.5">
-                  {filteredEnquiries.map((enq) => {
+                  {filteredActiveRecords.map((enq) => {
                     const cleanDigits = enq.phone.replace(/\D/g, "");
                     const waDigits =
                       cleanDigits.length === 10
                         ? `91${cleanDigits}`
                         : cleanDigits || ZAMRA_BRAND.contact.whatsappDigits;
 
+                    const customerEmail = (enq.email || "").trim();
+                    const mailSubject = `Zamra International Enquiry (${enq.reference})`;
+                    const mailBody = [
+                      `Dear ${enq.fullName},`,
+                      "",
+                      `Thank you for connecting with Zamra International Convention & Exhibition Centre, Kalamassery, Kochi (Ref: ${enq.reference}).`,
+                      enq.occasion ? `Occasion: ${enq.occasion}` : "",
+                      enq.eventDate ? `Preferred Date: ${enq.eventDate}` : "",
+                      "",
+                      "Please let us know a convenient time to discuss your hall requirements or schedule a venue tour.",
+                      "",
+                      `Warm regards,`,
+                      `Zamra International Bookings Desk`,
+                      `${ZAMRA_BRAND.contact.phonePrimary} | ${ZAMRA_BRAND.contact.email}`
+                    ]
+                      .filter((line, i, arr) => !(line === "" && arr[i - 1] === ""))
+                      .join("\n");
+
                     return (
                       <div
                         key={enq.id}
                         className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4"
                       >
-                        <div className="space-y-1.5">
+                        <div className="space-y-1.5 min-w-0">
                           <div className="flex flex-wrap items-center gap-2 text-xs">
                             <span className="font-num font-bold text-gray-800 bg-gray-100 px-2.5 py-0.5 rounded-md">
                               {enq.reference}
@@ -2731,29 +2856,44 @@ export function AdminStudioClient({
                               className={`px-2 py-0.5 rounded-md font-medium ${
                                 enq.source === "chat-engine"
                                   ? "bg-purple-50 text-purple-700"
-                                  : "bg-amber-50 text-[#8A6D12]"
+                                  : "bg-emerald-50 text-emerald-700"
                               }`}
                             >
                               {enq.source === "chat-engine"
-                                ? `Chat User Info (${
+                                ? `Live Chatbot (${
                                     enq.language === "ml"
                                       ? "മലയാളം"
                                       : "English"
                                   })`
-                                : "Submitted Contact Form"}
+                                : "Contact Form"}
                             </span>
                             <span className="text-gray-400 font-num">
                               {formatDateTime(enq.createdAt)}
                             </span>
                           </div>
 
-                          <div className="flex flex-wrap items-baseline gap-3">
+                          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
                             <h3 className="text-base font-bold text-gray-900">
                               {enq.fullName}
                             </h3>
                             <span className="font-num text-sm font-semibold text-gray-700">
                               {enq.phone}
                             </span>
+                            {customerEmail ? (
+                              <a
+                                href={`mailto:${customerEmail}?subject=${encodeURIComponent(
+                                  mailSubject
+                                )}&body=${encodeURIComponent(mailBody)}`}
+                                className="inline-flex items-center gap-1 text-xs font-medium text-[#8A6D12] hover:underline break-all"
+                              >
+                                <Mail className="w-3.5 h-3.5 shrink-0" />
+                                <span>{customerEmail}</span>
+                              </a>
+                            ) : (
+                              <span className="text-xs text-gray-400">
+                                No email provided
+                              </span>
+                            )}
                           </div>
 
                           <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-600">
@@ -2778,10 +2918,11 @@ export function AdminStudioClient({
                           ) : null}
                         </div>
 
+                        {/* Identical Connect & Management Options Across Both Form & Chat Tabs */}
                         <div className="flex flex-wrap items-center gap-2 shrink-0">
                           <a
                             href={`tel:${enq.phone}`}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800 transition-colors"
                           >
                             <Phone className="w-3.5 h-3.5" />
                             <span>Call</span>
@@ -2795,11 +2936,33 @@ export function AdminStudioClient({
                             rel="noopener noreferrer"
                             aria-label="Reply on WhatsApp"
                             title="Reply on WhatsApp"
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E8E4B] hover:bg-[#17733C] text-white text-xs font-semibold"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E8E4B] hover:bg-[#17733C] text-white text-xs font-semibold transition-colors"
                           >
                             <WhatsAppIcon className="w-4 h-4" />
-                            <span>Reply</span>
+                            <span>WhatsApp</span>
                           </a>
+
+                          {customerEmail ? (
+                            <a
+                              href={`mailto:${customerEmail}?subject=${encodeURIComponent(
+                                mailSubject
+                              )}&body=${encodeURIComponent(mailBody)}`}
+                              aria-label={`Email ${customerEmail}`}
+                              title={`Reply by Email to ${customerEmail}`}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C9A227] hover:bg-[#B8961F] text-[#121212] text-xs font-semibold transition-colors"
+                            >
+                              <Mail className="w-3.5 h-3.5" />
+                              <span>Email</span>
+                            </a>
+                          ) : (
+                            <span
+                              title="Customer did not enter an email address"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 text-gray-400 text-xs font-semibold cursor-not-allowed select-none"
+                            >
+                              <Mail className="w-3.5 h-3.5" />
+                              <span>Email</span>
+                            </span>
+                          )}
 
                           <select
                             value={enq.status || "new"}
@@ -2826,8 +2989,8 @@ export function AdminStudioClient({
                           <button
                             type="button"
                             onClick={() => handleDeleteEnquiry(enq)}
-                            title="Delete enquiry"
-                            className="w-8 h-8 rounded-xl border border-gray-200 hover:bg-red-50 text-gray-400 hover:text-red-600 inline-flex items-center justify-center"
+                            title="Delete record"
+                            className="w-8 h-8 rounded-xl border border-gray-200 hover:bg-red-50 text-gray-400 hover:text-red-600 inline-flex items-center justify-center transition-colors"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>

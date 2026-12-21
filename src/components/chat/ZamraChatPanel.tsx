@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   CalendarCheck,
   CheckCircle2,
+  Mail,
   Phone,
   Send,
   Sparkles,
@@ -31,6 +32,7 @@ interface UIMessageItem {
 interface ChatVisitorLead {
   fullName: string;
   phone: string;
+  email?: string;
   reference: string;
 }
 
@@ -123,6 +125,7 @@ export default function ZamraChatPanel({
   const [chatVisitor, setChatVisitor] = useState<ChatVisitorLead | null>(null);
   const [gateName, setGateName] = useState("");
   const [gatePhone, setGatePhone] = useState("");
+  const [gateEmail, setGateEmail] = useState("");
   const [gateSubmitting, setGateSubmitting] = useState(false);
   const [gateError, setGateError] = useState("");
 
@@ -156,6 +159,7 @@ export default function ZamraChatPanel({
           const restored: ChatVisitorLead = {
             fullName: parsed.fullName,
             phone: parsed.phone,
+            email: parsed.email || "",
             reference: parsed.reference
           };
           setChatVisitor(restored);
@@ -221,6 +225,16 @@ export default function ZamraChatPanel({
       return;
     }
 
+    const trimmedEmail = gateEmail.trim();
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setGateError(
+        language === "ml"
+          ? "ദയവായി ശരിയായ ഇമെയിൽ വിലാസം നൽകുക."
+          : "Please enter a valid email address."
+      );
+      return;
+    }
+
     setGateSubmitting(true);
     try {
       const res = await fetch("/api/enquiries", {
@@ -229,6 +243,7 @@ export default function ZamraChatPanel({
         body: JSON.stringify({
           fullName: trimmedName,
           phone: gatePhone.trim(),
+          email: trimmedEmail,
           requestedService: "venue-and-events",
           source: "chat-engine",
           language,
@@ -241,6 +256,7 @@ export default function ZamraChatPanel({
         const visitor: ChatVisitorLead = {
           fullName: trimmedName,
           phone: gatePhone.trim(),
+          email: trimmedEmail,
           reference: String(data.enquiry.reference)
         };
         setChatVisitor(visitor);
@@ -380,6 +396,7 @@ export default function ZamraChatPanel({
         body: JSON.stringify({
           fullName: finalName,
           phone: finalPhone,
+          email: chatVisitor?.email || "",
           occasion: leadOccasion,
           eventDate: leadDate,
           requestedService: "venue-and-events",
@@ -413,6 +430,18 @@ export default function ZamraChatPanel({
                   ZAMRA_BRAND.contact.whatsappDigits
                 }?text=${encodeURIComponent(
                   `Hello Zamra International, my enquiry reference is ${ref} (${finalName}).`
+                )}`,
+                external: true
+              },
+              {
+                label:
+                  language === "ml" ? "ഇമെയിൽ അയക്കുക" : "Connect via Email",
+                href: `mailto:${
+                  ZAMRA_BRAND.contact.email
+                }?subject=${encodeURIComponent(
+                  `Zamra Enquiry (${ref}) — ${finalName}`
+                )}&body=${encodeURIComponent(
+                  `Hello Zamra International,\n\nMy enquiry reference is ${ref} (${finalName}, ${finalPhone}).`
                 )}`,
                 external: true
               }
@@ -622,6 +651,33 @@ export default function ZamraChatPanel({
                           : "10-digit mobile / WhatsApp number"
                       }
                       className="font-num w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zamra-bg border border-zamra-border text-sm text-zamra-text placeholder:font-sans placeholder:text-zamra-muted/75 focus:outline-none focus:border-zamra-gold"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="zamra-chat-gate-email"
+                    className="block text-xs font-semibold text-zamra-text"
+                  >
+                    {language === "ml"
+                      ? "ഇമെയിൽ വിലാസം (ഓപ്ഷണൽ)"
+                      : "Email Address (optional)"}
+                  </label>
+                  <div className="relative">
+                    <Mail className="w-4 h-4 text-zamra-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      id="zamra-chat-gate-email"
+                      type="email"
+                      autoComplete="email"
+                      value={gateEmail}
+                      onChange={(e) => setGateEmail(e.target.value)}
+                      placeholder={
+                        language === "ml"
+                          ? "you@example.com"
+                          : "you@example.com (for email proposals)"
+                      }
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zamra-bg border border-zamra-border text-sm text-zamra-text placeholder:text-zamra-muted/75 focus:outline-none focus:border-zamra-gold"
                     />
                   </div>
                 </div>

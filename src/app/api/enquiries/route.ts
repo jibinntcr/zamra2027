@@ -212,6 +212,7 @@ export async function POST(req: NextRequest) {
       const enriched = await updateEnquiryDetailsRecord(updateReference, {
         fullName,
         phone,
+        ...(email ? { email } : {}),
         ...(occasion ? { occasion } : {}),
         ...(eventDate ? { eventDate } : {}),
         ...(notes ? { notes } : {}),

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Mail, Send } from "lucide-react";
 import { WhatsAppIcon } from "@/components/SocialIcons";
 import { ZamraBrandLoader } from "@/components/ZamraBrandLoader";
 import { ZAMRA_BRAND } from "@/data/zamra-data";
@@ -24,6 +24,7 @@ interface SavedConfirmation {
   eventDate: string;
   fullName: string;
   phone: string;
+  email?: string;
   notes?: string;
 }
 
@@ -42,6 +43,7 @@ export function EnquiryFormClient({
 }) {
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [occasion, setOccasion] = useState(
     OCCASION_MAP[initialOccasion] ? initialOccasion : ""
   );
@@ -71,6 +73,11 @@ export function EnquiryFormClient({
         "Please enter a valid 10 to 15 digit phone or WhatsApp number.";
     }
 
+    const trimmedEmail = email.trim();
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      nextErrors.email = "Please enter a valid email address.";
+    }
+
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   }
@@ -92,6 +99,7 @@ export function EnquiryFormClient({
           guestCount: initialGuests ? Number(initialGuests) : 0,
           fullName: fullName.trim(),
           phone: phone.trim(),
+          email: email.trim(),
           occasion,
           eventDate,
           notes: notes.trim()
@@ -112,6 +120,7 @@ export function EnquiryFormClient({
         reference: data.enquiry.reference,
         fullName: data.enquiry.fullName,
         phone: data.enquiry.phone,
+        email: data.enquiry.email || "",
         occasion: data.enquiry.occasion || "",
         eventDate: data.enquiry.eventDate || "",
         notes: data.enquiry.notes || ""
@@ -130,6 +139,7 @@ export function EnquiryFormClient({
       `Hello Zamra International, I sent an enquiry (${confirmed.reference}):`,
       `• Name: ${confirmed.fullName}`,
       `• Phone: ${confirmed.phone}`,
+      confirmed.email ? `• Email: ${confirmed.email}` : "",
       confirmed.occasion
         ? `• Occasion: ${OCCASION_MAP[confirmed.occasion] || confirmed.occasion}`
         : "",
@@ -142,6 +152,13 @@ export function EnquiryFormClient({
     const waHref = `https://wa.me/${
       ZAMRA_BRAND.contact.whatsappDigits
     }?text=${encodeURIComponent(waText)}`;
+
+    const mailSubject = `Zamra International Enquiry (${confirmed.reference}) — ${confirmed.fullName}`;
+    const mailHref = `mailto:${
+      ZAMRA_BRAND.contact.email
+    }?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(
+      waText
+    )}`;
 
     return (
       <div
@@ -183,6 +200,14 @@ export function EnquiryFormClient({
               {confirmed.phone}
             </strong>
           </div>
+          {confirmed.email ? (
+            <div>
+              <span className="text-xs text-zamra-muted block">Email</span>
+              <strong className="text-zamra-text font-medium break-all">
+                {confirmed.email}
+              </strong>
+            </div>
+          ) : null}
           {confirmed.occasion ? (
             <div>
               <span className="text-xs text-zamra-muted block">
@@ -220,6 +245,13 @@ export function EnquiryFormClient({
           >
             <WhatsAppIcon className="w-4 h-4" />
             <span>Continue on WhatsApp</span>
+          </a>
+          <a
+            href={mailHref}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-zamra-gold hover:bg-zamra-gold-hover text-[#11100E] text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+          >
+            <Mail className="w-4 h-4" />
+            <span>Connect via Email</span>
           </a>
           <button
             type="button"
@@ -328,7 +360,38 @@ export function EnquiryFormClient({
             ) : null}
           </div>
 
-          {/* 3. Occasion Type (dropdown) */}
+          {/* 3. Email Address (optional — so email comes into backend & allows email reply) */}
+          <div className="sm:col-span-2">
+            <label
+              htmlFor="email"
+              className="block text-xs font-semibold uppercase tracking-[0.1em] text-zamra-text mb-1.5"
+            >
+              Email Address{" "}
+              <span className="font-normal normal-case text-zamra-muted">
+                (optional)
+              </span>
+            </label>
+            <input
+              id="email"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com — receive proposal & date confirmation by email"
+              value={email}
+              aria-invalid={Boolean(errors.email)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setErrors((p) => ({ ...p, email: "" }));
+              }}
+              className="w-full min-h-[48px] rounded-xl bg-zamra-subtle border border-zamra-border px-4 py-3 text-base sm:text-sm text-zamra-text placeholder:text-zamra-muted/65 focus:bg-zamra-surface focus:border-zamra-gold focus:outline-none transition-colors"
+            />
+            {errors.email ? (
+              <p role="alert" className="text-xs text-red-600 mt-1 font-medium">
+                {errors.email}
+              </p>
+            ) : null}
+          </div>
+
+          {/* 4. Occasion Type (dropdown) */}
           <div>
             <label
               htmlFor="occasion"
