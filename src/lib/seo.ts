@@ -9,7 +9,7 @@ export const absoluteUrl = (path: string) => new URL(path, siteUrl).href;
 
 const siteName = ZAMRA_BRAND.name;
 export const shareImage = {
-  url: "/img/zamra-social-preview-2027.jpg",
+  url: "/img/zamra-social-preview-v2.jpg",
   width: 1200,
   height: 630,
   type: "image/jpeg",

@@ -64,7 +64,7 @@ const baseGraph = [
     "@id": venueId,
     description: homeDescription,
     image: [
-      absoluteUrl("/img/zamra-social-preview-2027.jpg"),
+      absoluteUrl("/img/zamra-social-preview-v2.jpg"),
       absoluteUrl("/img/zamra-stages/sculptural-gold-wave-stage.webp"),
       absoluteUrl("/img/zamra-stages/champagne-mughlai-arches.webp"),
       absoluteUrl("/img/zamra-stages/sage-gold-lantern-arches.webp"),
