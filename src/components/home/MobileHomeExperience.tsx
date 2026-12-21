@@ -46,7 +46,7 @@ const HIGHLIGHTS = [
     img: "/img/zamra-stages/champagne-mughlai-arches.webp"
   },
   {
-    label: "Suites",
+    label: "Green Rooms",
     href: "/rooms",
     img: "/img/celebrations/twilight-porte-cochere.webp"
   }
@@ -117,7 +117,7 @@ const MOBILE_SERVICES = [
   {
     icon: ShieldCheck,
     title: "Bridal & VIP Green Rooms",
-    sub: "Stage-side AC suites with built-in lockers",
+    sub: "Stage-side AC dressing rooms with lockers",
     href: "/rooms"
   }
 ] as const;
@@ -211,7 +211,7 @@ export function MobileHomeExperience() {
         }
       : {
           title: "Main Hall + Step-Free Dining",
-          meta: "Up to 3,500 seated • ~800 dining/sitting • AC suites",
+          meta: "Up to 3,500 seated • ~800 dining/sitting • AC green rooms",
           space: "main-hall",
           img: "/img/celebrations/royal-gold-stage.webp"
         };

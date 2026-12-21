@@ -74,7 +74,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="relative overflow-hidden bg-[#0E0D0B] text-white/75 border-t border-[#C9A227]/30 pb-28 md:pb-0">
+    <footer className="relative overflow-hidden bg-[#0E0D0B] text-white/75 border-t border-[#C9A227]/30 pb-32 md:pb-0">
       {/* Subtle Ambient Gold Top Halo & 3D Perspective Horizon Floor */}
       <div
         aria-hidden="true"

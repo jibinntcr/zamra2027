@@ -98,11 +98,11 @@ const OVERVIEW_PILLARS: readonly OverviewPillar[] = [
   },
   {
     id: "suites",
-    tab: "Bridal & VIP Suites",
+    tab: "Dressing & Green Rooms",
     eyebrow: "Event-Day Backstage Hospitality",
     title: "Private air-conditioned dressing and VIP green rooms.",
     description:
-      "Steps away from the main stage, private air-conditioned dressing suites and VIP speaker green rooms with built-in safe lockers give brides, grooms, and keynote dignitaries a calm space to prepare.",
+      "Steps away from the main stage, private air-conditioned bridal dressing rooms and VIP speaker green rooms with built-in safe lockers give brides, grooms, and keynote dignitaries a calm space to prepare.",
     metricValue: "Stage-Side AC",
     metricLabel: "Built-In Safe Lockers • Direct Stage Access",
     points: [

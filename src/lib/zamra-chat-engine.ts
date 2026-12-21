@@ -82,7 +82,7 @@ VERIFIED ZAMRA INTERNATIONAL FACTS:
   2) Event Decoration: Zamra’s in-house team styles the stage, backdrops, and event space tailored to the host's preferred theme and colours.
   3) Event Management: Zamra helps plan the event leading up to the date and coordinates schedules, arrangements, and guest flow on the day.
 - Spaces & Capacities:
-  - Main Convention Hall: Pillarless air-conditioned auditorium with wide elevated stage (ramp access), twin HD LED walls, front-row VIP lounge seating, and full generator backup. Accommodates up to 3,500 seated guests or up to 5,250 floating guests (across ~26,000 sq. ft. campus area).
+  - Main Convention Hall: Pillarless air-conditioned auditorium with wide elevated stage (ramp access), twin HD LED walls, front-row VIP lounge seating, and full generator backup. Accommodates up to 3,500 seated guests or up to 5,250 floating guests.
   - Same-Level Banquet & Dining Hall: Step-free on the exact same floor level as the Main Hall (no stairs for elders or guests). Accommodates about 800 guests per sitting for sadhya, buffet, or round-table banquet dining, with separate catering service access.
   - Pillarless Exhibition Hall: Open column-free floor for multi-stall trade fairs, medical/tech expos, and product launches (5,000+ visitors), with ground-level loading access, overhead exhibition lighting support, and full power backup.
   - The Mini Hall: Air-conditioned acoustic hall for smaller celebrations, engagements, pre-wedding events, family gatherings, workshops, and meetings (~150–250 attendees depending on layout).

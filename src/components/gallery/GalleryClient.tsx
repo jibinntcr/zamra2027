@@ -170,7 +170,13 @@ export function GalleryClient({
                       {photo.title}
                     </span>
                   </div>
-                  <span className="hidden md:flex absolute bottom-3.5 right-3.5 w-9 h-9 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-zamra-gold-light group-hover:bg-zamra-gold group-hover:text-[#121212] items-center justify-center transition-colors">
+                  <span
+                    className={`hidden md:flex absolute ${
+                      isLeftCouture
+                        ? "top-3.5 right-3.5"
+                        : "bottom-3.5 right-3.5"
+                    } w-9 h-9 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-zamra-gold-light group-hover:bg-zamra-gold group-hover:text-[#121212] items-center justify-center transition-colors`}
+                  >
                     <Expand className="w-4 h-4" />
                   </span>
                 </button>

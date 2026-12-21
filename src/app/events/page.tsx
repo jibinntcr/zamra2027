@@ -102,14 +102,14 @@ export default function EventsPage() {
           <>
             <Link
               href="/contact#enquiry-form"
-              className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-4 sm:px-7 rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
+              className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-5 sm:px-7 rounded-full text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
             >
               <span className="relative z-10">Enquire About Availability</span>
               <ArrowUpRight className="w-4 h-4 relative z-10 shrink-0" />
             </Link>
             <Link
               href="/contact?service=site-visit#enquiry-form"
-              className="inline-flex items-center gap-2 min-h-[48px] px-4 sm:px-7 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap transition-colors"
+              className="inline-flex items-center gap-2 min-h-[48px] px-5 sm:px-7 rounded-full border border-white/25 hover:border-zamra-gold text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap transition-colors"
             >
               <span>Book a Venue Tour</span>
             </Link>
@@ -246,7 +246,7 @@ export default function EventsPage() {
             </div>
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-[4px] bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.15em] shadow-card transition-all shrink-0 self-start sm:self-auto"
+              className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-zamra-surface border border-zamra-border hover:border-zamra-gold text-zamra-text text-xs font-semibold uppercase tracking-[0.15em] shadow-card transition-all shrink-0 self-start sm:self-auto"
             >
               <span>View Event Gallery</span>
               <ArrowRight className="w-4 h-4 text-zamra-gold-deep" />
@@ -287,7 +287,9 @@ export default function EventsPage() {
                     <div
                       className={`absolute bottom-4 ${
                         idx === 2 ? "left-9 sm:left-11" : "left-5"
-                      } right-5 flex items-end justify-between gap-2 text-white`}
+                      } ${
+                        idx === 0 ? "right-10 sm:right-11" : "right-5"
+                      } flex items-end justify-between gap-2 text-white`}
                     >
                       <div>
                         <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-zamra-gold-light block">
@@ -316,7 +318,7 @@ export default function EventsPage() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10 sm:space-y-20">
           {/* Compact Venue Hire Card */}
-          <div className="rounded-[8px] bg-zamra-surface border border-zamra-border p-5 sm:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div className="rounded-2xl bg-zamra-surface border border-zamra-border p-6 sm:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div className="lg:col-span-7 space-y-3">
               <span className="zamra-eyebrow text-zamra-gold-deep">
                 Space &amp; Facilities
@@ -339,14 +341,14 @@ export default function EventsPage() {
             <div className="lg:col-span-5 flex flex-col sm:flex-row sm:flex-wrap lg:justify-end gap-2.5 sm:gap-3">
               <Link
                 href="/contact?service=venue-only#enquiry-form"
-                className="zamra-enquire-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-4 sm:px-7 rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
+                className="zamra-enquire-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-5 sm:px-7 rounded-full text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
               >
                 <span className="relative z-10">Enquire About Availability</span>
                 <ArrowUpRight className="w-4 h-4 relative z-10 shrink-0" />
               </Link>
               <Link
                 href="/venue"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-4 sm:px-6 rounded-[4px] bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-zamra-text text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] whitespace-nowrap transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-5 sm:px-6 rounded-full bg-zamra-subtle border border-zamra-border hover:border-zamra-gold text-zamra-text text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] whitespace-nowrap transition-colors"
               >
                 <span>Explore Halls &amp; Capacities</span>
                 <ArrowRight className="w-4 h-4 text-zamra-gold-deep shrink-0" />
@@ -386,7 +388,7 @@ export default function EventsPage() {
               <div className="lg:col-span-5 flex items-center gap-2.5 sm:gap-3 lg:justify-end">
                 <Link
                   href="/contact#enquiry-form"
-                  className="zamra-enquire-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 min-h-[50px] sm:min-h-[52px] px-4 sm:px-7 rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
+                  className="zamra-enquire-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 min-h-[50px] sm:min-h-[52px] px-5 sm:px-7 rounded-full text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
                 >
                   <span className="relative z-10">Enquire Availability</span>
                   <ArrowUpRight className="w-4 h-4 relative z-10 shrink-0" />
@@ -397,7 +399,7 @@ export default function EventsPage() {
                   rel="noopener noreferrer"
                   aria-label="Chat with Zamra International on WhatsApp"
                   title="Chat on WhatsApp"
-                  className="w-[50px] h-[50px] sm:w-[52px] sm:h-[52px] rounded-[4px] bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
+                  className="w-[50px] h-[50px] sm:w-[52px] sm:h-[52px] rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
                 >
                   <WhatsAppIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                 </a>

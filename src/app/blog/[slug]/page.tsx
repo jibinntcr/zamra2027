@@ -176,7 +176,7 @@ export default async function BlogArticlePage(context: {
       <article className="py-14 sm:py-20 bg-zamra-bg transition-colors">
         <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-12">
           {/* Hero Cover Photograph */}
-          <div className="relative aspect-[16/9] rounded-[8px] overflow-hidden bg-[#11100E] border border-zamra-border shadow-card">
+          <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#11100E] border border-zamra-border shadow-card">
             <Image
               src={post.coverImage}
               unoptimized={!post.coverImage.startsWith("/img/")}
@@ -219,7 +219,7 @@ export default async function BlogArticlePage(context: {
             </div>
 
             {/* End-of-Article Hospitality Invitation Card */}
-            <div className="mt-12 rounded-[8px] bg-[#11100E] zamra-jaali-pattern border border-[#C9A227]/35 text-white p-6 sm:p-10 space-y-5 shadow-card-hover">
+            <div className="mt-12 rounded-2xl bg-[#11100E] zamra-jaali-pattern border border-[#C9A227]/35 text-white p-6 sm:p-10 space-y-5 shadow-card-hover">
               <span className="zamra-eyebrow text-zamra-gold-light">
                 {ZAMRA_BRAND.shortName} &bull; Kalamassery, Kochi
               </span>
@@ -234,14 +234,14 @@ export default async function BlogArticlePage(context: {
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 pt-1">
                 <Link
                   href="/contact#enquiry-form"
-                  className="zamra-enquire-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.15em]"
+                  className="zamra-enquire-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full text-[#11100E] text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.15em]"
                 >
                   <span className="relative z-10">Enquire About Availability</span>
                   <ArrowUpRight className="w-4 h-4 relative z-10" />
                 </Link>
                 <Link
                   href="/venue"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.15em] transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full border border-white/25 hover:border-zamra-gold text-white text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.15em] transition-colors"
                 >
                   <span>Explore Venue &amp; Halls</span>
                 </Link>

@@ -39,7 +39,7 @@ export default async function ContactPage({
         breadcrumbs={[{ name: "Contact & Enquiries", path: "/contact" }]}
       />
       {/* 1. Hero Section: Heading + Short Text + Prominent Row of Icon Buttons */}
-      <section className="pt-20 md:pt-32 lg:pt-44 pb-7 sm:pb-14 border-b border-zamra-border">
+      <section className="pt-24 md:pt-36 lg:pt-44 pb-8 sm:pb-14 border-b border-zamra-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3.5 sm:space-y-5">
             <div className="flex items-center gap-3">
@@ -114,7 +114,7 @@ export default async function ContactPage({
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10 sm:space-y-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
             {/* Left 5 Cols (Order 2 on Mobile so Form sits immediately in reach!): Updated Contact Details */}
-            <div className="order-2 lg:order-1 lg:col-span-5 rounded-[8px] bg-zamra-surface border border-zamra-border p-5 sm:p-8 shadow-card space-y-5 sm:space-y-6">
+            <div className="order-2 lg:order-1 lg:col-span-5 rounded-2xl bg-zamra-surface border border-zamra-border p-5 sm:p-8 shadow-card space-y-5 sm:space-y-6">
               <div className="space-y-1.5">
                 <span className="zamra-eyebrow text-zamra-gold-deep">
                   Direct Desk
@@ -284,13 +284,12 @@ export default async function ContactPage({
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
-              <div className="h-[210px] w-full bg-[#181613]">
+              <div className="h-[220px] w-full bg-[#ECE7DD]">
                 <iframe
                   title="Google Map of Zamra International Convention & Exhibition Centre in Kalamassery, Kochi"
                   src={ZAMRA_BRAND.location.mapsEmbedUrl}
                   className="w-full h-full block border-0"
                   allowFullScreen
-                  loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
               </div>

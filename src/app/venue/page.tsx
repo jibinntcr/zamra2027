@@ -46,14 +46,14 @@ export default function VenuePage() {
           <>
             <Link
               href="/contact?service=site-visit#enquiry-form"
-              className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-4 sm:px-7 rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
+              className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-5 sm:px-7 rounded-full text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
             >
               <span className="relative z-10">Book a Venue Tour</span>
               <ArrowUpRight className="w-4 h-4 relative z-10 shrink-0" />
             </Link>
             <a
               href="#spaces-heading"
-              className="inline-flex items-center gap-2 min-h-[48px] px-4 sm:px-7 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap transition-colors"
+              className="inline-flex items-center gap-2 min-h-[48px] px-5 sm:px-7 rounded-full border border-white/25 hover:border-zamra-gold text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap transition-colors"
             >
               <span>Explore Our Four Spaces</span>
             </a>
@@ -254,7 +254,7 @@ export default function VenuePage() {
             <span>Compare all hall columns</span>
             <span>Swipe table &rarr;</span>
           </p>
-          <div className="rounded-[8px] bg-zamra-surface border border-zamra-border overflow-x-auto shadow-card">
+          <div className="rounded-2xl bg-zamra-surface border border-zamra-border overflow-x-auto shadow-card">
             <table className="w-full min-w-[680px] text-left border-collapse">
               <thead>
                 <tr className="bg-[#11100E] text-zamra-gold-light text-[11px] uppercase tracking-[0.16em]">

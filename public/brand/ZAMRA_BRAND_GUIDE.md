@@ -2,7 +2,8 @@
 ## Brand Identity & Hospitality Design System Guidelines — 2027 International Edition
 
 **Official Entity:** Zamra International Convention & Exhibition Centre  
-**Campus Address:** Plot No. F, GS Business Park, Near Government Medical College, HMT Colony P.O., North Kalamassery, Kochi, Kerala 683503, India  
+**Campus Address:** 12-3D, 12-3D2, GS Park, Kinfra, Near Govt. Medical College, HMT Colony P.O., Kalamassery, Kochi, Kerala 683503, India  
+**Bookings & Office:** +91 98471 33335 (Bookings & WhatsApp) • +91 98471 44445 (Office) • office.zamra@gmail.com  
 **Primary Tagline:** *"Where every occasion finds its space."*  
 **Design System Alignment:** `DESIGN.md` v3.0 — Sunlit Contemporary Hospitality (`#F9F7F4` / `#C9A227` / `Playfair Display` + `Inter` / Optional `#121212` Dark Mode)
 
@@ -102,7 +103,7 @@ The official Zamra International mark (`assets/zamra-logo-primary.png`) renders 
 
 ## 05. Photography, Retouching & Art Direction
 
-- **Authentic-Only Policy:** Publish exclusively real Zamra spaces and real events—never generic stock imagery. Where an approved interior photograph is pending (e.g., Bridal or Guest Suite interiors), display a transparent specification card noting the required asset.
+- **Authentic-Only Policy:** Publish exclusively real Zamra spaces and real events—never generic stock imagery. Where an approved interior photograph is pending (e.g., Bridal Dressing or VIP Green Room interiors), display a transparent specification card noting the required asset.
 - **5-Point Editorial Retouching Standard:** (1) Zero third-party watermarks or pasted tags; (2) Zero edge clutter (bins, crates, ladders); (3) Warm `3500K` hospitality colour grading; (4) Retina WebP/PNG de-artifacting; (5) Explicit portrait-safe focal framing.
 
 ---
@@ -118,7 +119,7 @@ The official Zamra International mark (`assets/zamra-logo-primary.png`) renders 
 ## 07. Verbal Identity, Tone of Voice & Claims Governance
 
 - Lead with tangible guest comfort (*"Zero-step transition from 3,500-seat ceremony vows to our 800-seat air-conditioned banquet floor"*).
-- Publish only verified contacts (`+91 98471 44445`, `info@zamrainternational.com`), verified Kalamassery coordinates (`Plot No. F, GS Business Park, Near Govt. Medical College`), and confirmed official profiles (`@zamrainternational`).
+- Publish only verified contacts (`+91 98471 33335`, `+91 98471 44445`, `office.zamra@gmail.com`), verified Kalamassery coordinates (`12-3D, 12-3D2, GS Park, Kinfra, Near Govt. Medical College, HMT Colony P.O., Kalamassery, Kochi 683503`), and confirmed official profiles (`@zamrainternational`). Never imply overnight hotel or guest stay rooms—Zamra provides event-day stage-side AC dressing and VIP green rooms only.
 
 ---
 
@@ -140,7 +141,7 @@ All 6 high-resolution campaign templates (`posters/poster-templates.html`) are r
 ## 09. Stationery, VIP Hospitality & Delegate Collateral
 
 - **Duplexed Business Card (`90 × 55 mm`):** `#121212` matte front with hot-foil gold primary lockup; `#F9F7F4` reverse with `Playfair Display` title, `Inter` coordinates, and `#8A6D12` role kicker.
-- **Bridal & VIP Suite Welcome Card (`A6`):** `#F9F7F4` cotton card with `#121212` emblem seal, backstage access notes, and direct concierge desk number.
+- **Bridal & VIP Green Room Welcome Card (`A6`):** `#F9F7F4` cotton card with `#121212` emblem seal, event-day backstage access notes, and direct bookings desk number (`+91 98471 33335`).
 - **Organiser & Exhibitor Lanyard Pass (`100 × 140 mm`):** `#14171C` Executive Slate pass with `#C9A227` satin lanyard and clear zone pill.
 
 ---
@@ -154,7 +155,7 @@ All 6 high-resolution campaign templates (`posters/poster-templates.html`) are r
 ## 11. Digital UI, Iconography, Simplified Enquiry & Motion
 
 1. **Floating Glass Navigation & Highlighted Primary CTA:**
-   - Sticky `rounded-full` dark-glass capsule (`rgba(18, 18, 18, 0.86)`) containing the untouched gold logo, pill links (`Venue`, `Suites`, `Events`, `Gallery`, `Contact`), **Sun/Moon Light/Dark toggle**, and the primary **`Enquire Now`** pill button (clean centered label with **no diagonal external arrow**, highlighted via a warm metallic-gold sheen sweep and soft breathing halo).
+   - Sticky `rounded-full` dark-glass capsule (`rgba(18, 18, 18, 0.86)`) containing the untouched gold logo, pill links (`The Venue`, `Weddings & Events`, `Green Rooms`, `Gallery`, `Editorial`, `Contact`), **Sun/Moon Light/Dark toggle**, and the primary **`Enquire Now`** pill button (clean centered label with **no diagonal external arrow**, highlighted via a warm metallic-gold sheen sweep and soft breathing halo).
 2. **Symbol-First Social & Contact Iconography:**
    - **Never display written text pills** (`"Instagram"`, `"Facebook"`, `"LinkedIn"`) for social channels. Always use crisp `40 × 40 px` circular SVG brand symbols (Instagram, Facebook, WhatsApp, Linktree, LinkedIn, YouTube) with accessible `aria-label` attributes.
    - On `/contact`, surface a prominent top row of `56 × 56 px` circular icon CTAs (**Gold Phone**, **Green WhatsApp `#1E8E4B`**, **Email**, and **Map / Directions**) echoed in a compact icon-led contact details card.

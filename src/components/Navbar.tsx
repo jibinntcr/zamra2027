@@ -141,13 +141,13 @@ const NAV_ITEMS: NavItemConfig[] = [
     id: "rooms",
     href: "/rooms",
     label: "Green Rooms",
-    deckEyebrow: "Event-Day Backstage Suites",
+    deckEyebrow: "Event-Day Backstage Rooms",
     deckHeading: "Stage-side AC dressing & VIP rooms",
-    deckFooterLabel: "Book a Guided Tour of Halls & Backstage Suites",
+    deckFooterLabel: "Book a Guided Tour of Halls & Green Rooms",
     deckFooterHref: "/contact?service=site-visit#enquiry-form",
     subItems: [
       {
-        title: "Bridal & Groom Dressing Suites",
+        title: "Bridal & Groom Dressing Rooms",
         meta: "Private AC preparation steps from the stage with lockers",
         badge: "Built-In Safe Lockers",
         href: "/rooms",

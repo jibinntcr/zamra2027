@@ -48,14 +48,14 @@ export default async function BlogPage() {
           <>
             <Link
               href="/contact#enquiry-form"
-              className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
+              className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
             >
               <span className="relative z-10">Enquire About Availability</span>
               <ArrowUpRight className="w-4 h-4 relative z-10" />
             </Link>
             <Link
               href="/contact?service=site-visit#enquiry-form"
-              className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
+              className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full border border-white/25 hover:border-zamra-gold text-white text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
             >
               <span>Book a Venue Tour</span>
             </Link>
@@ -102,7 +102,7 @@ export default async function BlogPage() {
               <div className="lg:col-span-5 flex items-center gap-2.5 sm:gap-3 lg:justify-end">
                 <Link
                   href="/contact#enquiry-form"
-                  className="zamra-enquire-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 min-h-[50px] sm:min-h-[52px] px-4 sm:px-7 rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
+                  className="zamra-enquire-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 min-h-[50px] sm:min-h-[52px] px-5 sm:px-7 rounded-full text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
                 >
                   <span className="relative z-10">Enquire Availability</span>
                   <ArrowUpRight className="w-4 h-4 relative z-10 shrink-0" />
@@ -113,7 +113,7 @@ export default async function BlogPage() {
                   rel="noopener noreferrer"
                   aria-label="Chat with Zamra International on WhatsApp"
                   title="Chat on WhatsApp"
-                  className="w-[50px] h-[50px] sm:w-[52px] sm:h-[52px] rounded-[4px] bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
+                  className="w-[50px] h-[50px] sm:w-[52px] sm:h-[52px] rounded-full bg-[#1E8E4B] hover:bg-[#17733C] text-white inline-flex items-center justify-center shrink-0 transition-all hover:-translate-y-0.5"
                 >
                   <WhatsAppIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                 </a>

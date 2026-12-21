@@ -48,7 +48,7 @@ const MARQUEE_PILLARS: readonly MarqueePillar[] = [
   {
     value: "Stage-Side",
     label: "AC Bridal & Green Rooms",
-    sub: "Private Suites With Built-In Lockers",
+    sub: "Stage-Side AC Dressing & Safe Lockers",
     image: "/img/zamra-stages/ivory-gold-filigree-mandap.webp",
     href: "/rooms"
   },

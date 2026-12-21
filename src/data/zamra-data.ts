@@ -171,8 +171,8 @@ export const HALLS_SEED: HallSpec[] = [
     image: "/img/webp/carousel-2.webp",
     seatedCapacity: "Up to 3,500",
     floatingCapacity: "Up to 5,250*",
-    footprintLabel: "Campus Area",
-    footprintOrDining: "~26,000 sq. ft.*",
+    footprintLabel: "Architecture",
+    footprintOrDining: "100% Pillarless",
     highlights: [
       "Wide Elevated Stage with Ramp Access",
       "Twin High-Definition LED Screens",

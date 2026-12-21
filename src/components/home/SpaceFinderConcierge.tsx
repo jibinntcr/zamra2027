@@ -30,9 +30,9 @@ const OCCASION_OPTIONS: readonly OccasionConnectOption[] = [
     id: "wedding",
     tabLabel: "Weddings & Receptions",
     hallTitle: "Main Convention Hall & Same-Level Dining",
-    hallMeta: "Up to 3,500 Seated • ~800 Dining / Sitting • AC Bridal Suites",
+    hallMeta: "Up to 3,500 Seated • ~800 Dining / Sitting • AC Green Rooms",
     summary:
-      "Pillarless auditorium connected step-free on the same ground floor to our 800-seat banquet hall, with stage-side bridal dressing suites.",
+      "Pillarless auditorium connected step-free on the same ground floor to our 800-seat banquet hall, with stage-side bridal dressing and green rooms.",
     image: "/img/zamra-stages/sculptural-gold-wave-stage.webp",
     spaceParam: "main-hall",
     venueHash: "main-hall"

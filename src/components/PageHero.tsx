@@ -22,7 +22,7 @@ export function PageHero({
   actions
 }: PageHeroProps) {
   return (
-    <section className="relative bg-[#11100E] zamra-jaali-pattern text-white pt-20 pb-8 sm:pt-40 sm:pb-24 border-b border-[#C9A227]/25 overflow-hidden">
+    <section className="relative bg-[#11100E] zamra-jaali-pattern text-white pt-24 pb-10 md:pt-36 md:pb-20 lg:pt-44 lg:pb-24 border-b border-[#C9A227]/25 overflow-hidden">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0A08]/65 via-transparent to-[#11100E]/85" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -48,7 +48,7 @@ export function PageHero({
             <h1 className="font-display text-[1.85rem] sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.08] tracking-[-0.02em] text-white">
               {title}
             </h1>
-            <p className="text-xs sm:text-lg text-white/75 max-w-2xl leading-relaxed line-clamp-2 md:line-clamp-none">
+            <p className="text-xs sm:text-lg text-white/75 max-w-2xl leading-relaxed">
               {subtitle}
             </p>
             {actions ? (
@@ -77,12 +77,6 @@ export function PageHero({
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
               </div>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none hidden sm:inline-flex absolute -top-2.5 -right-1 w-6 h-6 rounded-full bg-[#11100E] border border-[#C9A227]/55 text-[#E5C558] text-[10px] items-center justify-center shadow-md"
-              >
-                ✦
-              </span>
             </div>
           </div>
         </div>

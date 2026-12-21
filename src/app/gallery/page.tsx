@@ -84,7 +84,7 @@ export default async function GalleryPage({
         actions={
           <Link
             href="/contact?service=site-visit#enquiry-form"
-            className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
+            className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
           >
             <span className="relative z-10">Book a Venue Tour</span>
             <ArrowUpRight className="w-4 h-4 relative z-10" />

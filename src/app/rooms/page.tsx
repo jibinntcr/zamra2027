@@ -49,14 +49,14 @@ export default function RoomsPage() {
           <>
             <Link
               href="/contact?service=site-visit#enquiry-form"
-              className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
+              className="zamra-enquire-btn inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full text-[#11100E] text-xs font-bold uppercase tracking-[0.15em]"
             >
               <span className="relative z-10">Book a Venue Tour</span>
               <ArrowUpRight className="w-4 h-4 relative z-10" />
             </Link>
             <Link
               href="/contact#enquiry-form"
-              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-[4px] border border-white/25 hover:border-zamra-gold text-white text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
+              className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full border border-white/25 hover:border-zamra-gold text-white text-xs font-semibold uppercase tracking-[0.15em] transition-colors"
             >
               <span>Enquire About Availability</span>
             </Link>
@@ -100,7 +100,7 @@ export default function RoomsPage() {
                     <div className="flex items-center justify-center sm:justify-between text-xs">
                       <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-zamra-gold/15 border border-zamra-gold/35 text-zamra-gold-light text-[10.5px] font-semibold uppercase tracking-[0.14em]">
                         <ShieldCheck className="w-3.5 h-3.5" />
-                        <span>Stage-Side Backstage Suite 0{idx + 1}</span>
+                        <span>Stage-Side Backstage Room 0{idx + 1}</span>
                       </span>
                     </div>
                     <div className="space-y-1.5 pt-5 text-center sm:text-left">
@@ -141,7 +141,7 @@ export default function RoomsPage() {
 
                     <Link
                       href={`/contact?occasion=${room.defaultOccasion}#enquiry-form`}
-                      className="zamra-enquire-btn w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 sm:px-6 rounded-[4px] text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
+                      className="zamra-enquire-btn w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 sm:px-6 rounded-full text-[#11100E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-nowrap"
                     >
                       <span className="relative z-10">Enquire About Availability</span>
                       <ArrowUpRight className="w-4 h-4 relative z-10 shrink-0" />
@@ -153,7 +153,7 @@ export default function RoomsPage() {
           </div>
 
           {/* Convention Centre Clarification Card */}
-          <div className="rounded-[8px] bg-zamra-subtle border border-zamra-border p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="rounded-2xl bg-zamra-subtle border border-zamra-border p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex items-start gap-3.5 max-w-3xl">
               <span className="w-10 h-10 rounded-full bg-zamra-gold/15 text-zamra-gold-deep inline-flex items-center justify-center shrink-0 mt-0.5">
                 <Info className="w-5 h-5" />

@@ -1468,23 +1468,27 @@ export function AdminStudioClient({
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={openAddGalleryModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-900 text-xs font-semibold transition-colors"
-            >
-              <ImagePlus className="w-4 h-4 text-[#8A6D12]" />
-              <span>+ Add Photo</span>
-            </button>
+            {(activeSection === "overview" || activeSection === "gallery") && (
+              <button
+                type="button"
+                onClick={openAddGalleryModal}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-900 text-xs font-semibold transition-colors"
+              >
+                <ImagePlus className="w-4 h-4 text-[#8A6D12]" />
+                <span>+ Add Photo</span>
+              </button>
+            )}
 
-            <button
-              type="button"
-              onClick={openNewBlogPost}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C9A227] hover:bg-[#B8961F] text-[#121212] text-xs font-semibold transition-colors"
-            >
-              <Plus className="w-4 h-4" />
-              <span>New Blog Post</span>
-            </button>
+            {(activeSection === "overview" || activeSection === "blog") && (
+              <button
+                type="button"
+                onClick={openNewBlogPost}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C9A227] hover:bg-[#B8961F] text-[#121212] text-xs font-semibold transition-colors"
+              >
+                <Plus className="w-4 h-4" />
+                <span>New Blog Post</span>
+              </button>
+            )}
 
             <button
               type="button"
